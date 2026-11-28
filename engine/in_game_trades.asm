@@ -117,7 +117,7 @@ InGameTrade_DoTrade:
 	ld hl, ConnectCableText
 	call PrintText
 
-	ld c, BANK(Music_TradeSong)
+	ld c, 0
 	ld a, MUSIC_TRADE_SONG
 	call PlayMusic
 

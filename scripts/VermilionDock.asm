@@ -65,9 +65,8 @@ VermilionDock_1db9b:
 	SetEventForceReuseHL EVENT_SS_ANNE_LEFT
 	ld a, $ff
 	ld [wJoyIgnore], a
-	ld [wNewSoundID], a
 	call PlaySound
-	ld c, BANK(Music_Surfing)
+	ld c, 0
 	ld a, MUSIC_SURFING
 	call PlayMusic
 	callba LoadSmokeTileFourTimes

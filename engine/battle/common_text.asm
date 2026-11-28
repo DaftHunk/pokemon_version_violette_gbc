@@ -63,10 +63,6 @@ PrintBeginningBattleText:
 	call PrintText
 
 .playSFX
-	xor a
-	ld [wFrequencyModifier], a
-	ld a, $80
-	ld [wTempoModifier], a
 	ld a, SFX_SILPH_SCOPE
 	call PlaySound
 	jp WaitForSoundToFinish
@@ -75,16 +71,16 @@ PrintBeginningBattleText:
 
 ;;;;;;;;;; PureRGBnote: ADDED: a sound effect for ghosts encountered
 PlayGhostSfx:
-	ld a, $50
-	ld [wFrequencyModifier], a
-	ld a, $20
-	ld [wTempoModifier], a
+; red engine pitch/tempo modifiers don't exist in crysaudio;
+; recreate them through PlayBattleSound (same convention as GetMoveSound):
+; pitch = old wFrequencyModifier, length = old wTempoModifier + $80
+	ld b, $0
+	ld c, $50
+	ld d, $0
+	ld e, $a0
 	ld a, SFX_BATTLE_2F
-	call PlaySound
+	call PlayBattleSound
 	call WaitForSoundToFinish
-	xor a
-	ld [wFrequencyModifier], a
-	ld [wTempoModifier], a
 	ret
 ;;;;;;;;;;
 

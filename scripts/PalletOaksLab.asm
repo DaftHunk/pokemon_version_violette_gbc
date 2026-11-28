@@ -486,7 +486,7 @@ OaksLabScript10:
 	call SetSpriteFacingDirectionAndDelay
 	ld a, PLAYER_DIR_UP
 	ld [wPlayerMovingDirection], a
-	ld c, BANK(Music_MeetRival)
+	ld c, 0
 	ld a, MUSIC_MEET_RIVAL
 	call PlayMusic
 	ld a, $f
@@ -676,7 +676,7 @@ OaksLabScript15:
 	ld [hJoyHeld], a
 	call EnableAutoTextBoxDrawing
 	ld a, $ff
-	ld [wNewSoundID], a
+	ld [wMusicFadeID], a
 	call PlaySound
 	callba Music_RivalAlternateStart
 	ld a, $15
@@ -778,7 +778,7 @@ OaksLabScript16:
 	call FillMemory
 	ld [hl], $ff
 	ld a, $ff
-	ld [wNewSoundID], a
+	ld [wMusicFadeID], a
 	call PlaySound
 	callba Music_RivalAlternateStart
 	ld a, $1

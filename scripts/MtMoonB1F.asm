@@ -36,9 +36,9 @@ MtMoonB1FScriptJessieJames:
 	call EndTrainerBattle
 
 	ld a, $ff
-	ld [wNewSoundID], a
+	ld [wMusicFadeID], a
 	call PlaySound
-	ld c, BANK(Music_MeetJessieJames)
+	ld c, 0
 	ld a, MUSIC_MEET_JESSIE_JAMES
 	call PlayMusic
 

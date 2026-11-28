@@ -67,10 +67,12 @@ VBlank::
 	ld [H_FRAMECOUNTER], a
 
 .skipDec
-	call FadeOutAudio
+	call UpdateSound
+;	call FadeOutAudio
 
-	callbs Music_DoLowHealthAlarm
-	callbs Audio1_UpdateMusic
+;	callbs Music_DoLowHealthAlarm
+;	callbs Audio1_UpdateMusic
+
 	callba SerialFunction		;adding GB_PRINTER
 	callba TrackPlayTime ; keep track of time played
 

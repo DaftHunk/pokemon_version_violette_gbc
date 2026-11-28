@@ -1,313 +1,420 @@
-;Putting Audio 4 from pokeyellow into use
-
-;constants are lowercase notes while macros are uppercase
-	const_def
-	const c_ ; 0
-	const c# ; 1
-	const d_ ; 2
-	const d# ; 3
-	const e_ ; 4
-	const f_ ; 5
-	const f# ; 6
-	const g_ ; 7
-	const g# ; 8
-	const a_ ; 9
-	const a# ; A
-	const b_ ; B
-
-; HW sound channel register base addresses
-HW_CH1_BASE EQU (rNR10 % $100)
-HW_CH2_BASE EQU ((rNR21 % $100) - 1)
-HW_CH3_BASE EQU (rNR30 % $100)
-HW_CH4_BASE EQU ((rNR41 % $100) - 1)
-
-; HW sound channel enable bit masks
-HW_CH1_ENABLE_MASK EQU %00010001
-HW_CH2_ENABLE_MASK EQU %00100010
-HW_CH3_ENABLE_MASK EQU %01000100
-HW_CH4_ENABLE_MASK EQU %10001000
-
-; HW sound channel disable bit masks
-HW_CH1_DISABLE_MASK EQU (~HW_CH1_ENABLE_MASK & $ff)
-HW_CH2_DISABLE_MASK EQU (~HW_CH2_ENABLE_MASK & $ff)
-HW_CH3_DISABLE_MASK EQU (~HW_CH3_ENABLE_MASK & $ff)
-HW_CH4_DISABLE_MASK EQU (~HW_CH4_ENABLE_MASK & $ff)
-
-REG_DUTY_SOUND_LEN  EQU 1
-REG_VOLUME_ENVELOPE EQU 2
-REG_FREQUENCY_LO    EQU 3
-
-CRY_SFX_START EQU $14
-CRY_SFX_END   EQU $86
-
-; wChannelFlags1 constants
-BIT_PERFECT_PITCH         EQU 0 ; controlled by toggleperfectpitch command
-BIT_CHANNEL_CALL          EQU 1 ; if in channel call
-BIT_NOISE_OR_SFX          EQU 2 ; if channel is the music noise channel or an SFX channel
-BIT_VIBRATO_DIRECTION     EQU 3 ; if the pitch is above or below normal (cycles)
-BIT_PITCH_BEND_ON         EQU 4 ; if pitch bend is active
-BIT_PITCH_BEND_DECREASING EQU 5 ; if the pitch bend frequency is decreasing (instead of increasing)
-BIT_ROTATE_DUTY           EQU 6 ; if rotating duty
-
-; wChannelFlags2 constant (only has one flag)
-BIT_EXECUTE_MUSIC EQU 0 ; if in execute music
-
 ; Song ids are calculated by address to save space.
+; SFX_Headers_(1|2|3) indexes (see audio/headers/*.asm)
 
-MACRO music_const
-\1 EQUS "((\2 - SFX_Headers_1) / 3)"
-ENDM
+;MACRO music_const
+;	DEF \1 EQUS "((\2 - SFX_Headers_1) / 3)"
+;ENDM
+
+	const_def 1
+
+	const MUSIC_PALLET_TOWN
+	const MUSIC_POKECENTER
+	const MUSIC_GYM
+	const MUSIC_CITIES1
+	const MUSIC_CITIES2
+	const MUSIC_CELADON
+	const MUSIC_CINNABAR
+	const MUSIC_VERMILION
+	const MUSIC_LAVENDER
+	const MUSIC_SS_ANNE
+	const MUSIC_MEET_PROF_OAK
+	const MUSIC_MEET_RIVAL
+	const MUSIC_MUSEUM_GUY
+	const MUSIC_SAFARI_ZONE
+	const MUSIC_PKMN_HEALED
+	const MUSIC_ROUTES1
+	const MUSIC_ROUTES2
+	const MUSIC_ROUTES3
+	const MUSIC_ROUTES4
+	const MUSIC_INDIGO_PLATEAU
+	
+	const MUSIC_GYM_LEADER_BATTLE
+	const MUSIC_TRAINER_BATTLE
+	const MUSIC_WILD_BATTLE
+	const MUSIC_FINAL_BATTLE
+	const MUSIC_DEFEATED_TRAINER
+	const MUSIC_DEFEATED_WILD_MON
+	const MUSIC_DEFEATED_GYM_LEADER
+	
+	const MUSIC_TITLE_SCREEN
+	const MUSIC_CREDITS
+	const MUSIC_INDIGO_HALL_OF_FAME
+	const MUSIC_OAKS_LAB
+	const MUSIC_JIGGLYPUFF_SONG
+	const MUSIC_BIKE_RIDING
+	const MUSIC_SURFING
+	const MUSIC_CELADON_GAME_CORNER
+	const MUSIC_INTRO_BATTLE
+	const MUSIC_DUNGEON1
+	const MUSIC_DUNGEON2
+	const MUSIC_DUNGEON3
+	const MUSIC_CINNABAR_MANSION
+	const MUSIC_POKEMON_TOWER
+	const MUSIC_SILPH_CO
+	const MUSIC_MEET_EVIL_TRAINER
+	const MUSIC_MEET_FEMALE_TRAINER
+	const MUSIC_MEET_MALE_TRAINER
+; Yellow
+	const MUSIC_YELLOW_INTRO
+	const MUSIC_SURFING_PIKACHU
+	const MUSIC_MEET_JESSIE_JAMES
+; Beta
+	const MUSIC_GIOVANNI_SONG
+	const MUSIC_DIGLETTS_CAVE
+	const MUSIC_ROUTE_3_EARLY
+	const MUSIC_TRADE_SONG
+	const MUSIC_BATTLE_VICTORY_GUIDE
+	const MUSIC_REST_PALLET
+; TCG
+	const MUSIC_TCG_PAUSE_MENU
+; Crystal
+	const MUSIC_GSC_TITLE_SCREEN
+	const MUSIC_GSC_ROUTE1
+	const MUSIC_GSC_ROUTE3
+	const MUSIC_GSC_ROUTE12
+	const MUSIC_GSC_MAGNET_TRAIN
+	const MUSIC_GSC_KANTO_GYM_BATTLE
+	const MUSIC_GSC_KANTO_TRAINER_BATTLE
+	const MUSIC_GSC_KANTO_WILD_BATTLE
+	const MUSIC_GSC_POKEMON_CENTER
+	const MUSIC_GSC_LOOK_HIKER
+	const MUSIC_GSC_LOOK_LASS
+	const MUSIC_GSC_LOOK_OFFICER
+	const MUSIC_GSC_HEAL_POKEMON
+	const MUSIC_GSC_LAVENDER_TOWN
+	const MUSIC_GSC_ROUTE2
+	const MUSIC_GSC_MT_MOON
+	const MUSIC_GSC_SHOW_ME_AROUND
+	const MUSIC_GSC_GAME_CORNER
+	const MUSIC_GSC_BICYCLE
+	const MUSIC_GSC_HALL_OF_FAME
+	const MUSIC_GSC_VIRIDIAN_CITY
+	const MUSIC_GSC_CELADON_CITY
+	const MUSIC_GSC_TRAINER_VICTORY
+	const MUSIC_GSC_WILD_POKEMON_VICTORY
+	const MUSIC_GSC_GYM_LEADER_VICTORY
+	const MUSIC_GSC_MT_MOON_SQUARE
+	const MUSIC_GSC_GYM
+	const MUSIC_GSC_PALLET_TOWN
+	const MUSIC_GSC_PROF_OAKS_POKEMON_TALK
+	const MUSIC_GSC_PROF_OAK
+	const MUSIC_GSC_LOOK_RIVAL
+	const MUSIC_GSC_AFTER_THE_RIVAL_FIGHT
+	const MUSIC_GSC_SURF
+	const MUSIC_GSC_EVOLUTION
+	const MUSIC_GSC_NATIONAL_PARK
+	const MUSIC_GSC_CREDITS
+	const MUSIC_GSC_AZALEA_TOWN
+	const MUSIC_GSC_CHERRYGROVE_CITY
+	const MUSIC_GSC_LOOK_KIMONO_GIRL
+	const MUSIC_GSC_UNION_CAVE
+	const MUSIC_GSC_JOHTO_WILD_BATTLE
+	const MUSIC_GSC_JOHTO_TRAINER_BATTLE
+	const MUSIC_GSC_ROUTE30
+	const MUSIC_GSC_ECRUTEAK_CITY
+	const MUSIC_GSC_VIOLET_CITY
+	const MUSIC_GSC_JOHTO_GYM_BATTLE
+	const MUSIC_GSC_CHAMPION_BATTLE
+	const MUSIC_GSC_RIVAL_BATTLE
+	const MUSIC_GSC_ROCKET_BATTLE
+	const MUSIC_GSC_ELMS_LAB
+	const MUSIC_GSC_DARK_CAVE
+	const MUSIC_GSC_ROUTE29
+	const MUSIC_GSC_ROUTE36
+	const MUSIC_GSC_S_S_AQUA
+	const MUSIC_GSC_LOOK_YOUNGSTER
+	const MUSIC_GSC_LOOK_BEAUTY
+	const MUSIC_GSC_LOOK_ROCKET
+	const MUSIC_GSC_LOOK_POKEMANIAC
+	const MUSIC_GSC_LOOK_SAGE
+	const MUSIC_GSC_NEW_BARK_TOWN
+	const MUSIC_GSC_GOLDENROD_CITY
+	const MUSIC_GSC_VERMILION_CITY
+	const MUSIC_GSC_POKEMON_CHANNEL
+	const MUSIC_GSC_POKE_FLUTE_CHANNEL
+	const MUSIC_GSC_TIN_TOWER
+	const MUSIC_GSC_SPROUT_TOWER
+	const MUSIC_GSC_BURNED_TOWER
+	const MUSIC_GSC_LIGHTHOUSE
+	const MUSIC_GSC_LAKE_OF_RAGE
+	const MUSIC_GSC_INDIGO_PLATEAU
+	const MUSIC_GSC_ROUTE37
+	const MUSIC_GSC_ROCKET_HIDEOUT
+	const MUSIC_GSC_DRAGONS_DEN
+	const MUSIC_GSC_JOHTO_WILD_BATTLE_NIGHT
+	const MUSIC_GSC_RUINS_OF_ALPH_RADIO
+	const MUSIC_GSC_SUCCESSFUL_CAPTURE
+	const MUSIC_GSC_ROUTE26
+	const MUSIC_GSC_MOM
+	const MUSIC_GSC_VICTORY_ROAD
+	const MUSIC_GSC_POKEMON_LULLABY
+	const MUSIC_GSC_POKEMON_MARCH
+	const MUSIC_GSC_GOLD_SILVER_OPENING
+	const MUSIC_GSC_GOLD_SILVER_OPENING2
+	const MUSIC_GSC_MAIN_MENU
+	const MUSIC_GSC_RUINS_OF_ALPH_INTERIOR
+	const MUSIC_GSC_ROCKET_THEME
+	const MUSIC_GSC_DANCING_HALL
+	const MUSIC_GSC_CONTEST_RESULTS
+	const MUSIC_GSC_BUG_CATCHING_CONTEST
+	const MUSIC_GSC_LAKE_OF_RAGE_ROCKET_RADIO
+	const MUSIC_GSC_PRINTER
+	const MUSIC_GSC_POST_CREDITS
+	const MUSIC_GSC_CLAIR
+	const MUSIC_GSC_MOBILE_ADAPTER_MENU
+	const MUSIC_GSC_MOBILE_ADAPTER
+	const MUSIC_GSC_BUENAS_PASSWORD
+	const MUSIC_GSC_LOOK_MYSTICAL_MAN
+	const MUSIC_GSC_CRYSTAL_OPENING
+	const MUSIC_GSC_BATTLE_TOWER_THEME
+	const MUSIC_GSC_SUICUNE_BATTLE
+	const MUSIC_GSC_BATTLE_TOWER_LOBBY
+	const MUSIC_GSC_MOBILE_CENTER
+; TCG
+	const MUSIC_TCG_BOOSTER_PACK
+	const MUSIC_TCG_CARD_POP
+	const MUSIC_TCG_CHALLENGE_HALL
+	const MUSIC_TCG_CLUB1
+	const MUSIC_TCG_CLUB2
+	const MUSIC_TCG_CLUB3
+	const MUSIC_TCG_CREDITS
+	const MUSIC_TCG_DECK_MACHINE
+	const MUSIC_TCG_DUEL_THEME1
+	const MUSIC_TCG_DUEL_THEME2
+	const MUSIC_TCG_DUEL_THEME3
+	const MUSIC_TCG_HALL_OF_HONOR
+	const MUSIC_TCG_IMAKUNI
+	const MUSIC_TCG_MATCH_DRAW
+	const MUSIC_TCG_MATCH_LOSS
+	const MUSIC_TCG_MATCH_START1
+	const MUSIC_TCG_MATCH_START2
+	const MUSIC_TCG_MATCH_START3
+	const MUSIC_TCG_MATCH_VICTORY
+	const MUSIC_TCG_MEDAL
+	const MUSIC_TCG_OVERWORLD
+	const MUSIC_TCG_PC_MAIN_MENU
+	const MUSIC_TCG_POKEMON_DOME
+	const MUSIC_TCG_RONALD
+	const MUSIC_TCG_TITLE_SCREEN
+; TCG2
+	const MUSIC_TCG2_CREDITS
+	const MUSIC_TCG2_DITTY1
+	const MUSIC_TCG2_DITTY2
+	const MUSIC_TCG2_DITTY3
+	const MUSIC_TCG2_DITTY4
+	const MUSIC_TCG2_DITTY5
+	const MUSIC_TCG2_DITTY6
+	const MUSIC_TCG2_FORT1
+	const MUSIC_TCG2_FORT2
+	const MUSIC_TCG2_FORT3
+	const MUSIC_TCG2_FORT4
+	const MUSIC_TCG2_GAME_CORNER
+	const MUSIC_TCG2_GR_BLIMP
+	const MUSIC_TCG2_GR_CASTLE
+	const MUSIC_TCG2_GR_CHALLENGE_CUP
+	const MUSIC_TCG2_GR_DUEL_THEME1
+	const MUSIC_TCG2_GR_DUEL_THEME2
+	const MUSIC_TCG2_GR_DUEL_THEME3
+	const MUSIC_TCG2_GR_OVERWORLD
+	const MUSIC_TCG2_HERE_COMES_GR
+	const MUSIC_TCG2_IMAKUNI2
+	const MUSIC_TCG2_ISHIHARA
+	const MUSIC_TCG2_TITLE_SCREEN
+; Pinball
+	const MUSIC_PIN_BLUE_FIELD
+	const MUSIC_PIN_CATCH_EM_BLUE
+	const MUSIC_PIN_CATCH_EM_RED
+	const MUSIC_PIN_END_CREDITS
+	const MUSIC_PIN_FIELD_SELECT
+	const MUSIC_PIN_GAME_OVER
+	const MUSIC_PIN_GASTLY_GRAVE
+	const MUSIC_PIN_GENGAR_GRAVE
+	const MUSIC_PIN_HAUNTER_GRAVE
+	const MUSIC_PIN_HI_SCORE
+	const MUSIC_PIN_HURRY_UP_BLUE
+	const MUSIC_PIN_HURRY_UP_RED
+	const MUSIC_PIN_MEOWTH_STAGE
+	const MUSIC_PIN_MEWTWO_STAGE
+	const MUSIC_PIN_NAME_ENTRY
+	const MUSIC_PIN_OPTIONS
+	const MUSIC_PIN_POKEDEX
+	const MUSIC_PIN_RED_FIELD
+	const MUSIC_PIN_SEEL_STAGE
+	const MUSIC_PIN_TITLE
+	const MUSIC_PIN_WHACK_THE_DIGLETT
+	const MUSIC_PIN_WHACK_THE_DUGTRIO
+
+	const MUSIC_TRADE_SONG_L
+	const MUSIC_TRADE_SONG_R
+
+	const NUM_SONGS
+
+	const_def
+
+	const SFX_CRY_00
+	const SFX_CRY_01
+	const SFX_CRY_02
+	const SFX_CRY_03
+	const SFX_CRY_04
+	const SFX_CRY_05
+	const SFX_CRY_06
+	const SFX_CRY_07
+	const SFX_CRY_08
+	const SFX_CRY_09
+	const SFX_CRY_0A
+	const SFX_CRY_0B
+	const SFX_CRY_0C
+	const SFX_CRY_0D
+	const SFX_CRY_0E
+	const SFX_CRY_0F
+	const SFX_CRY_10
+	const SFX_CRY_11
+	const SFX_CRY_12
+	const SFX_CRY_13
+	const SFX_CRY_14
+	const SFX_CRY_15
+	const SFX_CRY_16
+	const SFX_CRY_17
+	const SFX_CRY_18
+	const SFX_CRY_19
+	const SFX_CRY_1A
+	const SFX_CRY_1B
+	const SFX_CRY_1C
+	const SFX_CRY_1D
+	const SFX_CRY_1E
+	const SFX_CRY_1F
+	const SFX_CRY_20
+	const SFX_CRY_21
+	const SFX_CRY_22
+	const SFX_CRY_23
+	const SFX_CRY_24
+	const SFX_CRY_25
+
+	const_def 1
+
+	; AUDIO_1 AUDIO_3
+	const SFX_GET_ITEM_1
+
+	; AUDIO_1 AUDIO_2 AUDIO_3
+	const SFX_GET_ITEM_2
+	const SFX_TINK
+	const SFX_HEAL_HP
+	const SFX_HEAL_AILMENT
+	const SFX_START_MENU
+	const SFX_PRESS_AB
+
+	; AUDIO_1 AUDIO_3
+	const SFX_POKEDEX_RATING
+	const SFX_GET_KEY_ITEM
+	const SFX_POISONED
+	const SFX_TRADE_MACHINE
+	const SFX_TURN_ON_PC
+	const SFX_TURN_OFF_PC
+	const SFX_ENTER_PC
+	const SFX_SHRINK
+	const SFX_SWITCH
+	const SFX_HEALING_MACHINE
+	const SFX_TELEPORT_EXIT_1
+	const SFX_TELEPORT_ENTER_1
+	const SFX_TELEPORT_EXIT_2
+	const SFX_LEDGE
+	const SFX_TELEPORT_ENTER_2
+	const SFX_FLY
+	const SFX_DENIED
+	const SFX_ARROW_TILES
+	const SFX_PUSH_BOULDER
+	const SFX_SS_ANNE_HORN
+	const SFX_WITHDRAW_DEPOSIT
+	const SFX_CUT
+	const SFX_GO_INSIDE
+	const SFX_SWAP
+	const SFX_59
+	const SFX_PURCHASE
+	const SFX_COLLISION
+	const SFX_GO_OUTSIDE
+	const SFX_SAVE
 
 	; AUDIO_1
-	music_const MUSIC1_FIRST_ENTRY,        Music_Audio1Start
-	music_const MUSIC_PALLET_TOWN,         Music_PalletTown
-	music_const MUSIC_POKECENTER,          Music_Pokecenter
-	music_const MUSIC_GYM,                 Music_Gym
-	music_const MUSIC_CITIES1,             Music_Cities1
-	music_const MUSIC_CITIES2,             Music_Cities2
-	music_const MUSIC_CELADON,             Music_Celadon
-	music_const MUSIC_CINNABAR,            Music_Cinnabar
-	music_const MUSIC_VERMILION,           Music_Vermilion
-	music_const MUSIC_LAVENDER,            Music_Lavender
-	music_const MUSIC_SS_ANNE,             Music_SSAnne
-	music_const MUSIC_MEET_PROF_OAK,       Music_MeetProfOak
-	music_const MUSIC_MEET_RIVAL,          Music_MeetRival
-	music_const MUSIC_MUSEUM_GUY,          Music_MuseumGuy
-	music_const MUSIC_SAFARI_ZONE,         Music_SafariZone
-	music_const MUSIC_PKMN_HEALED,         Music_PkmnHealed
-	music_const MUSIC_ROUTES1,             Music_Routes1
-	music_const MUSIC_ROUTES2,             Music_Routes2
-	music_const MUSIC_ROUTES3,             Music_Routes3
-	music_const MUSIC_ROUTES4,             Music_Routes4
-	music_const MUSIC_INDIGO_PLATEAU,      Music_IndigoPlateau
-	music_const MUSIC1_END,                Music_Audio1End
+	const SFX_POKEFLUTE
+	const SFX_SAFARI_ZONE_PA
 
 	; AUDIO_2
-	music_const MUSIC2_FIRST_ENTRY,        Music_Audio2Start
-	music_const MUSIC_GYM_LEADER_BATTLE,   Music_GymLeaderBattle
-	music_const MUSIC_TRAINER_BATTLE,      Music_TrainerBattle
-	music_const MUSIC_WILD_BATTLE,         Music_WildBattle
-	music_const MUSIC_FINAL_BATTLE,        Music_FinalBattle
-	music_const MUSIC_DEFEATED_TRAINER,    Music_DefeatedTrainer
-	music_const MUSIC_DEFEATED_WILD_MON,   Music_DefeatedWildMon
-	music_const MUSIC_DEFEATED_GYM_LEADER, Music_DefeatedGymLeader
-	music_const MUSIC2_END,                Music_Audio2End
+	const SFX_LEVEL_UP
+
+	const SFX_BALL_TOSS
+	const SFX_BALL_POOF
+	const SFX_FAINT_THUD
+	const SFX_RUN
+	const SFX_DEX_PAGE_ADDED
+	const SFX_CAUGHT_MON
+	const SFX_PECK
+	const SFX_FAINT_FALL
+	const SFX_BATTLE_09
+	const SFX_POUND
+	const SFX_BATTLE_0B
+	const SFX_BATTLE_0C
+	const SFX_BATTLE_0D
+	const SFX_BATTLE_0E
+	const SFX_BATTLE_0F
+	const SFX_DAMAGE
+	const SFX_NOT_VERY_EFFECTIVE
+	const SFX_BATTLE_12
+	const SFX_BATTLE_13
+	const SFX_BATTLE_14
+	const SFX_VINE_WHIP
+	const SFX_BATTLE_16
+	const SFX_BATTLE_17
+	const SFX_BATTLE_18
+	const SFX_BATTLE_19
+	const SFX_SUPER_EFFECTIVE
+	const SFX_BATTLE_1B
+	const SFX_BATTLE_1C
+	const SFX_DOUBLESLAP
+	const SFX_BATTLE_1E
+	const SFX_HORN_DRILL
+	const SFX_BATTLE_20
+	const SFX_BATTLE_21
+	const SFX_BATTLE_22
+	const SFX_BATTLE_23
+	const SFX_BATTLE_24
+	const SFX_BATTLE_25
+	const SFX_BATTLE_26
+	const SFX_BATTLE_27
+	const SFX_BATTLE_28
+	const SFX_BATTLE_29
+	const SFX_BATTLE_2A
+	const SFX_BATTLE_2B
+	const SFX_BATTLE_2C
+	const SFX_PSYBEAM
+	const SFX_BATTLE_2E
+	const SFX_BATTLE_2F
+	const SFX_PSYCHIC_M
+	const SFX_BATTLE_31
+	const SFX_BATTLE_32
+	const SFX_BATTLE_33
+	const SFX_BATTLE_34
+	const SFX_BATTLE_35
+	const SFX_BATTLE_36
+	const SFX_SILPH_SCOPE
 
 	; AUDIO_3
-	music_const MUSIC3_FIRST_ENTRY,        Music_Audio3Start
-	music_const MUSIC_TITLE_SCREEN,        Music_TitleScreen
-	music_const MUSIC_CREDITS,             Music_Credits
-	music_const MUSIC_INDIGO_HALL_OF_FAME, Music_HallOfFame
-	music_const MUSIC_PALLET_OAKS_LAB,     Music_OaksLab
-	music_const MUSIC_JIGGLYPUFF_SONG,     Music_JigglypuffSong
-	music_const MUSIC_BIKE_RIDING,         Music_BikeRiding
-	music_const MUSIC_SURFING,             Music_Surfing
-	music_const MUSIC_CELADON_GAME_CORNER, Music_GameCorner
-	music_const MUSIC_INTRO_BATTLE,        Music_IntroBattle
-	music_const MUSIC_DUNGEON1,            Music_Dungeon1
-	music_const MUSIC_DUNGEON2,            Music_Dungeon2
-	music_const MUSIC_DUNGEON3,            Music_Dungeon3
-	music_const MUSIC_CINNABAR_MANSION,    Music_CinnabarMansion
-	music_const MUSIC_POKEMON_TOWER,       Music_PokemonTower
-	music_const MUSIC_SILPH_CO,            Music_SilphCo
-	music_const MUSIC_MEET_EVIL_TRAINER,   Music_MeetEvilTrainer
-	music_const MUSIC_MEET_FEMALE_TRAINER, Music_MeetFemaleTrainer
-	music_const MUSIC_MEET_MALE_TRAINER,   Music_MeetMaleTrainer
-	music_const MUSIC3_END,                Music_Audio3End
+	const SFX_INTRO_LUNGE
+	const SFX_INTRO_HIP
+	const SFX_INTRO_HOP
+	const SFX_INTRO_RAISE
+	const SFX_INTRO_CRASH
+	const SFX_INTRO_WHOOSH
+	const SFX_SLOTS_STOP_WHEEL
+	const SFX_SLOTS_REWARD
+	const SFX_SLOTS_NEW_SPIN
+	const SFX_SHOOTING_STAR
 
-;putting the unused song back into use
-	; AUDIO_4
-	music_const MUSIC4_FIRST_ENTRY,            Music_Audio4Start
-	music_const MUSIC_TRADE_SONG,              Music_TradeSong
-	music_const MUSIC_TRADE_SONG_L,            Music_TradeSong_L
-	music_const MUSIC_TRADE_SONG_R,            Music_TradeSong_R
-	music_const MUSIC_SURFING_PIKACHU,         Music_SurfingPikachu
-	music_const MUSIC_MEET_JESSIE_JAMES,       Music_MeetJessieJames
-	music_const MUSIC_GIOVANNI_SONG,           Music_GiovanniSong
-	music_const MUSIC_YELLOW_INTRO,            Music_YellowIntro
-	music_const MUSIC_BATTLE_VICTORY_GUIDE,    Music_BattleVictoryGuide
-	music_const MUSIC_DIGLETTS_CAVE,           Music_DiglettsCave
-	music_const MUSIC_REST_PALLET,             Music_RestPallet
-	music_const MUSIC_ROUTE_3_EARLY,           Music_Route3Early
-	music_const MUSIC_SURFING_PIKACHU_NO_INTRO,Music_SurfingPikachuNoIntro
-	music_const MUSIC_GB_PRINTER,              Music_GBPrinter
-	music_const MUSIC4_END,                    Music_Audio4End
+	const SFX_POKEFLUTE_IN_BATTLE
 
-	; AUDIO_1 AUDIO_2 AUDIO_3 AUDIO_4
-	music_const SFX_SNARE_1,            SFX_Snare1_1
-	music_const SFX_SNARE_2,            SFX_Snare2_1
-	music_const SFX_SNARE_3,            SFX_Snare3_1
-	music_const SFX_SNARE_4,            SFX_Snare4_1
-	music_const SFX_SNARE_5,            SFX_Snare5_1
-	music_const SFX_TRIANGLE_1,         SFX_Triangle1_1
-	music_const SFX_TRIANGLE_2,         SFX_Triangle2_1
-	music_const SFX_SNARE_6,            SFX_Snare6_1
-	music_const SFX_SNARE_7,            SFX_Snare7_1
-	music_const SFX_SNARE_8,            SFX_Snare8_1
-	music_const SFX_SNARE_9,            SFX_Snare9_1
-	music_const SFX_CYMBAL_1,           SFX_Cymbal1_1
-	music_const SFX_CYMBAL_2,           SFX_Cymbal2_1
-	music_const SFX_CYMBAL_3,           SFX_Cymbal3_1
-	music_const SFX_MUTED_SNARE_1,      SFX_Muted_Snare1_1
-	music_const SFX_TRIANGLE_3,         SFX_Triangle3_1
-	music_const SFX_MUTED_SNARE_2,      SFX_Muted_Snare2_1
-	music_const SFX_MUTED_SNARE_3,      SFX_Muted_Snare3_1
-	music_const SFX_MUTED_SNARE_4,      SFX_Muted_Snare4_1
-	music_const SFX_CRY_00,             SFX_Cry00_1
-	music_const SFX_CRY_01,             SFX_Cry01_1
-	music_const SFX_CRY_02,             SFX_Cry02_1
-	music_const SFX_CRY_03,             SFX_Cry03_1
-	music_const SFX_CRY_04,             SFX_Cry04_1
-	music_const SFX_CRY_05,             SFX_Cry05_1
-	music_const SFX_CRY_06,             SFX_Cry06_1
-	music_const SFX_CRY_07,             SFX_Cry07_1
-	music_const SFX_CRY_08,             SFX_Cry08_1
-	music_const SFX_CRY_09,             SFX_Cry09_1
-	music_const SFX_CRY_0A,             SFX_Cry0A_1
-	music_const SFX_CRY_0B,             SFX_Cry0B_1
-	music_const SFX_CRY_0C,             SFX_Cry0C_1
-	music_const SFX_CRY_0D,             SFX_Cry0D_1
-	music_const SFX_CRY_0E,             SFX_Cry0E_1
-	music_const SFX_CRY_0F,             SFX_Cry0F_1
-	music_const SFX_CRY_10,             SFX_Cry10_1
-	music_const SFX_CRY_11,             SFX_Cry11_1
-	music_const SFX_CRY_12,             SFX_Cry12_1
-	music_const SFX_CRY_13,             SFX_Cry13_1
-	music_const SFX_CRY_14,             SFX_Cry14_1
-	music_const SFX_CRY_15,             SFX_Cry15_1
-	music_const SFX_CRY_16,             SFX_Cry16_1
-	music_const SFX_CRY_17,             SFX_Cry17_1
-	music_const SFX_CRY_18,             SFX_Cry18_1
-	music_const SFX_CRY_19,             SFX_Cry19_1
-	music_const SFX_CRY_1A,             SFX_Cry1A_1
-	music_const SFX_CRY_1B,             SFX_Cry1B_1
-	music_const SFX_CRY_1C,             SFX_Cry1C_1
-	music_const SFX_CRY_1D,             SFX_Cry1D_1
-	music_const SFX_CRY_1E,             SFX_Cry1E_1
-	music_const SFX_CRY_1F,             SFX_Cry1F_1
-	music_const SFX_CRY_20,             SFX_Cry20_1
-	music_const SFX_CRY_21,             SFX_Cry21_1
-	music_const SFX_CRY_22,             SFX_Cry22_1
-	music_const SFX_CRY_23,             SFX_Cry23_1
-	music_const SFX_CRY_24,             SFX_Cry24_1
-	music_const SFX_CRY_25,             SFX_Cry25_1
+	; Pikachu's Beach minigame
+	const SFX_SURFING_JUMP
+	const SFX_SURFING_FLIP
+	const SFX_SURFING_CRASH
+	const SFX_SURFING_LAND
 
-	; AUDIO_1 AUDIO_2 AUDIO_3 AUDIO_4
-	music_const SFX_GET_ITEM_2,         SFX_Get_Item2_1
-	music_const SFX_TINK,               SFX_Tink_1
-	music_const SFX_HEAL_HP,            SFX_Heal_HP_1
-	music_const SFX_HEAL_AILMENT,       SFX_Heal_Ailment_1
-	music_const SFX_START_MENU,         SFX_Start_Menu_1
-	music_const SFX_PRESS_AB,           SFX_Press_AB_1
-
-	; AUDIO_1 AUDIO_3 AUDIO_4
-	music_const SFX_GET_ITEM_1,         SFX_Get_Item1_1
-	music_const SFX_POKEDEX_RATING,     SFX_Pokedex_Rating_1
-	music_const SFX_GET_KEY_ITEM,       SFX_Get_Key_Item_1
-	music_const SFX_POISONED,           SFX_Poisoned_1
-	music_const SFX_TRADE_MACHINE,      SFX_Trade_Machine_1
-	music_const SFX_TURN_ON_PC,         SFX_Turn_On_PC_1
-	music_const SFX_TURN_OFF_PC,        SFX_Turn_Off_PC_1
-	music_const SFX_ENTER_PC,           SFX_Enter_PC_1
-	music_const SFX_SHRINK,             SFX_Shrink_1
-	music_const SFX_SWITCH,             SFX_Switch_1
-	music_const SFX_HEALING_MACHINE,    SFX_Healing_Machine_1
-	music_const SFX_TELEPORT_EXIT_1,    SFX_Teleport_Exit1_1
-	music_const SFX_TELEPORT_ENTER_1,   SFX_Teleport_Enter1_1
-	music_const SFX_TELEPORT_EXIT_2,    SFX_Teleport_Exit2_1
-	music_const SFX_LEDGE,              SFX_Ledge_1
-	music_const SFX_TELEPORT_ENTER_2,   SFX_Teleport_Enter2_1
-	music_const SFX_FLY,                SFX_Fly_1
-	music_const SFX_DENIED,             SFX_Denied_1
-	music_const SFX_ARROW_TILES,        SFX_Arrow_Tiles_1
-	music_const SFX_PUSH_BOULDER,       SFX_Push_Boulder_1
-	music_const SFX_SS_ANNE_HORN,       SFX_SS_Anne_Horn_1
-	music_const SFX_WITHDRAW_DEPOSIT,   SFX_Withdraw_Deposit_1
-	music_const SFX_CUT,                SFX_Cut_1
-	music_const SFX_GO_INSIDE,          SFX_Go_Inside_1
-	music_const SFX_SWAP,               SFX_Swap_1
-	music_const SFX_59,                 SFX_59_1 ; unused, sounds similar to SFX_SLOTS_STOP_WHEEL
-	music_const SFX_PURCHASE,           SFX_Purchase_1
-	music_const SFX_COLLISION,          SFX_Collision_1
-	music_const SFX_GO_OUTSIDE,         SFX_Go_Outside_1
-	music_const SFX_SAVE,               SFX_Save_1
-
-	; AUDIO_1
-	music_const SFX_POKEFLUTE,          SFX_Pokeflute
-	music_const SFX_SAFARI_ZONE_PA,     SFX_Safari_Zone_PA
-
-	; AUDIO_2
-	music_const SFX_LEVEL_UP,           SFX_Level_Up
-	music_const SFX_BALL_TOSS,          SFX_Ball_Toss
-	music_const SFX_BALL_POOF,          SFX_Ball_Poof
-	music_const SFX_FAINT_THUD,         SFX_Faint_Thud
-	music_const SFX_RUN,                SFX_Run
-	music_const SFX_DEX_PAGE_ADDED,     SFX_Dex_Page_Added
-	music_const SFX_CAUGHT_MON,         SFX_Caught_Mon
-	music_const SFX_PECK,               SFX_Peck
-	music_const SFX_FAINT_FALL,         SFX_Faint_Fall
-	music_const SFX_BATTLE_09,          SFX_Battle_09
-	music_const SFX_POUND,              SFX_Pound
-	music_const SFX_BATTLE_0B,          SFX_Battle_0B
-	music_const SFX_BATTLE_0C,          SFX_Battle_0C
-	music_const SFX_BATTLE_0D,          SFX_Battle_0D
-	music_const SFX_BATTLE_0E,          SFX_Battle_0E
-	music_const SFX_BATTLE_0F,          SFX_Battle_0F
-	music_const SFX_DAMAGE,             SFX_Damage
-	music_const SFX_NOT_VERY_EFFECTIVE, SFX_Not_Very_Effective
-	music_const SFX_BATTLE_12,          SFX_Battle_12
-	music_const SFX_BATTLE_13,          SFX_Battle_13
-	music_const SFX_BATTLE_14,          SFX_Battle_14
-	music_const SFX_VINE_WHIP,          SFX_Vine_Whip
-	music_const SFX_BATTLE_16,          SFX_Battle_16 ; unused?
-	music_const SFX_BATTLE_17,          SFX_Battle_17
-	music_const SFX_BATTLE_18,          SFX_Battle_18
-	music_const SFX_BATTLE_19,          SFX_Battle_19
-	music_const SFX_SUPER_EFFECTIVE,    SFX_Super_Effective
-	music_const SFX_BATTLE_1B,          SFX_Battle_1B
-	music_const SFX_BATTLE_1C,          SFX_Battle_1C
-	music_const SFX_DOUBLESLAP,         SFX_Doubleslap
-	music_const SFX_BATTLE_1E,          SFX_Battle_1E
-	music_const SFX_HORN_DRILL,         SFX_Horn_Drill
-	music_const SFX_BATTLE_20,          SFX_Battle_20
-	music_const SFX_BATTLE_21,          SFX_Battle_21
-	music_const SFX_BATTLE_22,          SFX_Battle_22
-	music_const SFX_BATTLE_23,          SFX_Battle_23
-	music_const SFX_BATTLE_24,          SFX_Battle_24
-	music_const SFX_BATTLE_25,          SFX_Battle_25
-	music_const SFX_BATTLE_26,          SFX_Battle_26
-	music_const SFX_BATTLE_27,          SFX_Battle_27
-	music_const SFX_BATTLE_28,          SFX_Battle_28
-	music_const SFX_BATTLE_29,          SFX_Battle_29
-	music_const SFX_BATTLE_2A,          SFX_Battle_2A
-	music_const SFX_BATTLE_2B,          SFX_Battle_2B
-	music_const SFX_BATTLE_2C,          SFX_Battle_2C
-	music_const SFX_PSYBEAM,            SFX_Psybeam
-	music_const SFX_BATTLE_2E,          SFX_Battle_2E
-	music_const SFX_BATTLE_2F,          SFX_Battle_2F
-	music_const SFX_PSYCHIC_M,          SFX_Psychic_M
-	music_const SFX_BATTLE_31,          SFX_Battle_31
-	music_const SFX_BATTLE_32,          SFX_Battle_32
-	music_const SFX_BATTLE_33,          SFX_Battle_33
-	music_const SFX_BATTLE_34,          SFX_Battle_34
-	music_const SFX_BATTLE_35,          SFX_Battle_35
-	music_const SFX_BATTLE_36,          SFX_Battle_36
-	music_const SFX_SILPH_SCOPE,        SFX_Silph_Scope
-
-	; AUDIO_3
-	music_const SFX_INTRO_LUNGE,        SFX_Intro_Lunge
-	music_const SFX_INTRO_HIP,          SFX_Intro_Hip
-	music_const SFX_INTRO_HOP,          SFX_Intro_Hop
-	music_const SFX_INTRO_RAISE,        SFX_Intro_Raise
-	music_const SFX_INTRO_CRASH,        SFX_Intro_Crash
-	music_const SFX_INTRO_WHOOSH,       SFX_Intro_Whoosh
-	music_const SFX_SLOTS_STOP_WHEEL,   SFX_Slots_Stop_Wheel
-	music_const SFX_SLOTS_REWARD,       SFX_Slots_Reward
-	music_const SFX_SLOTS_NEW_SPIN,     SFX_Slots_New_Spin
-	music_const SFX_SHOOTING_STAR,      SFX_Shooting_Star
-
-	; AUDIO_4 - Pikachu's Beach minigame
-	music_const SFX_SURFING_JUMP,         SFX_Surfing_Jump_4
-	music_const SFX_SURFING_FLIP,         SFX_Surfing_Flip_4
-	music_const SFX_SURFING_LAND,         SFX_Surfing_Land_4
-	music_const SFX_SURFING_CRASH,        SFX_Surfing_Crash_4
+DEF SFX_STOP_ALL_MUSIC EQU $ff

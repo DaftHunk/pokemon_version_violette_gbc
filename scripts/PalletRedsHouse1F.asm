@@ -87,7 +87,7 @@ MomHealPokemon:
 	call ReloadMapData
 	predef HealParty
 
-	ld c, BANK(Music_RestPallet)
+	ld c, 0
 	ld a, MUSIC_REST_PALLET
 	call PlayMusic
 
