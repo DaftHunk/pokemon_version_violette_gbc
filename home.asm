@@ -2588,6 +2588,14 @@ TalkToTrainer::
 	
 .trainerNotYetFought
 	SetEvent EVENT_REMATCH_DELAY	;joenote - make it so you cannot rematch a defeated trainer until talking to any defeated trainer
+	ld hl, wMiscFlags
+	bit 0, [hl]                    ; test if player is already engaging the trainer (because the trainer saw the player)
+	jr nz, .skipTrainerMusic       ; the seen flow already played the trainer music at the "!"
+; if the player talked to the trainer of his own volition
+	push de                        ; EngageMapTrainer clobbers de (end battle text ptr)
+	call EngageMapTrainer          ; play the trainer music with the dialogue
+	pop de
+.skipTrainerMusic
 	ld a, $4
 	call ReadTrainerHeaderInfo     ; print before battle text
 	call PrintText
@@ -2603,8 +2611,6 @@ TalkToTrainer::
 	ld hl, wMiscFlags
 	bit 0, [hl]                    ; test if player is already engaging the trainer (because the trainer saw the player)
 	ret nz
-; if the player talked to the trainer of his own volition
-	call EngageMapTrainer
 	ld hl, wCurMapScript
 	inc [hl]      ; increment map script index before StartTrainerBattle increments it again (next script function is usually EndTrainerBattle)
 	jp StartTrainerBattle

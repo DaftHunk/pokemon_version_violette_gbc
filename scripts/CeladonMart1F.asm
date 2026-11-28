@@ -39,15 +39,15 @@ CeladonMart1Text_Phone:
 
 	call DialPhone
 
-; TODO
-;	ld a, SFX_SNARE_3
-;	call PlaySoundWaitForCurrent
-;	ld c, 5
-;	call DelayFrames
-;	ld a, SFX_STOP_ALL_MUSIC
-;	call PlaySound
-;	ld a, SFX_SNARE_8
-;	call PlaySound
+; phone click sounds
+	ld a, SFX_59
+	call PlaySoundWaitForCurrent
+	ld c, 5
+	call DelayFrames
+	ld a, SFX_STOP_ALL_MUSIC
+	call PlaySound
+	ld a, SFX_TURN_ON_PC
+	call PlaySound
 
 	ld c, 0
 	ld a, MUSIC_PALLET_TOWN
@@ -56,18 +56,18 @@ CeladonMart1Text_Phone:
 	ld hl, .momCall
 	call PrintText
 
-; TODO
-;	ld a, SFX_SNARE_3
-;	call PlaySoundWaitForCurrent
-;	ld c, 5
-;	call DelayFrames
-;	ld a, SFX_STOP_ALL_MUSIC
-;	call PlaySound
-;	ld a, SFX_SNARE_8
-;	call PlaySound
-;	ld hl, .stopCall
-;	call PrintText
-;	call PlayDefaultMusic
+; phone click sounds
+	ld a, SFX_59
+	call PlaySoundWaitForCurrent
+	ld c, 5
+	call DelayFrames
+	ld a, SFX_STOP_ALL_MUSIC
+	call PlaySound
+	ld a, SFX_TURN_OFF_PC
+	call PlaySound
+	ld hl, .stopCall
+	call PrintText
+	call PlayDefaultMusic
 	
 	jp TextScriptEnd
 
@@ -173,17 +173,17 @@ DialPhone:
 	; phone gets picked up
 	ld a, SFX_STOP_ALL_MUSIC
 	call PlaySound
-; TODO
-;	ld c, 10
-;	call DelayFrames
-;	ld a, SFX_SNARE_1
-;	call PlaySound
-;	ld c, 5
-;	call DelayFrames
-;	ld a, SFX_STOP_ALL_MUSIC
-;	call PlaySound
-;	ld a, SFX_TRIANGLE_1
-;	call PlaySound
+; phone click sounds
+	ld c, 10
+	call DelayFrames
+	ld a, SFX_TINK
+	call PlaySound
+	ld c, 5
+	call DelayFrames
+	ld a, SFX_STOP_ALL_MUSIC
+	call PlaySound
+	ld a, SFX_SWITCH
+	call PlaySound
 	ld c, 10
 	call DelayFrames
 	ret

@@ -407,17 +407,20 @@ ApplySolidSubunits:
 	jr z, .restoreFromTable
 	cp d
 	jr nz, .skipEntry
-	ld a, [hl] ; mask of the solid sub-units of this block
+	ld a, [hli] ; mask of the solid sub-units of this block
 	and e
-	jr nz, .solid
-.skipEntry
-	inc hl
-	jr .tableLoop
+	jr z, .skipStandin ; sub-unit not solid: skip the stand-in byte
 .solid
 	pop af
-	ld a, $1f ; always-solid stand-in (in no passable list, compared nowhere)
+	ld a, [hl] ; stand-in tile id of this block (compared nowhere)
 	pop de
 	ret
+.skipStandin
+	inc hl
+.skipEntry
+	inc hl
+	inc hl
+jr .tableLoop
 .restoreFromTable
 	pop af
 	pop de
@@ -431,17 +434,22 @@ SW EQU %0100
 SE EQU %1000
 
 OverworldSolidSubunits:
-; pairs of block id and mask of the sub-units that stay solid
-; $04 merged into $3c (block $05: half-solid top edge)
-	db $05, NW | NE
+; triplets of block id, mask of the sub-units that stay solid,
+; and the stand-in tile id swapped in for those sub-units
+; $04 merged into $3c (block $05: half-solid top edge; $04 is a facing-down
+; warp tile, keep it as stand-in so the Vermilion dock warp still works)
+	db $05, NW | NE, $04
 ; $71 merged into $1b (fence/wall sub-units that stay solid)
-	db $90, SW | SE
-	db $91, NW | NE
-	db $a1, NW | SW
-	db $de, NW | NE
-	db $f4, NW | SW
-	db $f7, NE | SE
-	db $f8, NE | SE
+	db $90, SW | SE, $1f
+	db $91, NW | NE, $1f
+	db $a1, NW | SW, $1f
+	db $de, NW | NE, $1f
+	db $f4, NW | SW, $1f
+	db $f7, NE | SE, $1f
+	db $f8, NE | SE, $1f
+; $50 merged into $04 (block $0f: gate door sub-units; $04 is a facing-down
+; warp tile, so use the old solid door tile $50 to avoid re-entering gates)
+	db $0f, NW | NE, $50
 	db $ff
 
 GetTileTwoStepsInFrontOfPlayer:
