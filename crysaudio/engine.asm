@@ -1302,6 +1302,13 @@ ParseMusic:
 	ld hl, CHANNEL_FLAGS1
 	add hl, bc
 	res SOUND_CHANNEL_ON, [hl]
+	; crysaudio: an sfx channel just ended, clear the last sfx id
+	ld a, [wCurChannel]
+	cp CHAN5
+	jr c, .keepcur
+	xor a
+	ld [wCurSFX], a
+.keepcur
 	; note = rest
 	ld hl, CHANNEL_NOTE_FLAGS
 	add hl, bc

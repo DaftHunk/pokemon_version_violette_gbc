@@ -2611,8 +2611,8 @@ CheckForSpinAndDelay:
 ;joenote - consolidate the collision thud to its own place
 PlayThudAndLoop:
 	ld a, [wCurSFX]
-	cp SFX_COLLISION ; check if collision sound is already playing
-	jr z, .jump
+	and a ; crysaudio: is a sound effect still playing? (cleared on sfx end)
+	jr nz, .jump
 
 	ld a, SFX_COLLISION
 	call PlaySound ; play collision sound (if it's not already playing)

@@ -66,6 +66,7 @@ PlaySound::
 	cp $ff
 	jr nz, .notff
 	xor a
+	ld [wCurSFX], a ; crysaudio: stopping all sounds clears the last sfx id
 	call PlayMusic
 	pop de
 	ret
