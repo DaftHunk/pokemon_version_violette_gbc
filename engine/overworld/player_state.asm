@@ -329,6 +329,7 @@ _GetTileAndCoordsInFrontOfPlayer:
 	cp $3d	;bottom left shrub tile
 	call z, ReadTileFromVram
 	call ApplySolidSubunits ; swap in a solid id inside per-block solid sub-units
+	call ApplyWarpSubunits ; swap in the player-only warp stand-in (dock gangway)
 	ld c, a
 	ld [wTileInFrontOfPlayer], a
 	ret
@@ -352,6 +353,124 @@ ApplySolidSubunits:
 	pop de
 	ret
 .checkBlock
+	call SolidSubunitsLookup
+	ld hl, OverworldSolidSubunits
+.tableLoop
+	ld a, [hli]
+	cp $ff
+	jr z, .restoreFromTable
+	cp d
+	jr nz, .skipEntry
+	ld a, [hli] ; mask of the solid sub-units of this block
+	and e
+	jr z, .skipStandin ; sub-unit not solid: skip the stand-in byte
+.solid
+	pop af
+	ld a, [hl] ; stand-in tile id of this block (compared nowhere)
+	pop de
+	ret
+.skipStandin
+	inc hl
+	jr .tableLoop
+.skipEntry
+	inc hl
+	inc hl
+	jr .tableLoop
+.restoreFromTable
+	pop af
+	pop de
+	ret
+
+; NPC-side entry point for the per-block solid sub-units, called by
+; CanWalkOntoTile (movement.asm, bank $1). Computes the sprite's destination
+; coordinates from c2x4/c2x5 (stored with a +4 offset) plus the movement
+; deltas, then applies the same block/mask substitution. Entries flagged
+; (OverworldWarpSubunits) are player-only and not applied here.
+; NOTE: the far-call engine's return path (Bankswitch .Return in home.asm)
+; clobbers a, b and c, so the result is passed back in d.
+; input: wTileInFrontOfPlayer = tile the sprite would walk onto
+;	 d = Y movement delta (-1, 0 or 1)
+;	 e = X movement delta (-1, 0 or 1)
+; output: d = collision-effective tile id
+;		 b, c and hl are preserved (a and e are not)
+ApplySolidSubunitsNPC:
+	ld a, [wCurMapTileset]
+	cp OVERWORLD
+	jr z, .checkBlock
+	ld a, [wTileInFrontOfPlayer] ; not an overworld map: the tile is unchanged
+	ld d, a
+	ret
+.checkBlock
+	push bc
+	push hl
+; sprite map positions are stored with a +4 offset (c2x4/c2x5)
+	ld h, wSpriteStateData2 / $100
+	ld a, [H_CURRENTSPRITEOFFSET]
+	add $4
+	ld l, a
+	ld a, [hli] ; c2x4: Y position (+4)
+	add d
+	sub $4
+	ld d, a ; d = destination Y (16x16 units)
+	ld a, [hl] ; c2x5: X position (+4)
+	add e
+	sub $4
+	ld e, a ; e = destination X (16x16 units)
+	ld a, [wTileInFrontOfPlayer]
+	call ApplySolidSubunits ; a = collision-effective tile id
+	ld d, a ; d = collision-effective tile id (survives the far-call return)
+	pop hl
+	pop bc
+	ret
+ 
+; player-only warp stand-ins: solid sub-units that exist to make a facing-down
+; warp tile appear in front of the player (e.g. the Vermilion dock gangway).
+; NPC movement ignores these: they are warp tricks, not walls.
+; input/output contract identical to ApplySolidSubunits
+ApplyWarpSubunits:
+	push de
+	push af
+	ld a, [wCurMapTileset]
+	cp OVERWORLD
+	jr z, .checkBlock
+.restoreTile
+	pop af
+	pop de
+	ret
+.checkBlock
+	call SolidSubunitsLookup
+	ld hl, OverworldWarpSubunits
+.tableLoop
+	ld a, [hli]
+	cp $ff
+	jr z, .restoreFromTable
+	cp d
+	jr nz, .skipEntry
+	ld a, [hli] ; mask of the solid sub-units of this block
+	and e
+	jr z, .skipStandin
+.solid
+	pop af
+	ld a, [hl] ; stand-in tile id of this block
+	pop de
+	ret
+.skipStandin
+	inc hl
+	jr .tableLoop
+.skipEntry
+	inc hl
+	inc hl
+	jr .tableLoop
+.restoreFromTable
+	pop af
+	pop de
+	ret
+
+; shared block/sub-unit lookup for the solid sub-unit walk checks.
+; input: d = front/destination Y (16x16 units), e = front/destination X
+; output: d = block id, e = sub-unit mask
+; clobbers a, b, c, hl
+SolidSubunitsLookup:
 ; sub-unit index = (Y & 1) * 2 + (X & 1)
 	ld a, d
 	and $1
@@ -400,30 +519,6 @@ ApplySolidSubunits:
 	jr nz, .maskLoop
 .haveMask
 	ld e, a ; e = sub-unit mask
-	ld hl, OverworldSolidSubunits
-.tableLoop
-	ld a, [hli]
-	cp $ff
-	jr z, .restoreFromTable
-	cp d
-	jr nz, .skipEntry
-	ld a, [hli] ; mask of the solid sub-units of this block
-	and e
-	jr z, .skipStandin ; sub-unit not solid: skip the stand-in byte
-.solid
-	pop af
-	ld a, [hl] ; stand-in tile id of this block (compared nowhere)
-	pop de
-	ret
-.skipStandin
-	inc hl
-.skipEntry
-	inc hl
-	inc hl
-jr .tableLoop
-.restoreFromTable
-	pop af
-	pop de
 	ret
 
 ; sub-unit bit values inside a 32x32 block (the tile walking collision tests
@@ -436,9 +531,6 @@ SE EQU %1000
 OverworldSolidSubunits:
 ; triplets of block id, mask of the sub-units that stay solid,
 ; and the stand-in tile id swapped in for those sub-units
-; $04 merged into $3c (block $05: half-solid top edge; $04 is a facing-down
-; warp tile, keep it as stand-in so the Vermilion dock warp still works)
-	db $05, NW | NE, $04
 ; $71 merged into $1b (fence/wall sub-units that stay solid)
 	db $90, SW | SE, $1f
 	db $91, NW | NE, $1f
@@ -450,6 +542,14 @@ OverworldSolidSubunits:
 ; $50 merged into $04 (block $0f: gate door sub-units; $04 is a facing-down
 ; warp tile, so use the old solid door tile $50 to avoid re-entering gates)
 	db $0f, NW | NE, $50
+	db $ff
+
+OverworldWarpSubunits:
+; player-only warp stand-ins: the solid sub-units that make a facing-down
+; warp tile appear in front of the player
+; $04 merged into $3c (block $05: half-solid top edge; $04 is a facing-down
+; warp tile, keep it as stand-in so the Vermilion dock warp still works)
+	db $05, NW | NE, $04
 	db $ff
 
 GetTileTwoStepsInFrontOfPlayer:
@@ -502,15 +602,6 @@ GetTileTwoStepsInFrontOfPlayer:
 
 CheckForCollisionWhenPushingBoulder:
 	call GetTileTwoStepsInFrontOfPlayer
-;;;;;;;;;; PureRGBnote: CHANGED: unified code for checking if a tile is passable
-	push bc
-	push de
-	ld d, c
-	callfar _CheckTilePassable
-	pop de
-	pop bc
-	jr c, .done ; not passable
-;;;;;;;;;;
 	ld hl, TilePairCollisionsLand
 	call CheckForTilePairCollisions2
 	ld a, $ff

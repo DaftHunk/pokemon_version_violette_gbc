@@ -692,7 +692,9 @@ CanWalkOntoTile:
 ;;;;;;;;;; PureRGBnote: CHANGED: unified code for checking if a tile is passable
 	push bc
 	push de
-	ld d, c
+	ld a, c
+	ld [wTileInFrontOfPlayer], a ; pass the tile through RAM (the far-call engine clobbers a, b and c)
+	callfar ApplySolidSubunitsNPC
 	callfar _CheckTilePassable
 	pop de
 	pop bc
