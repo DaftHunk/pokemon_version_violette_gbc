@@ -402,9 +402,7 @@ PCPrintMon:
 
 ;print or display the Champion/Master diploma
 PCPrintDiploma:
-	;only players who received the dex diploma from the director (proof
-	;they are champions) may print their diploma: others get a message
-	CheckEvent EVENT_GOT_DIPLOMA
+	CheckEvent EVENT_ELITE_4_BEATEN
 	jr nz, .gotDexDiploma
 	ld hl, PCPrintDiplomaLockedText
 	call PrintText

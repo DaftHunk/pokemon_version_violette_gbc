@@ -766,7 +766,7 @@ Printer_WaitForAB:
 
 Printer_PlayPrinterMusic:
 	call Printer_FadeOutMusicAndWait
-	ld a, MUSIC_GSC_PRINTER
+	ld a, MUSIC_GB_PRINTER
 	call PlayMusic
 	ret
 

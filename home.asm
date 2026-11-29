@@ -2889,7 +2889,6 @@ PlayTrainerMusic::
 .PlaySound
 	jp PlayMusic
 .jessieJames
-	ld a, 0
 	ld a, MUSIC_MEET_JESSIE_JAMES
 	jr .PlaySound
 

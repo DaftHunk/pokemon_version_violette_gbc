@@ -52,6 +52,7 @@ Music:
 	dba Music_YellowIntro
 	dba Music_SurfingPikachu
 	dba Music_MeetJessieJames
+	dba Music_Printer
 ; Beta
 	dba Music_GiovanniSong
 	dba Music_DiglettsCave

@@ -327,6 +327,7 @@ SoundTestTrackList_Yellow:
 	dw Title_Music_SurfingPikachu, (MUSIC_SURFING_PIKACHU << 8) | 0 ; Bank(Music_SurfingPikachu)
 	dw Title_Music_MeetJessieJames, (MUSIC_MEET_JESSIE_JAMES << 8) | 0 ; Bank(Music_MeetJessieJames)
 	dw Title_Music_YellowIntro, (MUSIC_YELLOW_INTRO << 8) | 0 ; Bank(Music_YellowIntro)
+	dw Title_Music_GBPrinter, (MUSIC_GB_PRINTER << 8) | 0 ; Bank(Music_GBPrinter)
 
 SoundTestTrackList_Alpha:
 	dw Title_Music_TradeSong, (MUSIC_TRADE_SONG << 8) | 0 ; Bank(Music_TradeSong)
@@ -427,7 +428,6 @@ SoundTestTrackList_GS:
 	dw Title_Music_GS_CONTEST_RESULTS, (MUSIC_GSC_CONTEST_RESULTS << 8) | 0
 	dw Title_Music_GS_BUG_CATCHING_CONTEST, (MUSIC_GSC_BUG_CATCHING_CONTEST << 8) | 0
 	dw Title_Music_GS_LAKE_OF_RAGE_ROCKET_RADIO, (MUSIC_GSC_LAKE_OF_RAGE_ROCKET_RADIO << 8) | 0
-	dw Title_Music_GS_PRINTER, (MUSIC_GSC_PRINTER << 8) | 0
 	dw Title_Music_GS_POST_CREDITS, (MUSIC_GSC_POST_CREDITS << 8) | 0
 	dw Title_Music_GS_CLAIR, (MUSIC_GSC_CLAIR << 8) | 0
 	dw Title_Music_GS_MOBILE_ADAPTER_MENU, (MUSIC_GSC_MOBILE_ADAPTER_MENU << 8) | 0
@@ -692,7 +692,6 @@ Title_Music_GS_DANCING_HALL: db "Dancing Hall@"
 Title_Music_GS_CONTEST_RESULTS: db "Contest@"
 Title_Music_GS_BUG_CATCHING_CONTEST: db "Bug Contest@"
 Title_Music_GS_LAKE_OF_RAGE_ROCKET_RADIO: db "Rocket Radio@"
-Title_Music_GS_PRINTER: db "Printer@"
 Title_Music_GS_POST_CREDITS: db "Post Credits@"
 Title_Music_GS_CLAIR: db "Clair@"
 Title_Music_GS_MOBILE_ADAPTER_MENU: db "Mobile Menu@"
