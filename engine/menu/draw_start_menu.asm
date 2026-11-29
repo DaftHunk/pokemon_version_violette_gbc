@@ -1,5 +1,8 @@
 ; function that displays the start menu
 DrawStartMenu:
+	CheckEvent EVENT_GOT_MUSIC_PLAYER
+	jr nz, .hasMusicPlayer
+
 	CheckEvent EVENT_GOT_SS_TICKET
 	jr nz, .hasMeetBill
 
@@ -8,15 +11,20 @@ DrawStartMenu:
 
 	; shorter menu if the player doesn't have the pokedex and portablePC
 	coord hl, 10, 0
-	lb bc, 12, 8
+	lb bc, 10, 8
 	jr .drawTextBoxBorder
 .hasPokedex
 	; menu with pokedex
 	coord hl, 10, 0
-	lb bc, 14, 8
+	lb bc, 12, 8
 	jr .drawTextBoxBorder
 .hasMeetBill
 	; menu with pokedex + portablePC
+	coord hl, 10, 0
+	lb bc, 14, 8
+	jr .drawTextBoxBorder
+.hasMusicPlayer
+	; menu with pokedex + portablePC + music player
 	coord hl, 10, 0
 	lb bc, 16, 8
 	jr .drawTextBoxBorder
@@ -70,9 +78,13 @@ DrawStartMenu:
 	ld de, StartMenuPortablePCText
 	call PrintStartMenuItem
 .dontPrintPortablePC
-	ld de, StartMenuExitText
-;;;;;;;;;;;;;;;
+;;; MusicPlayer in the START menu, in place of the old EXIT entry
+	CheckEvent EVENT_GOT_MUSIC_PLAYER
+	jr z, .dontPrintMusicPlayer
+	ld de, StartMenuMusicPlayerText
 	call PlaceString
+.dontPrintMusicPlayer
+;;;;;;;;;;;;;;;
 	ld hl, wStatusFlags5
 	res 6, [hl] ; turn pauses between printing letters back on
 	ret
@@ -92,8 +104,8 @@ StartMenuSaveText:
 StartMenuResetText:
 	db "Quitter@"
 
-StartMenuExitText:
-	db "Retour@"
+StartMenuMusicPlayerText: ; new
+	db "Lecteur@"
 
 StartMenuOptionText:
 	db "Option@"
@@ -132,13 +144,16 @@ FollowerCheckStartMenuOcclusion::
 	cp $90 ; sprite left edge vs box right edge (18 * 8)
 	jr nc, .visible
 ; a = number of middle rows in the box, like DrawStartMenu
-	CheckEvent EVENT_GOT_SS_TICKET
+	CheckEvent EVENT_GOT_MUSIC_PLAYER
 	ld a, 16
 	jr nz, .gotHeight
-	CheckEvent EVENT_GOT_POKEDEX
+	CheckEvent EVENT_GOT_SS_TICKET
 	ld a, 14
 	jr nz, .gotHeight
+	CheckEvent EVENT_GOT_POKEDEX
 	ld a, 12
+	jr nz, .gotHeight
+	ld a, 10
 .gotHeight
 	add a
 	add a

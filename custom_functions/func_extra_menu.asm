@@ -52,10 +52,10 @@ DisplayExtraOptionMenu:
 	bit BIT_START, b ; Start button pressed?
 	jp nz, .checkForStart
 	bit BIT_SELECT, b ; Select button pressed?
-	jp nz, .displaySoundTestMenu
+	jp nz, .displayOptionMenu
 	bit BIT_A_BUTTON, b ; A button pressed?
 	jr nz, .cursor_section
-	jr .checkDirectionKeys	;jump if d-pad pressed
+	jp .checkDirectionKeys	;jump if d-pad pressed
 .cursor_section
 	ld a, [wTopMenuItemY]
 	cp $1 ; cursor over audio?
@@ -67,7 +67,7 @@ DisplayExtraOptionMenu:
 	cp $4 ;cursor over gamma shader?
 	jr z, .cursorGamma
 	cp $5 ;cursor over enhanced gbc?
-    jr z, .cursorEnhGBC
+	jr z, .cursorEnhGBC
 	cp $8 ; cursor over levelcap?
 	jr z, .cursorLevelCap
 	cp $9 ; cursor over hard mode?
@@ -82,9 +82,13 @@ DisplayExtraOptionMenu:
 	jr z, .cursorAltStarters
 	jr .getJoypadStateLoop
 
-.displaySoundTestMenu
-	jpab DisplaySoundTestMenu
-	
+.displayOptionMenu
+	ld a, SFX_PRESS_AB
+	call PlaySound
+	call ClearScreen
+	callba DisplayOptionMenu
+	ret ; the option menu closed with B: exit the whole options chain
+
 .cursorAudio
 	call CycleSoundSetting
 	jr .getJoypadStateLoop
@@ -105,10 +109,10 @@ DisplayExtraOptionMenu:
 	jr .getJoypadStateLoop
 .cursorHardMode
 	call ToggleHardMode
-	jr .getJoypadStateLoop
+	jp .getJoypadStateLoop
 .cursorNuzlocke
 	call ToggleNuzlocke
-	jr .getJoypadStateLoop
+	jp .getJoypadStateLoop
 .cursorRandomTrainers
 	call ToggleRandomTrainers
 	jp .getJoypadStateLoop

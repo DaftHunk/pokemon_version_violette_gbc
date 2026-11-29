@@ -153,7 +153,6 @@ Music:
 	dba Music_ContestResults
 	dba Music_BugCatchingContest
 	dba Music_LakeOfRageRocketRadio
-	dba Music_Printer
 	dba Music_PostCredits
 	dba Music_Clair
 	dba Music_MobileAdapterMenu

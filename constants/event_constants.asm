@@ -1370,7 +1370,7 @@ const_value = 0
 	const EVENT_BEAT_ROUTE_25_TRAINER_6              ; 557, (D7F1, bit 7)
 	const EVENT_BEAT_ROUTE_25_TRAINER_7              ; 558, (D7F2, bit 0)
 	const EVENT_BEAT_ROUTE_25_TRAINER_8              ; 559, (D7F2, bit 1)
-	const EVENT_55A                                  ; 55A, (D7F2, bit 2)
+	const EVENT_GOT_MUSIC_PLAYER                     ; 55A, (D7F2, bit 2)
 	const EVENT_USED_CELL_SEPARATOR_ON_BILL          ; 55B, (D7F2, bit 3)
 	const EVENT_GOT_SS_TICKET                        ; 55C, (D7F2, bit 4)
 	const EVENT_MET_BILL_2                           ; 55D, (D7F2, bit 5)

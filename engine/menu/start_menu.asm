@@ -31,18 +31,24 @@ RedisplayStartMenu::
 	and a
 	jr nz, .loop
 ; if the player pressed tried to go past the top item, wrap around to the bottom
+	CheckEvent EVENT_GOT_MUSIC_PLAYER
+	jr nz, .hasMusicPlayerTop
+
 	CheckEvent EVENT_GOT_SS_TICKET
 	jr nz, .hasMeetBillTop
 
 	CheckEvent EVENT_GOT_POKEDEX
 	jr nz, .hasPokedexTop
 
-	ld a, 5 ; there are only 6 menu items without the pokedex + portablePC
+	ld a, 4 ; there are only 5 menu items without the pokedex + portablePC + MusicPlayer
 	jr .wrapMenuItemId
 .hasPokedexTop
-	ld a, 6 ; edited; there are 7 menu items with the pokedex, so the max index is 6 
+	ld a, 5 ; there are only 6 menu items without the pokedex + portablePC
 	jr .wrapMenuItemId
 .hasMeetBillTop
+	ld a, 6 ; edited; there are 7 menu items with the pokedex, so the max index is 6 
+	jr .wrapMenuItemId
+.hasMusicPlayerTop
 	ld a, 7; edited; there are 8 menu items with the pokedex + portablePC, so the max index is 7
 	jr .wrapMenuItemId
 
@@ -53,20 +59,26 @@ RedisplayStartMenu::
 .checkIfDownPressed
 	bit 7, a
 	jr z, .buttonPressed
-; if the player pressed tried to go past the bottom item, wrap around to the top	
+; if the player pressed tried to go past the bottom item, wrap around to the top
+	CheckEvent EVENT_GOT_MUSIC_PLAYER
+	jr nz, .hasMusicPlayerBottom
+
 	CheckEvent EVENT_GOT_SS_TICKET
 	jr nz, .hasMeetBillBottom
 
 	CheckEvent EVENT_GOT_POKEDEX
 	jr nz, .hasPokedexBottom
 
-	ld c, 6 ; edited, there are only 6 menu items without the pokedex + portablePC
+	ld c, 5 ; there are only 5 menu items without the pokedex + portablePC + MusicPlayer
 	jr .checkIfPastBottom
 .hasPokedexBottom
-	ld c, 7 ; edited, there are only 7 menu items with the pokedex
+	ld c, 6 ; there are 6 menu items with the pokedex
 	jr .checkIfPastBottom
 .hasMeetBillBottom
-	ld c, 8 ; edited, there are 8 menu items with the pokedex + portablePC
+	ld c, 7 ; there are 7 menu items with the pokedex + portablePC
+	jr .checkIfPastBottom
+.hasMusicPlayerBottom
+	ld c, 8 ; there are 8 menu items with the pokedex + portablePC + MusicPlayer
 	jr .checkIfPastBottom
 
 .checkIfPastBottom
@@ -104,14 +116,10 @@ RedisplayStartMenu::
 	cp 5
 	jp z, StartMenu_Option
 	cp 6
-	jp z, .exitOrPortablePC
+	jp z, StartMenu_PortablePC
+	cp 7
+	jp z, StartMenu_MusicPlayer
 	jr CloseStartMenu
-
-.exitOrPortablePC
-	CheckEvent EVENT_GOT_SS_TICKET
-	jr z, CloseStartMenu
-	jp StartMenu_PortablePC
- ; back to vanilla
 
 ; EXIT falls through to here
 CloseStartMenu::

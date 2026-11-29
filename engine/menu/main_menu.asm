@@ -990,7 +990,7 @@ DisplayOptionMenu:
 	call PlaySound
 	call ClearScreen
 	callba DisplayExtraOptionMenu
-	jp DisplayOptionMenu
+	ret ; the extra menu closed with B: exit the options screen directly
 .displayTextSpeedInfo
 	ld hl, DisplayTextSpeedInfoText
 	jr .endScript

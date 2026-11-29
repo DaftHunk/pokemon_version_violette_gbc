@@ -1009,3 +1009,29 @@ StartMenu_PortablePC::
 	ld [wMapTextPtr + 1], a
 .done
 	jp RedisplayStartMenu
+
+; ADDED: the Lecteur (music player) START menu entry, shown once
+; EVENT_GOT_MUSIC_PLAYER is set (see DrawStartMenu)
+StartMenu_MusicPlayer::
+; the sound test screen covers the whole map view: hide the follower for as
+; long as it is open, like StartMenu_Option does
+	ld hl, wFollowerStateFlags
+	set 2, [hl]
+	ld a, $ff
+	ld [wSpriteStateData1 + $f2], a
+	xor a
+	ld [H_AUTOBGTRANSFERENABLED], a
+	call ClearScreen
+	call UpdateSprites
+	ld a, $01
+	ld [H_AUTOBGTRANSFERENABLED], a ; the sound test menu expects auto transfer enabled
+	ld de, KeysLogoGraphics
+	ld hl, vChars1 + $400
+	lb bc, BANK(KeysLogoGraphics), (KeysLogoGraphicsEnd - KeysLogoGraphics) / $10
+	call CopyVideoData ; load the button icon tiles used by the music player prompts
+	callfar DisplaySoundTestMenu
+	call LoadScreenTilesFromBuffer2 ; restore saved screen
+	call LoadTextBoxTilePatterns
+	call UpdateSprites
+	call ReloadTilesetTilePatterns
+	jp RedisplayStartMenu
