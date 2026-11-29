@@ -12,12 +12,16 @@ DisplaySoundTestMenu:
 	ld de, SoundTitleText
 	call PlaceString
 
-	coord hl, 0, 14
+	coord hl, 0, 16
 	ld de, SoundPlayText
 	call PlaceString
 
-	coord hl, 0, 16
+	coord hl, 8, 16
 	ld de, SoundBackNextText
+	call PlaceString
+
+	coord hl, 0, 14
+	ld de, SoundOverrideText
 	call PlaceString
 ;draw text box for the category
 	coord hl, 0, 3
@@ -46,11 +50,16 @@ DisplaySoundTestMenu:
 	ld de, SoundRightText
 	call PlaceString
 
-;update to initial track in the list
+;keep the track displayed last time, unless it's out of range
+	ld a, [wMusicPlayerTrack]
+	cp NUM_MUSIC_TRACKS
+	jr c, .keepTrack
 	xor a
-	ld [wWhichPokemon], a
+.keepTrack
+	ld [wMusicPlayerTrack], a
 	call .updatetrackname
 	call .updatecategoryname
+	call .updateoverridestatus
 ; fallthrough
 .loop
 	call Delay3
@@ -62,14 +71,14 @@ DisplaySoundTestMenu:
 	bit BIT_B_BUTTON, b ; B button pressed?
 	jr nz, .exitMenu
 	bit BIT_SELECT, b
-	jr nz, .exitMenu
+	jr nz, .toggleOverride
 	bit BIT_A_BUTTON, b ; A button pressed?
 	jp nz, .play_selection
 .checkDirectionKeys
 	bit BIT_D_UP, b ; Up pressed?
-	jr nz, .dec_category
+	jp nz, .dec_category
 	bit BIT_D_DOWN, b ; Down pressed?
-	jr nz, .inc_category
+	jp nz, .inc_category
 	bit BIT_D_LEFT, b ; Left pressed?
 	jr nz, .dec_track
 	bit BIT_D_RIGHT, b ; Right pressed?
@@ -82,28 +91,62 @@ DisplaySoundTestMenu:
 	call PlaySound
 	call ClearScreen
 	ret
-	
+
+.toggleOverride
+	;flip the world music override flag
+	ld a, [wMusicPlayerOverrideEnabled]
+	xor 1
+	ld [wMusicPlayerOverrideEnabled], a
+	and a
+	jr z, .toggleOverrideOff
+	;enabled: remember the selected track's music id and force-play it
+	ld hl, SoundTestTrackList
+	ld a, [wMusicPlayerTrack]
+	ld b, 0
+	ld c, a
+	sla c
+	rl b
+	sla c
+	rl b
+	add hl, bc
+	inc hl
+	inc hl
+	inc hl ; hl = the music id byte of the selected track
+	ld a, [hl]
+	ld [wMusicPlayerOverrideSong], a
+	ld [wLastMusicSoundID], a
+	call PlayMusic
+	jr .toggleOverrideDone
+.toggleOverrideOff
+	;disabled: restore the default world music
+	call PlayDefaultMusic
+.toggleOverrideDone
+	ld a, SFX_PRESS_AB
+	call PlaySound
+	call .updateoverridestatus
+	jp .getJoypadStateLoop
+
 .inc_track
-	ld a, [wWhichPokemon]
+	ld a, [wMusicPlayerTrack]
 	call .getcategory
 	call .getcatend
 	ld d, a
-	ld a, [wWhichPokemon]
+	ld a, [wMusicPlayerTrack]
 	inc a
 	cp d
 	jr c, .inc_track_next
 	call .getcatstart
 .inc_track_next
-	ld [wWhichPokemon], a
+	ld [wMusicPlayerTrack], a
 	call .updatetrackname
-	jr .loop
+	jp .loop
 	
 .dec_track
-	ld a, [wWhichPokemon]
+	ld a, [wMusicPlayerTrack]
 	call .getcategory
 	call .getcatstart
 	ld d, a
-	ld a, [wWhichPokemon]
+	ld a, [wMusicPlayerTrack]
 	cp d
 	jr nz, .dec_track_do
 	call .getcatend
@@ -112,12 +155,12 @@ DisplaySoundTestMenu:
 .dec_track_do
 	dec a
 .dec_track_store
-	ld [wWhichPokemon], a
+	ld [wMusicPlayerTrack], a
 	call .updatetrackname
-	jr .loop
+	jp .loop
 
 .inc_category
-	ld a, [wWhichPokemon]
+	ld a, [wMusicPlayerTrack]
 	call .getcategory
 	ld a, NUM_SOUNDTEST_CATEGORIES-1
 	cp c
@@ -128,13 +171,13 @@ DisplaySoundTestMenu:
 	ld c, 0
 .inc_category_go
 	call .getcatstart
-	ld [wWhichPokemon], a
+	ld [wMusicPlayerTrack], a
 	call .updatetrackname
 	call .updatecategoryname
 	jp .loop
 
 .dec_category
-	ld a, [wWhichPokemon]
+	ld a, [wMusicPlayerTrack]
 	call .getcategory
 	ld a, c
 	or a
@@ -145,14 +188,14 @@ DisplaySoundTestMenu:
 	ld c, NUM_SOUNDTEST_CATEGORIES-1
 .dec_category_go
 	call .getcatstart
-	ld [wWhichPokemon], a
+	ld [wMusicPlayerTrack], a
 	call .updatetrackname
 	call .updatecategoryname
 	jp .loop
 	
 .play_selection
 	ld hl, SoundTestTrackList
-	ld a, [wWhichPokemon]
+	ld a, [wMusicPlayerTrack]
 	ld b, 0
 	ld c, a
 	sla c
@@ -166,6 +209,16 @@ DisplaySoundTestMenu:
 	ld a, [hli]
 	ld c, a
 	ld a, [hl]
+	ld b, a ; b = music id
+	;keep the override song in sync when the override is active
+	ld a, [wMusicPlayerOverrideEnabled]
+	and a
+	jr z, .noSongSync
+	ld a, b
+	ld [wMusicPlayerOverrideSong], a
+	ld [wLastMusicSoundID], a
+.noSongSync
+	ld a, b
 	call PlayMusic
 
 	jp .getJoypadStateLoop
@@ -173,11 +226,11 @@ DisplaySoundTestMenu:
 .updatetrackname
 	;blank track name
 	coord hl, 2, 7
-	ld de, SoundTestTextBlankTrack
+	ld de, SoundTestTextBlank
 	call PlaceString
 
 	ld hl, SoundTestTrackList
-	ld a, [wWhichPokemon]
+	ld a, [wMusicPlayerTrack]
 	ld b, 0
 	ld c, a
 	sla c
@@ -199,11 +252,11 @@ DisplaySoundTestMenu:
 .updatecategoryname
 	;blank category name
 	coord hl, 2, 4
-	ld de, SoundTestTextBlankTrack
+	ld de, SoundTestTextBlank
 	call PlaceString
 
 	;find the category of the current track
-	ld a, [wWhichPokemon]
+	ld a, [wMusicPlayerTrack]
 	call .getcategory
 	ld b, 0
 	ld hl, SoundTestCategoryNames
@@ -217,6 +270,21 @@ DisplaySoundTestMenu:
 
 	;print category name
 	coord hl, 4, 4
+	call PlaceString
+	ret
+
+.updateoverridestatus
+	;print the world music override state
+	coord hl, 13, 14
+	ld de, SoundTestTextBlank
+	call PlaceString
+	ld de, SoundOverrideOffText
+	ld a, [wMusicPlayerOverrideEnabled]
+	and a
+	jr z, .printOverrideStatus
+	ld de, SoundOverrideOnText
+.printOverrideStatus
+	coord hl, 13, 14
 	call PlaceString
 	ret
 
@@ -263,10 +331,14 @@ SoundPlayText:
 	db $C8, $C9, "Jouer@"
 SoundBackNextText:
 	db $C6, $C7, "Retour@"
-SoundMenuSelect:
-	db $C0,$C1,$C2,$ED,"@"
-SoundTestTextBlankTrack:
+SoundTestTextBlank:
 	db "                 @"
+SoundOverrideText:
+	db  $C0,$C1,$C2, "Persiste:@"
+SoundOverrideOnText:
+	db  "Oui@"
+SoundOverrideOffText:
+	db  "Non@"
 
 ;sound test categories (same order as the track lists below)
 SoundTestCategoryNames:

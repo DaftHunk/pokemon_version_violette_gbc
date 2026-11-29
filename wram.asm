@@ -3762,6 +3762,18 @@ wSavedRngSeed:: ; deed
 wItemBallList::
 	ds 7 * 2
 
+wMusicPlayerTrack:: ; deec
+; last track selected in the music player menu, so reopening the menu
+; stays on the content displayed when it was last quit. not saved
+	ds 1
+wMusicPlayerOverrideEnabled:: ; deed
+; 0 = world music override disabled, 1 = world map music (interior/exterior/
+; surf/bike) is replaced by wMusicPlayerOverrideSong. not saved
+	ds 1
+wMusicPlayerOverrideSong:: ; deee
+; music id forced on world maps while wMusicPlayerOverrideEnabled is 1. not saved
+	ds 1
+
 SECTION "Follower Idle", WRAM0[$df00]
 wFollowerIdleScratch:: ; df00
 	ds 3 ; idle look-around: line accumulator + last rLY sample + rest period count

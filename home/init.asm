@@ -102,6 +102,9 @@ rLCDC_DEFAULT EQU %11100011
 
 	xor a
 	ld [hTilesetType], a
+	ld [wMusicPlayerTrack], a ; music player state (track position + world music override)
+	ld [wMusicPlayerOverrideEnabled], a
+	ld [wMusicPlayerOverrideSong], a
 	ld [rSTAT], a
 	ld [hSCX], a
 	ld [hSCY], a

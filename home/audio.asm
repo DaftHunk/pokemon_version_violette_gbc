@@ -39,6 +39,22 @@ PlayDefaultMusicCommon::
 	ld b, a
 	; fallthrough
 .next3
+; music player override: replace the world music with the selected song
+	ld a, [wMusicPlayerOverrideEnabled]
+	and a
+	jr z, .noOverride
+	ld a, [wMusicPlayerOverrideSong]
+	and a
+	jr z, .noOverride ; enabled but no song: treat as disabled
+	ld b, a
+	;skip if the selected song is already loaded on the music channels.
+	;dedup on the real channel state: the caller may have cleared
+	;wLastMusicSoundID, which would restart the song on bike/surf changes
+	ld a, [wChannel1MusicID]
+	cp b
+	ret z
+	jr .next4 ; force play: bypass the last-music dedup
+.noOverride
 	ld a, [wLastMusicSoundID]
 	cp b ; is the default music already playing?
 	ret z ; if so, do nothing
