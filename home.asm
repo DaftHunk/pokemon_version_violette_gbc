@@ -1568,10 +1568,14 @@ DisplayListMenuIDLoop::
 	jr .storeChosenEntry
 .pokemonList
 	ld hl, wPartyCount
+	ld a, [wListPointer + 1]
+	cp h ; is it a list of party pokemon? (full pointer compare)
+	jr nz, .boxList
 	ld a, [wListPointer]
-	cp l ; is it a list of party pokemon or box pokemon?
+	cp l
 	ld hl, wPartyMonNicks
 	jr z, .getPokemonName
+.boxList
 	ld hl, wBoxMonNicks ; box pokemon names
 .getPokemonName
 	ld a, [wWhichPokemon]
@@ -1874,10 +1878,14 @@ PrintListMenuEntries::
 .pokemonPCMenu
 	push hl
 	ld hl, wPartyCount
+	ld a, [wListPointer + 1]
+	cp h ; is it a list of party pokemon? (full pointer compare)
+	jr nz, .boxNameList
 	ld a, [wListPointer]
-	cp l ; is it a list of party pokemon or box pokemon?
+	cp l
 	ld hl, wPartyMonNicks
 	jr z, .getPokemonName
+.boxNameList
 	ld hl, wBoxMonNicks ; box pokemon names
 .getPokemonName
 	ld a, [wWhichPokemon]
@@ -1919,10 +1927,15 @@ PrintListMenuEntries::
 	push af
 	push hl
 	ld hl, wPartyCount
+	ld a, [wListPointer + 1]
+	cp h ; is it a list of party pokemon? (full pointer compare)
+	jr nz, .boxDataList
 	ld a, [wListPointer]
-	cp l ; is it a list of party pokemon or box pokemon?
+	cp l
+	jr nz, .boxDataList
 	ld a, PLAYER_PARTY_DATA
-	jr z, .next
+	jr .next
+.boxDataList
 	ld a, BOX_DATA
 .next
 	ld [wMonDataLocation], a

@@ -2543,6 +2543,8 @@ PartyMenuOrRockOrRun:
 	bit USING_TRAPPING_MOVE, a
 	jr z, .notTrapped
 
+	ld a, $1
+	ld [H_WHOSETURN], a
 	ld hl, CantMoveText
 	call PrintText
 	jp DisplayBattleMenu
@@ -3714,6 +3716,11 @@ MirrorMoveCheck:
 	;jr z, .notDone
 	jp ExecutePlayerMoveDone ; otherwise, we're done if the move missed
 .moveDidNotMiss
+	; store the damage of a landed hit for trapping move continuation turns
+	ld a, [wDamage]
+	ld [wTrappingDamagePlayer], a
+	ld a, [wDamage + 1]
+	ld [wTrappingDamagePlayer + 1], a
 	call ApplyAttackToEnemyPokemon
 	ld a, [wPlayerMovePower]
 	cp 2
@@ -3882,7 +3889,7 @@ CheckPlayerStatusConditions:
 .FlinchedCheck
 	ld hl, wPlayerBattleStatus1
 	bit FLINCHED, [hl]
-	jp z, .HyperBeamCheck
+	jr z, .HyperBeamCheck
 	res FLINCHED, [hl] ; reset player's flinch status
 	ld hl, FlinchedText
 	call PrintText
@@ -4042,7 +4049,7 @@ CheckPlayerStatusConditions:
 	ld a, BIDE
 	ld [wPlayerMoveNum], a
 	ld hl, handleIfPlayerMoveMissed ; skip damage calculation, DecrementPP and MoveHitTest
-	jp .returnToHL
+	jr .returnToHL
 
 .ThrashingAboutCheck
 	bit THRASHING_ABOUT, [hl] ; is mon using thrash or petal dance?
@@ -4053,7 +4060,7 @@ CheckPlayerStatusConditions:
 	call PrintText
 	call DecAttackPlayer; did Thrashing About counter hit 0?
 	ld hl, PlayerCalcMoveDamage ; skip DecrementPP
-	jp nz, .returnToHL
+	jr nz, .returnToHL
 	push hl
 	ld hl, wPlayerBattleStatus1
 	res THRASHING_ABOUT, [hl] ; no longer thrashing about
@@ -4064,28 +4071,37 @@ CheckPlayerStatusConditions:
 	inc a ; confused for 2-5 turns
 	ld [wPlayerConfusedCounter], a
 	pop hl ; skip DecrementPP
-	jp .returnToHL
+	jr .returnToHL
 
 .MultiturnMoveCheck
 	bit USING_TRAPPING_MOVE, [hl] ; is mon using multi-turn move?
-	jp z, .RageCheck
+	jr z, .RageCheck
 	ld hl, AttackContinuesText
 	call PrintText
 	call DecAttackPlayer; did multi-turn move end?
+	jr z, .trapOver
+	; wDamage is shared and was overwritten by the trapped target's turn,
+	; so restore the stored damage of the last hit
+	ld hl, wTrappingDamagePlayer
+	ld a, [hli]
+	ld [wDamage], a
+	ld a, [hl]
+	ld [wDamage + 1], a
 	ld hl, getPlayerAnimationType ; if it didn't, skip damage calculation (deal damage equal to last hit),
 	                ; DecrementPP and MoveHitTest
-	jp nz, .returnToHL
+	jr .returnToHL
+.trapOver
 	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	;joenote - play poof animation to signal end of trapping move
 	ld a, [wBattleMonSpecies]
 	call PlayEndTrappingMove
 	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-	jp .returnToHL
+	jr .returnToHL
 
 .RageCheck
 	ld a, [wPlayerBattleStatus2]
 	bit USING_RAGE, a ; is mon using rage?
-	jp z, .checkPlayerStatusConditionsDone ; if we made it this far, mon can move normally this turn
+	jr z, .checkPlayerStatusConditionsDone ; if we made it this far, mon can move normally this turn
 	ld a, RAGE
 	ld [wPokedexNum], a
 	call GetMoveName
@@ -4093,7 +4109,7 @@ CheckPlayerStatusConditions:
 	xor a
 	ld [wPlayerMoveEffect], a
 	ld hl, PlayerCanExecuteMove
-	jp .returnToHL
+	jr .returnToHL
 
 .returnToHL
 	xor a
@@ -6522,6 +6538,11 @@ EnemyCheckIfMirrorMoveEffect:
 	jr z, .handleExplosionMiss
 	jp ExecuteEnemyMoveDone
 .moveDidNotMiss
+	; store the damage of a landed hit for trapping move continuation turns
+	ld a, [wDamage]
+	ld [wTrappingDamageEnemy], a
+	ld a, [wDamage + 1]
+	ld [wTrappingDamageEnemy + 1], a
 	call ApplyAttackToPlayerPokemon
 	ld a, [wEnemyMovePower]
 	cp 2
@@ -6837,7 +6858,7 @@ CheckEnemyStatusConditions:
 	ld [wEnemyMoveNum], a
 	call SwapPlayerAndEnemyLevels
 	ld hl, handleIfEnemyMoveMissed ; skip damage calculation, DecrementPP and MoveHitTest
-	jp .enemyReturnToHL
+	jr .enemyReturnToHL
 .checkIfThrashingAbout
 	bit THRASHING_ABOUT, [hl] ; is mon using thrash or petal dance?
 	jr z, .checkIfUsingMultiturnMove
@@ -6847,7 +6868,7 @@ CheckEnemyStatusConditions:
 	call PrintText
 	call DecAttackEnemy ; did Thrashing About counter hit 0?
 	ld hl, EnemyCalcMoveDamage ; skip DecrementPP
-	jp nz, .enemyReturnToHL
+	jr nz, .enemyReturnToHL
 	push hl
 	ld hl, wEnemyBattleStatus1
 	res THRASHING_ABOUT, [hl] ; mon is no longer using thrash or petal dance
@@ -6858,26 +6879,35 @@ CheckEnemyStatusConditions:
 	inc a ; confused for 2-5 turns
 	ld [wEnemyConfusedCounter], a
 	pop hl ; skip DecrementPP
-	jp .enemyReturnToHL
+	jr .enemyReturnToHL
 .checkIfUsingMultiturnMove
 	bit USING_TRAPPING_MOVE, [hl] ; is mon using multi-turn move?
-	jp z, .checkIfUsingRage
+	jr z, .checkIfUsingRage
 	ld hl, AttackContinuesText
 	call PrintText
 	call DecAttackEnemy ; did multi-turn move end?
+	jr z, .trapOver
+	; wDamage is shared and was overwritten by the trapped target's turn,
+	; so restore the stored damage of the last hit
+	ld hl, wTrappingDamageEnemy
+	ld a, [hli]
+	ld [wDamage], a
+	ld a, [hl]
+	ld [wDamage + 1], a
 	ld hl, GetEnemyAnimationType ; if it didn't, skip damage calculation (deal damage equal to last hit),
 	                             ; DecrementPP and MoveHitTest
-	jp nz, .enemyReturnToHL
+	jr .enemyReturnToHL
+.trapOver
 	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	;joenote - play poof animation to signal end of trapping move
 	ld a, [wEnemyMonSpecies]
 	call PlayEndTrappingMove
 	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-	jp .enemyReturnToHL
+	jr .enemyReturnToHL
 .checkIfUsingRage
 	ld a, [wEnemyBattleStatus2]
 	bit USING_RAGE, a ; is mon using rage?
-	jp z, .checkEnemyStatusConditionsDone ; if we made it this far, mon can move normally this turn
+	jr z, .checkEnemyStatusConditionsDone ; if we made it this far, mon can move normally this turn
 	ld a, RAGE
 	ld [wPokedexNum], a
 	call GetMoveName
@@ -6885,7 +6915,7 @@ CheckEnemyStatusConditions:
 	xor a
 	ld [wEnemyMoveEffect], a
 	ld hl, EnemyCanExecuteMove
-	jp .enemyReturnToHL
+	jr .enemyReturnToHL
 .enemyReturnToHL
 	xor a ; set Z flag
 	ret

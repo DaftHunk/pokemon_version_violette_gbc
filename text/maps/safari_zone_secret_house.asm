@@ -30,8 +30,8 @@ _SecretHouseText_PostLeagueGreeting::
 	cont "un petit secret."
 
 	para "Avant, ce lieu"
-	line "était un labo-"
-	cont "ratoire secret!"
+	line "était un"
+	cont "laboratoire caché!"
 	done
 
 _SecretHouseText_ReceivedHM03::
@@ -81,7 +81,7 @@ _SecretHouseText_ChiefPreBattle::
 	
 	para "J'y vais depuis"
 	line "que j'ai à peu"
-	cont "prêt ton âge."
+	cont "près ton âge."
 	
 	para "Cependant je suis"
 	line "de plus en plus"
@@ -89,7 +89,7 @@ _SecretHouseText_ChiefPreBattle::
 	cont "l'entreprise."
 
 	para "Mais ça ne"
-	line "m'empèche pas de"
+	line "m'empêche pas de"
 	cont "trouver le temps"
 	cont "pour m'amuser!"
 	done

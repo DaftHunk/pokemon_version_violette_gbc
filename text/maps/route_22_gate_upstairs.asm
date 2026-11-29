@@ -39,5 +39,5 @@ _Route22GateUpstairsText_Binoculars::
 
 	para "La mythique Route"
 	line "Victoire s'étend"
-	cont "devant vos yeux."
+	cont "devant vos yeux!"
 	done

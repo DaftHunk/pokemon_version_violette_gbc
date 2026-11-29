@@ -28,7 +28,7 @@ SleepEffect:
 	ld bc, wEnemyBattleStatus2
 	ld a, [H_WHOSETURN]
 	and a
-	jp z, .sleepEffect
+	jr z, .sleepEffect
 	ld de, wBattleMonStatus
 	ld bc, wPlayerBattleStatus2	
 .sleepEffect
@@ -1314,7 +1314,7 @@ MimicEffect:
 	call MoveHitTest
 	ld a, [wMoveMissed]
 	and a
-	jp nz, .mimicMissed
+	jr nz, .mimicMissed
 	ld a, [H_WHOSETURN]
 	and a
 	ld hl, wBattleMonMoves
@@ -1398,7 +1398,7 @@ DisableEffect:
 	call MoveHitTest
 	ld a, [wMoveMissed]
 	and a
-	jp nz, .moveMissed
+	jr nz, .moveMissed
 	ld de, wEnemyDisabledMove
 	ld hl, wEnemyMonMoves
 	ld a, [H_WHOSETURN]

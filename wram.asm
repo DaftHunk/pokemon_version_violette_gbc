@@ -3774,6 +3774,15 @@ wMusicPlayerOverrideSong:: ; deee
 ; music id forced on world maps while wMusicPlayerOverrideEnabled is 1. not saved
 	ds 1
 
+wTrappingDamagePlayer:: ; deef
+; damage of the player's last landed trapping hit (Wrap, Bind, Fire Spin, Clamp).
+; wDamage is shared and gets overwritten while the trapped target acts,
+; so this value is reloaded into wDamage on each continuation turn. not saved
+	ds 2
+wTrappingDamageEnemy:: ; def1
+; damage of the enemy's last landed trapping hit. not saved
+	ds 2
+
 SECTION "Follower Idle", WRAM0[$df00]
 wFollowerIdleScratch:: ; df00
 	ds 3 ; idle look-around: line accumulator + last rLY sample + rest period count

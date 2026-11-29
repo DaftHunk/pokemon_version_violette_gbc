@@ -59,7 +59,7 @@ IF DEF(_DEBUG)
 
 	call SetDebugNewGameParty
 
-	call .makeTeamShiny
+;	call .makeTeamShiny
 
 	; MAGNETON gets Thunderbolt.
 	ld hl, wPartyMon1Moves
@@ -303,6 +303,7 @@ IF DEF(_DEBUG)
 	set 6, a
 	ret
 
+; Beware, make fixed stats that reset on PC, vitamins etc
 .makeTeamShiny
 	ld a, [wPartyCount]
 	ld b, a
