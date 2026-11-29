@@ -171,10 +171,11 @@ wNoiseSampleDelay:: db
 wMusicNoiseSampleSet:: db
 wSFXNoiseSampleSet:: db
 
-wLowHealthAlarmOrig::
-; bit 7: on/off
-; bit 4: pitch
-; bit 0-3: counter
+wDangerAlarmMirror::
+; copy of wLowHealthAlarm, refreshed by PlayDanger every frame
+; the audio engine reads this instead: WRAM0 is visible with any
+; SVBK, while wLowHealthAlarm lives in WRAM bank 1
+; bit 7: danger alarm on
 	db
 
 wMusicFade::

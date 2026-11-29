@@ -284,7 +284,7 @@ UpdateChannels:
 	dw .Channel8
 
 .Channel1:
-	ld a, [wLowHealthAlarm]
+	ld a, [wDangerAlarmMirror]
 	bit DANGER_ON_F, a
 	ret nz
 .Channel5:
@@ -580,17 +580,46 @@ _CheckSFX:
 	ret
 
 PlayDanger:
-	ld a, [wLowHealthAlarm]
-	bit DANGER_ON_F, a
-	ret z
+; crysaudio: the low health alarm lives in the normal WRAM bank,
+; but the sound engine runs in WRAM bank 3.
+; Save the bank in a register, NOT on the stack: stack pushes at
+; $d000-$dfff land in the currently switched bank, so push/pop
+; across a bank switch would read back garbage (v2 crash).
+; DoPlayDanger must not touch b (it only uses a, d, hl).
+	ldh a, [rSVBK]
+	ld b, a
+	xor a ; the normal WRAM bank
+	ldh [rSVBK], a
+	call DoPlayDanger
+	ld a, b
+	ldh [rSVBK], a
+	ret
 
-	; Don't do anything if SFX is being played
+DoPlayDanger:
+	ld a, [wLowHealthAlarm]
+	ld [wDangerAlarmMirror], a
+	cp $ff
+	jr z, .disableAlarm
+	bit DANGER_ON_F, a
+	jr z, .rearm
+
 	and $ff ^ (1 << DANGER_ON_F)
 	ld d, a
-	call _CheckSFX
-	jr c, .increment
+
+	; Don't do anything if an SFX is being played
+	ld a, [wCurSFX]
+	and a
+	jr nz, .increment
+
+	; joenote - limit the alarm to 3 tone pairs
+	ld a, [wLowHealthTonePairs]
+	and $7f
+	jr z, .increment
+	cp 1
+	jr z, .pairDone
 
 	; Play the high tone
+	ld a, d
 	and a
 	jr z, .begin
 
@@ -601,6 +630,12 @@ PlayDanger:
 	jr .increment
 
 .halfway
+	; joenote - count down the tone pair as it plays
+	ld hl, wLowHealthTonePairs
+	ld a, [hl]
+	set 7, a
+	dec a
+	ld [hl], a
 	ld hl, DangerSoundLow
 	jr .applychannel
 
@@ -637,6 +672,32 @@ PlayDanger:
 	ld a, [wSoundOutput]
 	or $11
 	ld [wSoundOutput], a
+	ret
+
+.rearm
+	; joenote - re-arm the tone pair counter while HP is out of the red
+	ld a, [wIsInBattle]
+	and a
+	ret z
+	cp $ff
+	ret z
+	ld a, [wPlayerHPBarColor]
+	cp HP_BAR_RED
+	ret z
+	ld a, 3 + 1
+	ld [wLowHealthTonePairs], a
+	ret
+
+.pairDone
+	; joenote - all tone pairs played
+	xor a
+	ld [wLowHealthTonePairs], a
+.disableAlarm
+	xor a
+	ld [wLowHealthAlarm], a
+	ldh [rNR12], a ; envelope off
+	ld a, $80
+	ldh [rNR14], a ; trigger to apply silence
 	ret
 
 DangerSoundHigh:
