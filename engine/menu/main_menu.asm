@@ -438,6 +438,7 @@ LinkMenu:
 	;jr nz, .next
 	jp nz, ShinPokemonHandshake	;joenote - do a version control check before going to the colosseum
 	ld a, TRADE_CENTER
+	jp ShinTradeHandshake	;exchange the trainer gender before entering the trade center
 .next
 	ld [wStatusFlags3], a
 	ld hl, PleaseWaitText
@@ -531,7 +532,11 @@ ShinPokemonHandshake:
 	pop af
 	jp LinkMenu.choseCancel
 .pass
-;One more thing. Exchange if you are a male or female trainer with the other game.
+	jr LinkGenderExchange
+
+;exchange the trainer gender with the other game over the link
+;af and hl must be pushed on the stack (2 pushes) by the caller
+LinkGenderExchange:
 	ResetEvent EVENT_LINKED_FPLAYER
 	ld a, [wGraphicOptions]
 	and $0F
@@ -543,9 +548,9 @@ ShinPokemonHandshake:
 	cp $ff
 	jr z, .fail
 	bit 0, a	;check bit 0 that was sent to tell if other trainer is female or not
-	jr z, .pass_exchanged
+	jr z, .done
 	SetEvent EVENT_LINKED_FPLAYER
-.pass_exchanged
+.done
 	xor a
 	ld hl, wUnknownSerialCounter
 	ld [hli], a
@@ -553,8 +558,29 @@ ShinPokemonHandshake:
 	pop hl
 	pop af
 	jp LinkMenu.next
+.fail
+	xor a
+	ld hl, wUnknownSerialCounter
+	ld [hli], a
+	ld [hl], a
+	pop hl
+	pop af
+	jp LinkMenu.choseCancel
 
-HandshakeList:	
+ShinTradeHandshake:
+;exchange the trainer gender before entering the trade center
+;the colosseum does this in ShinPokemonHandshake, but the trade path skipped it
+;so the female partner sprite was never shown in the trade room
+	push af
+	push hl
+	ld hl, wUnknownSerialCounter
+	ld a, $3
+	ld [hli], a
+	xor a
+	ld [hl], a
+	jr LinkGenderExchange
+
+HandshakeList:
 ;This serves as a version control passcode.
 ;Each digit of the passcode is one nybble.
 ;FF is used as an end-of-list marker.

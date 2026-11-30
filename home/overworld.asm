@@ -143,6 +143,9 @@ OverworldLoopLessDelay::
 	ld a, [wEnteringCableClub]	;this can only be a 0 or a 1
 	and a
 	jr z, .checkForOpponent
+	push af
+	call GBFadeOutToBlack ;hide the glitched tiles shown while the link room map loads
+	pop af
 	dec a
 	ld a, 0
 	ld [wEnteringCableClub], a

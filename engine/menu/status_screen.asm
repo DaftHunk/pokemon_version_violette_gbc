@@ -681,54 +681,28 @@ StatusScreen_PrintPP:
 ;joenote - parse DV scores
 DVParse:
 	push hl
-	push bc
 	ld hl, wTempIVFlags
-	ld b, $00
 
 	ld a, [wLoadedMonDVs]	;get attack dv
 	swap a
 	and $0F
-	ld [hl], a
-	inc hl
-	and $01
-	sla a
-	sla a
-	sla a
-	or b
-	ld b, a
 	
-	
+	ld [hli], a
 	ld a, [wLoadedMonDVs]	;get defense dv
 	and $0F
-	ld [hl], a
-	inc hl
-	and $01
-	sla a
-	sla a
-	or b
-	ld b, a
 	
+	ld [hli], a
 	ld a, [wLoadedMonDVs + 1]	;get speed dv
 	swap a
 	and $0F
-	ld [hl], a
-	inc hl
-	and $01
-	sla a
-	or b
-	ld b, a
 	
+	ld [hli], a
 	ld a, [wLoadedMonDVs + 1]	;get special dv
 	and $0F
 	ld [hl], a
-	inc hl
-	and $01
-	or b
-	ld b, a
 
-	ld [hl], b	;load hp dv
-	
-	pop bc
+	;no hp dv store: wTempIVFlags + 4 aliases wItemIconState (d731)
+
 	pop hl
 	ret
 	

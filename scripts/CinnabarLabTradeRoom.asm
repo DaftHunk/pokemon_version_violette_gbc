@@ -46,7 +46,6 @@ Lab2Text1:
 	call HasEnoughMoney
 	jr nc, .enoughMoney
 	; not enough money
-	ld hl, MoveRelearnerNotEnoughMoneyText
 	ld hl, Lab2TextFossileNoMoney
 	call PrintText
 	jr .textEnd
