@@ -3,7 +3,7 @@ w2CurMap					EQU $d0fc
 w2CurMapTileset				EQU $d0fd
 w2MapViewVRAMPointer		EQU $d0fe	;wram bank 2 backup. 2 bytes
 w2BGMapAttributes 			EQU $d100 	;In wram bank 2 (GBC only). This is 1024 bytes (32 by 32).
-w2GBCFullPalBuffer			EQU $d500	;secondary buffer that is 128 bytes
+w2GBCFullPalBuffer			EQU $d500	;the GBC palette backup buffer (wram bank 3). 128 bytes
 
 END_OF_OVERWORLD_TILES 		EQU $79		;This is 1 plus the value of the last overworld tile.
 
@@ -1349,7 +1349,7 @@ BufferAllEnhancedColorsGBC:
 	ret	
 	
 .BGP0to3Loop
-	ld hl, wGBCFullPalBuffer
+	ld hl, w2GBCFullPalBuffer
 	xor a
 .BGP0to3Loop_back
 	call .readwriteinc
@@ -1358,7 +1358,7 @@ BufferAllEnhancedColorsGBC:
 	ret
 
 .BGP4to7Loop
-	ld hl, wGBCFullPalBuffer+32
+	ld hl, w2GBCFullPalBuffer+32
 	ld a, 16
 .BGP4to7Loop_back
 	call .readwriteinc
@@ -1367,7 +1367,7 @@ BufferAllEnhancedColorsGBC:
 	ret
 
 .OBP0to3Loop
-	ld hl, wGBCFullPalBuffer+64
+	ld hl, w2GBCFullPalBuffer+64
 	ld a, 32
 	inc de	;increment to the rOBP0 portion of the pattern
 .OBP0to3Loop_back
@@ -1377,7 +1377,7 @@ BufferAllEnhancedColorsGBC:
 	ret
 
 .OBP4to7Loop
-	ld hl, wGBCFullPalBuffer+96
+	ld hl, w2GBCFullPalBuffer+96
 	ld a, 48
 	inc de	;already incremented to the rOBP0 portion, so now increment to the rOBP1 portion of the pattern
 .OBP4to7Loop_back
@@ -1395,10 +1395,16 @@ BufferAllEnhancedColorsGBC:
 	predef GBCGamma
 	pop bc
 	pop hl
+	ld a, [rSVBK]
+	set 1, a
+	ld [rSVBK], a	;wram bank 3 for the palette buffer
 	ld a, d
 	ld [hli], a		;buffer high byte
 	ld a, e
-	ld [hli], a		;buffer low byte	
+	ld [hli], a		;buffer low byte
+	ld a, [rSVBK]
+	res 1, a
+	ld [rSVBK], a
 	pop de
 	ld a, [wGBCColorControl]
 	inc a
@@ -1554,7 +1560,10 @@ UpdateEnhancedGBCPal_BGP:
 	xor a
 	ld [rIE], a
 
-	ld de, wGBCFullPalBuffer
+	ld a, [rSVBK]
+	set 1, a
+	ld [rSVBK], a	;wram bank 3 for the palette buffer
+	ld de, w2GBCFullPalBuffer
 
 ;since the background is getting updates, wait until vblank starts
 ;this way the scanlines don't update halfway down the screen
@@ -1567,6 +1576,10 @@ UpdateEnhancedGBCPal_BGP:
 	jr c, .wait
 .next
 	call GBCBufferFastTransfer_BGP
+
+	ld a, [rSVBK]
+	res 1, a
+	ld [rSVBK], a
 
 	pop af		;re-enable interrupts
 	ld [rIE], a
@@ -1621,7 +1634,10 @@ UpdateEnhancedGBCPal_OBP:
 
 .transfer
 	pop af	;get flag register back
-	ld de, wGBCFullPalBuffer
+	ld a, [rSVBK]
+	set 1, a
+	ld [rSVBK], a	;wram bank 3 for the palette buffer
+	ld de, w2GBCFullPalBuffer
 	
 	ld a, [rIE]		;manually disable interrupts
 	push af
@@ -1635,9 +1651,12 @@ UpdateEnhancedGBCPal_OBP:
 .OBP1_transfer
 	call GBCBufferFastTransfer_OBP1
 	
-.done	
+.done
+	ld a, [rSVBK]
+	res 1, a
+	ld [rSVBK], a
 	pop af		;re-enable interrupts
-	ld [rIE], a	
+	ld [rIE], a
 
 ;	pop af
 ;	inc a
@@ -1856,53 +1875,9 @@ GBCBufferFastTransfer_OBP1:
 	ld sp, hl
 	ret
 
-	
+;CopyGBCFullPalBuffer1to2 removed: the palette buffer lives in wram bank 3 directly
 
-;clobbers bc, hl and de
-CopyGBCFullPalBuffer1to2:
-	ld a, [rIE]		
-	push af
-	ld a, [rSVBK]
-	push af
-	
-	ld de, w2GBCFullPalBuffer
-	ld hl, wGBCFullPalBuffer
-	ld c, 128
-.loop
-	ld a, [hli]
-	ld b, a
-
-	;interrupts off
-	di
-	;svbk1
-	ld a, [rSVBK]
-	set 1, a
-	ld [rSVBK], a
-
-
-	ld a, b
-	ld [de], a
-
-	;svbk0
-	ld a, [rSVBK]
-	res 1, a
-	ld [rSVBK], a
-	;interrupts on
-	ei
-
-	inc de
-	dec c
-	jr nz, .loop
-	
-	pop af
-	ld [rSVBK], a
-	pop af
-	ld [rIE], a
-	ret
-	
-
-	
-DecrementAllColorsGBC_improved:	
+DecrementAllColorsGBC_improved:
 	;Check if playing on a GBC and return if not so
 	ld a, [hGBC]
 	and a
@@ -1910,12 +1885,8 @@ DecrementAllColorsGBC_improved:
 	
 	ld c, d
 	
-	push bc
-	call CopyGBCFullPalBuffer1to2
-	pop bc
-	
 	;manually disable interrupts
-	ld a, [rIE]		
+	ld a, [rIE]
 	push af
 	xor a
 	ld [rIE], a
@@ -2061,7 +2032,7 @@ DecrementAllColorsGBC_improved:
 	
 	
 	
-IncrementAllColorsGBC_improved:	
+IncrementAllColorsGBC_improved:
 	;Check if playing on a GBC and return if not so
 	ld a, [hGBC]
 	and a
@@ -2069,12 +2040,8 @@ IncrementAllColorsGBC_improved:
 	
 	ld c, d
 	
-	push bc
-	call CopyGBCFullPalBuffer1to2
-	pop bc
-	
 	;manually disable interrupts
-	ld a, [rIE]		
+	ld a, [rIE]
 	push af
 	xor a
 	ld [rIE], a

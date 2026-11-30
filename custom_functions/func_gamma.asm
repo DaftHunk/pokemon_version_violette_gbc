@@ -364,7 +364,6 @@ WriteColorGBC:
 	ld [hld], a		
 	ei	;re-enable interrupts
 	ret
-	
 
 ;Read a specific color from the buffer into DE, similar to ReadColorGBC
 ReadBufferColorGBC:
@@ -372,15 +371,20 @@ ReadBufferColorGBC:
 	ld a, [wGBCColorControl]
 	add a	;double A since each color is 2 bytes
 	ld e, a
-	ld hl, wGBCFullPalBuffer
+	ld a, [rSVBK]
+	set 1, a
+	ld [rSVBK], a	;wram bank 3 for the palette buffer
+	ld hl, w2GBCFullPalBuffer
 	add hl, de
 	ld a, [hli]		;read high byte
 	ld d, a
 	ld a, [hl]		;read low byte
 	ld e, a
+	ld a, [rSVBK]
+	res 1, a
+	ld [rSVBK], a
 	ret
-	
-	
+
 ;Functions for smooth fades utilizing the GBC's palette hardware
 ;Returns the z-flag state: set = success | cleared = invalid
 GBCFadeOutToBlack:

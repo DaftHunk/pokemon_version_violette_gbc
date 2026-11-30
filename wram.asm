@@ -2924,8 +2924,7 @@ wDestinationWarpID:: ; d449
 ; if $ff, the player's coordinates are not updated when entering the map
 	ds 1
 
-wGBCFullPalBuffer::	; d44a	joenote - added for backing-up all GBC palettes
-	ds 128
+;wGBCFullPalBuffer moved to wram bank 3 ($d500, see w2GBCFullPalBuffer)
 
 wNumSigns:: ; d4ca
 ; number of signs in the current map (up to 16)
