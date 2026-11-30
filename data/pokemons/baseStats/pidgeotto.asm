@@ -4,6 +4,7 @@ db 60 ; base attack
 db 55 ; base defense
 db 71 ; base speed
 db 50 ; base special
+db 50 ; base spdef
 db FLYING ; species type 1
 db FLYING ; species type 2
 db 120 ; catch rate
@@ -16,7 +17,6 @@ db TACKLE
 db SAND_ATTACK
 db GUST
 db 0
-db 3 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm02_RAZOR_WIND, tm06_TOXIC

@@ -4,6 +4,7 @@ db 83 ; base attack
 db 100 ; base defense
 db 78 ; base speed
 db 85 ; base special
+db 105 ; base spdef
 db WATER ; species type 1
 db WATER ; species type 2
 db 45 ; catch rate
@@ -16,7 +17,6 @@ db TACKLE
 db TAIL_WHIP
 db BUBBLE
 db WATER_GUN
-db 3 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm01_MEGA_PUNCH, tm05_MEGA_KICK, tm06_TOXIC, tm08_BODY_SLAM

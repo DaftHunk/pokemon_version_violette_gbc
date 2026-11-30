@@ -4,6 +4,7 @@ db 45 ; base attack
 db 55 ; base defense
 db 45 ; base speed
 db 70 ; base special
+db 55 ; base spdef
 db ICE ; species type 1
 db ICE ; species type 2
 db 190 ; catch rate
@@ -16,7 +17,6 @@ db HEADBUTT
 db 0
 db 0
 db 0
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm06_TOXIC, tm07_HORN_DRILL, tm08_BODY_SLAM

@@ -2381,38 +2381,41 @@ wMonHBaseSpeed:: ; d0bd
 	ds 1
 wMonHBaseSpecial:: ; d0be
 	ds 1
-
-wMonHTypes:: ; d0bf
-wMonHType1:: ; d0bf
-	ds 1
-wMonHType2:: ; d0c0
+wMonHBaseSpDef:: ; d0bf
 	ds 1
 
-wMonHCatchRate:: ; d0c1
+wMonHTypes:: ; d0c0
+wMonHType1:: ; d0c0
 	ds 1
-wMonHBaseEXP:: ; d0c2
+wMonHType2:: ; d0c1
 	ds 1
-wMonHSpriteDim:: ; d0c3
+
+wMonHCatchRate:: ; d0c2
 	ds 1
-wMonHFrontSprite:: ; d0c4
+wMonHBaseEXP:: ; d0c3
+	ds 1
+wMonHSpriteDim:: ; d0c4
+	ds 1
+wMonHFrontSprite:: ; d0c5
 	ds 2
-wMonHBackSprite:: ; d0c6
+wMonHBackSprite:: ; d0c7
 	ds 2
 
-wMonHMoves:: ; d0c8
+wMonHMoves:: ; d0c9
 	ds NUM_MOVES
-
-wMonHGrowthRate:: ; d0cc
-	ds 1
 
 wMonHLearnset:: ; d0cd
 ; bit field
 	flag_array 50 + 5
 
-wMonHPicBank::	;joenote - repurpose this filler byte to dynamically lookup the bank of font/back pics
+wMonHPicBank:: ; d0d4	;joenote - repurpose this filler byte to dynamically lookup the bank of font/back pics
 	ds 1
 
-wSavedTilesetType:: ; d0d5
+wMonHGrowthRate:: ; d0d5
+; no longer part of the 28-byte ROM entry, filled from GrowthRates
+	ds 1
+
+wSavedTilesetType:: ; d0d6
 ; saved at the start of a battle and then written back at the end of the battle
 	ds 1
 

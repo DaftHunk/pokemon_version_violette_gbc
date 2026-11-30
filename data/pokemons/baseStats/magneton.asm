@@ -4,6 +4,7 @@ db 60 ; base attack
 db 95 ; base defense
 db 70 ; base speed
 db 120 ; base special
+db 70 ; base spdef
 db ELECTRIC ; species type 1
 db STEEL ; species type 2
 db 60 ; catch rate
@@ -16,7 +17,6 @@ db TACKLE
 db SONICBOOM
 db THUNDERSHOCK
 db SUPERSONIC
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm06_TOXIC

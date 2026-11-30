@@ -4,6 +4,7 @@ db 85 ; base attack
 db 95 ; base defense
 db 25 ; base speed
 db 30 ; base special
+db 30 ; base spdef
 db GROUND ; species type 1
 db ROCK ; species type 2
 db 120 ; catch rate
@@ -16,7 +17,6 @@ db HORN_ATTACK
 db 0
 db 0
 db 0
-db 5 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm03_SWORDS_DANCE, tm04_FLAMETHROWER, tm06_TOXIC, tm07_HORN_DRILL, tm08_BODY_SLAM

@@ -4,6 +4,7 @@ db 95 ; base attack
 db 69 ; base defense
 db 90 ; base speed
 db 65 ; base special
+db 79 ; base spdef
 db POISON ; species type 1
 db DARK ; species type 2
 db 90 ; catch rate
@@ -16,7 +17,6 @@ db WRAP
 db LEER
 db POISON_STING
 db BITE
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm06_TOXIC, tm08_BODY_SLAM

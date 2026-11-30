@@ -4,6 +4,7 @@ db 95 ; base attack
 db 85 ; base defense
 db 30 ; base speed
 db 90 ; base special
+db 80 ; base spdef
 db BUG ; species type 1
 db GHOST ; species type 2
 db 75 ; catch rate
@@ -16,7 +17,6 @@ db SCRATCH
 db STUN_SPORE
 db POISONPOWDER
 db 0
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm03_SWORDS_DANCE, tm06_TOXIC, tm08_BODY_SLAM

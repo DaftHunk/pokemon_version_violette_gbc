@@ -4,6 +4,7 @@ db 100 ; base attack
 db 80 ; base defense
 db 50 ; base speed
 db 90 ; base special
+db 80 ; base spdef
 db ICE ; species type 1
 db STEEL ; species type 2
 db 75 ; catch rate
@@ -16,7 +17,6 @@ db HEADBUTT
 db GROWL
 db AURORA_BEAM
 db 0
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm06_TOXIC, tm07_HORN_DRILL, tm08_BODY_SLAM

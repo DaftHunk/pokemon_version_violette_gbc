@@ -4,6 +4,7 @@ db 35 ; base attack
 db 30 ; base defense
 db 105 ; base speed
 db 120 ; base special
+db 70 ; base spdef
 db PSYCHIC ; species type 1
 db PSYCHIC ; species type 2
 db 96 ; catch rate	;joenote - adjusted from 100 to match yellow version
@@ -16,7 +17,6 @@ db TELEPORT
 db KINESIS
 db CONFUSION
 db 0
-db 3 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm01_MEGA_PUNCH, tm05_MEGA_KICK, tm06_TOXIC, tm08_BODY_SLAM

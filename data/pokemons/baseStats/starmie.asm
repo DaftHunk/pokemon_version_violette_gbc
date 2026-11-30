@@ -4,6 +4,7 @@ db 75 ; base attack
 db 85 ; base defense
 db 115 ; base speed
 db 100 ; base special
+db 85 ; base spdef
 db WATER ; species type 1
 db PSYCHIC ; species type 2
 db 60 ; catch rate
@@ -16,7 +17,6 @@ db TACKLE
 db RECOVER
 db BUBBLEBEAM
 db 0
-db 5 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm06_TOXIC

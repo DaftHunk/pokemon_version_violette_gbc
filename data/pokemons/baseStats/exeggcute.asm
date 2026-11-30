@@ -4,6 +4,7 @@ db 40 ; base attack
 db 80 ; base defense
 db 40 ; base speed
 db 60 ; base special
+db 45 ; base spdef
 db GRASS ; species type 1
 db PSYCHIC ; species type 2
 db 90 ; catch rate
@@ -16,7 +17,6 @@ db STUN_SPORE
 db LEECH_SEED
 db 0
 db 0
-db 5 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm03_SWORDS_DANCE, tm06_TOXIC

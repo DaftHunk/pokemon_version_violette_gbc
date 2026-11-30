@@ -4,6 +4,7 @@ db 115 ; base attack
 db 80 ; base defense
 db 90 ; base speed
 db 80 ; base special
+db 90 ; base spdef
 db FIGHTING ; species type 1
 db GHOST ; species type 2
 db 45 ; catch rate
@@ -16,7 +17,6 @@ db SCRATCH
 db LEER
 db COUNTER
 db FOCUS_ENERGY
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm01_MEGA_PUNCH, tm05_MEGA_KICK, tm06_TOXIC, tm08_BODY_SLAM

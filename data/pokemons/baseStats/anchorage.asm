@@ -4,6 +4,7 @@ db 100 ; base attack
 db 70 ; base defense
 db 105 ; base speed
 db 110 ; base special
+db 40 ; base spdef
 db WATER ; species type 1
 db STEEL ; species type 2
 db 60 ; catch rate
@@ -16,7 +17,6 @@ db PECK
 db TAIL_WHIP
 db 0
 db 0
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm06_TOXIC, tm07_HORN_DRILL

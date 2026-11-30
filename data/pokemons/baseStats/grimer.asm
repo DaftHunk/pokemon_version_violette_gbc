@@ -4,6 +4,7 @@ db 80 ; base attack
 db 50 ; base defense
 db 25 ; base speed
 db 40 ; base special
+db 50 ; base spdef
 db POISON ; species type 1
 db POISON ; species type 2
 db 190 ; catch rate
@@ -16,7 +17,6 @@ db POUND
 db POISON_GAS
 db 0
 db 0
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm04_FLAMETHROWER, tm06_TOXIC, tm08_BODY_SLAM

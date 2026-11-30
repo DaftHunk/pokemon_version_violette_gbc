@@ -4,6 +4,7 @@ db 100 ; base attack
 db 70 ; base defense
 db 115 ; base speed
 db 80 ; base special
+db 80 ; base spdef
 db FIRE ; species type 1
 db FIRE ; species type 2
 db 60 ; catch rate
@@ -16,7 +17,6 @@ db TACKLE
 db GROWL
 db TAIL_WHIP
 db EMBER
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm03_SWORDS_DANCE, tm04_FLAMETHROWER, tm06_TOXIC, tm07_HORN_DRILL, tm08_BODY_SLAM

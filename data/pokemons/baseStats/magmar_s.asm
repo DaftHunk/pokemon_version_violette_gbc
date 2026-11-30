@@ -4,6 +4,7 @@ db 95 ; base attack
 db 57 ; base defense
 db 93 ; base speed
 db 95 ; base special
+db 85 ; base spdef
 db FIRE ; species type 1
 db ROCK ; species type 2
 db 45 ; catch rate
@@ -16,7 +17,6 @@ db 0
 db 0
 db 0
 db 0
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn 0

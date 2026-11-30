@@ -4,6 +4,7 @@ db 115 ; base attack
 db 95 ; base defense
 db 85 ; base speed
 db 70 ; base special
+db 62 ; base spdef
 db FLYING ; species type 1
 db FIGHTING ; species type 2
 db 45 ; catch rate
@@ -16,7 +17,6 @@ db PECK
 db 0
 db 0
 db 0
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm01_MEGA_PUNCH, tm02_RAZOR_WIND, tm03_SWORDS_DANCE, tm05_MEGA_KICK, tm06_TOXIC, tm08_BODY_SLAM

@@ -4,6 +4,7 @@ db 50 ; base attack
 db 40 ; base defense
 db 90 ; base speed
 db 40 ; base special
+db 40 ; base spdef
 db WATER ; species type 1
 db WATER ; species type 2
 db 255 ; catch rate
@@ -16,7 +17,6 @@ db BUBBLE
 db 0
 db 0
 db 0
-db 3 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm06_TOXIC, tm08_BODY_SLAM

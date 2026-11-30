@@ -585,6 +585,18 @@ GetMonHeader::
 	ld de, wMonHeader
 	ld bc, MonBaseStatsEnd - MonBaseStats
 	call CopyData
+; fill growth rate from the GrowthRates table
+	ld a, BANK(GrowthRates)
+	ld [H_LOADEDROMBANK], a
+	ld [MBC1RomBank], a
+	ld a, [wPokedexNum]
+	dec a
+	ld hl, GrowthRates
+	ld b, $00
+	ld c, a
+	add hl, bc
+	ld a, [hl]
+	ld [wMonHGrowthRate], a
 	jr .done
 .specialID
 	;joenote - dynamically get pic size of special ID

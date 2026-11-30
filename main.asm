@@ -784,6 +784,10 @@ VolcanoB2FBlocks: INCBIN "maps/VolcanoB2F.blk"
 INCLUDE "engine/overworld/hidden_objects.asm"
 
 
+SECTION "GrowthRates",ROMX,BANK[$11]
+INCLUDE "data/pokemons/growth_rates.asm"
+
+
 SECTION "bank12",ROMX,BANK[$12]
 
 INCLUDE "data/maps/headers/Route7.asm"

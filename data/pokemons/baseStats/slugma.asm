@@ -4,6 +4,7 @@ db 40 ; base attack
 db 40 ; base defense
 db 20 ; base speed
 db 70 ; base special
+db 40 ; base spdef
 db FIRE ; species type 1
 db FIRE ; species type 2
 db 190 ; catch rate
@@ -16,7 +17,6 @@ db SMOG
 db 0
 db 0
 db 0
-db 5 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm04_FLAMETHROWER, tm06_TOXIC, tm08_BODY_SLAM

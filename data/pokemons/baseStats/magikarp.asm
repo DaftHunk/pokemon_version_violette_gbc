@@ -4,6 +4,7 @@ db 10 ; base attack
 db 55 ; base defense
 db 80 ; base speed
 db 20 ; base special
+db 20 ; base spdef
 db WATER ; species type 1
 db WATER ; species type 2
 db 255 ; catch rate
@@ -16,7 +17,6 @@ db SPLASH
 db 0
 db 0
 db 0
-db 5 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn 0

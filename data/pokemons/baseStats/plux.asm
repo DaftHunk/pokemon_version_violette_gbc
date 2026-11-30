@@ -4,6 +4,7 @@ db 125 ; base attack
 db 100 ; base defense
 db 85 ; base speed
 db 55 ; base special
+db 90 ; base spdef
 db BUG ; species type 1
 db DARK ; species type 2
 db 45 ; catch rate
@@ -16,7 +17,6 @@ db VICEGRIP
 db 0
 db 0
 db 0
-db 5 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm03_SWORDS_DANCE, tm06_TOXIC, tm08_BODY_SLAM

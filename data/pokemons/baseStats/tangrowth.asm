@@ -4,6 +4,7 @@ db 100 ; base attack
 db 125 ; base defense
 db 50 ; base speed
 db 80 ; base special
+db 50 ; base spdef
 db GRASS ; species type 1
 db DARK ; species type 2
 db 30 ; catch rate
@@ -16,7 +17,6 @@ db CONSTRICT
 db ABSORB
 db STUN_SPORE
 db GROWTH
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm03_SWORDS_DANCE, tm06_TOXIC, tm08_BODY_SLAM

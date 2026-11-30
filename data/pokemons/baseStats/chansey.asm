@@ -4,6 +4,7 @@ db 5 ; base attack
 db 5 ; base defense
 db 50 ; base speed
 db 105 ; base special
+db 105 ; base spdef
 db NORMAL ; species type 1
 db NORMAL ; species type 2
 db 30 ; catch rate
@@ -16,7 +17,6 @@ db POUND
 db 0
 db 0
 db 0
-db 4 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm01_MEGA_PUNCH, tm04_FLAMETHROWER, tm05_MEGA_KICK, tm06_TOXIC, tm08_BODY_SLAM

@@ -4,6 +4,7 @@ db 50 ; base attack
 db 75 ; base defense
 db 95 ; base speed
 db 105 ; base special
+db 95 ; base spdef
 db ICE ; species type 1
 db PSYCHIC ; species type 2
 db 45 ; catch rate
@@ -16,7 +17,6 @@ db POUND
 db LICK
 db LOVELY_KISS
 db 0
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm01_MEGA_PUNCH, tm05_MEGA_KICK, tm06_TOXIC, tm08_BODY_SLAM

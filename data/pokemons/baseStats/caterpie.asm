@@ -4,6 +4,7 @@ db 30 ; base attack
 db 35 ; base defense
 db 45 ; base speed
 db 20 ; base special
+db 20 ; base spdef
 db BUG ; species type 1
 db BUG ; species type 2
 db 255 ; catch rate
@@ -16,7 +17,6 @@ db TACKLE
 db STRING_SHOT
 db 0
 db 0
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn 0

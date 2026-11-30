@@ -5,6 +5,7 @@ db 128 ; base attack
 db 128 ; base defense
 db 128 ; base speed
 db 128 ; base special
+db 128 ; base spdef
 db BIRD ; species type 1
 db NORMAL ; species type 2
 db 3 ; catch rate
@@ -17,7 +18,6 @@ db WATER_GUN
 db SKY_ATTACK
 db BIND
 db PAY_DAY
-db 3 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm01_MEGA_PUNCH, tm02_RAZOR_WIND, tm03_SWORDS_DANCE, tm04_FLAMETHROWER, tm05_MEGA_KICK, tm06_TOXIC, tm07_HORN_DRILL, tm08_BODY_SLAM

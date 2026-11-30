@@ -4,6 +4,7 @@ db 84 ; base attack
 db 65 ; base defense
 db 70 ; base speed
 db 70 ; base special
+db 70 ; base spdef
 db DRAGON ; species type 1
 db DRAGON ; species type 2
 db 45 ; catch rate
@@ -16,7 +17,6 @@ db BIND
 db LEER
 db THUNDER_WAVE
 db 0
-db 5 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm04_FLAMETHROWER, tm06_TOXIC, tm07_HORN_DRILL, tm08_BODY_SLAM

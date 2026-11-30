@@ -4,6 +4,7 @@ db 90 ; base attack
 db 55 ; base defense
 db 110 ; base speed
 db 90 ; base special
+db 80 ; base spdef
 db ELECTRIC ; species type 1
 db ELECTRIC ; species type 2
 db 75 ; catch rate
@@ -16,7 +17,6 @@ db THUNDER_WAVE
 db THUNDERBOLT
 db TAIL_WHIP
 db QUICK_ATTACK
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm01_MEGA_PUNCH, tm05_MEGA_KICK, tm06_TOXIC, tm08_BODY_SLAM

@@ -4,6 +4,7 @@ db 60 ; base attack
 db 125 ; base defense
 db 55 ; base speed
 db 115 ; base special
+db 70 ; base spdef
 db ROCK ; species type 1
 db WATER ; species type 2
 db 45 ; catch rate
@@ -16,7 +17,6 @@ db CONSTRICT
 db WITHDRAW
 db BITE
 db 0
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm06_TOXIC, tm07_HORN_DRILL, tm08_BODY_SLAM

@@ -4,6 +4,7 @@ db 76 ; base attack
 db 75 ; base defense
 db 100 ; base speed
 db 100 ; base special
+db 100 ; base spdef
 db FIRE ; species type 1
 db PSYCHIC ; species type 2
 db 75 ; catch rate
@@ -16,7 +17,6 @@ db 0
 db 0
 db 0
 db 0
-db 3 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn 0

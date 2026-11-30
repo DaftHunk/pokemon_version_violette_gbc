@@ -4,6 +4,7 @@ db 50 ; base attack
 db 45 ; base defense
 db 95 ; base speed
 db 115 ; base special
+db 55 ; base spdef
 db GHOST ; species type 1
 db GHOST ; species type 2
 db 90 ; catch rate
@@ -16,7 +17,6 @@ db HYPNOSIS
 db LICK
 db 0
 db 0
-db 3 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm06_TOXIC

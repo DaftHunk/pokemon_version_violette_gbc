@@ -4,6 +4,7 @@ db 125 ; base attack
 db 79 ; base defense
 db 81 ; base speed
 db 100 ; base special
+db 100 ; base spdef
 db WATER ; species type 1
 db DRAGON ; species type 2
 db 45 ; catch rate
@@ -16,7 +17,6 @@ db BITE
 db DRAGON_RAGE
 db LEER
 db HYDRO_PUMP
-db 5 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm04_FLAMETHROWER, tm06_TOXIC, tm08_BODY_SLAM

@@ -4,6 +4,7 @@ db 95 ; base attack
 db 115 ; base defense
 db 35 ; base speed
 db 45 ; base special
+db 45 ; base spdef
 db ROCK ; species type 1
 db ROCK ; species type 2
 db 120 ; catch rate
@@ -16,7 +17,6 @@ db TACKLE
 db DEFENSE_CURL
 db ROCK_THROW
 db 0
-db 3 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm01_MEGA_PUNCH, tm04_FLAMETHROWER, tm06_TOXIC, tm08_BODY_SLAM
