@@ -38,6 +38,7 @@ ItemPrices:;joenote - added prices for amber/fossils/moon stone/pp_up/exp all/ma
 	money 9800  ; IRON
 	money 9800  ; CARBOS
 	money 9800  ; CALCIUM
+	money 9800  ; ZINC
 	money 5000  ; RARE_CANDY
 	money 12000 ; DOME_FOSSIL
 	money 12000 ; HELIX_FOSSIL
@@ -66,7 +67,8 @@ ItemPrices:;joenote - added prices for amber/fossils/moon stone/pp_up/exp all/ma
 	money 500   ; X_ATTACK
 	money 550   ; X_DEFEND
 	money 350   ; X_SPEED
-	money 350   ; X_SPECIAL
+	money 350   ; X_SP_ATK
+	money 350   ; X_SP_DEF
 	money 0     ; COIN_CASE
 	money 0     ; OAKS_PARCEL
 	money 0     ; ITEMFINDER

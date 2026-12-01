@@ -569,6 +569,12 @@ INCLUDE "engine/battle/moveEffects/leech_seed_effect.asm"
 INCLUDE "engine/battle/moveEffects/mist_effect.asm"
 INCLUDE "engine/battle/moveEffects/one_hit_ko_effect.asm"
 
+;moved out of bankF (bank was full)
+INCLUDE "engine/battle/moveEffects/bide_effect.asm"
+INCLUDE "engine/battle/moveEffects/thrash_petal_dance_effect.asm"
+INCLUDE "engine/battle/moveEffects/two_to_five_attacks_effect.asm"
+INCLUDE "engine/battle/moveEffects/charge_effect.asm"
+
 ;bank C stuff
 INCLUDE "engine/battle/display_effectiveness.asm"
 TrainerInfoTextBoxTileGraphics:  INCBIN "gfx/tiles/trainer_info.2bpp"

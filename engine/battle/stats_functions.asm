@@ -273,9 +273,9 @@ CalculateModifiedStat:
 	ld de, wEnemyMonUnmodifiedAttack
 	ld bc, wEnemyMonStatMods
 .next
-	cp $4 ; clamp the stat mod to the special mod for special defense
+	cp $4 ; special defense now has its own stage
 	jr c, .modIndexOk
-	ld a, $3
+	ld a, $6
 .modIndexOk
 	add c
 	ld c, a

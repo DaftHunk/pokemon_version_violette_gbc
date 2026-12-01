@@ -908,7 +908,7 @@ Route17HiddenObjects:
 UndergroundPathNsHiddenObjects:
 	db $08,$05,FULL_RESTORE
 	dbw BANK(HiddenItems),HiddenItems
-	db $22,$04,X_SPECIAL
+	db $22,$04,X_SP_ATK
 	dbw BANK(HiddenItems),HiddenItems
 	db $FF
 UndergroundPathWeHiddenObjects:

@@ -89,6 +89,8 @@ ItemDescriptionPointers:
 	text_end
 	TX_FAR _CalciumDescription
 	text_end
+	TX_FAR _ZincDescription
+	text_end
 	TX_FAR _RareCandyDescription
 	text_end
 	TX_FAR _DomeFossilDescription
@@ -145,7 +147,9 @@ ItemDescriptionPointers:
 	text_end
 	TX_FAR _XSpeedDescription
 	text_end
-	TX_FAR _XSpecialDescription
+	TX_FAR _XSpAttackDescription
+	text_end
+	TX_FAR _XSpDefDescription
 	text_end
 	TX_FAR _CoinCaseDescription
 	text_end

@@ -43,9 +43,9 @@ _BlaineBadgeText::
 	text "Haha!"
 
 	para "Le Badge Volcan"
-	line "augmente la"
-	cont "Défense de tes"	;joenote - changed SPEED to DEFENSE in order to fix a typo
-	cont "#mon!"
+	line "augmente l'"
+	cont "Attaque Spéciale"
+	cont "de tes #mon!"
 
 	para "Prends ça aussi!"
 	done

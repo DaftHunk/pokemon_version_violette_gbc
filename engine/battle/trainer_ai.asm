@@ -1557,7 +1557,7 @@ BlackbeltAI:
 	call AIItemsLowHPCheck
 	jp c, TrainerAI.NoItem
 	cp $20
-	jp c, AIUseXAttack	
+	jp c, AIUseXAttack
 	ret
 
 GiovanniAI:	;joenote - can now use dire hit or x-accuracy, but uses x-special if one of those are active
@@ -1577,7 +1577,7 @@ GiovanniAI:	;joenote - can now use dire hit or x-accuracy, but uses x-special if
 	bit USING_X_ACCURACY, a
 	jp z, AIUseXAccuracy
 .otherwise
-	jp AIUseXSpecial
+	jp AIUseXSpAttack
 
 CooltrainerMAI:	;joenote - changed item to x-special and guard spec
 	call AIItemsLowHPCheck
@@ -1590,7 +1590,7 @@ CooltrainerMAI:	;joenote - changed item to x-special and guard spec
 	and %00000010
 	jr nz, .gspec
 .xspec
-	jp AIUseXSpecial
+	jp AIUseXSpAttack
 .gspec
 	jp AIUseGuardSpec
 	
@@ -1605,7 +1605,7 @@ CooltrainerFAI: ;joenote - uses x-special and x-accuracy now
 	and %00000001
 	jr nz, .xaccy
 .xspec
-	jp AIUseXSpecial
+	jp AIUseXSpAttack
 .xaccy
 	jp AIUseXAccuracy
 	
@@ -2151,9 +2151,9 @@ AIUseXSpeed:
 	ld a, X_SPEED
 	jr AIIncreaseStat
 
-AIUseXSpecial:
+AIUseXSpAttack:
 	ld b, $D
-	ld a, X_SPECIAL
+	ld a, X_SP_ATK
 	; fallthrough
 
 AIIncreaseStat:

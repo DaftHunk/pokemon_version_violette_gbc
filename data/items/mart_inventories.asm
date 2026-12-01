@@ -39,11 +39,11 @@ CeladonMart4ClerkText::
 
 ; Celadon Dept. Store 5F (1) - Céladopole
 CeladonMart5Clerk1Text::
-	TX_MART X_ACCURACY, GUARD_SPEC, DIRE_HIT, X_ATTACK, X_DEFEND, X_SPEED, X_SPECIAL
+	TX_MART X_ACCURACY, GUARD_SPEC, DIRE_HIT, X_ATTACK, X_DEFEND, X_SPEED, X_SP_ATK, X_SP_DEF
 
 ; Celadon Dept. Store 5F (2) - Céladopole
 CeladonMart5Clerk2Text::
-	TX_MART HP_UP, PP_UP, PROTEIN, IRON, CARBOS, CALCIUM
+	TX_MART HP_UP, PP_UP, PROTEIN, IRON, CARBOS, CALCIUM, ZINC
 
 ; Fuchsia - Parmanie
 FuchsiaCashierText::

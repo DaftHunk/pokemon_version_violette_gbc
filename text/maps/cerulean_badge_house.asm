@@ -38,7 +38,7 @@ _CeruleanBadgeHouseText_Cascade::
 	cont "des combats."
 	prompt
 
-_CeruleanBadgeHouseText_Thunder:: ;joenote - updated with correct information
+_CeruleanBadgeHouseText_Thunder::
 	text "Tu pourras"
 	line "utiliser la CS"
 	cont "Vol en-dehors des"
@@ -46,12 +46,16 @@ _CeruleanBadgeHouseText_Thunder:: ;joenote - updated with correct information
 	prompt
 
 _CeruleanBadgeHouseText_Rainbow::
-	text "Tu pourras"
+	text "La Défense de"
+	line "tous tes #mon"
+	cont "sera augmentée."
+
+	para "Tu pourras"
 	line "utiliser la CS"
 	cont "Force."
 	prompt
 
-_CeruleanBadgeHouseText_Soul:: ;joenote - updated with correct information
+_CeruleanBadgeHouseText_Soul::
 	text "La Vitesse de"
 	line "tous tes #mon"
 	cont "sera augmentée."
@@ -63,16 +67,17 @@ _CeruleanBadgeHouseText_Soul:: ;joenote - updated with correct information
 	prompt
 
 _CeruleanBadgeHouseText_Marsh::
-	text "Le Spécial de tes"
-	line "#mon sera un"
-	cont "peu augmenté."
+	text "La Défense"
+	line "Spéciale de tous"
+	cont "tes #mon"
+	cont "sera augmentée."
 	prompt
 
 _CeruleanBadgeHouseText_Volcano::
-	text "La Défense de"
-	line "tous tes #mon"
-	cont "sera un peu"
-	cont "augmentée."
+	text "L'Attaque"
+	line "Spéciale de tous"
+	cont "tes #mon"
+	cont "sera augmentée."
 	prompt
 
 _CeruleanBadgeHouseText_Earth::

@@ -8,7 +8,8 @@ _LavenderMartText2::
 
 	para "Attaque +,"
 	line "Défense +,"
-	cont "Spécial + et"
+	cont "Atq.Spé +,"
+	cont "Déf.Spé + et"
 	cont "Vitesse +, c'est"
 	cont "ça qu'je cherche."
 

@@ -7491,6 +7491,13 @@ ApplyBadgeStatBoosts:
 	ld b, a
 	call .maskObtainedBadges ; mask badges if needed
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	; Prisme Badge (bit 3) - Defense
+	ld a, b
+	and %00001000
+	jr z, .skipRainbow
+	ld hl, wBattleMonDefense
+	call .applyBoostToStat
+.skipRainbow
 	; Soul Badge (bit 4) - Speed
 	ld a, b
 	and %00010000
@@ -7498,18 +7505,18 @@ ApplyBadgeStatBoosts:
 	ld hl, wBattleMonSpeed
 	call .applyBoostToStat
 .skipSoul
-	; Marais Badge (bit 5) - Special
+	; Marais Badge (bit 5) - Sp.Def
 	ld a, b
 	and %00100000
 	jr z, .skipMarsh
-	ld hl, wBattleMonSpecial
+	ld hl, wBattleMonSpecialDefense
 	call .applyBoostToStat
 .skipMarsh
-	; Volcano Badge (bit 6) - Defense
+	; Volcan Badge (bit 6) - Sp.Atk
 	ld a, b
 	and %01000000
 	jr z, .skipVolcano
-	ld hl, wBattleMonDefense
+	ld hl, wBattleMonSpecial
 	call .applyBoostToStat
 .skipVolcano
 	; Earth Badge (bit 7) - Attack

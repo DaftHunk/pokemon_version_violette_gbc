@@ -1,6 +1,6 @@
 _GenericNoEffectText::
-    bage "Aucun effet sup-"
-    next "plémentaire"
+    bage "Aucun effet"
+    next "supplémentaire"
     dex
 
 _GenericStopIfUserSwitchText::
@@ -57,8 +57,8 @@ _Generic25PercentRecoilText::
 
 _GenericThrashEffectText::
 	bage "Dure 2 à 3 tours."
-	next "Rend confus l'"
-	next "utilisateur"
+	next "Rend confus"
+	next "l'utilisateur"
 	dex
 
 _GenericTrappingMoveText::
@@ -76,9 +76,9 @@ _GenericAbsorbMoveText::
 	dex
 
 _GenericHealsHalfText::
-	bage "Soigne l'utilisa-"
-	next "de la moitié de"
-    next "son total de PV"
+	bage "Soigne de la"
+	next "moitié du total"
+	next "de PV"
 	dex
 
 _Generic30PercentBurnText::
@@ -127,9 +127,9 @@ _Generic40PercentPoisonText::
 	dex
 
 _GenericPoisonText::
-	bage "Empoisonne l'enne-"
-	next "mi si la compé-"
-	next "tence touche"
+	bage "Empoisonne"
+	next "l'ennemi si la"
+	next "compétence touche"
 	dex
 
 _GenericSleepText::
@@ -149,9 +149,9 @@ _Generic10PercentConfusionText::
 	dex
 
 _GenericConfusionText::
-	bage "Rend l'ennemi con-"
-	next "fus si la compé-"
-	next "tence touche"
+	bage "Rend l'ennemi"
+	next "confus si la"
+	next "compétence touche"
 	dex
 
 _Generic30PercentFlinchText::
@@ -167,123 +167,123 @@ _Generic10PercentFlinchText::
 	dex
 
 _GenericAddAtk2Text::
-    bage "Augmente considér-"
+	bage "Augmente considér-"
 	next "ablement l'Attaque"
-	next "(Atq. +2)"
+	next "(+100%)"
 	dex
 
 _GenericAddAtk1Text::
 	bage "Augmente l'Attaque"
 	next "du lanceur"
-	next "(Atq. +1)"
+	next "(+50%)"
 	dex
 
 _GenericLowAtk1Text::
 	bage "Diminue l'Attaque"
 	next "de l'ennemi"
-	next "(Atq. -1)"
+	next "(-33%)"
 	dex
 
 _Generic33PercentLowAtk1Text::
 	bage "33% de chance de"
 	next "diminuer l'Attaque"
-	next "ennemie (Atq. -1)"
+	next "ennemie (-33%)"
 	dex
 
 _GenericAddDef2Text::
-    bage "Augmente considér-"
+	bage "Augmente considér-"
 	next "ablement la"
-	next "Défense (Déf. +2)"
+	next "Défense (+100%)"
 	dex
 
 _GenericAddDef1Text::
-	bage "Augmente la Déf-"
-	next "ence du lanceur"
-	next "(Déf. +1)"
+	bage "Augmente la"
+	next "Défence du "
+	next "lanceur (+50%)"
 	dex
 
 _GenericLowDef1Text::
 	bage "Diminue la Défense"
 	next "de l'ennemi"
-	next "(Déf. -1)"
+	next "(-33%)"
 	dex
 
 _GenericLowDef2Text::
-    bage "Diminue fortement"
+	bage "Diminue fortement"
 	next "la Défense ennemie"
-	next "(Déf. -2)"
+	next "(-50%)"
 	dex
 
 _Generic33PercentLowDef1Text::
 	bage "33% de chance de"
 	next "diminuer Défense"
-	next "ennemie (Déf. -1)"
-    dex
+	next "ennemie (-33%)"
+	dex
 
 _GenericAddSpd2Text::
-    bage "Augmente considér-"
+	bage "Augmente considér-"
 	next "ablement la"
-	next "Vitesse (Vit. +2)"
+	next "Vitesse (+100%)"
 	dex
 
 _Generic33PercentLowSpd1Text::
 	bage "33% de chance de"
 	next "diminuer Vitesse"
-	next "ennemie (Vit. -1)"
+	next "ennemie (-33%)"
 	dex
 
 _GenericLowSpd1Text::
 	bage "Diminue la Vitesse"
 	next "de l'ennemi"
-	next "(Vit. -1)"
+	next "(-33%)"
 	dex
 
-_GenericAddSpe2Text::
-    bage "Augmente considér-"
-	next "ablement le"
-	next "Spécial (Spé. +2)"
+_GenericAddSpDef2Text::
+	bage "Augmente considér-"
+	next "ablement la Déf"
+	next "Spéciale (+100%)"
 	dex
 
 _GenericAddSpe1Text::
-	bage "Augmente le Spé-"
-	next "cial du lanceur"
-	next "(Spé. +1)"
+	bage "Augmente l'Atq et"
+	next "la Déf Spéciale"
+	next "du lanceur (+50%)"
 	dex
 
-_Generic33PercentLowSpe1Text::
+_Generic33PercentLowSpDef1Text::
 	bage "33% de chance de"
-	next "diminuer Spécial"
-	next "ennemi (Spé. -1)"
+	next "diminuer la Déf"
+	next "Spéciale (-33%)"
 	dex
 
 _GenericLowPre1Text::
-	bage "Diminue la Préci-"
-	next "sion de l'ennemi."
-	next "(Pré. -1)"
+	bage "Diminue la"
+	next "Précision de"
+	next "l'ennemi (-33%)"
 	dex
 
 _GenericAddEva1Text::
 	bage "Augmente l'Esquive"
 	next "du lanceur"
-	next "(Esq. +1)"
+	next "(+50%)"
 	dex
 
 _GenericAddAtkDef1Text::
 	bage "Augmente l'Attaque"
 	next "et la Défense"
-	next "(Atq et Déf +1)"
+	next "(+50%)"
 	dex
 
 _GenericAddAtkPre1Text::
 	bage "Augmente l'Attaque"
 	next "et la Précision"
-	next "(Atq et Pré +1)"
+	next "(+50%)"
 	dex
 
 _GenericAddCrit4Text::
-	bage "Augmente les chan-"
-	next "ces de coup Crit-"
-	next "ique par 4"
+	bage "Augmente les"
+	next "chances de coup"
+	next "Critique par 4"
 	dex
 
 _GenericExplodeText::
@@ -293,7 +293,7 @@ _GenericExplodeText::
 	dex
 
 _GenericNeverMissText::
-    bage "Ne rate jamais"
+	bage "Ne rate jamais"
 	dex
 
 _GenericLevelDamageText::

@@ -92,6 +92,8 @@ const_value = 0
 	const SPLASH_EFFECT              ; $55
 	const DISABLE_EFFECT             ; $56
 	const TRI_ATTACK_EFFECT          ; $57
+	const SPECIAL_DEF_UP1_EFFECT     ; $58 X Sp.Def item
+	const SPECIAL_DEF_UP2_EFFECT     ; $59 X Sp.Def item (hard mode)
 
 ; fixed damage constants
 SONICBOOM_DAMAGE   EQU 20

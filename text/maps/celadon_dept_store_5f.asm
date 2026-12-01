@@ -4,9 +4,9 @@ _CeladonMart5Text1::
 	cont "en vente ici."
 
 	para "Le Calcium"
-	line "augmente les"
-	cont "capacités"
-	cont "Spéciales."
+	line "augmente"
+	cont "l'Attaque"
+	cont "Spéciale."
 
 	para "Le Carbonne"
 	line "augmente la"
@@ -21,6 +21,10 @@ _CeladonMart5Text2::
 	para "Une Protéine"
 	line "augmentera"
 	cont "l'Attaque."
+
+	para "Le Zinc augmente"
+	line "la Défense"
+	cont "Spéciale."
 
 	para "Le Fer augmente"
 	line "la Défense!"

@@ -1143,7 +1143,7 @@ ShowNextPokemonData:
 	lb bc, 6, 18
 	call ClearScreenArea
 	coord hl, 9, 16
-	lb bc, 1, 9
+	lb bc, 1, 10 ; width 10 to include col 18 (total's last digit)
 	call ClearScreenArea
 	jp .printDescription
 .showNextPokemon
@@ -1157,7 +1157,7 @@ ShowNextPokemonData:
 	lb bc, 6, 18
 	call ClearScreenArea
 	coord hl, 3, 16
-	lb bc, 1, 15
+	lb bc, 1, 16 ; width 16 to include col 18 (total's last digit)
 	call ClearScreenArea
 	; clear pokemon name + class
 	coord hl, 9, 2

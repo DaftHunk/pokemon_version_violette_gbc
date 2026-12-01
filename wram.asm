@@ -1045,8 +1045,10 @@ wPlayerMonAccuracyMod:: ; cd1e
 	ds 1
 wPlayerMonEvasionMod:: ; cd1f
 	ds 1
+wPlayerMonSpecialDefMod:: ; cd22
+	ds 1
 
-	ds 3
+	ds 2
 
 wEnemyMonUnmodifiedLevel:: ; cd23
 	ds 1
@@ -1091,6 +1093,8 @@ wEnemyMonAccuracyMod:: ; cd32
 wEnemyMonEvasionMod:: ; cd33
 	ds 1
 
+wEnemyMonSpecialDefMod:: ; cd38
+; shares its byte with the trade species buffer, like AccuracyMod does with the trade name buffer
 wInGameTradeReceiveMonSpecies::
 	ds 1
 

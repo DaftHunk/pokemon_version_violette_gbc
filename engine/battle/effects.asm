@@ -382,6 +382,16 @@ StatModifierUpEffect:
 	ld de, wEnemyMoveEffect
 .statModifierUpEffect
 	ld a, [de]
+	cp SPECIAL_DEF_UP1_EFFECT
+	jr z, .specialDefUp
+	cp SPECIAL_DEF_UP2_EFFECT
+	jr z, .specialDefUp
+	cp SPECIAL_UP2_EFFECT ; Amnesia raises Sp.Def like Gen 2
+	jr nz, .normalStatUp
+.specialDefUp
+	ld a, $6 ; special defense stage
+	jr .incrementStatMod
+.normalStatUp
 	sub ATTACK_UP1_EFFECT
 	cp EVASION_UP1_EFFECT + $3 - ATTACK_UP1_EFFECT ; covers all +1 effects
 	jr c, .incrementStatMod
@@ -400,6 +410,8 @@ StatModifierUpEffect:
 	ld a, [de]
 	cp ATTACK_UP1_EFFECT + $8 ; is it a +2 effect?
 	jr c, .ok
+	cp SPECIAL_DEF_UP1_EFFECT
+	jr z, .ok ; the X Sp.Def item is a +1 effect
 	inc b ; if so, increment stat mod again
 	ld a, $d
 	cp b ; unless it's already +6
@@ -408,8 +420,20 @@ StatModifierUpEffect:
 .ok
 	ld [hl], b
 	ld a, c
+	cp $6
+	jr z, .spdefStatRecalc ; the special defense stage gets a stat recalc too
 	cp $4
-	jr nc, UpdateStatDone ; jump if mod affected is evasion/accuracy
+	jp nc, UpdateStatDone ; jump if mod affected is evasion/accuracy
+	push hl
+	ld hl, wBattleMonAttack + 1
+	ld de, wPlayerMonUnmodifiedAttack
+	ld a, [H_WHOSETURN]
+	and a
+	jr z, .pointToStats
+	ld hl, wEnemyMonAttack + 1
+	ld de, wEnemyMonUnmodifiedAttack
+	jr .pointToStats
+.spdefStatRecalc
 	push hl
 	ld hl, wBattleMonAttack + 1
 	ld de, wPlayerMonUnmodifiedAttack
@@ -421,6 +445,11 @@ StatModifierUpEffect:
 .pointToStats
 	push bc
 	sla c
+	ld a, c
+	cp $C ; special defense stage (6*2) uses another offset
+	jr nz, .notSpdefOffset
+	ld c, $8 ; special defense is 8 bytes past attack
+.notSpdefOffset
 	ld b, $0
 	add hl, bc ; hl = modified stat
 	ld a, c
@@ -625,7 +654,12 @@ StatModifierDownEffect:
 	cp $55 ; 85/256 chance for side effects
 	jp nc, CantLowerAnymore
 	ld a, [de]
+	cp SPECIAL_DOWN_SIDE_EFFECT
+	jr z, .specialDefDown ; Gen 2: special-down side effects lower Sp.Def
 	sub ATTACK_DOWN_SIDE_EFFECT ; map each stat to 0-3
+	jr .decrementStatMod
+.specialDefDown
+	ld a, $6 ; special defense stage
 	jr .decrementStatMod
 .nonSideEffect ; non-side effects only
 	push hl
@@ -666,8 +700,11 @@ StatModifierDownEffect:
 .ok
 	ld [hl], b ; save modified mod
 	ld a, c
+	cp $6
+	jr z, .spdefDownRecalc ; the special defense stage gets a stat recalc too
 	cp $4
 	jr nc, UpdateLoweredStatDone ; jump for evasion/accuracy
+.spdefDownRecalc
 	push hl
 	push de
 	ld hl, wEnemyMonAttack + 1
@@ -680,6 +717,11 @@ StatModifierDownEffect:
 .pointToStat
 	push bc
 	sla c
+	ld a, c
+	cp $C ; special defense stage (6*2) uses another offset
+	jr nz, .notSpdefDownOffset
+	ld c, $8 ; special defense is 8 bytes past attack
+.notSpdefDownOffset
 	ld b, $0
 	add hl, bc ; hl = modified stat
 	ld a, c
@@ -856,55 +898,16 @@ StatsTextStrings:
 	db "Atq@"
 	db "Déf@"
 	db "Vit@"
-	db "Spé@"
+	db "Atq.Sp@"
 	db "Pré@"
 	db "Esq@"
+	db "Déf.Sp@"
 
 BideEffect:
-	ld hl, wPlayerBattleStatus1
-	ld de, wPlayerBideAccumulatedDamage
-	ld bc, wPlayerNumAttacksLeft
-	ld a, [H_WHOSETURN]
-	and a
-	jr z, .bideEffect
-	ld hl, wEnemyBattleStatus1
-	ld de, wEnemyBideAccumulatedDamage
-	ld bc, wEnemyNumAttacksLeft
-.bideEffect
-	set STORING_ENERGY, [hl] ; mon is now using bide
-	xor a
-	ld [de], a
-	inc de
-	ld [de], a
-	ld [wPlayerMoveEffect], a
-	ld [wEnemyMoveEffect], a
-	xor a
-	inc a
-	inc a
-	ld [bc], a ; set Bide counter to 2
-
-	ld a, [H_WHOSETURN]
-	add XSTATITEM_ANIM
-	jp PlayBattleAnimation2
+	jpab BideEffect_
 
 ThrashPetalDanceEffect:
-	ld hl, wPlayerBattleStatus1
-	ld de, wPlayerNumAttacksLeft
-	ld a, [H_WHOSETURN]
-	and a
-	jr z, .thrashPetalDanceEffect
-	ld hl, wEnemyBattleStatus1
-	ld de, wEnemyNumAttacksLeft
-.thrashPetalDanceEffect
-	set THRASHING_ABOUT, [hl] ; mon is now using thrash/petal dance
-	call BattleRandom
-	and $1
-	inc a
-	inc a
-	ld [de], a ; set thrash/petal dance counter to 2 or 3 at random
-	ld a, [H_WHOSETURN]
-	add ANIM_B0
-	jp PlayBattleAnimation2
+	jpab ThrashPetalDanceEffect_
 
 SwitchAndTeleportEffect:
 	ld a, [H_WHOSETURN]
@@ -1042,52 +1045,7 @@ WasBlownAwayText:
 	db "@"
 
 TwoToFiveAttacksEffect:
-	ld hl, wPlayerBattleStatus1
-	ld de, wPlayerNumAttacksLeft
-	ld bc, wPlayerNumHits
-	ld a, [H_WHOSETURN]
-	and a
-	jr z, .twoToFiveAttacksEffect
-	ld hl, wEnemyBattleStatus1
-	ld de, wEnemyNumAttacksLeft
-	ld bc, wEnemyNumHits
-.twoToFiveAttacksEffect
-	bit ATTACKING_MULTIPLE_TIMES, [hl] ; is mon attacking multiple times?
-	ret nz
-	set ATTACKING_MULTIPLE_TIMES, [hl] ; mon is now attacking multiple times
-	ld hl, wPlayerMoveEffect
-	ld a, [H_WHOSETURN]
-	and a
-	jr z, .setNumberOfHits
-	ld hl, wEnemyMoveEffect
-.setNumberOfHits
-	ld a, [hl]
-	cp TWINEEDLE_EFFECT
-	jr z, .twineedle
-	cp ATTACK_TWICE_EFFECT
-.load_two_hits
-	ld a, $2 ; number of hits is always 2 for ATTACK_TWICE_EFFECT
-	jr z, .saveNumberOfHits
-; for TWO_TO_FIVE_ATTACKS_EFFECT 3/8 chance for 2 and 3 hits, and 1/8 chance for 4 and 5 hits
-	call BattleRandom
-	and $3
-	cp $2
-	jr c, .gotNumHits
-; if the number of hits was greater than 2, re-roll again for a lower chance
-	call BattleRandom
-	and $3
-.gotNumHits
-	inc a
-	inc a
-.saveNumberOfHits
-	ld [de], a
-	ld [bc], a
-	ret
-.twineedle
-	ld a, POISON_SIDE_EFFECT1
-	ld [hl], a ; set Twineedle's effect to poison effect
-;	jr .saveNumberOfHits	;this assumes POISON_SIDE_EFFECT1 = 2
-	jr .load_two_hits 	;joenote - jump back a bit further to make sure 2 is loaded into A
+	jpab TwoToFiveAttacksEffect_
 
 FlinchSideEffect:
 	call CheckTargetSubstitute
@@ -1117,86 +1075,7 @@ OneHitKOEffect:
 	jpab OneHitKOEffect_
 
 ChargeEffect:
-	ld hl, wPlayerBattleStatus1
-	ld de, wPlayerMoveEffect
-	ld a, [H_WHOSETURN]
-	and a
-	ld b, XSTATITEM_ANIM
-	jr z, .chargeEffect
-	ld hl, wEnemyBattleStatus1
-	ld de, wEnemyMoveEffect
-	ld b, ANIM_AF
-.chargeEffect
-	set CHARGING_UP, [hl]
-	ld a, [de]
-	dec de ; de contains enemy or player MOVENUM
-	cp FLY_EFFECT
-	jr nz, .notFly
-	set INVULNERABLE, [hl] ; mon is now invulnerable to typical attacks (fly/dig)
-	ld b, TELEPORT ; load Teleport's animation
-.notFly
-	ld a, [de]
-	cp DIG
-	jr nz, .notDigOrFly
-	set INVULNERABLE, [hl] ; mon is now invulnerable to typical attacks (fly/dig)
-	ld b, ANIM_C0
-.notDigOrFly
-	xor a
-	ld [wAnimationType], a
-	ld a, b
-	call PlayBattleAnimation
-	ld a, [de]
-	ld [wChargeMoveNum], a
-	ld hl, ChargeMoveEffectText
-	jp PrintText
-
-ChargeMoveEffectText:
-	TX_FAR _ChargeMoveEffectText
-	TX_ASM
-	ld a, [wChargeMoveNum]
-	cp RAZOR_WIND
-	ld hl, MadeWhirlwindText
-	jr z, .gotText
-	cp SOLARBEAM
-	ld hl, TookInSunlightText
-	jr z, .gotText
-	cp SKULL_BASH
-	ld hl, LoweredItsHeadText
-	jr z, .gotText
-	cp SKY_ATTACK
-	ld hl, SkyAttackGlowingText
-	jr z, .gotText
-	cp FLY
-	ld hl, FlewUpHighText
-	jr z, .gotText
-	cp DIG
-	ld hl, DugAHoleText
-.gotText
-	ret
-
-MadeWhirlwindText:
-	TX_FAR _MadeWhirlwindText
-	db "@"
-
-TookInSunlightText:
-	TX_FAR _TookInSunlightText
-	db "@"
-
-LoweredItsHeadText:
-	TX_FAR _LoweredItsHeadText
-	db "@"
-
-SkyAttackGlowingText:
-	TX_FAR _SkyAttackGlowingText
-	db "@"
-
-FlewUpHighText:
-	TX_FAR _FlewUpHighText
-	db "@"
-
-DugAHoleText:
-	TX_FAR _DugAHoleText
-	db "@"
+	jpab ChargeEffect_
 
 TrappingEffect:
 	jpab TrappingEffect_
