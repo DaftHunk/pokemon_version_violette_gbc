@@ -5,7 +5,7 @@ MACRO flag_array
 	ds ((\1) + 7) / 8
 ENDM
 
-box_struct_length EQU 25 + NUM_MOVES * 2
+box_struct_length EQU 27 + NUM_MOVES * 2
 MACRO box_struct
 \1Species::    db	;+$00
 \1HP::         dw	;+$01
@@ -23,8 +23,9 @@ MACRO box_struct
 \1DefenseExp:: dw	;+$15
 \1SpeedExp::   dw	;+$17
 \1SpecialExp:: dw	;+$19
-\1DVs::        ds 2	;+$1B
-\1PP::         ds NUM_MOVES	;+$1D
+\1SpecialDefExp:: dw	;+$1B
+\1DVs::        ds 2	;+$1D
+\1PP::         ds NUM_MOVES	;+$1F
 ENDM
 
 ;		 - <stat>Exp is MSB while <stat>Exp+1 is LSB
@@ -32,13 +33,14 @@ ENDM
 
 MACRO party_struct
 	box_struct \1
-\1Level::      db	;+$21
+\1Level::      db	;+$23
 \1Stats::
-\1MaxHP::      dw	;+$22
-\1Attack::     dw	;+$24
-\1Defense::    dw	;+$26
-\1Speed::      dw	;+$28
-\1Special::    dw	;+$2A
+\1MaxHP::      dw	;+$24
+\1Attack::     dw	;+$26
+\1Defense::    dw	;+$28
+\1Speed::      dw	;+$2A
+\1Special::    dw	;+$2C
+\1SpecialDefense:: dw	;+$2E
 ENDM
 
 MACRO battle_struct
@@ -52,6 +54,7 @@ MACRO battle_struct
 \1Type2::      db
 \1CatchRate::  db
 \1Moves::      ds NUM_MOVES
+\1StatExpPad:: ds 2 ; dummy, keeps DVs at the same offset as box_struct for _CalcStat
 \1DVs::        ds 2	
 \1Level::      db
 \1Stats::
@@ -60,6 +63,7 @@ MACRO battle_struct
 \1Defense::    dw
 \1Speed::      dw
 \1Special::    dw
+\1SpecialDefense:: dw
 \1PP::         ds NUM_MOVES
 ENDM
 
@@ -1018,6 +1022,9 @@ wPlayerMonUnmodifiedSpeed:: ; cd16
 wPlayerMonUnmodifiedSpecial:: ; cd18
 	ds 2
 
+wPlayerMonUnmodifiedSpecialDefense::
+	ds 2
+
 ; stat modifiers for the player's current pokemon
 ; value can range from 1 - 13 ($1 to $D)
 ; 7 is normal
@@ -1060,6 +1067,9 @@ wEnemyMonUnmodifiedSpecial:: ; cd2c
 
 wEngagedTrainerClass:: ; cd2d
 	ds 1
+wEnemyMonUnmodifiedSpecialDefense::
+	ds 2
+
 wEngagedTrainerSet:: ; cd2e
 ;	ds 1
 
@@ -1907,7 +1917,7 @@ wEnemyMonNick:: ds NAME_LENGTH ; cfdb
 
 wEnemyMon:: battle_struct wEnemyMon ; cfe6
 
-wEnemyMonBaseStats:: ds 5
+wEnemyMonBaseStats:: ds 6
 wEnemyMonActualCatchRate:: ds 1
 wEnemyMonBaseExp:: ds 1
 

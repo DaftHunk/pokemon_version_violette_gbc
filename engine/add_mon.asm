@@ -238,7 +238,7 @@ _AddPartyMon:
 	dec a
 	jr nz, .calcFreshStats
 	ld hl, wEnemyMonMaxHP
-	ld bc, $a
+	ld bc, NUM_STATS * 2
 	call CopyData          ; copy stats of cur enemy mon
 	pop hl
 	jr .done
@@ -514,7 +514,7 @@ _MoveMon:
 	ld [hli], a
 	ld d, h
 	ld e, l
-	ld bc, -18
+	ld bc, (wPartyMon1HPExp - 1) - wPartyMon1MaxHP
 	add hl, bc
 	ld b, $1
 	call CalcStats

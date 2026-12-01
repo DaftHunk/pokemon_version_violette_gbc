@@ -153,7 +153,7 @@ TransformEffect_:
 	inc de
 	inc de
 	inc de
-	ld bc, $8
+	ld bc, wBattleMonSpecialDefense + 2 - wBattleMonAttack
 	call CopyData
 	ld bc, wBattleMonMoves - wBattleMonPP
 	add hl, bc ; ld hl, wBattleMonMoves
@@ -216,9 +216,11 @@ TransformEffect_:
 	call GetMonName
 	ld hl, wEnemyMonUnmodifiedAttack
 	ld de, wPlayerMonUnmodifiedAttack
+	ld bc, wPlayerMonUnmodifiedSpecialDefense + 2 - wPlayerMonUnmodifiedAttack
 	call .copyBasedOnTurn ; original (unmodified) stats
 	ld hl, wEnemyMonStatMods
 	ld de, wPlayerMonStatMods
+	ld bc, $8
 	call .copyBasedOnTurn ; stat mods
 	ld hl, TransformedText
 	jp PrintText
@@ -232,7 +234,6 @@ TransformEffect_:
 	ld l, e
 	pop de
 .gotStatsOrModsToCopy
-	ld bc, $8
 	jp CopyData
 
 .failed

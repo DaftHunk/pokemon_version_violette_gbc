@@ -117,9 +117,10 @@ StatusScreen:
 	ld [hl], "⠄" ; . after No ("." is a different one)
 	dec hl
 	ld [hl], "№"
-	coord hl, 19, 9
-	lb bc, 8, 6
-	call DrawLineBox ; Draws the box around types, ID No. and OT
+	coord hl, 9, 8
+	ld b, 8
+	ld c, 9
+	call TextBoxBorder ; Pokeball frame around types, ID No.
 	coord hl, 10, 9
 	ld de, Type1Text
 	call PlaceString ; "TYPE1/"
@@ -346,16 +347,12 @@ PrintStatsBox:
 	push af	;joenote - going to use this later
 	
 	jr nz, .DifferentBox
-	coord hl, 0, 8
-	ld b, 8
-	ld c, 8
-	call TextBoxBorder ; Draws the box
-	coord hl, 1, 9 ; Start printing stats from here
+	coord hl, 1, 8 ; Start printing stats from here
 	ld bc, $0019 ; Number offset
 	jr .PrintStats
 .DifferentBox
 	coord hl, 9, 2
-	ld b, 8
+	ld b, 10
 	ld c, 9
 	call TextBoxBorder
 	coord hl, 11, 3
@@ -376,8 +373,6 @@ PrintStatsBox:
 	bit 2, a
 
 	jp z, .checkstart
-	dec l	;shift alignment 2 tiles to the left
-	dec l
 
 	; ATK : load data into de
 	ld de, wLoadedMonAttackExp
@@ -396,7 +391,7 @@ PrintStatsBox:
 	ld [wLoadedMonAttackExp + 1], a
 	; restore b to value from lb bc, 2, 5
 	ld de, wLoadedMonAttackExp
-	coord hl, 4, 10
+	coord hl, 4, 9
 	lb bc, 2, 5
 	call PrintStat
 
@@ -416,7 +411,7 @@ PrintStatsBox:
 	ld [wLoadedMonDefenseExp + 1], a
 	; restore b to value from lb bc, 2, 5
 	ld de, wLoadedMonDefenseExp
-	coord hl, 4, 12
+	coord hl, 4, 11
 	lb bc, 2, 5
 	call PrintStat
 
@@ -436,7 +431,7 @@ PrintStatsBox:
 	ld [wLoadedMonSpeedExp + 1], a
 	; restore b to value from lb bc, 2, 5
 	ld de, wLoadedMonSpeedExp
-	coord hl, 4, 14
+	coord hl, 4, 13
 	lb bc, 2, 5
 	call PrintStat
 
@@ -456,14 +451,34 @@ PrintStatsBox:
 	ld [wLoadedMonSpecialExp + 1], a
 	; restore b to value from lb bc, 2, 5
 	ld de, wLoadedMonSpecialExp
-	coord hl, 4, 16
+	coord hl, 4, 15
+	lb bc, 2, 5
+	call PrintStat
+
+	; SDEF : load data into de
+	ld a, [wLoadedMonSpecialDefExp]
+	ld d, a
+	ld a, [wLoadedMonSpecialDefExp + 1]
+	ld e, a
+	; calculate square root
+	call GetSquareRoot
+	srl b
+	srl b ; /4
+	; load value (big endian) into pointer, note that this may be a bad idea to use
+	xor a
+	ld [wLoadedMonSpecialDefExp], a
+	ld a, b
+	ld [wLoadedMonSpecialDefExp + 1], a
+	; restore b to value from lb bc, 2, 5
+	ld de, wLoadedMonSpecialDefExp
+	coord hl, 4, 17
 	lb bc, 2, 5
 
 	jp PrintNumber
 .checkstart	;joenote - print DVs
 	bit 1, a
 	jr z, .doregular
-	
+
 	ld de, wTempIVFlags
 	lb bc, 1, 2
 	call PrintStat
@@ -472,6 +487,10 @@ PrintStatsBox:
 	ld de, wTempIVFlags + 2
 	call PrintStat
 	ld de, wTempIVFlags + 3
+	call PrintStat
+	ld de, wTempIVFlags + 3
+	lb bc, 1, 2
+	coord hl, 6, 17
 	jp PrintNumber
 .doregular
 	ld de, wLoadedMonAttack
@@ -481,7 +500,9 @@ PrintStatsBox:
 	call PrintStat
 	ld de, wLoadedMonSpeed
 	call PrintStat
-	ld de, wLoadedMonSpecial	
+	ld de, wLoadedMonSpecial
+	call PrintStat
+	ld de, wLoadedMonSpecialDefense
 	jp PrintNumber
 PrintStat:
 	push hl
@@ -495,7 +516,8 @@ StatsText:
 	db   "Atq"
 	next "Déf"
 	next "Vit"
-	next "Spé@"
+	next "Atq.Sp"
+	next "Déf.Sp@"
 
 StatusScreen2:
 	ld a, [hTilesetType]

@@ -1634,15 +1634,17 @@ UpdateEnhancedGBCPal_OBP:
 
 .transfer
 	pop af	;get flag register back
-	ld a, [rSVBK]
-	set 1, a
-	ld [rSVBK], a	;wram bank 3 for the palette buffer
-	ld de, w2GBCFullPalBuffer
-	
 	ld a, [rIE]		;manually disable interrupts
 	push af
 	ld a, 0
 	ld [rIE], a
+
+	;switch the wram bank only after saving rIE
+	;the stack lives in the bankable window, so push/pop must not cross the switch
+	ld a, [rSVBK]
+	set 1, a
+	ld [rSVBK], a	;wram bank 2 for the palette buffer
+	ld de, w2GBCFullPalBuffer
 
 	jr nz, .OBP1_transfer
 .OBP0_transfer

@@ -1821,7 +1821,7 @@ LoadBattleMonFromParty:
 	ld de, wBattleMonSpecies
 	ld bc, wBattleMonDVs - wBattleMonSpecies
 	call CopyData
-	ld bc, wPartyMon1DVs - wPartyMon1OTID
+	ld bc, wPartyMon1DVs - wPartyMon1Exp
 	add hl, bc
 	ld de, wBattleMonDVs
 	ld bc, NUM_DVS
@@ -1869,7 +1869,7 @@ LoadEnemyMonFromParty:	;function for link battles
 	ld de, wEnemyMonSpecies
 	ld bc, wEnemyMonDVs - wEnemyMonSpecies
 	call CopyData
-	ld bc, wEnemyMon1DVs - wEnemyMon1OTID
+	ld bc, wEnemyMon1DVs - wEnemyMon1Exp
 	add hl, bc
 	ld de, wEnemyMonDVs
 	ld bc, NUM_DVS
@@ -4655,10 +4655,10 @@ GetDamageVarsForPlayerAttack:
 	predef CritHitStatsPlayerPhysical	;joenote - adjust stats for critical hits
 	jr .scaleStats
 .specialAttack
-	ld hl, wEnemyMonSpecial
+	ld hl, wEnemyMonSpecialDefense
 	ld a, [hli]
 	ld b, a
-	ld c, [hl] ; bc = enemy special
+	ld c, [hl] ; bc = enemy special defense
 	ld a, [wEnemyBattleStatus3]
 	bit HAS_LIGHT_SCREEN_UP, a ; check for Light Screen
 	jr z, .specialAttackCritCheck
@@ -4676,7 +4676,7 @@ GetDamageVarsForPlayerAttack:
 	and a ; check for critical hit
 	jr z, .scaleStats
 ; in the case of a critical hit, reset the player's and enemy's specials to their base values
-	ld c, 5 ; special stat
+	ld c, STAT_SPCLDEF ; special defense stat
 	call GetEnemyMonStat
 	ld a, [H_PRODUCT + 2]
 	ld b, a
@@ -4759,7 +4759,7 @@ GetDamageVarsForEnemyAttack:
 	predef CritHitStatsEnemyPhysical	;joenote - adjust stats for critical hits
 	jr .scaleStats
 .specialAttack
-	ld hl, wBattleMonSpecial
+	ld hl, wBattleMonSpecialDefense
 	ld a, [hli]
 	ld b, a
 	ld c, [hl]
@@ -4780,7 +4780,7 @@ GetDamageVarsForEnemyAttack:
 	and a ; check for critical hit
 	jr z, .scaleStats
 ; in the case of a critical hit, reset the player's and enemy's specials to their base values
-	ld hl, wPartyMon1Special
+	ld hl, wPartyMon1SpecialDefense
 	ld a, [wPlayerMonNumber]
 	ld bc, wPartyMon2 - wPartyMon1
 	call AddNTimes
@@ -4845,7 +4845,7 @@ GetDamageVarsScaleStats:	;joenote - consolidated into its own function to save s
 	ret
 
 ; get stat c of enemy mon
-; c: stat to get (HP=1,Attack=2,Defense=3,Speed=4,Special=5)
+; c: stat to get (HP=1,Attack=2,Defense=3,Speed=4,SpcAtk=5,SpcDef=6)
 GetEnemyMonStat:
 	push de
 	push bc
@@ -7070,7 +7070,7 @@ LoadEnemyMonData:
 	pop hl
 	push hl	;save position for party data wEnemyMon<x>HPExp - 1
 	inc hl ; move hl forward one position to MSB of first stat exp
-	ld b, $05	;load loops into b to loop through the five stats
+	ld b, NUM_STATS	;load loops into b to loop through the six stats
 .writeStatExp_loop
 	ld a, d	;set some statExp for MSB
 	ld [hli], a		;load MSB and point hl to the LSB position

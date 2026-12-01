@@ -937,45 +937,49 @@ ShowNextPokemonData:
 	lb bc, 7, 18
 	call ClearScreenArea
 	; print mon base stats
-	coord hl, 9, 10
-	ld de, BaseStatsText
-	call PlaceString
-	coord hl, 12, 11
+	coord hl, 13, 10
 	ld de, HPText
 	call PlaceString
 	ld de, wMonHBaseHP
-	coord hl, 15, 11
+	coord hl, 16, 10
 	lb bc, 1, 3
 	call PrintNumber 
-	coord hl, 11, 12
+	coord hl, 12, 11
 	ld de, AtkText
 	call PlaceString
 	ld de, wMonHBaseAttack
-	coord hl, 15, 12
+	coord hl, 16, 11
 	lb bc, 1, 3
 	call PrintNumber 
-	coord hl, 11, 13
+	coord hl, 12, 12
 	ld de, DefText
 	call PlaceString
 	ld de, wMonHBaseDefense
-	coord hl, 15, 13
+	coord hl, 16, 12
 	lb bc, 1, 3
 	call PrintNumber
-	coord hl, 11, 14
+	coord hl, 12, 13
 	ld de, SpdText
 	call PlaceString
 	ld de, wMonHBaseSpeed
-	coord hl, 15, 14
+	coord hl, 16, 13
 	lb bc, 1, 3
 	call PrintNumber
-	coord hl, 11, 15
+	coord hl, 10, 14
 	ld de, SpcText
 	call PlaceString
 	ld de, wMonHBaseSpecial
-	coord hl, 15, 15
+	coord hl, 16, 14
 	lb bc, 1, 3
 	call PrintNumber 
-	coord hl, 9, 16
+	coord hl, 10, 15
+	ld de, SpcDefText
+	call PlaceString
+	ld de, wMonHBaseSpDef
+	coord hl, 16, 15
+	lb bc, 1, 3
+	call PrintNumber
+	coord hl, 10, 16
 	ld de, TotalText
 	call PlaceString
 	; calculate the base stat total to print it
@@ -996,13 +1000,16 @@ ShowNextPokemonData:
 	ld a, [wMonHBaseSpecial]
 	ld c, a
 	add hl, bc
+	ld a, [wMonHBaseSpDef]
+	ld c, a
+	add hl, bc
 	ld a, h
 	ld [wSum], a
 	ld a, l
 	ld [wSum+1], a
 	ld de, wSum
 	coord hl, 15, 16
-	lb bc, 2, 3
+	lb bc, 2, 4
 	call PrintNumber
 	jr .printMonTypes
 
@@ -1770,45 +1777,49 @@ DrawDexEntryStatsOnScreen::
 	;drawn at the top of the sheet (rows 0-6): the description sheet's
 	;blank last row acts as the separator line above the block, and
 	;the frame closes under the block (see PrintPokedexEntry)
-	coord hl, 9, 0
-	ld de, BaseStatsText
-	call PlaceString
-	coord hl, 12, 1
+	coord hl, 13, 0
 	ld de, HPText
 	call PlaceString
 	ld de, wMonHBaseHP
-	coord hl, 15, 1
+	coord hl, 16, 0
 	lb bc, 1, 3
 	call PrintNumber
-	coord hl, 11, 2
+	coord hl, 12, 1
 	ld de, AtkText
 	call PlaceString
 	ld de, wMonHBaseAttack
-	coord hl, 15, 2
+	coord hl, 16, 1
 	lb bc, 1, 3
 	call PrintNumber
-	coord hl, 11, 3
+	coord hl, 12, 2
 	ld de, DefText
 	call PlaceString
 	ld de, wMonHBaseDefense
-	coord hl, 15, 3
+	coord hl, 16, 2
 	lb bc, 1, 3
 	call PrintNumber
-	coord hl, 11, 4
+	coord hl, 12, 3
 	ld de, SpdText
 	call PlaceString
 	ld de, wMonHBaseSpeed
-	coord hl, 15, 4
+	coord hl, 16, 3
 	lb bc, 1, 3
 	call PrintNumber
-	coord hl, 11, 5
+	coord hl, 10, 4
 	ld de, SpcText
 	call PlaceString
 	ld de, wMonHBaseSpecial
-	coord hl, 15, 5
+	coord hl, 16, 4
 	lb bc, 1, 3
 	call PrintNumber
-	coord hl, 9, 6
+	coord hl, 10, 5
+	ld de, SpcDefText
+	call PlaceString
+	ld de, wMonHBaseSpDef
+	coord hl, 16, 5
+	lb bc, 1, 3
+	call PrintNumber
+	coord hl, 10, 6
 	ld de, TotalText
 	call PlaceString
 	;calculate the base stat total to print it
@@ -1829,13 +1840,16 @@ DrawDexEntryStatsOnScreen::
 	ld a, [wMonHBaseSpecial]
 	ld c, a
 	add hl, bc
+	ld a, [wMonHBaseSpDef]
+	ld c, a
+	add hl, bc
 	ld a, h
 	ld [wSum], a
 	ld a, l
 	ld [wSum+1], a
 	ld de, wSum
 	coord hl, 15, 6
-	lb bc, 2, 3
+	lb bc, 2, 4
 	call PrintNumber
 	;print the types (same layout as the Info screen's .printMonTypes)
 	coord hl, 1, 1
@@ -2134,7 +2148,10 @@ SpdText:
 	db "Vit@"
 
 SpcText:
-	db "Spé@"
+	db "Atq.S@"
+
+SpcDefText:
+	db "Déf.S@"
 
 TotalText:
 	db "Total@"
