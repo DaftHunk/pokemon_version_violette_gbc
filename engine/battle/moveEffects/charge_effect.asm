@@ -25,8 +25,10 @@ ChargeEffect_:
 .notDigOrFly
 	xor a
 	ld [wAnimationType], a
+	; Bankswitch clobbers a, so pass the animation ID via memory
 	ld a, b
-	callab PlayBattleAnimation
+	ld [wAnimationID], a
+	callab PlayBattleAnimationGotID
 	ld a, [de]
 	ld [wChargeMoveNum], a
 	ld hl, ChargeMoveEffectText

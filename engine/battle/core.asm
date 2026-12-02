@@ -665,7 +665,7 @@ HurtByLeechSeedText:
 HandlePoisonBurnLeechSeed_DecreaseOwnHP:
 	push hl
 	push hl
-	ld bc, $e      ; skip to max HP
+	ld bc, wBattleMonMaxHP - wBattleMonHP ; skip to max HP (was hardcoded $e before StatExpPad widened the struct)
 	add hl, bc
 	ld a, [hli]    ; load max HP
 	ld [wHPBarMaxHP+1], a

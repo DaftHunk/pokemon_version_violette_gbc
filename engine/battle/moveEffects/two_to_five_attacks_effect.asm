@@ -27,14 +27,19 @@ TwoToFiveAttacksEffect_:
 	ld a, $2 ; number of hits is always 2 for ATTACK_TWICE_EFFECT
 	jr z, .saveNumberOfHits
 ; for TWO_TO_FIVE_ATTACKS_EFFECT 3/8 chance for 2 and 3 hits, and 1/8 chance for 4 and 5 hits
-	callab BattleRandom
+	; Bankswitch clobbers af and bc, so save bc and get the random in l
+	push bc
+	callab BattleRandomInL
+	ld a, l
 	and $3
 	cp $2
 	jr c, .gotNumHits
 ; if the number of hits was greater than 2, re-roll again for a lower chance
-	callab BattleRandom
+	callab BattleRandomInL
+	ld a, l
 	and $3
 .gotNumHits
+	pop bc
 	inc a
 	inc a
 .saveNumberOfHits

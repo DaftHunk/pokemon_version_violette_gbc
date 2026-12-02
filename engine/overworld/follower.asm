@@ -1644,7 +1644,7 @@ GetFollowerSheetEntry:
 	jr z, .none ; empty party
 	ld b, a ; party slots left to scan
 	ld hl, wPartySpecies ; hl -> species of the current slot
-	ld de, wPartyMon1 + 1 ; de -> HP of the current slot (party structs are $2C bytes)
+	ld de, wPartyMon1 + 1 ; de -> HP of the current slot (party structs are $30 bytes)
 .scanLoop:
 	push hl
 	push de
@@ -1701,7 +1701,7 @@ GetFollowerSheetEntry:
 	pop de ; de = HP ptr
 	pop hl ; hl = species ptr
 	inc hl ; next slot
-	ld a, $2c
+	ld a, wPartyMon2 - wPartyMon1 ; party struct stride (was hardcoded $2c before SpecialDefExp/SpecialDefense)
 	add a, e
 	ld e, a
 	jr nc, .noCarry

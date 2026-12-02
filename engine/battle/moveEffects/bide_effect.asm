@@ -22,6 +22,15 @@ BideEffect_:
 	inc a
 	ld [bc], a ; set Bide counter to 2
 
+	; Bankswitch clobbers a, so pass the animation ID via memory
 	ld a, [H_WHOSETURN]
 	add XSTATITEM_ANIM
-	jpab PlayBattleAnimation2
+	ld [wAnimationID], a
+	ld a, [H_WHOSETURN]
+	and a
+	ld a, $6
+	jr z, .playAnim
+	ld a, $3
+.playAnim
+	ld [wAnimationType], a
+	jpab PlayBattleAnimationGotID

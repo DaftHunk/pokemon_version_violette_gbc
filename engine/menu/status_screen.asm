@@ -478,6 +478,7 @@ PrintStatsBox:
 .checkstart	;joenote - print DVs
 	bit 1, a
 	jr z, .doregular
+	coord hl, 7, 9 ; start 1 col right of Base so 2-digit IVs end at col 8 like Base/EV
 
 	ld de, wTempIVFlags
 	lb bc, 1, 2
@@ -490,7 +491,7 @@ PrintStatsBox:
 	call PrintStat
 	ld de, wTempIVFlags + 3
 	lb bc, 1, 2
-	coord hl, 6, 17
+	coord hl, 7, 17 ; same right-alignment as the other IV rows
 	jp PrintNumber
 .doregular
 	ld de, wLoadedMonAttack

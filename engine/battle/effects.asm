@@ -1512,6 +1512,13 @@ PlayBattleAnimationGotID:
 	pop hl
 	ret
 
+; BattleRandom for callers in other banks: Bankswitch clobbers af and bc,
+; so the result is returned in l instead of a
+BattleRandomInL:
+	call BattleRandom
+	ld l, a
+	ret
+
 
 ;joenote - function for checking and reseting the AI's already-acted bit
 CheckandResetEnemyActedBit:
