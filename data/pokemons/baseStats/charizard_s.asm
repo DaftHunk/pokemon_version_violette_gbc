@@ -4,6 +4,7 @@ db 84 ; base attack
 db 78 ; base defense
 db 100 ; base speed
 db 85 ; base special
+db 85 ; base spdef
 db FIRE ; species type 1
 db DRAGON ; species type 2
 db 45 ; catch rate
@@ -16,7 +17,6 @@ db 0
 db 0
 db 0
 db 0
-db 3 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn 0

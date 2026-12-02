@@ -4,6 +4,7 @@ db 115 ; base attack
 db 105 ; base defense
 db 80 ; base speed
 db 70 ; base special
+db 70 ; base spdef
 db ROCK ; species type 1
 db BUG ; species type 2
 db 45 ; catch rate
@@ -16,7 +17,6 @@ db SCRATCH
 db HARDEN
 db LEECH_LIFE
 db 0
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm02_RAZOR_WIND, tm03_SWORDS_DANCE, tm05_MEGA_KICK, tm06_TOXIC, tm08_BODY_SLAM

@@ -4,6 +4,7 @@ db 90 ; base attack
 db 50 ; base defense
 db 55 ; base speed
 db 85 ; base special
+db 45 ; base spdef
 db GRASS ; species type 1
 db POISON ; species type 2
 db 120 ; catch rate
@@ -16,7 +17,6 @@ db VINE_WHIP
 db GROWTH
 db WRAP
 db 0
-db 3 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm03_SWORDS_DANCE, tm06_TOXIC, tm08_BODY_SLAM

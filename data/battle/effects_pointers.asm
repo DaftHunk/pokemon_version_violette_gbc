@@ -86,4 +86,6 @@ MoveEffectPointerTable:
 	 dw SplashEffect              ; SPLASH_EFFECT
 	 dw DisableEffect             ; DISABLE_EFFECT
 	 dw TriAttackEffect           ; TRI_ATTACK_EFFECT
+	 dw StatModifierUpEffect      ; SPECIAL_DEF_UP1_EFFECT (X Sp.Def item)
+	 dw StatModifierUpEffect      ; SPECIAL_DEF_UP2_EFFECT (X Sp.Def item, hard mode)
      

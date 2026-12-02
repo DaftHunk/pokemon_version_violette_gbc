@@ -4,6 +4,7 @@ db 65 ; base attack
 db 70 ; base defense
 db 40 ; base speed
 db 85 ; base special
+db 75 ; base spdef
 db GRASS ; species type 1
 db POISON ; species type 2
 db 120 ; catch rate
@@ -16,7 +17,6 @@ db ABSORB
 db POISONPOWDER
 db 0
 db 0
-db 3 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm03_SWORDS_DANCE, tm06_TOXIC

@@ -5,6 +5,7 @@ db 100 ; base attack
 db 100 ; base defense
 db 100 ; base speed
 db 100 ; base special
+db 100 ; base spdef
 db PSYCHIC ; species type 1
 db PSYCHIC ; species type 2
 db 45 ; catch rate
@@ -17,7 +18,6 @@ db POUND
 db 0
 db 0
 db 0
-db 3 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm01_MEGA_PUNCH, tm02_RAZOR_WIND, tm03_SWORDS_DANCE, tm04_FLAMETHROWER, tm05_MEGA_KICK, tm06_TOXIC, tm07_HORN_DRILL, tm08_BODY_SLAM
@@ -33,6 +33,6 @@ db 3 ; growth rate
 	tmlearn tm41_GIGA_DRAIN, tm42_SHADOW_BALL, tm43_SKY_ATTACK, tm44_REST, tm45_THUNDER_WAVE, tm46_DARK_PULSE, tm47_EXPLOSION, tm48_ROCK_SLIDE
 ; 49 -> 56
 	tmlearn tm49_TRI_ATTACK, tm50_SUBSTITUTE, hm01_CUT, hm02_FLY, hm03_SURF, hm04_STRENGTH, hm05_FLASH
-;db %11111111 ; usually spacing
+;   db 0 ; padding
 	db BANK(MewPicFront)
 	assert BANK(MewPicFront) == BANK(MewPicBack)

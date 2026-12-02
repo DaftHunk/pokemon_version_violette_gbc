@@ -4,6 +4,7 @@ db 67 ; base attack
 db 60 ; base defense
 db 63 ; base speed
 db 50 ; base special
+db 50 ; base spdef
 db WATER ; species type 1
 db WATER ; species type 2
 db 225 ; catch rate
@@ -16,7 +17,6 @@ db PECK
 db TAIL_WHIP
 db 0
 db 0
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm03_SWORDS_DANCE, tm06_TOXIC, tm07_HORN_DRILL, tm08_BODY_SLAM

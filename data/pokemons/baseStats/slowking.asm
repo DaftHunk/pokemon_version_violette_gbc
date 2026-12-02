@@ -4,6 +4,7 @@ db 75 ; base attack
 db 80 ; base defense
 db 30 ; base speed
 db 110 ; base special
+db 110 ; base spdef
 db WATER ; species type 1
 db PSYCHIC ; species type 2
 db 70 ; catch rate
@@ -16,7 +17,6 @@ db TACKLE
 db GROWL
 db WATER_GUN
 db 0
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm01_MEGA_PUNCH, tm04_FLAMETHROWER, tm05_MEGA_KICK, tm06_TOXIC, tm08_BODY_SLAM

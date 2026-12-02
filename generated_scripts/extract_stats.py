@@ -15,8 +15,11 @@ Lancement direct :
 (dépôt détecté automatiquement autour du script ; sinon :)
     python extract_stats.py --repo /chemin/vers/le/depot
 
-Format de sortie inchangé (compatible avec l'existant) :
-    ID|hp|attack|defense|speed|special
+Format de sortie :
+    ID|hp|attack|defense|speed|special|spdef
+(special = Atq.Spé STAT_SPCLATK, spdef = Déf.Spé STAT_SPCLDEF depuis le
+split Sp.Def ; les growth rates ont quitté les baseStats pour
+data/pokemons/growth_rates.asm et ne sont pas exportés ici.)
 
 Aucune dépendance externe (stdlib uniquement).
 """
@@ -34,6 +37,7 @@ STAT_COMMENTS = {
     "base defense": "defense",
     "base speed": "speed",
     "base special": "special",
+    "base spdef": "spdef",
 }
 DB_LIGNE = re.compile(r"^\s*db\s+([^;]+?)\s*;\s*(.*)$")
 
@@ -66,7 +70,7 @@ def trouver_depot(explicite):
 
 
 def extraire_stats(contenu):
-    stats = {"hp": "", "attack": "", "defense": "", "speed": "", "special": ""}
+    stats = {"hp": "", "attack": "", "defense": "", "speed": "", "special": "", "spdef": ""}
     for l in contenu.splitlines():
         m = DB_LIGNE.match(l)
         if not m:
@@ -108,13 +112,13 @@ def main():
     for p in fichiers:
         nom = p.stem.title()
         s = extraire_stats(lire(p))
-        if not s["hp"]:
-            print("  ! pas de stats de base trouvées dans", p.name)
-        tableau.append([nom, s["hp"], s["attack"], s["defense"], s["speed"], s["special"]])
+        if not s["hp"] or not s["spdef"]:
+            print("  ! stats incomplètes (hp/spdef) dans", p.name)
+        tableau.append([nom, s["hp"], s["attack"], s["defense"], s["speed"], s["special"], s["spdef"]])
 
     sortie = out / "pokemon_stats.txt"
     with open(sortie, "w", encoding="utf-8") as f:
-        f.write("ID|hp|attack|defense|speed|special\n")
+        f.write("ID|hp|attack|defense|speed|special|spdef\n")
         for ligne in tableau:
             f.write("|".join(ligne) + "\n")
 

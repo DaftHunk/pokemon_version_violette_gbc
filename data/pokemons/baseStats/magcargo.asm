@@ -4,6 +4,7 @@ db 50 ; base attack
 db 120 ; base defense
 db 30 ; base speed
 db 90 ; base special
+db 80 ; base spdef
 db FIRE ; species type 1
 db ROCK ; species type 2
 db 75 ; catch rate
@@ -16,7 +17,6 @@ db EMBER
 db ROCK_THROW
 db SMOG
 db 0
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm04_FLAMETHROWER, tm06_TOXIC, tm08_BODY_SLAM

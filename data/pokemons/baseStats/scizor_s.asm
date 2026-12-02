@@ -1,9 +1,10 @@
-db DEX_SCIZOR_S; pokedex id
+db DEX_SCIZOR_S ; pokedex id
 db 150 ; base hp
 db 130 ; base attack
 db 100 ; base defense
 db 65 ; base speed
 db 70 ; base special
+db 80 ; base spdef
 db STEEL ; species type 1
 db GHOST ; species type 2
 db 25 ; catch rate
@@ -16,7 +17,6 @@ db 0
 db 0
 db 0
 db 0
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn 0

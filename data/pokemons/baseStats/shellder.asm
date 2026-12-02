@@ -4,6 +4,7 @@ db 65 ; base attack
 db 100 ; base defense
 db 40 ; base speed
 db 45 ; base special
+db 25 ; base spdef
 db WATER ; species type 1
 db WATER ; species type 2
 db 190 ; catch rate
@@ -16,7 +17,6 @@ db TACKLE
 db WITHDRAW
 db 0
 db 0
-db 5 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm06_TOXIC

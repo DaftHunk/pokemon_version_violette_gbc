@@ -64,6 +64,7 @@ ItemUsePtrTable:
 	dw ItemUseVitamin    ; IRON
 	dw ItemUseVitamin    ; CARBOS
 	dw ItemUseVitamin    ; CALCIUM
+	dw ItemUseVitamin    ; ZINC
 	dw ItemUseVitamin    ; RARE_CANDY
 	dw UnusableItem      ; DOME_FOSSIL
 	dw UnusableItem      ; HELIX_FOSSIL
@@ -92,7 +93,8 @@ ItemUsePtrTable:
 	dw ItemUseXStat      ; X_ATTACK
 	dw ItemUseXStat      ; X_DEFEND
 	dw ItemUseXStat      ; X_SPEED
-	dw ItemUseXStat      ; X_SPECIAL
+	dw ItemUseXStat      ; X_SP_ATK
+	dw ItemUseXStat      ; X_SP_DEF
 	dw ItemUseCoinCase   ; COIN_CASE
 	dw ItemUseOaksParcel ; OAKS_PARCEL
 	dw ItemUseItemfinder ; ITEMFINDER
@@ -1666,7 +1668,8 @@ VitaminText:
 	db "Atq@"
 	db "Déf@"
 	db "Vit@"
-	db "Spé@"
+	db "Atq.Sp@"
+	db "Déf.Sp@"
 
 ItemUseBait:
 	ld hl, ThrewBaitText
@@ -1941,6 +1944,17 @@ ItemUseXStat:
 	ld a, [hl]
 	push af ; save [wPlayerMoveEffect]
 	push hl
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	ld a, [wcf91]
+	cp X_SP_DEF
+	jr nz, .notXSpDef
+	ld a, [wGameplayOptions]	;hard mode doubles the boost
+	bit BIT_GAMEPLAY_HARDMODE, a
+	ld a, SPECIAL_DEF_UP1_EFFECT
+	jr z, .storeX_ItemEffect
+	ld a, SPECIAL_DEF_UP2_EFFECT
+	jr .storeX_ItemEffect
+.notXSpDef
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;joenote - ;double the effect if using hard mode
 	ld a, [wGameplayOptions]	;load game options

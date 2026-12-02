@@ -93,8 +93,8 @@ _RazorWindDexEntry::
 	next "créé pendant 1"
 	next "tour pour que des"
 
-	bage "lames de vent s'"
-	next "abattent sur la"
+	bage "lames de vent"
+	next "s'abattent sur la"
 	next "cible au 2ème.@"
 	; fall through
  	text_jump _GenericHighCritChancesText
@@ -203,8 +203,8 @@ _MegaKickDexEntry::
 	dex
 
 _JumpKickDexEntry::
-	text "Le lanceur s'"
-	next "envole pour"
+	text "Le lanceur"
+	next "s'envole pour"
 	next "décocher un coup"
 	
 	bage "de pied sauté."
@@ -286,8 +286,8 @@ _WrapDexEntry::
 	next "l'ennemi avec des"
 	next "lianes ou son"
 
-	bage "corps pour l'"
-	next "écraser.@"
+	bage "corps pour"
+	next "l'écraser.@"
 	; fall through
 	text_jump _GenericTrappingMoveText
 
@@ -537,8 +537,8 @@ _DrillPeckDexEntry::
 
 _SubmissionDexEntry::
 	text "Le lanceur agrippe"
-	next "l'ennemi et l'"
-	next "écrase au sol.@"
+	next "l'ennemi et"
+	next "l'écrase au sol.@"
 	; fall through
 	text_jump _Generic25PercentRecoilText
 
@@ -781,7 +781,7 @@ _PsychicDexEntry::
 	next "ce télékinétique"
 	next "frappe l'ennemi.@"
 	; fall through
-	text_jump _Generic33PercentLowSpe1Text
+	text_jump _Generic33PercentLowSpDef1Text
 
 _HypnosisDexEntry::
 	text "Le lanceur hypno-"
@@ -899,8 +899,8 @@ _SmokescreenDexEntry::
 
 _ConfuseRayDexEntry::
 	text "Un rayon sinistre"
-	next "dirigé vers l'"
-	next "ennemi.@"
+	next "dirigé vers"
+	next "l'ennemi.@"
 	; fall through
 	text_jump _GenericConfusionText
 
@@ -960,8 +960,8 @@ _ReflectDexEntry::
 
 _FocusEnergyDexEntry::
 	text "Le lanceur prend"
-	next "une profonde ins-"
-	next "piration et se"
+	next "une profonde"
+	next "inspiration et se"
 
 	bage "concentre.@"
 	; fall through
@@ -989,8 +989,8 @@ _MetronomeDexEntry::
 
 _MirrorMoveDexEntry::
 	text "Le lanceur riposte"
-	next "à l'attaque de l'"
-	next "ennemi avec la"
+	next "à l'attaque de"
+	next "l'ennemi avec la"
 
 	bage "même attaque"
 	dex
@@ -1109,7 +1109,7 @@ _AmnesiaDexEntry::
 	next "vide dans son"
 	next "esprit.@"
 	; fall through
-	text_jump _GenericAddSpe2Text
+	text_jump _GenericAddSpDef2Text
 
 _KinesisDexEntry::
 	text "Le lanceur dis-"
@@ -1478,7 +1478,7 @@ _ShadowBallDexEntry::
 	next "de ombre sur"
 	next "l'ennemi.@"
 	; fall through
-	text_jump _Generic33PercentLowSpe1Text
+	text_jump _Generic33PercentLowSpDef1Text
 
 _DragonRushDexEntry::
 	text "Le lanceur attaque"
@@ -1494,7 +1494,7 @@ _FlashCannonDexEntry::
 	
 	bage "fait exploser.@"
 	; fall through
-	text_jump _Generic33PercentLowSpe1Text
+	text_jump _Generic33PercentLowSpDef1Text
 	
 _StruggleDexEntry::
 	text "Une attaque dése-"

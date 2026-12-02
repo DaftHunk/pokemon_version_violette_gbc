@@ -4,6 +4,7 @@ db 95 ; base attack
 db 95 ; base defense
 db 85 ; base speed
 db 95 ; base special
+db 95 ; base spdef
 db WATER ; species type 1
 db DRAGON ; species type 2
 db 45 ; catch rate
@@ -16,7 +17,6 @@ db BUBBLE
 db SMOKESCREEN
 db LEER
 db WATER_GUN
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm06_TOXIC, tm07_HORN_DRILL, tm08_BODY_SLAM

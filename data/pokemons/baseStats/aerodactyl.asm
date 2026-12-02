@@ -4,6 +4,7 @@ db 105 ; base attack
 db 65 ; base defense
 db 130 ; base speed
 db 60 ; base special
+db 75 ; base spdef
 db ROCK ; species type 1
 db DRAGON ; species type 2
 db 45 ; catch rate
@@ -16,7 +17,6 @@ db WING_ATTACK
 db 0
 db 0
 db 0
-db 5 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm02_RAZOR_WIND, tm04_FLAMETHROWER, tm06_TOXIC

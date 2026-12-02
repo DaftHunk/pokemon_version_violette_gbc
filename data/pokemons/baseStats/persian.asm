@@ -4,6 +4,7 @@ db 90 ; base attack
 db 60 ; base defense
 db 115 ; base speed
 db 65 ; base special
+db 65 ; base spdef
 db NORMAL ; species type 1
 db NORMAL ; species type 2
 db 90 ; catch rate
@@ -16,7 +17,6 @@ db SCRATCH
 db GROWL
 db BITE
 db 0
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm06_TOXIC, tm08_BODY_SLAM

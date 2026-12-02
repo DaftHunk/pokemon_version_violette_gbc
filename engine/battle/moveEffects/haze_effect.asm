@@ -75,7 +75,7 @@ ResetStatMods:
 	ret
 
 ResetStats:
-	ld b, $8
+	ld b, $A ; 5 stats now, special defense included
 .loop
 	ld a, [hli]
 	ld [de], a

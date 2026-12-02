@@ -337,14 +337,14 @@ ScoreAIParty:
 .next0	
 	
 	;+2 score if faster than current player mon's speed
-	ld bc, $28	
+	ld bc, wPartyMon1Speed - wPartyMon1 ; speed hi byte (was hardcoded $28 before struct widened)
 	call GetRosterStructData
 	ld b, a	;store hi byte of speed in b
 	ld a, [wBattleMonSpeed]	;store hi byte of player mon speed in a
 	cp b
 	jr nz, .next1	;if bytes are not equal, then rely on carry bit to see which is greater
 	;else check the lo bytes
-	ld bc, $29
+	ld bc, wPartyMon1Speed + 1 - wPartyMon1 ; speed lo byte
 	call GetRosterStructData
 	ld b, a	;store lo byte of speed in b
 	ld a, [wBattleMonSpeed + 1]	;store lo byte of player mon speed in a
@@ -830,14 +830,14 @@ AIRosterScoringCheckIfHPBelowFraction:
 ;joenote - handle an 'a' value of 1
 	cp 1
 	jr nz, .not_one
-	ld bc, $22
+	ld bc, wPartyMon1MaxHP - wPartyMon1 ; max HP hi byte (was hardcoded $22 before struct widened)
 	call GetRosterStructData
 	ld d, a
 	ld bc, $01
 	call GetRosterStructData
 	cp d	;a = HP MSB an d = MAXHP MSB so do a - d and set carry if negative
 	jr c, .return
-	ld bc, $23
+	ld bc, wPartyMon1MaxHP + 1 - wPartyMon1 ; max HP lo byte
 	call GetRosterStructData
 	ld d, a
 	ld bc, $02
@@ -848,10 +848,10 @@ AIRosterScoringCheckIfHPBelowFraction:
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	cp $34
 	jr nz, .not3fourths
-	ld bc, $22
+	ld bc, wPartyMon1MaxHP - wPartyMon1 ; max HP hi byte (was hardcoded $22 before struct widened)
 	call GetRosterStructData
 	ld d, a
-	ld bc, $23
+	ld bc, wPartyMon1MaxHP + 1 - wPartyMon1 ; max HP lo byte
 	call GetRosterStructData
 	ld e, a
 	;de now holds the max hp value
@@ -899,7 +899,7 @@ AIRosterScoringCheckIfHPBelowFraction:
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	push hl
 	ld [H_DIVISOR], a
-	ld bc, $22
+	ld bc, wPartyMon1MaxHP - wPartyMon1 ; max HP hi byte (was hardcoded $22 before struct widened)
 	add hl, bc
 	ld a, [hli]
 	ld [H_DIVIDEND], a

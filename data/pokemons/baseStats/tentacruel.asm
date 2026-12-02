@@ -4,6 +4,7 @@ db 70 ; base attack
 db 65 ; base defense
 db 100 ; base speed
 db 120 ; base special
+db 120 ; base spdef
 db WATER ; species type 1
 db POISON ; species type 2
 db 60 ; catch rate
@@ -16,7 +17,6 @@ db POISON_STING
 db SUPERSONIC
 db CONSTRICT
 db 0
-db 5 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm03_SWORDS_DANCE, tm06_TOXIC

@@ -5,7 +5,7 @@ MACRO flag_array
 	ds ((\1) + 7) / 8
 ENDM
 
-box_struct_length EQU 25 + NUM_MOVES * 2
+box_struct_length EQU 27 + NUM_MOVES * 2
 MACRO box_struct
 \1Species::    db	;+$00
 \1HP::         dw	;+$01
@@ -23,8 +23,9 @@ MACRO box_struct
 \1DefenseExp:: dw	;+$15
 \1SpeedExp::   dw	;+$17
 \1SpecialExp:: dw	;+$19
-\1DVs::        ds 2	;+$1B
-\1PP::         ds NUM_MOVES	;+$1D
+\1SpecialDefExp:: dw	;+$1B
+\1DVs::        ds 2	;+$1D
+\1PP::         ds NUM_MOVES	;+$1F
 ENDM
 
 ;		 - <stat>Exp is MSB while <stat>Exp+1 is LSB
@@ -32,13 +33,14 @@ ENDM
 
 MACRO party_struct
 	box_struct \1
-\1Level::      db	;+$21
+\1Level::      db	;+$23
 \1Stats::
-\1MaxHP::      dw	;+$22
-\1Attack::     dw	;+$24
-\1Defense::    dw	;+$26
-\1Speed::      dw	;+$28
-\1Special::    dw	;+$2A
+\1MaxHP::      dw	;+$24
+\1Attack::     dw	;+$26
+\1Defense::    dw	;+$28
+\1Speed::      dw	;+$2A
+\1Special::    dw	;+$2C
+\1SpecialDefense:: dw	;+$2E
 ENDM
 
 MACRO battle_struct
@@ -52,6 +54,7 @@ MACRO battle_struct
 \1Type2::      db
 \1CatchRate::  db
 \1Moves::      ds NUM_MOVES
+\1StatExpPad:: ds 2 ; dummy, keeps DVs at the same offset as box_struct for _CalcStat
 \1DVs::        ds 2	
 \1Level::      db
 \1Stats::
@@ -60,6 +63,7 @@ MACRO battle_struct
 \1Defense::    dw
 \1Speed::      dw
 \1Special::    dw
+\1SpecialDefense:: dw
 \1PP::         ds NUM_MOVES
 ENDM
 
@@ -1018,6 +1022,9 @@ wPlayerMonUnmodifiedSpeed:: ; cd16
 wPlayerMonUnmodifiedSpecial:: ; cd18
 	ds 2
 
+wPlayerMonUnmodifiedSpecialDefense::
+	ds 2
+
 ; stat modifiers for the player's current pokemon
 ; value can range from 1 - 13 ($1 to $D)
 ; 7 is normal
@@ -1038,8 +1045,10 @@ wPlayerMonAccuracyMod:: ; cd1e
 	ds 1
 wPlayerMonEvasionMod:: ; cd1f
 	ds 1
+wPlayerMonSpecialDefMod:: ; cd22
+	ds 1
 
-	ds 3
+	ds 2
 
 wEnemyMonUnmodifiedLevel:: ; cd23
 	ds 1
@@ -1060,6 +1069,9 @@ wEnemyMonUnmodifiedSpecial:: ; cd2c
 
 wEngagedTrainerClass:: ; cd2d
 	ds 1
+wEnemyMonUnmodifiedSpecialDefense::
+	ds 2
+
 wEngagedTrainerSet:: ; cd2e
 ;	ds 1
 
@@ -1081,6 +1093,8 @@ wEnemyMonAccuracyMod:: ; cd32
 wEnemyMonEvasionMod:: ; cd33
 	ds 1
 
+wEnemyMonSpecialDefMod:: ; cd38
+; shares its byte with the trade species buffer, like AccuracyMod does with the trade name buffer
 wInGameTradeReceiveMonSpecies::
 	ds 1
 
@@ -1907,7 +1921,7 @@ wEnemyMonNick:: ds NAME_LENGTH ; cfdb
 
 wEnemyMon:: battle_struct wEnemyMon ; cfe6
 
-wEnemyMonBaseStats:: ds 5
+wEnemyMonBaseStats:: ds 6
 wEnemyMonActualCatchRate:: ds 1
 wEnemyMonBaseExp:: ds 1
 
@@ -2381,38 +2395,41 @@ wMonHBaseSpeed:: ; d0bd
 	ds 1
 wMonHBaseSpecial:: ; d0be
 	ds 1
-
-wMonHTypes:: ; d0bf
-wMonHType1:: ; d0bf
-	ds 1
-wMonHType2:: ; d0c0
+wMonHBaseSpDef:: ; d0bf
 	ds 1
 
-wMonHCatchRate:: ; d0c1
+wMonHTypes:: ; d0c0
+wMonHType1:: ; d0c0
 	ds 1
-wMonHBaseEXP:: ; d0c2
+wMonHType2:: ; d0c1
 	ds 1
-wMonHSpriteDim:: ; d0c3
+
+wMonHCatchRate:: ; d0c2
 	ds 1
-wMonHFrontSprite:: ; d0c4
+wMonHBaseEXP:: ; d0c3
+	ds 1
+wMonHSpriteDim:: ; d0c4
+	ds 1
+wMonHFrontSprite:: ; d0c5
 	ds 2
-wMonHBackSprite:: ; d0c6
+wMonHBackSprite:: ; d0c7
 	ds 2
 
-wMonHMoves:: ; d0c8
+wMonHMoves:: ; d0c9
 	ds NUM_MOVES
-
-wMonHGrowthRate:: ; d0cc
-	ds 1
 
 wMonHLearnset:: ; d0cd
 ; bit field
 	flag_array 50 + 5
 
-wMonHPicBank::	;joenote - repurpose this filler byte to dynamically lookup the bank of font/back pics
+wMonHPicBank:: ; d0d4	;joenote - repurpose this filler byte to dynamically lookup the bank of font/back pics
 	ds 1
 
-wSavedTilesetType:: ; d0d5
+wMonHGrowthRate:: ; d0d5
+; no longer part of the 28-byte ROM entry, filled from GrowthRates
+	ds 1
+
+wSavedTilesetType:: ; d0d6
 ; saved at the start of a battle and then written back at the end of the battle
 	ds 1
 
@@ -2924,8 +2941,7 @@ wDestinationWarpID:: ; d449
 ; if $ff, the player's coordinates are not updated when entering the map
 	ds 1
 
-wGBCFullPalBuffer::	; d44a	joenote - added for backing-up all GBC palettes
-	ds 128
+;wGBCFullPalBuffer moved to wram bank 3 ($d500, see w2GBCFullPalBuffer)
 
 wNumSigns:: ; d4ca
 ; number of signs in the current map (up to 16)

@@ -4,6 +4,7 @@ db 60 ; base attack
 db 60 ; base defense
 db 85 ; base speed
 db 85 ; base special
+db 85 ; base spdef
 db GHOST ; species type 1
 db GHOST ; species type 2
 db 45 ; catch rate
@@ -16,7 +17,6 @@ db GROWL
 db PSYWAVE
 db 0
 db 0
-db 4 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm06_TOXIC

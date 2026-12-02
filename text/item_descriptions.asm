@@ -144,7 +144,7 @@ _CarbosDescription::
 	prompt
 
 _CalciumDescription::
-	text "Augmente le Spé"
+	text "Augmente l'Atq.Sp"
 	next "d'un #mon."
 	prompt
 
@@ -263,8 +263,8 @@ _XSpeedDescription::
 	next "pour un combat."
 	prompt
 
-_XSpecialDescription::
-	text "Augmente le Spé"
+_XSpAttackDescription::
+	text "Augmente l'Atq.Sp"
 	next "pour un combat."
 	prompt
 
@@ -363,6 +363,16 @@ _ElixerDescription::
 _MaxElixerDescription::
 	text "Restaure tous les"
 	next "PP d'un #mon."
+	prompt
+
+_ZincDescription::
+	text "Augmente la Déf.Sp"
+	next "d'un #mon."
+	prompt
+
+_XSpDefDescription::
+	text "Augmente la Déf.Sp"
+	next "en combat."
 	prompt
 
 _HM01Description::

@@ -4,6 +4,7 @@ db 48 ; base attack
 db 48 ; base defense
 db 48 ; base speed
 db 48 ; base special
+db 48 ; base spdef
 db NORMAL ; species type 1
 db NORMAL ; species type 2
 db 35 ; catch rate
@@ -16,7 +17,6 @@ db TRANSFORM
 db 0
 db 0
 db 0
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn 0

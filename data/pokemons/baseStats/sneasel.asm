@@ -4,6 +4,7 @@ db 90 ; base attack
 db 65 ; base defense
 db 110 ; base speed
 db 100 ; base special
+db 75 ; base spdef
 db DARK ; species type 1
 db ICE ; species type 2
 db 60 ; catch rate
@@ -16,7 +17,6 @@ db SCRATCH
 db LEER
 db 0
 db 0
-db 3 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm01_MEGA_PUNCH, tm03_SWORDS_DANCE, tm05_MEGA_KICK, tm06_TOXIC

@@ -4,6 +4,7 @@ db 25 ; base attack
 db 50 ; base defense
 db 35 ; base speed
 db 25 ; base special
+db 25 ; base spdef
 db BUG ; species type 1
 db POISON ; species type 2
 db 120 ; catch rate
@@ -16,7 +17,6 @@ db HARDEN
 db 0
 db 0
 db 0
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn 0

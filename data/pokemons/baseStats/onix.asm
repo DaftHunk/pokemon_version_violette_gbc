@@ -4,6 +4,7 @@ db 80 ; base attack
 db 160 ; base defense
 db 85 ; base speed
 db 65 ; base special
+db 45 ; base spdef
 db ROCK ; species type 1
 db GROUND ; species type 2
 db 45 ; catch rate
@@ -16,7 +17,6 @@ db TACKLE
 db SCREECH
 db 0
 db 0
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm06_TOXIC, tm08_BODY_SLAM

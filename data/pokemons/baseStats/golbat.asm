@@ -4,6 +4,7 @@ db 80 ; base attack
 db 70 ; base defense
 db 100 ; base speed
 db 75 ; base special
+db 75 ; base spdef
 db POISON ; species type 1
 db FLYING ; species type 2
 db 90 ; catch rate
@@ -16,7 +17,6 @@ db LEECH_LIFE
 db SCREECH
 db BITE
 db 0
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm02_RAZOR_WIND, tm06_TOXIC

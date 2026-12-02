@@ -4,6 +4,7 @@ db 75 ; base attack
 db 60 ; base defense
 db 100 ; base speed
 db 95 ; base special
+db 75 ; base spdef
 db BUG ; species type 1
 db POISON ; species type 2
 db 75 ; catch rate
@@ -16,7 +17,6 @@ db TACKLE
 db DISABLE
 db SUPERSONIC
 db 0
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm02_RAZOR_WIND, tm06_TOXIC

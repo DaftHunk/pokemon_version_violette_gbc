@@ -4,6 +4,7 @@ db 20 ; base attack
 db 15 ; base defense
 db 90 ; base speed
 db 105 ; base special
+db 55 ; base spdef
 db PSYCHIC ; species type 1
 db PSYCHIC ; species type 2
 db 200 ; catch rate
@@ -16,7 +17,6 @@ db TELEPORT
 db 0
 db 0
 db 0
-db 3 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm01_MEGA_PUNCH, tm05_MEGA_KICK, tm06_TOXIC, tm08_BODY_SLAM

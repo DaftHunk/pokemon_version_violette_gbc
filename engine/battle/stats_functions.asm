@@ -258,7 +258,7 @@ CalculateModifiedStats:
 	jr nz, .loop
 	ret
 
-; calculate modified stat for stat c (0 = attack, 1 = defense, 2 = speed, 3 = special)
+; calculate modified stat for stat c (0 = attack, 1 = defense, 2 = speed, 3 = special attack, 4 = special defense)
 CalculateModifiedStat:
 	push bc
 	push bc
@@ -273,6 +273,10 @@ CalculateModifiedStat:
 	ld de, wEnemyMonUnmodifiedAttack
 	ld bc, wEnemyMonStatMods
 .next
+	cp $4 ; special defense now has its own stage
+	jr c, .modIndexOk
+	ld a, $6
+.modIndexOk
 	add c
 	ld c, a
 	jr nc, .noCarry1
@@ -484,9 +488,9 @@ Get_modified_defense:
 	cp 3
 	jr z, .playerDef
 .playerSpec
-	ld a, [wBattleMonSpecial]
+	ld a, [wBattleMonSpecialDefense]
 	ld b, a
-	ld a, [wBattleMonSpecial + 1]
+	ld a, [wBattleMonSpecialDefense + 1]
 	ld c, a
 	ld a, [wPlayerBattleStatus3]
 	bit HAS_LIGHT_SCREEN_UP, a
@@ -502,9 +506,9 @@ Get_modified_defense:
 	ret z
 	jr .adjust_and_finish
 .enemySpec
-	ld a, [wEnemyMonSpecial]
+	ld a, [wEnemyMonSpecialDefense]
 	ld b, a
-	ld a, [wEnemyMonSpecial + 1]
+	ld a, [wEnemyMonSpecialDefense + 1]
 	ld c, a
 	ld a, [wEnemyBattleStatus3]
 	bit HAS_LIGHT_SCREEN_UP, a

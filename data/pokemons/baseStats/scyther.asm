@@ -4,6 +4,7 @@ db 110 ; base attack
 db 80 ; base defense
 db 105 ; base speed
 db 55 ; base special
+db 80 ; base spdef
 db BUG ; species type 1
 db FLYING ; species type 2
 db 45 ; catch rate
@@ -16,7 +17,6 @@ db QUICK_ATTACK
 db LEER
 db 0
 db 0
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm03_SWORDS_DANCE, tm06_TOXIC

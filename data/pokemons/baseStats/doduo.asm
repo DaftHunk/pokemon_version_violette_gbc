@@ -4,6 +4,7 @@ db 85 ; base attack
 db 45 ; base defense
 db 75 ; base speed
 db 35 ; base special
+db 35 ; base spdef
 db NORMAL ; species type 1
 db FLYING ; species type 2
 db 190 ; catch rate
@@ -16,7 +17,6 @@ db PECK
 db GROWL
 db 0
 db 0
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm03_SWORDS_DANCE, tm06_TOXIC, tm08_BODY_SLAM

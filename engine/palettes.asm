@@ -1416,7 +1416,7 @@ BufferAllPokeyellowColorsGBC:
 	ret	
 	
 .BGP0to3Loop
-	ld hl, wGBCFullPalBuffer
+	ld hl, w2GBCFullPalBuffer
 	xor a
 .BGP0to3Loop_back
 	call .readwriteinc
@@ -1425,7 +1425,7 @@ BufferAllPokeyellowColorsGBC:
 	ret
 
 .OBP0to3Loop
-	ld hl, wGBCFullPalBuffer+64
+	ld hl, w2GBCFullPalBuffer+64
 	ld a, 32
 	inc de	;increment to the rOBP0 portion of the pattern
 .OBP0to3Loop_back
@@ -1435,7 +1435,7 @@ BufferAllPokeyellowColorsGBC:
 	ret
 
 .OBP4to7Loop
-	ld hl, wGBCFullPalBuffer+96
+	ld hl, w2GBCFullPalBuffer+96
 	ld a, 48
 	inc de	;already incremented to the rOBP0 portion, so now increment to the rOBP1 portion of the pattern
 .OBP4to7Loop_back
@@ -1453,10 +1453,16 @@ BufferAllPokeyellowColorsGBC:
 	predef GBCGamma
 	pop bc
 	pop hl
+	ld a, [rSVBK]
+	set 1, a
+	ld [rSVBK], a	;wram bank 3 for the palette buffer
 	ld a, d
 	ld [hli], a		;buffer high byte
 	ld a, e
-	ld [hli], a		;buffer low byte	
+	ld [hli], a		;buffer low byte
+	ld a, [rSVBK]
+	res 1, a
+	ld [rSVBK], a
 	pop de
 	ld a, [wGBCColorControl]
 	inc a

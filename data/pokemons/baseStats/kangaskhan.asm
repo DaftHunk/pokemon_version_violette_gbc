@@ -4,6 +4,7 @@ db 95 ; base attack
 db 80 ; base defense
 db 90 ; base speed
 db 40 ; base special
+db 80 ; base spdef
 db NORMAL ; species type 1
 db FIGHTING ; species type 2
 db 45 ; catch rate
@@ -16,7 +17,6 @@ db COMET_PUNCH
 db RAGE
 db 0
 db 0
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm01_MEGA_PUNCH, tm04_FLAMETHROWER, tm05_MEGA_KICK, tm06_TOXIC, tm08_BODY_SLAM

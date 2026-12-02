@@ -4,6 +4,7 @@ db 70 ; base attack
 db 55 ; base defense
 db 25 ; base speed
 db 55 ; base special
+db 55 ; base spdef
 db BUG ; species type 1
 db GRASS ; species type 2
 db 190 ; catch rate
@@ -16,7 +17,6 @@ db SCRATCH
 db 0
 db 0
 db 0
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm03_SWORDS_DANCE, tm06_TOXIC, tm08_BODY_SLAM

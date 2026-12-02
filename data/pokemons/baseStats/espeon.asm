@@ -4,6 +4,7 @@ db 65 ; base attack
 db 60 ; base defense
 db 110 ; base speed
 db 130 ; base special
+db 95 ; base spdef
 db PSYCHIC ; species type 1
 db PSYCHIC ; species type 2
 db 45 ; catch rate
@@ -16,7 +17,6 @@ db BITE
 db TAIL_WHIP
 db GROWL
 db TACKLE
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm06_TOXIC, tm08_BODY_SLAM

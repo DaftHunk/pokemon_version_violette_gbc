@@ -102,7 +102,7 @@ CeladonMart4F;CELADON_MART_4F;SPRITE_BLACK_HAIR_BOY_2;10;black_hair_boy_2.png;;1
 CeladonMart4F;CELADON_MART_4F;SPRITE_BUG_CATCHER;4;bug_catcher.png;;5;2;WALK;2;3;personnage;;;
 CeladonMart5F;CELADON_MART_5F;SPRITE_GENTLEMAN;14;gentleman.png;;14;5;WALK;1;1;personnage;;;
 CeladonMart5F;CELADON_MART_5F;SPRITE_SAILOR;17;sailor.png;;2;6;STAY;NONE;2;personnage;;;
-CeladonMart5F;CELADON_MART_5F;SPRITE_MART_GUY;36;mart_guy.png;1;5;3;STAY;DOWN;3;magasin;X_ACCURACY,GUARD_SPEC,DIRE_HIT,X_ATTACK,X_DEFEND,X_SPEED,X_SPECIAL;;
+CeladonMart5F;CELADON_MART_5F;SPRITE_MART_GUY;36;mart_guy.png;1;5;3;STAY;DOWN;3;magasin;X_ACCURACY,GUARD_SPEC,DIRE_HIT,X_ATTACK,X_DEFEND,X_SPEED,X_SP_ATK;;
 CeladonMart5F;CELADON_MART_5F;SPRITE_MART_GUY;36;mart_guy.png;2;6;3;STAY;DOWN;4;magasin;HP_UP,PP_UP,PROTEIN,IRON,CARBOS,CALCIUM;;
 CeladonMartRoof;CELADON_MART_ROOF;SPRITE_BLACK_HAIR_BOY_2;10;black_hair_boy_2.png;;10;4;STAY;LEFT;1;personnage;;;
 CeladonMartRoof;CELADON_MART_ROOF;SPRITE_LITTLE_GIRL;7;little_girl.png;;5;5;WALK;0;2;personnage;;;
@@ -982,7 +982,7 @@ SSAnneKitchen;SS_ANNE_KITCHEN;;;;2;13;9;;;;cache_objet;GREAT_BALL;oui;
 TradeCenter;TRADE_CENTER;SPRITE_RED;1;red.png;;2;2;STAY;0;1;personnage;;;
 UndergroundPathNorthSouth;UNDERGROUND_PATH_NORTH_SOUTH;SPRITE_WAITER;24;waiter.png;1;4;20;STAY;RIGHT;1;pnj_libelle;Cilque;;
 UndergroundPathNorthSouth;UNDERGROUND_PATH_NORTH_SOUTH;;;;2;5;8;;;;cache_objet;FULL_RESTORE;oui;
-UndergroundPathNorthSouth;UNDERGROUND_PATH_NORTH_SOUTH;;;;3;4;34;;;;cache_objet;X_SPECIAL;oui;
+UndergroundPathNorthSouth;UNDERGROUND_PATH_NORTH_SOUTH;;;;3;4;34;;;;cache_objet;X_SP_ATK;oui;
 UndergroundPathRoute5;UNDERGROUND_PATH_ROUTE_5;SPRITE_LITTLE_GIRL;7;little_girl.png;1;2;3;STAY;NONE;1;echange;HOUNDOUR/NIDORAN_F;;
 UndergroundPathRoute6;UNDERGROUND_PATH_ROUTE_6;SPRITE_GIRL;11;girl.png;;2;3;STAY;NONE;1;personnage;;;
 UndergroundPathRoute7;UNDERGROUND_PATH_ROUTE_7;SPRITE_FAT_BALD_GUY;8;fat_bald_guy.png;;2;4;STAY;NONE;1;personnage;;;

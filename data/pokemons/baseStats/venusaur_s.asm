@@ -4,6 +4,7 @@ db 82 ; base attack
 db 83 ; base defense
 db 80 ; base speed
 db 100 ; base special
+db 100 ; base spdef
 db GRASS ; species type 1
 db DARK ; species type 2
 db 45 ; catch rate
@@ -16,7 +17,6 @@ db 0
 db 0
 db 0
 db 0
-db 3 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn 0

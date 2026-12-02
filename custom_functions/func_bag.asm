@@ -347,7 +347,8 @@ ItemSortList::	;only for items that are bag-accessed
 	db X_ATTACK
 	db X_DEFEND
 	db X_SPEED
-	db X_SPECIAL
+	db X_SP_ATK
+	db X_SP_DEF
 	db GUARD_SPEC
 	db DIRE_HIT
 	; Permanent Raises
@@ -357,6 +358,7 @@ ItemSortList::	;only for items that are bag-accessed
 	db IRON
 	db CARBOS
 	db CALCIUM
+	db ZINC
 	db PP_UP
 	db M_GENE
 	db BERSERK_ADN

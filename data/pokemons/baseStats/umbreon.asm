@@ -4,6 +4,7 @@ db 65 ; base attack
 db 110 ; base defense
 db 65 ; base speed
 db 110 ; base special
+db 130 ; base spdef
 db DARK ; species type 1
 db DARK ; species type 2
 db 45 ; catch rate
@@ -16,7 +17,6 @@ db TACKLE
 db TAIL_WHIP
 db 0
 db 0
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm06_TOXIC, tm08_BODY_SLAM

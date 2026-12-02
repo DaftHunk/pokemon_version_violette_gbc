@@ -4,6 +4,7 @@ db 85 ; base attack
 db 95 ; base defense
 db 50 ; base speed
 db 95 ; base special
+db 95 ; base spdef
 db NORMAL ; species type 1
 db PSYCHIC ; species type 2
 db 30 ; catch rate
@@ -16,7 +17,6 @@ db LICK
 db DEFENSE_CURL
 db SUPERSONIC
 db 0
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm01_MEGA_PUNCH, tm03_SWORDS_DANCE, tm04_FLAMETHROWER, tm05_MEGA_KICK, tm06_TOXIC, tm08_BODY_SLAM

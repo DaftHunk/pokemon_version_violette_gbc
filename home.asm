@@ -585,6 +585,18 @@ GetMonHeader::
 	ld de, wMonHeader
 	ld bc, MonBaseStatsEnd - MonBaseStats
 	call CopyData
+; fill growth rate from the GrowthRates table
+	ld a, BANK(GrowthRates)
+	ld [H_LOADEDROMBANK], a
+	ld [MBC1RomBank], a
+	ld a, [wPokedexNum]
+	dec a
+	ld hl, GrowthRates
+	ld b, $00
+	ld c, a
+	add hl, bc
+	ld a, [hl]
+	ld [wMonHGrowthRate], a
 	jr .done
 .specialID
 	;joenote - dynamically get pic size of special ID
@@ -3910,7 +3922,7 @@ AddPartyMon::
 	pop hl
 	ret
 
-; calculates all 5 stats of current mon and writes them to [de]
+; calculates all 6 stats of current mon and writes them to [de]
 CalcStats::
 	ld c, $0
 .statsLoop
@@ -3928,7 +3940,7 @@ CalcStats::
 	ret
 
 ; calculates stat c of current mon
-; c: stat to calc (HP=1,Atk=2,Def=3,Spd=4,Spc=5)
+; c: stat to calc (HP=1,Atk=2,Def=3,Spd=4,SpcAtk=5,SpcDef=6)
 ; b: consider stat exp?
 ; hl: base ptr to stat exp values ([hl + 2*c - 1] and [hl + 2*c])
 ; have to point hl to *Mon1HPExp - 1

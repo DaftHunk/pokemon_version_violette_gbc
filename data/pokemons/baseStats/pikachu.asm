@@ -4,6 +4,7 @@ db 55 ; base attack
 db 40 ; base defense
 db 90 ; base speed
 db 50 ; base special
+db 40 ; base spdef
 db ELECTRIC ; species type 1
 db ELECTRIC ; species type 2
 db 163 ; catch rate ;joenote - adjusted from 190 to match yellow's starter pikachu
@@ -16,7 +17,6 @@ db THUNDERSHOCK
 db GROWL
 db 0
 db 0
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm01_MEGA_PUNCH, tm05_MEGA_KICK, tm06_TOXIC, tm08_BODY_SLAM

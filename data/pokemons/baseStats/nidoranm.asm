@@ -4,6 +4,7 @@ db 57 ; base attack
 db 40 ; base defense
 db 50 ; base speed
 db 40 ; base special
+db 40 ; base spdef
 db POISON ; species type 1
 db POISON ; species type 2
 db 235 ; catch rate
@@ -16,7 +17,6 @@ db LEER
 db TACKLE
 db 0
 db 0
-db 3 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm06_TOXIC, tm07_HORN_DRILL, tm08_BODY_SLAM

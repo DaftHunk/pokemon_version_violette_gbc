@@ -4,6 +4,7 @@ db 90 ; base attack
 db 130 ; base defense
 db 110 ; base speed
 db 154 ; base special
+db 154 ; base spdef
 db PSYCHIC ; species type 1
 db FLYING ; species type 2
 db 3 ; catch rate
@@ -16,7 +17,6 @@ db GUST
 db WHIRLWIND
 db 0
 db 0
-db 5 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm06_TOXIC, tm08_BODY_SLAM,

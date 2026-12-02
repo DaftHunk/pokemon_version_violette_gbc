@@ -4,6 +4,7 @@ db 70 ; base attack
 db 25 ; base defense
 db 95 ; base speed
 db 45 ; base special
+db 45 ; base spdef
 db GROUND ; species type 1
 db GROUND ; species type 2
 db 255 ; catch rate
@@ -16,7 +17,6 @@ db SCRATCH
 db 0
 db 0
 db 0
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm03_SWORDS_DANCE, tm06_TOXIC, tm08_BODY_SLAM

@@ -4,6 +4,7 @@ db 70 ; base attack
 db 70 ; base defense
 db 40 ; base speed
 db 95 ; base special
+db 75 ; base spdef
 db NORMAL ; species type 1
 db NORMAL ; species type 2
 db 45 ; catch rate
@@ -16,7 +17,6 @@ db TACKLE
 db CONVERSION
 db 0
 db 0
-db 0 ; growth rate
 ; learnset
 ; 1 -> 8
 	tmlearn tm06_TOXIC

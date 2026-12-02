@@ -46,10 +46,10 @@ _SaffronGymText_LeaderAfterBattle::
 
 _SaffronGymText_Badge::
 	text "Avec le Badge"
-	line "Marais, le"
-	cont "Spécial de tes"
-	cont "#mon est"
-	cont "augmenté!"
+	line "Marais, la"
+	cont "Défense Spéciale"
+	cont "de tes #mon"
+	cont "est augmenté!"
 
 	para "Tiens! Prends ça"
 	line "aussi!"

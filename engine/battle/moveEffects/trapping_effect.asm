@@ -30,14 +30,19 @@ TrappingEffect_:
                         ; the target won't need to recharge even if the trapping move missed
 						;joenote - will do this later under ApplyAttackToEnemy/Player functions
 	set USING_TRAPPING_MOVE, [hl] ; mon is now using a trapping move
-	callab BattleRandom ; 3/8 chance for 2 and 3 attacks, and 1/8 chance for 4 and 5 attacks
+	; Bankswitch clobbers af, so save hl (reused below) and get the random in l
+	push hl
+	callab BattleRandomInL ; 3/8 chance for 2 and 3 attacks, and 1/8 chance for 4 and 5 attacks
+	ld a, l
 	and $3
 	cp $2
 	jr c, .setTrappingCounter
-	
-	callab BattleRandom
+
+	callab BattleRandomInL
+	ld a, l
 	and $3
 .setTrappingCounter
+	pop hl
 	inc a
 	ld [de], a
 ;joenote - have the trapping effect user get its speed temporarily reduced until stats get recalculated

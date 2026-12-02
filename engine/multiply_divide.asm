@@ -220,7 +220,7 @@ _CalcStat:
 	srl c
 	pop hl
 	push bc
-	ld bc, wPartyMon1DVs - (wPartyMon1HPExp - 1) ; also wEnemyMonDVs - wEnemyMonHP beause the structures are the same size
+	ld bc, wPartyMon1DVs - (wPartyMon1HPExp - 1) ; also valid from wEnemyMonHP thanks to the StatExpPad dummy in battle_struct
 	add hl, bc
 	pop bc
 	ld a, c
@@ -232,6 +232,8 @@ _CalcStat:
 	jr z, .getSpeedIV
 	cp $5
 	jr z, .getSpecialIV
+	cp $6
+	jr z, .getSpecialIV ; spdef shares the spatk IV
 .getHpIV
 	push bc
 	ld a, [hl]  ; Atk IV
