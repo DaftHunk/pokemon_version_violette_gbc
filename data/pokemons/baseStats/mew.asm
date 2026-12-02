@@ -33,6 +33,6 @@ db 0
 	tmlearn tm41_GIGA_DRAIN, tm42_SHADOW_BALL, tm43_SKY_ATTACK, tm44_REST, tm45_THUNDER_WAVE, tm46_DARK_PULSE, tm47_EXPLOSION, tm48_ROCK_SLIDE
 ; 49 -> 56
 	tmlearn tm49_TRI_ATTACK, tm50_SUBSTITUTE, hm01_CUT, hm02_FLY, hm03_SURF, hm04_STRENGTH, hm05_FLASH
-;db %11111111 ; usually spacing
+;   db 0 ; padding
 	db BANK(MewPicFront)
 	assert BANK(MewPicFront) == BANK(MewPicBack)
