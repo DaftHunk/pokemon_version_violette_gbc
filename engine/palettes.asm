@@ -680,7 +680,7 @@ LoadSGB:	;gbcnote - adjust for GBC
 	ld hl, SGBBorderGraphics + 256 * $10
 	ld c, $10
 	call CopyGfxToSuperNintendoVRAM
-	xor a
+	ld a, 2
 	ld [wCopyingSGBTileData], a
 	ld de, PctTrnPacket
 	ld hl, BorderPalettes
@@ -790,10 +790,16 @@ CopyGfxToSuperNintendoVRAM:
 	ld de, vChars1
 	ld a, [wCopyingSGBTileData]
 	and a
-	jr z, .notCopyingTileData
+	jr z, .standardCopy
+	dec a
+	jr z, .borderTiles
+	; tilemap
+	call CopySGBTilemapPals
+	jr .next
+.borderTiles
 	call CopySGBBorderTiles
 	jr .next
-.notCopyingTileData
+.standardCopy
 	ld bc, $1000
 	call CopyData
 .next
@@ -1349,6 +1355,41 @@ CopySGBBorderTiles:
 	jr nz, .tileLoop
 	ret
 
+CopySGBTilemapPals:
+; copies the trimmed SGB tilemap, expanding the GB screen area with zeros
+	ld bc, (6 + SCREEN_WIDTH + 6) * 5 * 2
+	call CopyData
+	ld b, SCREEN_HEIGHT
+.loop
+	push bc
+	ld bc, 6 * 2
+	call CopyData
+	ld bc, SCREEN_WIDTH * 2
+	call ClearBytes
+	ld bc, 6 * 2
+	call CopyData
+	pop bc
+	dec b
+	jr nz, .loop
+	ld bc, (6 + SCREEN_WIDTH + 6) * 5 * 2
+	call CopyData
+	ld bc, $100
+	call ClearBytes
+	ld bc, $800
+	call CopyData
+	ret
+
+ClearBytes::
+; clear bc bytes of data starting from de
+.loop
+	xor a
+	ld [de], a
+	inc de
+	dec bc
+	ld a, c
+	or b
+	jr nz, .loop
+	ret
 
 ;gbcnote - This function loads the palette for a given pokemon index in wcf91 into a specified palette register on the GBC
 ;d = CONVERT_OBP0, CONVERT_OBP1, or CONVERT_BGP

@@ -1,6 +1,5 @@
 BorderPalettes:
-	INCBIN "gfx/tilemaps/sgbborder.tilemap"
-	ds $100
+	INCBIN "gfx/tilemaps/sgbborder.sgb.tilemap"
 
 	INCBIN "gfx/tilemaps/palette.pal"
 

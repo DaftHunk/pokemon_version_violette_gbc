@@ -43,7 +43,7 @@ compare: $(roms)
 	@$(SHA1) -c roms.sha1
 
 clean: tidy
-	find . \( -iname '*.1bpp' -o -iname '*.2bpp' -o -iname '*.pic' \) -exec rm {} +
+	find . \( -iname '*.1bpp' -o -iname '*.2bpp' -o -iname '*.pic' -o -iname '*.sgb.tilemap' \) -exec rm {} +
 
 tidy:
 	rm -f $(roms) $(pokeblue_obj) $(pokeblue_debug_obj) $(roms:.gbc=.map) $(roms:.gbc=.sym) rgbdscheck.o 
@@ -158,3 +158,5 @@ gfx/tilesets/%.2bpp: tools/gfx += --trim-whitespace
 		tools/gfx $(tools/gfx) -d1 -o $@ $@)
 %.pic:  %.2bpp
 	tools/pkmncompress $< $@
+%.sgb.tilemap: %.tilemap
+	tools/trim_sgb_tilemap $< $@
