@@ -1,4 +1,9 @@
 ; PureRGBnote: ADDED: text pointers for the descriptions that show up in the movedex.
+PrintMovedexText::
+	ld h, d
+	ld l, e
+	ld bc, wTileMap + 11 * 20 + 1
+	jp TextCommandProcessor
 
 _PoundDexEntry::
 	text "Ecrase l'ennemi"

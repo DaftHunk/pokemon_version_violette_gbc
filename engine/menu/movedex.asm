@@ -547,13 +547,10 @@ ShowNextMoveData:
 	ld e, a
 	ld d, [hl] ; de = address of movedex entry
 
-	ld h, d
-	ld l, e
-	bccoord 1, 11
 	ld a, %10
 	ldh [hClearLetterPrintingDelayFlags], a
 
-	call TextCommandProcessor ; print movedex description text
+	callfar PrintMovedexText ; print movedex description text
 	ld a, [wMenuWatchedKeys]
 	ld c, a
 	ldh a, [hJoy5]

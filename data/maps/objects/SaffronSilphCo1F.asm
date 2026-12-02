@@ -1,12 +1,11 @@
 SilphCo1Object:
 	db $2e ; border block
 
-	db 5 ; warps
+	db 4 ; warps
 	warp 10, 17, 5, -1
 	warp 11, 17, 5, -1
 	warp 26, 0, 0, SAFFRON_SILPH_CO_2F
 	warp 20, 0, 0, SAFFRON_SILPH_CO_ELEVATOR
-	warp 16, 10, 6, SAFFRON_SILPH_CO_3F
 
 	db 0 ; signs
 
@@ -18,4 +17,3 @@ SilphCo1Object:
 	warp_to 11, 17, SAFFRON_SILPH_CO_1F_WIDTH
 	warp_to 26, 0, SAFFRON_SILPH_CO_1F_WIDTH ; SAFFRON_SILPH_CO_2F
 	warp_to 20, 0, SAFFRON_SILPH_CO_1F_WIDTH ; SAFFRON_SILPH_CO_ELEVATOR
-	warp_to 16, 10, SAFFRON_SILPH_CO_1F_WIDTH ; SAFFRON_SILPH_CO_3F

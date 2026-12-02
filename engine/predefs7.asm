@@ -97,6 +97,8 @@ DisplayElevatorFloorMenu::
 	inc c
 	dec b
 	jr nz, .loopFindFloor
+	; map not in the warp list (e.g. save reloaded inside the elevator): skip the floor name
+	ret
 .foundMap
 	ld b, 0
 	ld hl, wItemList + 1

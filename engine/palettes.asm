@@ -459,16 +459,6 @@ SetPal_TrainerCard:
 	ld hl, PalPacket_TrainerCard
 	ld de, wTrainerCardBlkPacket
 	ret
-;gbcnote - added more pal functions
-SendUnknownPalPacket_7205d::
-	ld hl, UnknownPalPacket_72811
-	ld de, BlkPacket_WholeScreen
-	ret
-
-SendUnknownPalPacket_72064::
-	ld hl, UnknownPalPacket_72821
-	ld de, UnknownPacket_72751
-	ret
 
 ;Pikachu's Beach minigame
 SetPal_PikachusBeach::
@@ -498,9 +488,6 @@ SetPalFunctions:
 	dw SetPal_TrainerCard
 	dw SetPal_Movedex
 	dw SetPal_MiddleScreenMonBox
-	;gbctest - adding packets from yellow
-	dw SendUnknownPalPacket_7205d
-	dw SendUnknownPalPacket_72064
 	;Pikachu's Beach minigame
 	dw SetPal_PikachusBeach
 	dw SetPal_PikachusBeachHiscore

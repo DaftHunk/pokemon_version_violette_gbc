@@ -601,7 +601,6 @@ INCLUDE "data/moves/moves.asm"
 BaseStats: INCLUDE "data/pokemons/base_stats.asm"
 INCLUDE "engine/battle/scroll_draw_trainer_pic.asm"
 INCLUDE "engine/battle/trainer_ai.asm"
-INCLUDE "engine/battle/draw_hud_pokeball_gfx.asm"
 INCLUDE "engine/battle/moveEffects/heal_effect.asm"
 INCLUDE "engine/battle/moveEffects/transform_effect.asm"
 INCLUDE "engine/battle/moveEffects/reflect_light_screen_effect.asm"
@@ -1848,6 +1847,8 @@ SECTION "bank2D",ROMX,BANK[$2D]	;joenote - This is a known empty bank. Going to 
 INCLUDE "engine/battle/read_trainer_party.asm"
 INCLUDE "data/moves/trainer_moves.asm"
 INCLUDE "data/battle/trainer_parties.asm"
+
+INCLUDE "engine/battle/draw_hud_pokeball_gfx.asm"
 
 INCLUDE "constants/pic_banks/pic_items.asm"
 
