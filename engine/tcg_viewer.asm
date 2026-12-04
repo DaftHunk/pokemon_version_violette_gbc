@@ -11,10 +11,18 @@
 ; the whole screen, and the overworld view there (a wrapped 32-row window
 ; at wMapViewVRAMPointer, not screen-aligned rows) stays pristine for the
 ; exit reveal.
-; DisplayTCGCard takes the card index in a and saves hTilesetType in
+; DisplayTCGCard takes the card index in d, saved to wTileMapBackup2+337
+; (d, not a: the callba far-call stub loads the target ROM bank into a),
+; and saves hTilesetType in
 ; wTileMapBackup2+336; RestoreAfterTCGCard restores it and redraws the map.
+; Every card is the same frozen size, the full overlay above the text box:
+; gen_tcg_cards.py rejects PNGs of any other size.
+TCG_CARD_WIDTH  EQU 16 ; tiles
+TCG_CARD_HEIGHT EQU 12 ; tiles (BG rows 0-11)
 
 DisplayTCGCard::
+	ld a, d ; card index: callba's Bankswitch stub loads the bank into a
+	ld [wTileMapBackup2+337], a
 	ldh a, [hTilesetType]
 	ld [wTileMapBackup2+336], a ; in WRAM, never on the stack: our ret would pop it
 	xor a
@@ -37,18 +45,17 @@ DisplayTCGCard::
 	xor a
 	ld [H_AUTOBGTRANSFERDEST], a ; AutoBgMapTransfer refreshes $9C00 from wTileMap
 	ldh [H_AUTOBGTRANSFERENABLED], a ; re-enabled once the screen is ready
-	; hl = TCGCardTable + a * 16
+	ld a, [wTileMapBackup2+337] ; the card index saved at the top
 	ld l, a
 	ld h, 0
 	add hl, hl
 	add hl, hl
-	add hl, hl
-	add hl, hl ; hl = a * 16
+	add hl, hl ; hl = a * 8
 	ld de, TCGCardTable
 	add hl, de
-	; copy the 16-byte entry to wTileMapBackup2
+	; copy the 8-byte entry to wTileMapBackup2
 	ld de, wTileMapBackup2
-	ld bc, 16
+	ld bc, 8
 .entryCopy
 	ld a, [hli]
 	ld [de], a
@@ -65,7 +72,7 @@ DisplayTCGCard::
 	; FarCopyData switches the ROM bank from ROM0 (safe): a banked routine
 	; must never write MBC1RomBank itself or the $4000-$7FFF window remaps
 	; under the CPU
-	ld a, [wTileMapBackup2+9]
+	ld a, [wTileMapBackup2+7] ; npal
 	add a
 	add a
 	add a
@@ -81,10 +88,8 @@ DisplayTCGCard::
 	pop hl
 	call FarCopyData
 	; copy the attrmap (w * h bytes) to wTileMapBackup2+128
-	ld a, [wTileMapBackup2+7] ; w
-	ld e, a
-	ld a, [wTileMapBackup2+8] ; h
-	ld d, a
+	ld e, TCG_CARD_WIDTH
+	ld d, TCG_CARD_HEIGHT
 	xor a
 	ld c, a
 .attrSize
@@ -157,15 +162,11 @@ DisplayTCGCard::
 	jr nz, .fondTile
 	; build wTileMap: fond tile $00 on rows 0-11, card tiles $01.. centered
 	; LCDC bit4=0 (signed addressing, base $9000): ids $00-$7f -> vChars2 ($9000), ids $80-$ff
-	ld a, SCREEN_WIDTH
-	ld hl, wTileMapBackup2+7
-	sub [hl]
+	ld a, SCREEN_WIDTH - TCG_CARD_WIDTH
 	srl a
-	ld [wTileMapBackup2+10], a ; x0
-	ld a, SCREEN_HEIGHT - 6 ; overlay is rows 0-11: bottom-align the card above the text box
-	inc hl
-	sub [hl]
-	ld [wTileMapBackup2+11], a ; y0 = 12 - h (h=12 -> 0, h=6 -> 6)
+	ld [wTileMapBackup2+10], a ; x0 = (20 - 16) / 2
+	ld a, SCREEN_HEIGHT - 6 - TCG_CARD_HEIGHT
+	ld [wTileMapBackup2+11], a ; y0 = 12 - 12 = 0: bottom-aligned above the text box
 	ld hl, wTileMap
 	ld bc, 12 * SCREEN_WIDTH ; rows 0-11 only: rows 12-17 keep the text box
 	xor a
@@ -194,14 +195,12 @@ DisplayTCGCard::
 	add hl, de ; hl = y0 * 20 + x0
 	ld de, wTileMap
 	add hl, de ; hl = wTileMap + y0 * 20 + x0
-	ld a, [wTileMapBackup2+8]
-	ld d, a ; rows left
+	ld d, TCG_CARD_HEIGHT ; rows left
 	ld a, $00 ; card tile ids start at $01 (inc c below); card gfx is at vChars2+16
 	ld c, a ; tile counter
 .cardRow
 	push hl
-	ld a, [wTileMapBackup2+7]
-	ld e, a ; cols left
+	ld e, TCG_CARD_WIDTH ; cols left
 .cardCol
 	inc c
 	ld a, c
@@ -239,7 +238,7 @@ DisplayTCGCard::
 	ld a, $80 | 32 ; rBGPI = auto-increment, index 32 = pal 4 color 0
 	ldh [rBGPI], a
 	ld hl, wTileMapBackup2+64
-	ld a, [wTileMapBackup2+9] ; npal
+	ld a, [wTileMapBackup2+7] ; npal
 	add a
 	add a
 	add a ; a = npal * 8
@@ -387,10 +386,8 @@ DisplayTCGCard::
 	ld bc, 16
 	call FarCopyData2
 	; card gfx : vChars2 tile 1
-	ld a, [wTileMapBackup2+7] ; w
-	ld e, a
-	ld a, [wTileMapBackup2+8] ; h
-	ld d, a
+	ld e, TCG_CARD_WIDTH
+	ld d, TCG_CARD_HEIGHT
 	xor a
 	ld c, a
 .gfxBytes
@@ -496,15 +493,13 @@ DisplayTCGCard::
 	jr nz, .copyRow
 	ret
 
-.attrCard ; hl = src attrmap (WRAM), de = VRAM attr dest at (x0,y0); w,h from the entry
+.attrCard ; hl = src attrmap (WRAM), de = VRAM attr dest at (x0,y0); fixed card size
 	xor a
 	ld [wTileMapBackup2+14], a ; tile counter, 1-based like .cardCol
-	ld a, [wTileMapBackup2+8]
-	ld b, a ; rows
+	ld b, TCG_CARD_HEIGHT ; rows
 .attrRowC
 	push bc
-	ld a, [wTileMapBackup2+7]
-	ld c, a ; cols
+	ld c, TCG_CARD_WIDTH ; cols
 .attrColC
 	ld a, [hli]
 	add a, 4 ; attr = palette index + 4 (card pals live in BG pals 4..7)
@@ -528,10 +523,8 @@ DisplayTCGCard::
 	jr nc, .attrNC
 	inc d
 .attrNC
-	ld a, [wTileMapBackup2+7]
-	ld c, a
 	ld a, e
-	sub c
+	sub TCG_CARD_WIDTH
 	ld e, a
 	jr nc, .attrRowNext
 	inc d
@@ -599,7 +592,7 @@ RestoreAfterTCGCard::
 	ld a, $80 | 4 * 8 ; rBGPI: auto-increment, start at BG pal 4
 	ldh [rBGPI], a
 	ld hl, w2GBCFullPalBuffer + 32 ; BG pals 4-7 live at buffer bytes 32-63
-	ld a, [wTileMapBackup2 + 9] ; npal
+	ld a, [wTileMapBackup2 + 7] ; npal
 	add a
 	add a
 	add a ; npal * 8 bytes
