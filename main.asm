@@ -2325,3 +2325,12 @@ INCLUDE "engine/printer/serial.asm"
 INCLUDE "engine/printer/printer.asm"
 INCLUDE "engine/printer/printer2.asm"
 INCLUDE "engine/printer/printer_menu.asm"
+
+SECTION "TCG Viewer", ROMX
+
+INCLUDE "engine/tcg_viewer.asm"
+INCLUDE "data/tcg_cards.asm"
+
+SECTION "TCG Cards", ROMX, BANK[$70] ; bank 7 was full: 2x card art needs ~3.3 KB, bank $70 is empty
+
+INCLUDE "gfx/tcg.asm"
