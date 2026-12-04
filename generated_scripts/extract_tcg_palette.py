@@ -10,7 +10,8 @@ For each <name>.png this writes:
 
 Palette planning: every 8x8 tile must fit inside ONE 4-color palette (a GBC
 tile cannot mix palettes), so tiles with the most colors are placed first and
-each new tile either reuses an existing palette or creates a new one (max 8).
+each new tile either reuses an existing palette or creates a new one (max 4:
+the viewer maps card palettes to BG palettes 4-7 only).
 When that exact split is possible no pixel is recolored; otherwise the script
 falls back to k-means quantization (fewer colors, some loss).
 
@@ -23,7 +24,7 @@ import struct
 import sys
 import zlib
 
-MAX_PALS = 8		  # GBC BG has 8 palettes; palette 0 is reserved for the UI
+MAX_PALS = 4		  # GBC BG has 8 palettes; the viewer maps card palettes to BG 4-7 only
 
 
 def read_png(path):
@@ -77,6 +78,17 @@ def read_png(path):
 			else:
 				px.append((line[o], line[o + 1], line[o + 2]))
 	return w, h, px
+
+
+def write_if_changed(path, data):
+	"""Write bytes only when they differ, so unchanged files keep a stable
+	mtime and make has nothing to rebuild when nothing changed."""
+	try:
+		if open(path, 'rb').read() == data:
+			return
+	except OSError:
+		pass
+	open(path, 'wb').write(data)
 
 
 def lum(c):
@@ -169,7 +181,7 @@ def write_png(path, w, h, px):
 			raw += bytes(px[y * w + x])
 	png = (b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0))
 		   + chunk(b'IDAT', zlib.compress(bytes(raw), 9)) + chunk(b'IEND', b''))
-	open(path, 'wb').write(png)
+	write_if_changed(path, png)
 
 
 def nearest(c, colors):
@@ -201,10 +213,9 @@ def gen(path):
 			pal_colors[0].append(pad_color(set(pal_colors[0])))
 		qpx = [nearest(c, pal_colors[0]) for c in px]
 	base = os.path.splitext(path)[0]
-	with open(base + '.hex', 'w') as f:
-		for pc in pal_colors:
-			for c in pc:
-				f.write('%02x%02x%02x\n' % c)
+	hex_data = ''.join('%02x%02x%02x\n' % c
+					  for pc in pal_colors for c in pc).encode('ascii')
+	write_if_changed(base + '.hex', hex_data)
 	write_png(base + '.q.png', w, h, qpx)
 	print('%s: %dx%d px = %dx%d tiles, %d palette(s)' %
 		  (os.path.basename(path), w, h, w // 8, h // 8, len(pal_colors)))

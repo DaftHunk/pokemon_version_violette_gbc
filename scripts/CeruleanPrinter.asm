@@ -6,6 +6,8 @@ CeruleanPrinterTextPointers:
 	dw CeruleanPrinterText_Printer
 	dw CeruleanPrinterSign_Poster
 	dw CeruleanPrinterSign_TCG
+	dw CeruleanPrinterSign_TCG2
+	dw CeruleanPrinterSign_TCG3
 	dw CeruleanPrinterSign_Sheves
 
 CeruleanPrinterText:
@@ -48,7 +50,7 @@ CeruleanPrinterSign_Sheves:
 
 CeruleanPrinterSign_TCG:
 	TX_ASM
-	ld a, TCG_CARD_SURFING_PIKACHU
+	ld d, TCG_CARD_SURFING_PIKACHU_LV13
 	callba DisplayTCGCard
 	ld hl, .caption
 	call PrintText
@@ -57,5 +59,41 @@ CeruleanPrinterSign_TCG:
 .caption
 	text "Pikachu Surf!"
 	line "Carte TCG no 1"
+	prompt
+	db "@"
+
+CeruleanPrinterSign_TCG2:
+	TX_ASM
+	ld d, TCG_CARD_HITMONLEE_LV30
+	callba DisplayTCGCard
+	ld hl, .caption
+	call PrintText
+	callba RestoreAfterTCGCard
+	jp TextScriptEnd
+.caption
+	text "Pikachu Surf!"
+	line "Carte TCG no 1"
+
+	para "Test1"
+	line "Test2"
+	cont "Test3"
+	prompt
+	db "@"
+
+CeruleanPrinterSign_TCG3:
+	TX_ASM
+	ld d, TCG_CARD_ARTICUNO_LV34
+	callba DisplayTCGCard
+	ld hl, .caption
+	call PrintText
+	callba RestoreAfterTCGCard
+	jp TextScriptEnd
+.caption
+	text "Pikachu Surf!"
+	line "Carte TCG no 1"
+
+	para "Test1"
+	line "Test2"
+	cont "Test3"
 	prompt
 	db "@"
