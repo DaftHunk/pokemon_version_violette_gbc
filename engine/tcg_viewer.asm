@@ -571,11 +571,17 @@ TCGFadeAllToBlack:
 
 TCGSyncCardPalsAndFadeAllToBlack::
 ; The hide-the-card half of RestoreAfterTCGCard, shared with the photo
-; album's return path (.photoShown): on GBC, sync the card pals
-; (4..npal+3) from the hardware into w2GBCFullPalBuffer (the fade works on
-; that buffer; without the sync it would repaint the card area with stale
-; overworld colors mid-fade), then fade all 8 BG pals to near-black, one
+; album's return path (.photoShown): on GBC, sync ALL 8 BG pals from the
+; hardware into w2GBCFullPalBuffer, then fade them to near-black, one
 ; vblank per step, the same cumulative steps as the stock smooth GBC fade.
+; The fade (DecrementAllColorsGBC_improved) works on the whole buffer and
+; pumps all of it back, so the buffer must match the screen exactly: the
+; card area uses BG pals 4..npal+3 (written straight to the hardware), but
+; pals 0-3 on screen belong to the game (the name dialog and the screen
+; around the card), while the buffer's copy of them is stale-black from
+; the ENTRY fade (the decrement is destructive and the card never refills
+; pals 0-3). Syncing only the card pals would slam the dialog area to
+; black on the fade's first pump: the visible tile color change.
 ; No-op on DMG (the callers white out there instead).
 	ldh a, [hGBC]
 	and a
@@ -589,14 +595,10 @@ TCGSyncCardPalsAndFadeAllToBlack::
 	ld a, [rSVBK]
 	set 1, a
 	ld [rSVBK], a
-	ld a, $80 | 4 * 8 ; rBGPI: auto-increment, start at BG pal 4
+	ld a, $80 ; rBGPI: auto-increment, start at BG pal 0
 	ldh [rBGPI], a
-	ld hl, w2GBCFullPalBuffer + 32 ; BG pals 4-7 live at buffer bytes 32-63
-	ld a, [wTileMapBackup2 + 7] ; npal
-	add a
-	add a
-	add a ; npal * 8 bytes
-	ld c, a
+	ld hl, w2GBCFullPalBuffer
+	ld c, 64 ; all 8 BG pals, buffer bytes 0-63
 .syncPalBuffer
 	ldh a, [rBGPD]
 	ld [hli], a
@@ -618,10 +620,10 @@ RestoreAfterTCGCard::
 ; path gated on the 60fps option with a double speed switch, so neither is
 ; usable here. Instead this calls the stock per-color decrement routine
 ; directly (one vblank per step, all 8 BG pals), like the smooth fade does.
-; The card wrote its palettes straight to the hardware: sync the card pals
-; (4..npal+3) from the hardware into w2GBCFullPalBuffer first, or the fade
-; would repaint the card area with stale overworld colors mid-fade (that is
-; the palette change visible before the screen goes black).
+; The card wrote its palettes straight to the hardware: sync ALL 8 BG pals
+; from the hardware into w2GBCFullPalBuffer first (see
+; TCGSyncCardPalsAndFadeAllToBlack; the fade pumps the whole buffer, so any
+; pal left stale there would repaint its tiles mid-fade).
 ; After the fade everything is rebuilt like the printer's exit and
 ; CloseTextDisplay do it: map view, attributes and tileset tiles. The BG
 ; map at $9800 is never rewritten: the card only drew on the window map, so

@@ -273,14 +273,21 @@ PhotoAlbumMenu::
 PhotoAlbumIsFound:
 ; a = card index. Returns carry set if the photo's event flag is unlocked.
 ; Clobbers a, hl, de.
+; EVENT_PHOTO_ALBUM_0 % 8 = 2, so the flags of the 30 cards span 4 bytes
+; of wEventFlags: the bit index (2..31) needs its whole carry split into a
+; byte offset and a bit position, hence the loop below (a single fixup only
+; reached the second byte and made cards 14+ read the wrong byte with a
+; zero mask: never reported as found).
 	ld hl, wEventFlags + EVENT_PHOTO_ALBUM_0 / 8
 	ld e, a
 	ld a, EVENT_PHOTO_ALBUM_0 % 8
 	add e ; bit index
+.carryLoop
 	cp 8
 	jr c, .bitOk
 	inc hl
 	sub 8
+	jr .carryLoop
 .bitOk
 	ld e, a
 	ld d, 1
