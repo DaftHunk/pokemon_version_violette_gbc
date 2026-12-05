@@ -105,6 +105,7 @@ SAFARI_ROCK           EQU $16 ; overload
 	const EXP_CATCH_UP  ; $65
 	const SOUL_STONE    ; $66
 	const MIST_STONE    ; $67
+	const PHOTO_ALBUM   ; $68
 
 DEF NUM_ITEMS EQU const_value - 1
 

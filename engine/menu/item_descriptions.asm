@@ -217,6 +217,8 @@ ItemDescriptionPointers:
 	text_end
 	TX_FAR _MistStoneDescription
 	text_end
+	TX_FAR _PhotoAlbumDescription
+	text_end
 	TX_FAR _HM01Description
 	text_end
 	TX_FAR _HM02Description

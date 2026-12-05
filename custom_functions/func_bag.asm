@@ -302,6 +302,7 @@ ItemSortList::	;only for items that are bag-accessed
 	db ITEMFINDER
 	db TOWN_MAP
 	db SURFBOARD
+	db PHOTO_ALBUM
 	; Rods
 	db OLD_ROD
 	db GOOD_ROD

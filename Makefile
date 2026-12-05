@@ -156,6 +156,7 @@ GFX_TCG_PNGS := $(filter-out gfx/tcg/%.q.png,$(wildcard gfx/tcg/*.png))
 gfx/tcg.asm: $(GFX_TCG_PNGS) generated_scripts/gen_tcg_cards.py generated_scripts/extract_tcg_palette.py
 	python generated_scripts/gen_tcg_cards.py
 data/tcg_cards.asm: gfx/tcg.asm ;
+constants/tcg_cards.asm: gfx/tcg.asm ;
 gfx/tcg/%.2bpp: gfx/tcg/%.q.png gfx/tcg/%.hex
 	$(RGBGFX) --colors hex:gfx/tcg/$*.hex -o $@ -p gfx/tcg/$*.gbcpal -a gfx/tcg/$*.attrmap $<
 gfx/tcg/%.gbcpal: gfx/tcg/%.q.png gfx/tcg/%.hex

@@ -3,10 +3,6 @@
 ; Every card is the same frozen size (16x12 tiles, see engine/tcg_viewer.asm).
 ; 8-byte entries:
 ; +0 bank, +1 gfx (2bpp), +3 attrmap, +5 gbcpal, +7 npal
-TCG_CARD_ARTICUNO_LV34 EQU 0
-TCG_CARD_HITMONLEE_LV30 EQU 1
-TCG_CARD_SURFING_PIKACHU_LV13 EQU 2
-TCG_CARD_COUNT EQU 3
 
 TCGCardTable:
 	db BANK(TCGCardGFX_ArticunoLv34)

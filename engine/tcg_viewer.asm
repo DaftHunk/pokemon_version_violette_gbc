@@ -15,6 +15,8 @@
 ; (d, not a: the callba far-call stub loads the target ROM bank into a),
 ; and saves hTilesetType in
 ; wTileMapBackup2+336; RestoreAfterTCGCard restores it and redraws the map.
+; Bit 7 of the index (photo album locked mode) shows an empty white screen
+; instead of the card and leaves the game palettes alone.
 ; Every card is the same frozen size, the full overlay above the text box:
 ; gen_tcg_cards.py rejects PNGs of any other size.
 TCG_CARD_WIDTH  EQU 16 ; tiles
@@ -46,6 +48,7 @@ DisplayTCGCard::
 	ld [H_AUTOBGTRANSFERDEST], a ; AutoBgMapTransfer refreshes $9C00 from wTileMap
 	ldh [H_AUTOBGTRANSFERENABLED], a ; re-enabled once the screen is ready
 	ld a, [wTileMapBackup2+337] ; the card index saved at the top
+	and $7f ; bit 7 = photo album locked mode
 	ld l, a
 	ld h, 0
 	add hl, hl
@@ -68,6 +71,13 @@ DisplayTCGCard::
 	xor a
 	ld [wUpdateSpritesEnabled], a
 	call ClearSprites
+	; locked mode: no card data at all, white fond, game palettes untouched
+	ld a, [wTileMapBackup2+337]
+	bit 7, a
+	jr z, .haveCard
+	ld b, 0 ; white index for the fond tile
+	jr .whiteFound
+.haveCard
 	; copy gbcpal (npal * 8 bytes) to wTileMapBackup2+64
 	; FarCopyData switches the ROM bank from ROM0 (safe): a banked routine
 	; must never write MBC1RomBank itself or the $4000-$7FFF window remaps
@@ -178,6 +188,9 @@ DisplayTCGCard::
 	ld a, b
 	or c
 	jr nz, .tileFill
+	ld a, [wTileMapBackup2+337]
+	bit 7, a
+	jr nz, .lcdOff ; locked: the fond tile covers rows 0-11, no card ids
 	; hl = wTileMap + y0 * 20 + x0
 	ld a, [wTileMapBackup2+11]
 	ld l, a
@@ -219,6 +232,7 @@ DisplayTCGCard::
 	pop bc
 	dec d
 	jr nz, .cardRow
+.lcdOff
 	; LCD off: load gfx, attributes and the tile map straight to VRAM (same
 	; pattern as PrepareDiplomaScreen). The LCD is off, so VRAM writes cannot
 	; race the display and the first frame after EnableLCD is complete
@@ -238,6 +252,9 @@ DisplayTCGCard::
 	ld a, $80 | 32 ; rBGPI = auto-increment, index 32 = pal 4 color 0
 	ldh [rBGPI], a
 	ld hl, wTileMapBackup2+64
+	ld a, [wTileMapBackup2+337]
+	bit 7, a
+	jr nz, .cardPalsSkipped ; locked: never write the game's free palettes
 	ld a, [wTileMapBackup2+7] ; npal
 	add a
 	add a
@@ -251,6 +268,7 @@ DisplayTCGCard::
 	ld a, b
 	or c
 	jr nz, .gbcPal
+.cardPalsSkipped
 	; window attr rows 0-11 select palette 4 (the fond); rows 12-17 keep the
 	; text box attributes written by MakeAndTransfer..._OpenText. The BG
 	; attr map at $9800 is never touched: the window covers the whole
@@ -258,6 +276,11 @@ DisplayTCGCard::
 	ld a, 1
 	ldh [rVBK], a ; attr maps live in VRAM bank 1 (only bit 0 of rVBK matters)
 	ld e, 4 ; fond attr = palette 4, kept in e: a is clobbered by the bc == 0 test below
+	ld a, [wTileMapBackup2+337]
+	bit 7, a
+	jr z, .fondAttrOk
+	ld e, 0 ; locked: the fond uses the game's UI palette
+.fondAttrOk
 	ld hl, vBGMap1
 	ld bc, 12 * 32
 .attrFill1
@@ -293,11 +316,17 @@ DisplayTCGCard::
 	push hl
 	ld hl, wTileMapBackup2+128
 	pop de ; de = vBGMap1 + y0 * 32 + x0
-	call .attrCard
+	ld a, [wTileMapBackup2+337]
+	bit 7, a
+	call z, .attrCard
 	xor a
 	ldh [rVBK], a
 	jr .gfx
 .dmg
+	; locked: keep the game's rBGP
+	ld a, [wTileMapBackup2+337]
+	bit 7, a
+	jr nz, .gfx
 	; packed rBGP derived from palette 0 luminances (rgbgfx's index order)
 	ld hl, wTileMapBackup2+64
 	ld de, wTileMapBackup2+344
@@ -385,6 +414,9 @@ DisplayTCGCard::
 	ld de, vChars2
 	ld bc, 16
 	call FarCopyData2
+	ld a, [wTileMapBackup2+337]
+	bit 7, a
+	jr nz, .gfxBankDone ; locked: no card gfx
 	; card gfx : vChars2 tile 1
 	ld e, TCG_CARD_WIDTH
 	ld d, TCG_CARD_HEIGHT
@@ -557,31 +589,19 @@ TCGFadeAllToBlack:
 	jr c, .loop
 	ret
 
-RestoreAfterTCGCard::
-; fade the whole screen to black to hide the exit, then put the map back.
-; The stock fade helpers either flash the DMG palettes (GBFadeDecCommon ramps
-; BGP brighter toward $ff, the classic warp flashes) or run the smooth GBC
-; path gated on the 60fps option with a double speed switch, so neither is
-; usable here. Instead this calls the stock per-color decrement routine
-; directly (one vblank per step, all 8 BG pals), like the smooth fade does.
-; The card wrote its palettes straight to the hardware: sync the card pals
-; (4..npal+3) from the hardware into w2GBCFullPalBuffer first, or the fade
-; would repaint the card area with stale overworld colors mid-fade (that is
-; the palette change visible before the screen goes black).
-; After the fade everything is rebuilt like the printer's exit and
-; CloseTextDisplay do it: map view, attributes and tileset tiles. The BG
-; map at $9800 is never rewritten: the card only drew on the window map, so
-; the overworld view there is still pristine and slides back in like after
-; any dialogue. The overworld palettes are reinstalled
-; last, which pops the restored map back on screen; the text engine's own
-; CloseTextDisplay after TextScriptEnd then finishes the job idempotently.
+TCGSyncCardPalsAndFadeAllToBlack::
+; The hide-the-card half of RestoreAfterTCGCard, shared with the photo
+; album's return path (.photoShown): on GBC, sync the card pals
+; (4..npal+3) from the hardware into w2GBCFullPalBuffer (the fade works on
+; that buffer; without the sync it would repaint the card area with stale
+; overworld colors mid-fade), then fade all 8 BG pals to near-black, one
+; vblank per step, the same cumulative steps as the stock smooth GBC fade.
+; No-op on DMG (the callers white out there instead).
 	ldh a, [hGBC]
 	and a
-	jr z, .noGBCFade
-	; sync the card pals from the hardware into the palette buffer the
-	; fade works on. rSVBK uses the stock set/res bit idiom: the stack
-	; lives in the bankable WRAM window, so no push/pop may cross the
-	; bank switch
+	ret z
+	; rSVBK uses the stock set/res bit idiom: the stack lives in the
+	; bankable WRAM window, so no push/pop may cross the bank switch
 	ld a, [rIE]
 	push af
 	xor a
@@ -608,7 +628,28 @@ RestoreAfterTCGCard::
 	pop af
 	ld [rIE], a
 	call TCGFadeAllToBlack ; the whole screen fades from its real colors
-.noGBCFade
+	ret
+
+RestoreAfterTCGCard::
+; fade the whole screen to black to hide the exit (TCGSyncCardPalsAndFadeAllToBlack,
+; shared with the photo album return), then put the map back.
+; The stock fade helpers either flash the DMG palettes (GBFadeDecCommon ramps
+; BGP brighter toward $ff, the classic warp flashes) or run the smooth GBC
+; path gated on the 60fps option with a double speed switch, so neither is
+; usable here. Instead this calls the stock per-color decrement routine
+; directly (one vblank per step, all 8 BG pals), like the smooth fade does.
+; The card wrote its palettes straight to the hardware: sync the card pals
+; (4..npal+3) from the hardware into w2GBCFullPalBuffer first, or the fade
+; would repaint the card area with stale overworld colors mid-fade (that is
+; the palette change visible before the screen goes black).
+; After the fade everything is rebuilt like the printer's exit and
+; CloseTextDisplay do it: map view, attributes and tileset tiles. The BG
+; map at $9800 is never rewritten: the card only drew on the window map, so
+; the overworld view there is still pristine and slides back in like after
+; any dialogue. The overworld palettes are reinstalled
+; last, which pops the restored map back on screen; the text engine's own
+; CloseTextDisplay after TextScriptEnd then finishes the job idempotently.
+	call TCGSyncCardPalsAndFadeAllToBlack
 	ld a, 1
 	ld [wUpdateSpritesEnabled], a ; the display froze sprite updates
 	call LoadCurrentMapView ; wTileMap = full map view again (rows 0-11 were card)
