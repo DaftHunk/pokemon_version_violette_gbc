@@ -2531,7 +2531,8 @@ const_value = 0
 	const EVENT_9E0                                  ; 9E0, (D883, bit 0)
 	const EVENT_9E1                                  ; 9E1, (D883, bit 1)
 	; TCG photo album: one event per card, EVENT_PHOTO_ALBUM_0 + card index
-	; (set by the map script that shows the photo). 16 slots reserved.
+	; (set by the map script that shows the photo). 30 slots reserved: the
+	; album now uses every free event flag, a 31st card needs new WRAM space.
 	const EVENT_PHOTO_ALBUM_0                       ; 9E2, (D883, bit 2)
 	const EVENT_PHOTO_ALBUM_1                       ; 9E3, (D883, bit 3)
 	const EVENT_PHOTO_ALBUM_2                       ; 9E4, (D883, bit 4)
@@ -2548,18 +2549,18 @@ const_value = 0
 	const EVENT_PHOTO_ALBUM_13                      ; 9EF, (D884, bit 7)
 	const EVENT_PHOTO_ALBUM_14                      ; 9F0, (D885, bit 0)
 	const EVENT_PHOTO_ALBUM_15                      ; 9F1, (D885, bit 1)
-DEF PHOTO_ALBUM_MAX_CARDS EQU 16
-	const EVENT_9F2                                  ; 9F2, (D885, bit 2)
-	const EVENT_9F3                                  ; 9F3, (D885, bit 3)
-	const EVENT_9F4                                  ; 9F4, (D885, bit 4)
-	const EVENT_9F5                                  ; 9F5, (D885, bit 5)
-	const EVENT_9F6                                  ; 9F6, (D885, bit 6)
-	const EVENT_9F7                                  ; 9F7, (D885, bit 7)
-	const EVENT_9F8                                  ; 9F8, (D886, bit 0)
-	const EVENT_9F9                                  ; 9F9, (D886, bit 1)
-	const EVENT_9FA                                  ; 9FA, (D886, bit 2)
-	const EVENT_9FB                                  ; 9FB, (D886, bit 3)
-	const EVENT_9FC                                  ; 9FC, (D886, bit 4)
-	const EVENT_9FD                                  ; 9FD, (D886, bit 5)
-	const EVENT_9FE                                  ; 9FE, (D886, bit 6)
-	const EVENT_9FF                                  ; 9FF, (D886, bit 7)
+	const EVENT_PHOTO_ALBUM_16                      ; 9F2, (D885, bit 2)
+	const EVENT_PHOTO_ALBUM_17                      ; 9F3, (D885, bit 3)
+	const EVENT_PHOTO_ALBUM_18                      ; 9F4, (D885, bit 4)
+	const EVENT_PHOTO_ALBUM_19                      ; 9F5, (D885, bit 5)
+	const EVENT_PHOTO_ALBUM_20                      ; 9F6, (D885, bit 6)
+	const EVENT_PHOTO_ALBUM_21                      ; 9F7, (D885, bit 7)
+	const EVENT_PHOTO_ALBUM_22                      ; 9F8, (D886, bit 0)
+	const EVENT_PHOTO_ALBUM_23                      ; 9F9, (D886, bit 1)
+	const EVENT_PHOTO_ALBUM_24                      ; 9FA, (D886, bit 2)
+	const EVENT_PHOTO_ALBUM_25                      ; 9FB, (D886, bit 3)
+	const EVENT_PHOTO_ALBUM_26                      ; 9FC, (D886, bit 4)
+	const EVENT_PHOTO_ALBUM_27                      ; 9FD, (D886, bit 5)
+	const EVENT_PHOTO_ALBUM_28                      ; 9FE, (D886, bit 6)
+	const EVENT_PHOTO_ALBUM_29                      ; 9FF, (D886, bit 7)
+DEF PHOTO_ALBUM_MAX_CARDS EQU 30

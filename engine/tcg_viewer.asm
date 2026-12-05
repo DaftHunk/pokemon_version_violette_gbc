@@ -11,18 +11,31 @@
 ; the whole screen, and the overworld view there (a wrapped 32-row window
 ; at wMapViewVRAMPointer, not screen-aligned rows) stays pristine for the
 ; exit reveal.
-; DisplayTCGCard takes the card index in d, saved to wTileMapBackup2+337
-; (d, not a: the callba far-call stub loads the target ROM bank into a),
-; and saves hTilesetType in
+; DisplayTCGCard and DisplayPinballPlace take the image index in d, saved to
+; wTileMapBackup2+337 by each entry BEFORE its ld de (the table load would
+; clobber d; d, not a: the callba far-call stub loads the bank into a), and saves hTilesetType in
 ; wTileMapBackup2+336; RestoreAfterTCGCard restores it and redraws the map.
 ; Every card is the same frozen size, the full overlay above the text box:
 ; gen_tcg_cards.py rejects PNGs of any other size.
+; The same viewer shows the Pinball places (gfx/pinball, PinballPlaceTable):
+; DisplayPinballPlace takes the place index in d; no photo album, no unlock
+; event, the place is always shown straight from the map scripts.
 TCG_CARD_WIDTH  EQU 16 ; tiles
 TCG_CARD_HEIGHT EQU 12 ; tiles (BG rows 0-11)
 
 DisplayTCGCard::
-	ld a, d ; card index: callba's Bankswitch stub loads the bank into a
+	ld a, d ; save the card index BEFORE ld de: it would clobber d
 	ld [wTileMapBackup2+337], a
+	ld de, TCGCardTable
+	jr TCGViewShared
+; Pinball places (gfx/pinball) go through the same viewer, only the table
+; differs: shown straight from the map scripts, no photo album, no unlock
+; event. The pinball table lives in this same bank (SECTION "TCG Viewer").
+DisplayPinballPlace::
+	ld a, d
+	ld [wTileMapBackup2+337], a
+	ld de, PinballPlaceTable
+TCGViewShared:
 	ldh a, [hTilesetType]
 	ld [wTileMapBackup2+336], a ; in WRAM, never on the stack: our ret would pop it
 	xor a
@@ -51,8 +64,7 @@ DisplayTCGCard::
 	add hl, hl
 	add hl, hl
 	add hl, hl ; hl = a * 8
-	ld de, TCGCardTable
-	add hl, de
+	add hl, de ; de = the entry point's table
 	; copy the 8-byte entry to wTileMapBackup2
 	ld de, wTileMapBackup2
 	ld bc, 8

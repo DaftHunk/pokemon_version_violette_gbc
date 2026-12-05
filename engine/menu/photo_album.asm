@@ -7,8 +7,8 @@
 ; loop restores the screen from wTileMapBackup2, so the exit re-saves a fresh
 ; map view there: the card viewer used the buffer as scratch).
 ; Lives in the TCG Viewer bank so DisplayTCGCard and the texts are local.
-; Borrows wTileMapBackup2+338 as the running list index and +339 as the found
-; count (both free between views).
+; Borrows wTileMapBackup2+338 as the running list index, +339 as the found
+; count and +340 as the scroll window bottom (all free between views).
 
 PHOTO_ALBUM_X EQU 0 ; boxes start at the left screen edge
 ; TextBoxBorder's b/c count the interior: a box spans c+2 columns and b+2
@@ -79,15 +79,26 @@ PhotoAlbumMenu::
 	ld b, PHOTO_ALBUM_ROWS ; interior rows
 	ld c, PHOTO_ALBUM_W
 	call TextBoxBorder
-	; list rows: [sp] = this row's marker coord, +338 = running card index
+	; list rows: [sp] = this row's marker coord, +338 = running card index,
+	; +340 = one past the last index drawn: the window is capped at
+	; PHOTO_ALBUM_ROWS rows, so the box's bottom border (the last screen
+	; line) never shows a row
 	ld a, [wListScrollOffset]
 	ld [wTileMapBackup2+338], a
+	add PHOTO_ALBUM_ROWS
+	ld [wTileMapBackup2+340], a
 	coord hl, PHOTO_ALBUM_X + 2, PHOTO_ALBUM_LIST_TOP
 	push hl
 .rowLoop
 	ld a, [wTileMapBackup2+338]
 	cp TCG_CARD_COUNT
 	jr nc, .rowsDone
+	; window bottom reached: stop instead of drawing past the box
+	ld b, a
+	inc b ; b = index + 1
+	ld a, [wTileMapBackup2+340] ; one past the last index drawn
+	cp b
+	jr c, .rowsDone ; carry: the index is past the window bottom
 	pop hl ; this row's marker coord
 	ld de, SCREEN_WIDTH
 	add hl, de
@@ -304,57 +315,442 @@ ENDC
 ; the dialog box over the found card (TX_RAM): plain labels so the name
 ; strings stay reachable from PhotoAlbumCardNameTexts' scope below
 PhotoAlbumNames:
+	dw AbraName
 	dw ArticunoName
-	dw HitmonleeName
+	dw BulbizarreName
+	dw SalamecheName
+	dw OsselaitName
+	dw MinidracoName
+	dw EvoliName
+	dw FossilesName
+	dw AkwakwakName
+	dw GrimerName
+	dw CaninosName
+	dw TygnonName
+	dw KickleeName
+	dw MagnetonName
+	dw MewName
+	dw SulfuraName
+	dw PierreLuneName
+	dw MrFujiName
+	dw NidoranfName
+	dw RoucoolName
+	dw PikachuLv12Name
+	dw PikachuName
+	dw PorygonName
+	dw GalopaName
+	dw RattataName
+	dw PiafabecName
+	dw CarapuceName
 	dw PikachuSurfName
+	dw TaurosName
+	dw ElecthorName
 ASSERT (@ - PhotoAlbumNames) / 2 == TCG_CARD_COUNT, "photo album: add a name"
+AbraName:
+	db "Abra@"
 ArticunoName:
 	db "Artikodin@"
-HitmonleeName:
+BulbizarreName:
+	db "Bulbizarre@"
+SalamecheName:
+	db "Salamèche@"
+OsselaitName:
+	db "Osselait@"
+MinidracoName:
+	db "Minidraco@"
+EvoliName:
+	db "Evoli@"
+FossilesName:
+	db "Fossiles@"
+AkwakwakName:
+	db "Akwakwak@"
+GrimerName:
+	db "Grimer@"
+CaninosName:
+	db "Caninos@"
+TygnonName:
+	db "Tygnon@"
+KickleeName:
 	db "Kicklee@"
+MagnetonName:
+	db "Magnéton@"
+MewName:
+	db "Mew@"
+SulfuraName:
+	db "Sulfura@"
+PierreLuneName:
+	db "Pierre Lune@"
+MrFujiName:
+	db "Mr. Fuji@"
+NidoranfName:
+	db "Nidoran♀@"
+RoucoolName:
+	db "Roucool@"
+PikachuLv12Name:
+	db "Pikachu Lv12@"
+PikachuName:
+	db "Pikachu@"
+PorygonName:
+	db "Porygon@"
+GalopaName:
+	db "Galopa@"
+RattataName:
+	db "Rattata@"
+PiafabecName:
+	db "Piafabec@"
+CarapuceName:
+	db "Carapuce@"
 PikachuSurfName:
-	db "Pikachu Surfeur@"
+	db "Pikachu Surf@"
+TaurosName:
+	db "Tauros@"
+ElecthorName:
+	db "Electhor@"
 
 ; text box texts shown over the card when the photo is found (TX format):
 ; TX_RAM prints the card's list name straight out of PhotoAlbumNames above
 ; (same bank: no duplicated strings)
+; NOTE: never put prompt/done (or any $10+ control byte) directly after
+; TX_RAM here. PlaceString stops at the *name's* own "@", so the next byte
+; is read by NextTextCommand as a COMMAND: prompt ($58) is >= $10 and gets
+; dispatched to TextCommand_SOUND, whose TextCommandSounds scan runs off its
+; table and plays a garbage SFX (drone + endless WaitForSoundToFinish, dead
+; music engine). TX_WAIT ($0D, ManualTextScroll with the press beep) is the
+; correct button-wait after TX_RAM (same pattern as oaks_pc/prize_menu).
 PhotoAlbumCardNameTexts:
+	dw .AbraNameText
 	dw .ArticunoNameText
-	dw .HitmonleeNameText
+	dw .BulbizarreNameText
+	dw .SalamecheNameText
+	dw .OsselaitNameText
+	dw .MinidracoNameText
+	dw .EvoliNameText
+	dw .FossilesNameText
+	dw .AkwakwakNameText
+	dw .GrimerNameText
+	dw .CaninosNameText
+	dw .TygnonNameText
+	dw .KickleeNameText
+	dw .MagnetonNameText
+	dw .MewNameText
+	dw .SulfuraNameText
+	dw .PierreLuneNameText
+	dw .MrFujiNameText
+	dw .NidoranfNameText
+	dw .RoucoolNameText
+	dw .PikachuLv12NameText
+	dw .PikachuNameText
+	dw .PorygonNameText
+	dw .GalopaNameText
+	dw .RattataNameText
+	dw .PiafabecNameText
+	dw .CarapuceNameText
 	dw .PikachuSurfNameText
+	dw .TaurosNameText
+	dw .ElecthorNameText
 ASSERT (@ - PhotoAlbumCardNameTexts) / 2 == TCG_CARD_COUNT, "photo album: add a name text"
+.AbraNameText:
+	TX_RAM AbraName
+	TX_WAIT
+	db "@"
 .ArticunoNameText:
 	TX_RAM ArticunoName
-	prompt
+	TX_WAIT
 	db "@"
-.HitmonleeNameText:
-	TX_RAM HitmonleeName
-	prompt
+.BulbizarreNameText:
+	TX_RAM BulbizarreName
+	TX_WAIT
+	db "@"
+.SalamecheNameText:
+	TX_RAM SalamecheName
+	TX_WAIT
+	db "@"
+.OsselaitNameText:
+	TX_RAM OsselaitName
+	TX_WAIT
+	db "@"
+.MinidracoNameText:
+	TX_RAM MinidracoName
+	TX_WAIT
+	db "@"
+.EvoliNameText:
+	TX_RAM EvoliName
+	TX_WAIT
+	db "@"
+.FossilesNameText:
+	TX_RAM FossilesName
+	TX_WAIT
+	db "@"
+.AkwakwakNameText:
+	TX_RAM AkwakwakName
+	TX_WAIT
+	db "@"
+.GrimerNameText:
+	TX_RAM GrimerName
+	TX_WAIT
+	db "@"
+.CaninosNameText:
+	TX_RAM CaninosName
+	TX_WAIT
+	db "@"
+.TygnonNameText:
+	TX_RAM TygnonName
+	TX_WAIT
+	db "@"
+.KickleeNameText:
+	TX_RAM KickleeName
+	TX_WAIT
+	db "@"
+.MagnetonNameText:
+	TX_RAM MagnetonName
+	TX_WAIT
+	db "@"
+.MewNameText:
+	TX_RAM MewName
+	TX_WAIT
+	db "@"
+.SulfuraNameText:
+	TX_RAM SulfuraName
+	TX_WAIT
+	db "@"
+.PierreLuneNameText:
+	TX_RAM PierreLuneName
+	TX_WAIT
+	db "@"
+.MrFujiNameText:
+	TX_RAM MrFujiName
+	TX_WAIT
+	db "@"
+.NidoranfNameText:
+	TX_RAM NidoranfName
+	TX_WAIT
+	db "@"
+.RoucoolNameText:
+	TX_RAM RoucoolName
+	TX_WAIT
+	db "@"
+.PikachuLv12NameText:
+	TX_RAM PikachuLv12Name
+	TX_WAIT
+	db "@"
+.PikachuNameText:
+	TX_RAM PikachuName
+	TX_WAIT
+	db "@"
+.PorygonNameText:
+	TX_RAM PorygonName
+	TX_WAIT
+	db "@"
+.GalopaNameText:
+	TX_RAM GalopaName
+	TX_WAIT
+	db "@"
+.RattataNameText:
+	TX_RAM RattataName
+	TX_WAIT
+	db "@"
+.PiafabecNameText:
+	TX_RAM PiafabecName
+	TX_WAIT
+	db "@"
+.CarapuceNameText:
+	TX_RAM CarapuceName
+	TX_WAIT
 	db "@"
 .PikachuSurfNameText:
 	TX_RAM PikachuSurfName
-	prompt
+	TX_WAIT
+	db "@"
+.TaurosNameText:
+	TX_RAM TaurosName
+	TX_WAIT
+	db "@"
+.ElecthorNameText:
+	TX_RAM ElecthorName
+	TX_WAIT
 	db "@"
 
 ; location hints (TX format): shown in the text box when the photo is not
 ; found yet
 PhotoAlbumTexts:
+	dw .AbraHint
 	dw .ArticunoHint
-	dw .HitmonleeHint
+	dw .BulbizarreHint
+	dw .SalamecheHint
+	dw .OsselaitHint
+	dw .MinidracoHint
+	dw .EvoliHint
+	dw .FossilesHint
+	dw .AkwakwakHint
+	dw .GrimerHint
+	dw .CaninosHint
+	dw .TygnonHint
+	dw .KickleeHint
+	dw .MagnetonHint
+	dw .MewHint
+	dw .SulfuraHint
+	dw .PierreLuneHint
+	dw .MrFujiHint
+	dw .NidoranfHint
+	dw .RoucoolHint
+	dw .PikachuLv12Hint
 	dw .PikachuHint
+	dw .PorygonHint
+	dw .GalopaHint
+	dw .RattataHint
+	dw .PiafabecHint
+	dw .CarapuceHint
+	dw .PikachuSurfHint
+	dw .TaurosHint
+	dw .ElecthorHint
 ASSERT (@ - PhotoAlbumTexts) / 2 == TCG_CARD_COUNT, "photo album: add a hint text"
+.AbraHint:
+	text "Indice a completer"
+	line "pour Abra"
+	prompt
+	db "@"
 .ArticunoHint:
 	text "Indice a completer"
 	line "pour Artikodin"
 	prompt
 	db "@"
-.HitmonleeHint:
+.BulbizarreHint:
+	text "Indice a completer"
+	line "pour Bulbizarre"
+	prompt
+	db "@"
+.SalamecheHint:
+	text "Indice a completer"
+	line "pour Salamèche"
+	prompt
+	db "@"
+.OsselaitHint:
+	text "Indice a completer"
+	line "pour Osselait"
+	prompt
+	db "@"
+.MinidracoHint:
+	text "Indice a completer"
+	line "pour Minidraco"
+	prompt
+	db "@"
+.EvoliHint:
+	text "Indice a completer"
+	line "pour Evoli"
+	prompt
+	db "@"
+.FossilesHint:
+	text "Indice a completer"
+	line "pour Fossiles"
+	prompt
+	db "@"
+.AkwakwakHint:
+	text "Indice a completer"
+	line "pour Akwakwak"
+	prompt
+	db "@"
+.GrimerHint:
+	text "Indice a completer"
+	line "pour Grimer"
+	prompt
+	db "@"
+.CaninosHint:
+	text "Indice a completer"
+	line "pour Caninos"
+	prompt
+	db "@"
+.TygnonHint:
+	text "Indice a completer"
+	line "pour Tygnon"
+	prompt
+	db "@"
+.KickleeHint:
 	text "Indice a completer"
 	line "pour Kicklee"
 	prompt
 	db "@"
+.MagnetonHint:
+	text "Indice a completer"
+	line "pour Magnéton"
+	prompt
+	db "@"
+.MewHint:
+	text "Indice a completer"
+	line "pour Mew"
+	prompt
+	db "@"
+.SulfuraHint:
+	text "Indice a completer"
+	line "pour Sulfura"
+	prompt
+	db "@"
+.PierreLuneHint:
+	text "Indice a completer"
+	line "pour Pierre Lune"
+	prompt
+	db "@"
+.MrFujiHint:
+	text "Indice a completer"
+	line "pour Mr. Fuji"
+	prompt
+	db "@"
+.NidoranfHint:
+	text "Indice a completer"
+	line "pour Nidoran♀"
+	prompt
+	db "@"
+.RoucoolHint:
+	text "Indice a completer"
+	line "pour Roucool"
+	prompt
+	db "@"
+.PikachuLv12Hint:
+	text "Indice a completer"
+	line "pour Pikachu Lv12"
+	prompt
+	db "@"
 .PikachuHint:
 	text "Indice a completer"
+	line "pour Pikachu"
+	prompt
+	db "@"
+.PorygonHint:
+	text "Indice a completer"
+	line "pour Porygon"
+	prompt
+	db "@"
+.GalopaHint:
+	text "Indice a completer"
+	line "pour Galopa"
+	prompt
+	db "@"
+.RattataHint:
+	text "Indice a completer"
+	line "pour Rattata"
+	prompt
+	db "@"
+.PiafabecHint:
+	text "Indice a completer"
+	line "pour Piafabec"
+	prompt
+	db "@"
+.CarapuceHint:
+	text "Indice a completer"
+	line "pour Carapuce"
+	prompt
+	db "@"
+.PikachuSurfHint:
+	text "Indice a completer"
 	line "pour Pikachu Surf"
+	prompt
+	db "@"
+.TaurosHint:
+	text "Indice a completer"
+	line "pour Tauros"
+	prompt
+	db "@"
+.ElecthorHint:
+	text "Indice a completer"
+	line "pour Electhor"
 	prompt
 	db "@"

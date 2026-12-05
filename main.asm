@@ -2330,8 +2330,8 @@ SECTION "TCG Viewer", ROMX
 
 INCLUDE "engine/tcg_viewer.asm"
 INCLUDE "data/tcg_cards.asm"
+INCLUDE "data/pinball_places.asm"
 INCLUDE "engine/menu/photo_album.asm"
 
-SECTION "TCG Cards", ROMX, BANK[$70] ; bank 7 was full: 2x card art needs ~3.3 KB, bank $70 is empty
-
 INCLUDE "gfx/tcg.asm"
+INCLUDE "gfx/pinball.asm"

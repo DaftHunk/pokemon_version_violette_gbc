@@ -1,20 +1,41 @@
 #!/usr/bin/env python3
-"""Generate every TCG card asset from the PNGs in gfx/tcg.
+"""Generate every TCG card and Pinball place asset from the PNGs.
 
-Usage: python generated_scripts/gen_tcg_cards.py    (or simply: make)
+Usage: python generated_scripts/gen_tcg_cards.py    (run it by hand, make
+never runs it)
 
-For every gfx/tcg/<name>.png (the quantized <name>.q.png files are skipped):
+Two sets share the same viewer (engine/tcg_viewer.asm) and the same frozen
+format; they only differ by their directory and their labels:
+  - gfx/tcg: the TCG cards, indexed by the photo album
+    (engine/menu/photo_album.asm: names, hints, one event flag per card);
+  - gfx/pinball: the Pinball places, shown straight from the map scripts,
+    no photo album, no unlock event.
+
+For every gfx/<set>/<name>.png (the quantized <name>.q.png files are
+skipped):
   1. extract_tcg_palette.py plans the palettes and refreshes <name>.hex and
      the quantized <name>.q.png (rewritten only when they change);
-  2. rgbgfx builds <name>.2bpp, <name>.gbcpal and <name>.attrmap from them;
-  3. gfx/tcg.asm (INCBIN labels + size ASSERTs) and data/tcg_cards.asm
-     (TCG_CARD_* constants + TCGCardTable entries) are regenerated.
+  2. gfx/<set>.asm (one ROMX section per card + INCBIN labels + size
+     ASSERTs), data/<set>_cards.asm (the 8-byte entry table) and
+     constants/<set>_cards.asm (the index constants) are regenerated.
 
-So adding a card is just: drop the PNG in gfx/tcg, run make, then use the
-TCG_CARD_<NAME> constant in a map script (ld a, TCG_CARD_<NAME> / callba
-DisplayTCGCard). Removing a PNG removes the card; a script still
+The card binaries (.2bpp/.gbcpal/.attrmap) are NOT built here: make's rules
+build them from the .q.png/.hex, and the generated files of removed images
+(.hex/.q.png/.2bpp/.gbcpal/.attrmap) are cleaned up by this script.
+
+So adding an image is just: drop the PNG in gfx/tcg or gfx/pinball, run
+this script, then use the generated constant in a map script (ld d,
+TCG_CARD_<NAME> / callba DisplayTCGCard, or ld d, PINBALL_PLACE_<NAME> /
+callba DisplayPinballPlace). Removing a PNG removes the image and deletes
+its generated files (.hex/.q.png/.2bpp/.gbcpal/.attrmap); a script still
 referencing its constant then fails to assemble, which is the wanted loud
 failure.
+
+Run this BY HAND after adding, removing or editing PNGs (make never runs
+it, so a stale gfx/tcg.asm would leave a stale INCBIN behind). The state
+file gfx/tcg.state (names, sizes and mtimes of both sets' PNGs and of the
+two generator scripts) makes a run with no changes a no-op; it only exits
+early when the six generated asm files exist too.
 
 Viewer limits enforced here:
   - image size a multiple of 8 px, exactly 16x12 tiles (128x96 px): every
@@ -26,14 +47,44 @@ Viewer limits enforced here:
 """
 import os
 import re
-import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo root
-GFX_DIR = os.path.join(ROOT, 'gfx', 'tcg')
 CARD_W_TILES = 16  # frozen card size, matches TCG_CARD_WIDTH
 CARD_H_TILES = 12  # frozen card size, matches TCG_CARD_HEIGHT
 MAX_PALS = 4
+
+# The two image sets. 'label' builds the gfx/attrmap/pal labels (PinballGFX_
+# Celadoncity...), 'const' the script constants (PINBALL_PLACE_CELADONCITY),
+# 'table' the entry table read by the viewer entry point.
+SETS = [
+	{
+		'dir': 'tcg',
+		'gfx': 'gfx/tcg.asm',
+		'data': 'data/tcg_cards.asm',
+		'consts': 'constants/tcg_cards.asm',
+		'label': 'TCGCard',
+		'const': 'TCG_CARD_',
+		'count': 'TCG_CARD_COUNT',
+		'table': 'TCGCardTable',
+		'human': 'TCG card',
+		'item': 'carte',
+		'plural': 'cartes',
+	},
+	{
+		'dir': 'pinball',
+		'gfx': 'gfx/pinball.asm',
+		'data': 'data/pinball_places.asm',
+		'consts': 'constants/pinball_places.asm',
+		'label': 'Pinball',
+		'const': 'PINBALL_PLACE_',
+		'count': 'PINBALL_PLACE_COUNT',
+		'table': 'PinballPlaceTable',
+		'human': 'Pinball place',
+		'item': 'lieu',
+		'plural': 'lieux',
+	},
+]
 
 sys.path.insert(0, os.path.join(ROOT, 'generated_scripts'))
 import extract_tcg_palette as extract
@@ -45,111 +96,154 @@ def camel(name):
 	return ''.join(p[:1].upper() + p[1:] for p in parts)
 
 
-def card_const(name):
-	"""surfing_pikachu_lv13 -> TCG_CARD_SURFING_PIKACHU_LV13"""
+def card_const(name, prefix):
+	"""surfing_pikachu_lv13 -> TCG_CARD_SURFING_PIKACHU_LV13 (with prefix)"""
 	parts = [p for p in re.split(r'[^0-9A-Za-z]+', name) if p]
-	return 'TCG_CARD_' + '_'.join(p.upper() for p in parts)
+	return prefix + '_'.join(p.upper() for p in parts)
 
 
-def build_binaries(base):
-	"""Run rgbgfx unless the three outputs are already up to date."""
-	rgbgfx = os.environ.get('RGBGFX', 'rgbgfx').split()
-	outs = [base + ext for ext in ('.2bpp', '.gbcpal', '.attrmap')]
-	srcs = [base + '.q.png', base + '.hex']
-	if all(os.path.exists(o) for o in outs):
-		newest_src = max(os.path.getmtime(p) for p in srcs)
-		if all(os.path.getmtime(o) >= newest_src for o in outs):
-			return
-	subprocess.check_call(rgbgfx + [
-		'--colors', 'hex:' + base + '.hex',
-		'-o', base + '.2bpp', '-p', base + '.gbcpal', '-a', base + '.attrmap',
-		base + '.q.png'])
-
-
-def render_includes(cards):
-	"""gfx/tcg.asm content: INCBIN labels + size ASSERTs, one block per card."""
+def render_includes(cards, s):
+	"""gfx/<set>.asm content: one ROMX section per card (a card is ~3.3 KB, so
+	a full collection does not fit a single bank: rgblink spreads the
+	sections over the free banks), with the INCBIN labels + size ASSERTs."""
 	lines = [
-		'; TCG card graphics, auto-generated by generated_scripts/gen_tcg_cards.py.',
-		'; Do not edit: add or remove PNGs in gfx/tcg, then run make.',
+		'; %s graphics, auto-generated by generated_scripts/gen_tcg_cards.py.' % s['human'],
+		'; Do not edit: add or remove PNGs in gfx/%s, then run make.' % s['dir'],
+		'; One ROMX section per card: rgblink places them in the free banks',
+		'; (~4 cards per bank, a card is 16*12*16 + 16*12 + 32 bytes).',
 	]
 	for stem, w, h, npal in cards:
 		lbl = camel(stem)
-		base = 'gfx/tcg/' + stem
+		base = 'gfx/%s/' % s['dir'] + stem
+		gfx = s['label'] + 'GFX'
+		attr = s['label'] + 'AttrMap'
+		pal = s['label'] + 'Pal'
 		lines += [
-			'TCGCardGFX_%s:: INCBIN "%s.2bpp"' % (lbl, base),
-			'TCGCardAttrMap_%s:: INCBIN "%s.attrmap"' % (lbl, base),
-			'TCGCardPal_%s:: INCBIN "%s.gbcpal"' % (lbl, base),
-			'\tASSERT TCGCardAttrMap_%s - TCGCardGFX_%s == %d * %d * 16' % (lbl, lbl, w, h),
-			'\tASSERT TCGCardPal_%s - TCGCardAttrMap_%s == %d * %d' % (lbl, lbl, w, h),
+			'SECTION "%s %s", ROMX' % (s['human'], lbl),
+			'%s_%s:: INCBIN "%s.2bpp"' % (gfx, lbl, base),
+			'%s_%s:: INCBIN "%s.attrmap"' % (attr, lbl, base),
+			'%s_%s:: INCBIN "%s.gbcpal"' % (pal, lbl, base),
+			'\tASSERT %s_%s - %s_%s == %d * %d * 16' % (attr, lbl, gfx, lbl, w, h),
+			'\tASSERT %s_%s - %s_%s == %d * %d' % (pal, lbl, attr, lbl, w, h),
 		]
 	return '\r\n'.join(lines) + '\r\n'
 
 
-def render_constants(cards):
-	"""constants/tcg_cards.asm content: TCG_CARD_* index constants."""
+def render_constants(cards, s):
+	"""constants/<set>_cards.asm content: the index constants."""
 	lines = [
-		'; TCG card indices, auto-generated by generated_scripts/gen_tcg_cards.py.',
-		'; Do not edit: add or remove PNGs in gfx/tcg, then run make.',
-		'; Included before the map scripts: SetEvent/ld use these at assembly time.',
+		'; %s indices, auto-generated by generated_scripts/gen_tcg_cards.py.' % s['human'],
+		'; Do not edit: add or remove PNGs in gfx/%s, then run make.' % s['dir'],
+		'; Included before the map scripts, which use these at assembly time.',
 	]
 	for i, (stem, w, h, npal) in enumerate(cards):
-		lines.append('%s EQU %d' % (card_const(stem), i))
-	lines.append('TCG_CARD_COUNT EQU %d' % len(cards))
+		lines.append('%s EQU %d' % (card_const(stem, s['const']), i))
+	lines.append('%s EQU %d' % (s['count'], len(cards)))
 	return '\r\n'.join(lines) + '\r\n'
 
 
-def render_table(cards):
-	"""data/tcg_cards.asm content: TCGCardTable."""
+def render_table(cards, s):
+	"""data/<set>_cards.asm content: the entry table read by the viewer."""
 	lines = [
-		'; TCG card table, auto-generated by generated_scripts/gen_tcg_cards.py.',
-		'; Do not edit: add or remove PNGs in gfx/tcg, then run make.',
+		'; %s table, auto-generated by generated_scripts/gen_tcg_cards.py.' % s['human'],
+		'; Do not edit: add or remove PNGs in gfx/%s, then run make.' % s['dir'],
 		'; Every card is the same frozen size (16x12 tiles, see engine/tcg_viewer.asm).',
 		'; 8-byte entries:',
 		'; +0 bank, +1 gfx (2bpp), +3 attrmap, +5 gbcpal, +7 npal',
 		'',
-		'TCGCardTable:',
+		'%s:' % s['table'],
 	]
 	for stem, w, h, npal in cards:
 		lbl = camel(stem)
 		lines += [
-			'\tdb BANK(TCGCardGFX_%s)' % lbl,
-			'\tdw TCGCardGFX_%s' % lbl,
-			'\tdw TCGCardAttrMap_%s' % lbl,
-			'\tdw TCGCardPal_%s' % lbl,
+			'\tdb BANK(%sGFX_%s)' % (s['label'], lbl),
+			'\tdw %sGFX_%s' % (s['label'], lbl),
+			'\tdw %sAttrMap_%s' % (s['label'], lbl),
+			'\tdw %sPal_%s' % (s['label'], lbl),
 			'\tdb %d ; npal' % npal,
 		]
 	return '\r\n'.join(lines) + '\r\n'
 
 
+def card_state():
+	"""Snapshot of every generation input: both sets' PNGs (name, size,
+	mtime) and the two generator scripts. Stored in gfx/tcg.state by main()."""
+	items = []
+	for s in SETS:
+		gfx_dir = os.path.join(ROOT, 'gfx', s['dir'])
+		for name in sorted(f for f in os.listdir(gfx_dir)
+						   if f.lower().endswith('.png') and not f.lower().endswith('.q.png')):
+			st = os.stat(os.path.join(gfx_dir, name))
+			items.append('%s/%s %d %d' % (s['dir'], name, st.st_size, int(st.st_mtime)))
+	for script in ('gen_tcg_cards.py', 'extract_tcg_palette.py'):
+		p = os.path.join(os.path.dirname(os.path.abspath(__file__)), script)
+		st = os.stat(p)
+		items.append('%s %d %d' % (script, st.st_size, int(st.st_mtime)))
+	return '\n'.join(items).encode('ascii')
+
+
+def clean_orphans(known, gfx_dir):
+	"""Delete the generated files of removed cards (no .png left)."""
+	stems = set()
+	for f in os.listdir(gfx_dir):
+		stem = None
+		if f.lower().endswith('.q.png'):
+			stem = f[:-len('.q.png')]
+		elif f.lower().endswith('.hex'):
+			stem = f[:-len('.hex')]
+		elif f.lower().endswith(('.2bpp', '.gbcpal', '.attrmap')):
+			stem = os.path.splitext(f)[0]
+		if stem is not None and stem not in known:
+			stems.add(stem)
+	for stem in sorted(stems):
+		for ext in ('.hex', '.q.png', '.2bpp', '.gbcpal', '.attrmap'):
+			p = os.path.join(gfx_dir, stem + ext)
+			if os.path.exists(p):
+				os.remove(p)
+		print(stem + ': carte retiree, fichiers generes supprimes')
+
+
 def main():
-	pngs = sorted(f for f in os.listdir(GFX_DIR)
-				  if f.lower().endswith('.png') and not f.lower().endswith('.q.png'))
-	if not pngs:
-		raise SystemExit('aucun PNG dans ' + GFX_DIR + ' : mets les cartes dedans')
-	cards = []
-	for name in pngs:
-		stem = os.path.splitext(name)[0]
-		w, h, npal = extract.gen(os.path.join(GFX_DIR, name))
-		if w != CARD_W_TILES or h != CARD_H_TILES:
-			raise SystemExit('%s.png : %dx%d tuiles, taille figée %dx%d (%dx%d px)'
-							 % (stem, w, h, CARD_W_TILES, CARD_H_TILES,
-								CARD_W_TILES * 8, CARD_H_TILES * 8))
-		if npal > MAX_PALS:
-			raise SystemExit('%s.png : %d palettes, trop (max %d)'
-							 % (stem, npal, MAX_PALS))
-		build_binaries(os.path.join(GFX_DIR, stem))
-		cards.append((stem, w, h, npal))
-		print('%s: carte %d, %dx%d tuiles, %d palette(s)'
-			  % (stem, len(cards) - 1, w, h, npal))
-	extract.write_if_changed(os.path.join(ROOT, 'gfx', 'tcg.asm'),
-							 render_includes(cards).encode('ascii'))
-	extract.write_if_changed(os.path.join(ROOT, 'data', 'tcg_cards.asm'),
-							 render_table(cards).encode('ascii'))
-	extract.write_if_changed(os.path.join(ROOT, 'constants', 'tcg_cards.asm'),
-							 render_constants(cards).encode('ascii'))
-	# Touch the make target even when unchanged: else its mtime stays older
-	# than this script after an edit, and make re-runs this generator forever.
-	os.utime(os.path.join(ROOT, 'gfx', 'tcg.asm'))
+	state_path = os.path.join(ROOT, 'gfx', 'tcg.state')
+	state = card_state()
+	outputs = []
+	for s in SETS:
+		outputs += [os.path.join(ROOT, p) for p in (s['gfx'], s['data'], s['consts'])]
+	if all(os.path.exists(p) for p in outputs):
+		try:
+			if open(state_path, 'rb').read() == state:
+				return  # nothing added, removed or touched
+		except OSError:
+			pass  # no state file yet: generate
+	for s in SETS:
+		gfx_dir = os.path.join(ROOT, 'gfx', s['dir'])
+		pngs = sorted(f for f in os.listdir(gfx_dir)
+			  if f.lower().endswith('.png') and not f.lower().endswith('.q.png'))
+		if not pngs:
+			raise SystemExit('aucun PNG dans ' + gfx_dir + ' : mets les '
+							 + s['plural'] + ' dedans')
+		cards = []
+		for name in pngs:
+			stem = os.path.splitext(name)[0]
+			w, h, npal = extract.gen(os.path.join(gfx_dir, name))
+			if w != CARD_W_TILES or h != CARD_H_TILES:
+				raise SystemExit('%s.png : %dx%d tuiles, taille figée %dx%d (%dx%d px)'
+								 % (stem, w, h, CARD_W_TILES, CARD_H_TILES,
+									CARD_W_TILES * 8, CARD_H_TILES * 8))
+			if npal > MAX_PALS:
+				raise SystemExit('%s.png : %d palettes, trop (max %d)'
+								 % (stem, npal, MAX_PALS))
+			cards.append((stem, w, h, npal))
+			print('%s: %s %d, %dx%d tuiles, %d palette(s)'
+			  % (stem, s['item'], len(cards) - 1, w, h, npal))
+		extract.write_if_changed(os.path.join(ROOT, s['gfx']),
+							 render_includes(cards, s).encode('ascii'))
+		extract.write_if_changed(os.path.join(ROOT, s['data']),
+							 render_table(cards, s).encode('ascii'))
+		extract.write_if_changed(os.path.join(ROOT, s['consts']),
+							 render_constants(cards, s).encode('ascii'))
+		clean_orphans(set(os.path.splitext(name)[0] for name in pngs), gfx_dir)
+	extract.write_if_changed(state_path, state)
 
 
 if __name__ == '__main__':

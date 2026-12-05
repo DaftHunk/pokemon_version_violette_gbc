@@ -146,15 +146,19 @@ gfx/tiles/game_boy.2bpp: tools/gfx += --remove-duplicates
 gfx/tiles/theend.2bpp: tools/gfx += --interleave --png=$<
 gfx/tilesets/%.2bpp: tools/gfx += --trim-whitespace
 
-### TCG cards: drop a PNG in gfx/tcg and run make. gen_tcg_cards.py
-### regenerates everything: the palettes (.hex + quantized .q.png via
+### TCG cards and Pinball places: after adding or removing PNGs in gfx/tcg
+### or gfx/pinball, run the generator BY HAND (make never runs it):
+###   python generated_scripts/gen_tcg_cards.py
+### It regenerates both sets: the palettes (.hex + quantized .q.png via
 ### extract_tcg_palette.py), the card binaries (.2bpp/.gbcpal/.attrmap via
-### rgbgfx) and the two asm files (gfx/tcg.asm, data/tcg_cards.asm).
-### The pattern rules below only remain as a fallback for binaries
-### deleted by hand.
-GFX_TCG_PNGS := $(filter-out gfx/tcg/%.q.png,$(wildcard gfx/tcg/*.png))
-gfx/tcg.asm: $(GFX_TCG_PNGS) generated_scripts/gen_tcg_cards.py generated_scripts/extract_tcg_palette.py
-	python generated_scripts/gen_tcg_cards.py
+### rgbgfx), the asm files (gfx/tcg.asm, data/tcg_cards.asm,
+### constants/tcg_cards.asm, gfx/pinball.asm, data/pinball_places.asm,
+### constants/pinball_places.asm) and it deletes the generated files of
+### removed images. It must run before make: scan_includes reads the
+### generated gfx/*.asm while make parses the rules, so they have to be
+### up to date already. The state file gfx/tcg.state makes a run with no
+### changes a no-op. The pattern rules below only remain as a fallback for
+### binaries deleted by hand.
 data/tcg_cards.asm: gfx/tcg.asm ;
 constants/tcg_cards.asm: gfx/tcg.asm ;
 gfx/tcg/%.2bpp: gfx/tcg/%.q.png gfx/tcg/%.hex
@@ -164,6 +168,15 @@ gfx/tcg/%.gbcpal: gfx/tcg/%.q.png gfx/tcg/%.hex
 gfx/tcg/%.attrmap: gfx/tcg/%.q.png gfx/tcg/%.hex
 	$(RGBGFX) --colors hex:gfx/tcg/$*.hex -o gfx/tcg/$*.2bpp -p gfx/tcg/$*.gbcpal -a $@ $<
 gfx/tcg/%.hex: ;
+data/pinball_places.asm: gfx/pinball.asm ;
+constants/pinball_places.asm: gfx/pinball.asm ;
+gfx/pinball/%.2bpp: gfx/pinball/%.q.png gfx/pinball/%.hex
+	$(RGBGFX) --colors hex:gfx/pinball/$*.hex -o $@ -p gfx/pinball/$*.gbcpal -a gfx/pinball/$*.attrmap $<
+gfx/pinball/%.gbcpal: gfx/pinball/%.q.png gfx/pinball/%.hex
+	$(RGBGFX) --colors hex:gfx/pinball/$*.hex -o gfx/pinball/$*.2bpp -p $@ -a gfx/pinball/$*.attrmap $<
+gfx/pinball/%.attrmap: gfx/pinball/%.q.png gfx/pinball/%.hex
+	$(RGBGFX) --colors hex:gfx/pinball/$*.hex -o gfx/pinball/$*.2bpp -p gfx/pinball/$*.gbcpal -a $@ $<
+gfx/pinball/%.hex: ;
 
 %.png: ;
 

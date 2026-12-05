@@ -5,18 +5,153 @@
 ; +0 bank, +1 gfx (2bpp), +3 attrmap, +5 gbcpal, +7 npal
 
 TCGCardTable:
+	db BANK(TCGCardGFX_AbraLv8)
+	dw TCGCardGFX_AbraLv8
+	dw TCGCardAttrMap_AbraLv8
+	dw TCGCardPal_AbraLv8
+	db 3 ; npal
 	db BANK(TCGCardGFX_ArticunoLv34)
 	dw TCGCardGFX_ArticunoLv34
 	dw TCGCardAttrMap_ArticunoLv34
 	dw TCGCardPal_ArticunoLv34
+	db 3 ; npal
+	db BANK(TCGCardGFX_BulbasaurLv12)
+	dw TCGCardGFX_BulbasaurLv12
+	dw TCGCardAttrMap_BulbasaurLv12
+	dw TCGCardPal_BulbasaurLv12
+	db 3 ; npal
+	db BANK(TCGCardGFX_CharmanderLv10)
+	dw TCGCardGFX_CharmanderLv10
+	dw TCGCardAttrMap_CharmanderLv10
+	dw TCGCardPal_CharmanderLv10
+	db 3 ; npal
+	db BANK(TCGCardGFX_CuboneLv13)
+	dw TCGCardGFX_CuboneLv13
+	dw TCGCardAttrMap_CuboneLv13
+	dw TCGCardPal_CuboneLv13
+	db 3 ; npal
+	db BANK(TCGCardGFX_DratiniLv12)
+	dw TCGCardGFX_DratiniLv12
+	dw TCGCardAttrMap_DratiniLv12
+	dw TCGCardPal_DratiniLv12
+	db 3 ; npal
+	db BANK(TCGCardGFX_EeveeLv5)
+	dw TCGCardGFX_EeveeLv5
+	dw TCGCardAttrMap_EeveeLv5
+	dw TCGCardPal_EeveeLv5
+	db 2 ; npal
+	db BANK(TCGCardGFX_FossilExcavation)
+	dw TCGCardGFX_FossilExcavation
+	dw TCGCardAttrMap_FossilExcavation
+	dw TCGCardPal_FossilExcavation
+	db 2 ; npal
+	db BANK(TCGCardGFX_GolduckLv28)
+	dw TCGCardGFX_GolduckLv28
+	dw TCGCardAttrMap_GolduckLv28
+	dw TCGCardPal_GolduckLv28
+	db 3 ; npal
+	db BANK(TCGCardGFX_GrimerLv10)
+	dw TCGCardGFX_GrimerLv10
+	dw TCGCardAttrMap_GrimerLv10
+	dw TCGCardPal_GrimerLv10
+	db 3 ; npal
+	db BANK(TCGCardGFX_GrowlitheLv12)
+	dw TCGCardGFX_GrowlitheLv12
+	dw TCGCardAttrMap_GrowlitheLv12
+	dw TCGCardPal_GrowlitheLv12
+	db 3 ; npal
+	db BANK(TCGCardGFX_HitmonchanLv33)
+	dw TCGCardGFX_HitmonchanLv33
+	dw TCGCardAttrMap_HitmonchanLv33
+	dw TCGCardPal_HitmonchanLv33
 	db 3 ; npal
 	db BANK(TCGCardGFX_HitmonleeLv30)
 	dw TCGCardGFX_HitmonleeLv30
 	dw TCGCardAttrMap_HitmonleeLv30
 	dw TCGCardPal_HitmonleeLv30
 	db 3 ; npal
+	db BANK(TCGCardGFX_MagnetonLv30)
+	dw TCGCardGFX_MagnetonLv30
+	dw TCGCardAttrMap_MagnetonLv30
+	dw TCGCardPal_MagnetonLv30
+	db 3 ; npal
+	db BANK(TCGCardGFX_MewLv8)
+	dw TCGCardGFX_MewLv8
+	dw TCGCardAttrMap_MewLv8
+	dw TCGCardPal_MewLv8
+	db 2 ; npal
+	db BANK(TCGCardGFX_MoltresLv37)
+	dw TCGCardGFX_MoltresLv37
+	dw TCGCardAttrMap_MoltresLv37
+	dw TCGCardPal_MoltresLv37
+	db 3 ; npal
+	db BANK(TCGCardGFX_MoonStone)
+	dw TCGCardGFX_MoonStone
+	dw TCGCardAttrMap_MoonStone
+	dw TCGCardPal_MoonStone
+	db 2 ; npal
+	db BANK(TCGCardGFX_MrFuji)
+	dw TCGCardGFX_MrFuji
+	dw TCGCardAttrMap_MrFuji
+	dw TCGCardPal_MrFuji
+	db 3 ; npal
+	db BANK(TCGCardGFX_NidoranfLv12)
+	dw TCGCardGFX_NidoranfLv12
+	dw TCGCardAttrMap_NidoranfLv12
+	dw TCGCardPal_NidoranfLv12
+	db 3 ; npal
+	db BANK(TCGCardGFX_PidgeyLv10)
+	dw TCGCardGFX_PidgeyLv10
+	dw TCGCardAttrMap_PidgeyLv10
+	dw TCGCardPal_PidgeyLv10
+	db 3 ; npal
+	db BANK(TCGCardGFX_PikachuLv12)
+	dw TCGCardGFX_PikachuLv12
+	dw TCGCardAttrMap_PikachuLv12
+	dw TCGCardPal_PikachuLv12
+	db 3 ; npal
+	db BANK(TCGCardGFX_PikachuLv5)
+	dw TCGCardGFX_PikachuLv5
+	dw TCGCardAttrMap_PikachuLv5
+	dw TCGCardPal_PikachuLv5
+	db 1 ; npal
+	db BANK(TCGCardGFX_PorygonLv12)
+	dw TCGCardGFX_PorygonLv12
+	dw TCGCardAttrMap_PorygonLv12
+	dw TCGCardPal_PorygonLv12
+	db 3 ; npal
+	db BANK(TCGCardGFX_RapidashLv33)
+	dw TCGCardGFX_RapidashLv33
+	dw TCGCardAttrMap_RapidashLv33
+	dw TCGCardPal_RapidashLv33
+	db 3 ; npal
+	db BANK(TCGCardGFX_RattataLv15)
+	dw TCGCardGFX_RattataLv15
+	dw TCGCardAttrMap_RattataLv15
+	dw TCGCardPal_RattataLv15
+	db 3 ; npal
+	db BANK(TCGCardGFX_SpearowLv12)
+	dw TCGCardGFX_SpearowLv12
+	dw TCGCardAttrMap_SpearowLv12
+	dw TCGCardPal_SpearowLv12
+	db 3 ; npal
+	db BANK(TCGCardGFX_SquirtleLv15)
+	dw TCGCardGFX_SquirtleLv15
+	dw TCGCardAttrMap_SquirtleLv15
+	dw TCGCardPal_SquirtleLv15
+	db 3 ; npal
 	db BANK(TCGCardGFX_SurfingPikachuLv13)
 	dw TCGCardGFX_SurfingPikachuLv13
 	dw TCGCardAttrMap_SurfingPikachuLv13
 	dw TCGCardPal_SurfingPikachuLv13
 	db 3 ; npal
+	db BANK(TCGCardGFX_TaurosLv32)
+	dw TCGCardGFX_TaurosLv32
+	dw TCGCardAttrMap_TaurosLv32
+	dw TCGCardPal_TaurosLv32
+	db 3 ; npal
+	db BANK(TCGCardGFX_ZapdosLv28)
+	dw TCGCardGFX_ZapdosLv28
+	dw TCGCardAttrMap_ZapdosLv28
+	dw TCGCardPal_ZapdosLv28
+	db 2 ; npal
