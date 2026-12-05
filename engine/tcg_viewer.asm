@@ -15,8 +15,6 @@
 ; (d, not a: the callba far-call stub loads the target ROM bank into a),
 ; and saves hTilesetType in
 ; wTileMapBackup2+336; RestoreAfterTCGCard restores it and redraws the map.
-; Bit 7 of the index (photo album locked mode) shows an empty white screen
-; instead of the card and leaves the game palettes alone.
 ; Every card is the same frozen size, the full overlay above the text box:
 ; gen_tcg_cards.py rejects PNGs of any other size.
 TCG_CARD_WIDTH  EQU 16 ; tiles
@@ -48,7 +46,6 @@ DisplayTCGCard::
 	ld [H_AUTOBGTRANSFERDEST], a ; AutoBgMapTransfer refreshes $9C00 from wTileMap
 	ldh [H_AUTOBGTRANSFERENABLED], a ; re-enabled once the screen is ready
 	ld a, [wTileMapBackup2+337] ; the card index saved at the top
-	and $7f ; bit 7 = photo album locked mode
 	ld l, a
 	ld h, 0
 	add hl, hl
@@ -71,13 +68,6 @@ DisplayTCGCard::
 	xor a
 	ld [wUpdateSpritesEnabled], a
 	call ClearSprites
-	; locked mode: no card data at all, white fond, game palettes untouched
-	ld a, [wTileMapBackup2+337]
-	bit 7, a
-	jr z, .haveCard
-	ld b, 0 ; white index for the fond tile
-	jr .whiteFound
-.haveCard
 	; copy gbcpal (npal * 8 bytes) to wTileMapBackup2+64
 	; FarCopyData switches the ROM bank from ROM0 (safe): a banked routine
 	; must never write MBC1RomBank itself or the $4000-$7FFF window remaps
@@ -188,9 +178,6 @@ DisplayTCGCard::
 	ld a, b
 	or c
 	jr nz, .tileFill
-	ld a, [wTileMapBackup2+337]
-	bit 7, a
-	jr nz, .lcdOff ; locked: the fond tile covers rows 0-11, no card ids
 	; hl = wTileMap + y0 * 20 + x0
 	ld a, [wTileMapBackup2+11]
 	ld l, a
@@ -232,7 +219,6 @@ DisplayTCGCard::
 	pop bc
 	dec d
 	jr nz, .cardRow
-.lcdOff
 	; LCD off: load gfx, attributes and the tile map straight to VRAM (same
 	; pattern as PrepareDiplomaScreen). The LCD is off, so VRAM writes cannot
 	; race the display and the first frame after EnableLCD is complete
@@ -252,9 +238,6 @@ DisplayTCGCard::
 	ld a, $80 | 32 ; rBGPI = auto-increment, index 32 = pal 4 color 0
 	ldh [rBGPI], a
 	ld hl, wTileMapBackup2+64
-	ld a, [wTileMapBackup2+337]
-	bit 7, a
-	jr nz, .cardPalsSkipped ; locked: never write the game's free palettes
 	ld a, [wTileMapBackup2+7] ; npal
 	add a
 	add a
@@ -268,7 +251,6 @@ DisplayTCGCard::
 	ld a, b
 	or c
 	jr nz, .gbcPal
-.cardPalsSkipped
 	; window attr rows 0-11 select palette 4 (the fond); rows 12-17 keep the
 	; text box attributes written by MakeAndTransfer..._OpenText. The BG
 	; attr map at $9800 is never touched: the window covers the whole
@@ -276,11 +258,6 @@ DisplayTCGCard::
 	ld a, 1
 	ldh [rVBK], a ; attr maps live in VRAM bank 1 (only bit 0 of rVBK matters)
 	ld e, 4 ; fond attr = palette 4, kept in e: a is clobbered by the bc == 0 test below
-	ld a, [wTileMapBackup2+337]
-	bit 7, a
-	jr z, .fondAttrOk
-	ld e, 0 ; locked: the fond uses the game's UI palette
-.fondAttrOk
 	ld hl, vBGMap1
 	ld bc, 12 * 32
 .attrFill1
@@ -316,17 +293,11 @@ DisplayTCGCard::
 	push hl
 	ld hl, wTileMapBackup2+128
 	pop de ; de = vBGMap1 + y0 * 32 + x0
-	ld a, [wTileMapBackup2+337]
-	bit 7, a
-	call z, .attrCard
+	call .attrCard
 	xor a
 	ldh [rVBK], a
 	jr .gfx
 .dmg
-	; locked: keep the game's rBGP
-	ld a, [wTileMapBackup2+337]
-	bit 7, a
-	jr nz, .gfx
 	; packed rBGP derived from palette 0 luminances (rgbgfx's index order)
 	ld hl, wTileMapBackup2+64
 	ld de, wTileMapBackup2+344
@@ -414,9 +385,6 @@ DisplayTCGCard::
 	ld de, vChars2
 	ld bc, 16
 	call FarCopyData2
-	ld a, [wTileMapBackup2+337]
-	bit 7, a
-	jr nz, .gfxBankDone ; locked: no card gfx
 	; card gfx : vChars2 tile 1
 	ld e, TCG_CARD_WIDTH
 	ld d, TCG_CARD_HEIGHT
