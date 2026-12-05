@@ -2,8 +2,8 @@
 ; Full width title box with the completion counter, complete list box below.
 ; Left side of each row: cursor, <BALL> = photo found (its event flag is
 ; set), "×" = still missing. A opens the full screen photo via DisplayTCGCard
-; (bit 7 of the index = locked mode: empty screen with the location hint
-; text instead of the card and its name). B returns to the item flow (the bag
+; (found photos only: a missing photo just shows its location hint in a
+; dialog box over the album). B returns to the item flow (the bag
 ; loop restores the screen from wTileMapBackup2, so the exit re-saves a fresh
 ; map view there: the card viewer used the buffer as scratch).
 ; Lives in the TCG Viewer bank so DisplayTCGCard and the texts are local.
@@ -189,12 +189,10 @@ PhotoAlbumMenu::
 	ld b, a ; b = card index
 	call PhotoAlbumIsFound ; a = index; carry set = found; bc preserved
 	jr c, .foundPhoto
+	; missing photo: no full screen view. Show the location hint in a
+	; dialog box right here; the album redraws over it once the box is
+	; dismissed (no fullscreen ran, so no fade/restore is needed)
 	ld a, b
-	set 7, a ; locked: blank screen + hint text
-	ld d, a
-	call DisplayTCGCard
-	ld a, [wTileMapBackup2+337] ; the viewer's own copy (b does not survive)
-	and $7f ; strip the lock bit
 	add a
 	ld e, a
 	ld d, 0
@@ -204,7 +202,7 @@ PhotoAlbumMenu::
 	ld h, [hl]
 	ld l, a
 	call PrintText
-	jr .photoShown
+	jp .menuLoop
 .foundPhoto
 	ld d, b
 	call DisplayTCGCard
@@ -212,14 +210,14 @@ PhotoAlbumMenu::
 	add a
 	ld e, a
 	ld d, 0
-	ld hl, PhotoAlbumCaptions
+	ld hl, PhotoAlbumCardNameTexts
 	add hl, de
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
 	call PrintText
 .photoShown
-	; Hide the card and caption, then redraw the album straight through
+	; Hide the card and its name dialog, then redraw the album straight through
 	; the text window (hWY stays 0, like the printer menu does), instead of
 	; going through RestoreAfterTCGCard: closing the window would expose
 	; the map, and on GBC RunDefaultPaletteCommand's palette reinstall
@@ -302,35 +300,39 @@ ENDC
 	db "@"
 
 ; keep in step with the cards (gfx/tcg/*.png, alphabetical order):
-; the list name is shown in the list only (PlaceString, 12 chars max)
+; the list name is shown in the list (PlaceString, 12 chars max) and in
+; the dialog box over the found card (TX_RAM): plain labels so the name
+; strings stay reachable from PhotoAlbumCardNameTexts' scope below
 PhotoAlbumNames:
-	dw .ArticunoName
-	dw .HitmonleeName
-	dw .PikachuSurfName
+	dw ArticunoName
+	dw HitmonleeName
+	dw PikachuSurfName
 ASSERT (@ - PhotoAlbumNames) / 2 == TCG_CARD_COUNT, "photo album: add a name"
-.ArticunoName:
+ArticunoName:
 	db "Artikodin@"
-.HitmonleeName:
+HitmonleeName:
 	db "Kicklee@"
-.PikachuSurfName:
-	db "Pikachu Surf@"
+PikachuSurfName:
+	db "Pikachu Surfeur@"
 
-; text box captions (TX format): shown in the text box when found
-PhotoAlbumCaptions:
-	dw .ArticunoCaption
-	dw .HitmonleeCaption
-	dw .PikachuSurfCaption
-ASSERT (@ - PhotoAlbumCaptions) / 2 == TCG_CARD_COUNT, "photo album: add a caption"
-.ArticunoCaption:
-	text "Artikodin"
+; text box texts shown over the card when the photo is found (TX format):
+; TX_RAM prints the card's list name straight out of PhotoAlbumNames above
+; (same bank: no duplicated strings)
+PhotoAlbumCardNameTexts:
+	dw .ArticunoNameText
+	dw .HitmonleeNameText
+	dw .PikachuSurfNameText
+ASSERT (@ - PhotoAlbumCardNameTexts) / 2 == TCG_CARD_COUNT, "photo album: add a name text"
+.ArticunoNameText:
+	TX_RAM ArticunoName
 	prompt
 	db "@"
-.HitmonleeCaption:
-	text "Kicklee"
+.HitmonleeNameText:
+	TX_RAM HitmonleeName
 	prompt
 	db "@"
-.PikachuSurfCaption:
-	text "Pikachu Surf"
+.PikachuSurfNameText:
+	TX_RAM PikachuSurfName
 	prompt
 	db "@"
 
