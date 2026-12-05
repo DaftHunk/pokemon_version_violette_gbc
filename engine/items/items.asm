@@ -128,6 +128,7 @@ ItemUsePtrTable:
 	dw UnusableItem      ; EXP_CATCH_UP
 	dw ItemUseEvoStone   ; SOUL_STONE
 	dw ItemUseEvoStone   ; MIST_STONE
+	dw ItemUsePhotoAlbum ; PHOTO_ALBUM
 
 ItemUseBall:
 
@@ -759,6 +760,12 @@ ItemUseTownMap:
 	and a
 	jp nz, ItemUseNotTime
 	jpba DisplayTownMap
+
+ItemUsePhotoAlbum:
+	ld a, [wIsInBattle]
+	and a
+	jp nz, ItemUseNotTime
+	jpba PhotoAlbumMenu
 
 ItemUseBicycle:
 	ld a, [wIsInBattle]

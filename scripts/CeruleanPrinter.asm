@@ -50,6 +50,7 @@ CeruleanPrinterSign_Sheves:
 
 CeruleanPrinterSign_TCG:
 	TX_ASM
+	SetEvent EVENT_PHOTO_ALBUM_0 + TCG_CARD_SURFING_PIKACHU_LV13
 	ld d, TCG_CARD_SURFING_PIKACHU_LV13
 	callba DisplayTCGCard
 	ld hl, .caption
@@ -64,6 +65,7 @@ CeruleanPrinterSign_TCG:
 
 CeruleanPrinterSign_TCG2:
 	TX_ASM
+	SetEvent EVENT_PHOTO_ALBUM_0 + TCG_CARD_HITMONLEE_LV30
 	ld d, TCG_CARD_HITMONLEE_LV30
 	callba DisplayTCGCard
 	ld hl, .caption
@@ -82,6 +84,7 @@ CeruleanPrinterSign_TCG2:
 
 CeruleanPrinterSign_TCG3:
 	TX_ASM
+	SetEvent EVENT_PHOTO_ALBUM_0 + TCG_CARD_ARTICUNO_LV34
 	ld d, TCG_CARD_ARTICUNO_LV34
 	callba DisplayTCGCard
 	ld hl, .caption

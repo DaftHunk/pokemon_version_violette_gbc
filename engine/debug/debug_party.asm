@@ -327,6 +327,7 @@ DebugSetPokedexEntries:
 	ret
 
 DebugItemsList:
+	db PHOTO_ALBUM, 1
 	db SURFBOARD, 1
 	db ITEMFINDER, 1
 	db MAX_REVIVE, 99
