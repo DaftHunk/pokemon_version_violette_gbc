@@ -7,85 +7,85 @@
 ; +0 bank, +1 gfx (2bpp), +3 attrmap, +5 gbcpal, +7 npal
 
 TCGCardTable:
-	db BANK(TCGCardGFX_AbraLv8) ; 0
-	dw TCGCardGFX_AbraLv8
-	dw TCGCardAttrMap_AbraLv8
-	dw TCGCardPal_AbraLv8
+	db BANK(TCGCardGFX_Abra) ; 0
+	dw TCGCardGFX_Abra
+	dw TCGCardAttrMap_Abra
+	dw TCGCardPal_Abra
 	db 3 ; npal
-	db BANK(TCGCardGFX_ArticunoLv34) ; 1
-	dw TCGCardGFX_ArticunoLv34
-	dw TCGCardAttrMap_ArticunoLv34
-	dw TCGCardPal_ArticunoLv34
+	db BANK(TCGCardGFX_Articuno) ; 1
+	dw TCGCardGFX_Articuno
+	dw TCGCardAttrMap_Articuno
+	dw TCGCardPal_Articuno
 	db 3 ; npal
-	db BANK(TCGCardGFX_BulbasaurLv12) ; 2
-	dw TCGCardGFX_BulbasaurLv12
-	dw TCGCardAttrMap_BulbasaurLv12
-	dw TCGCardPal_BulbasaurLv12
+	db BANK(TCGCardGFX_Bulbasaur) ; 2
+	dw TCGCardGFX_Bulbasaur
+	dw TCGCardAttrMap_Bulbasaur
+	dw TCGCardPal_Bulbasaur
 	db 3 ; npal
-	db BANK(TCGCardGFX_CharmanderLv10) ; 3
-	dw TCGCardGFX_CharmanderLv10
-	dw TCGCardAttrMap_CharmanderLv10
-	dw TCGCardPal_CharmanderLv10
+	db BANK(TCGCardGFX_Charmander) ; 3
+	dw TCGCardGFX_Charmander
+	dw TCGCardAttrMap_Charmander
+	dw TCGCardPal_Charmander
 	db 3 ; npal
-	db BANK(TCGCardGFX_CuboneLv13) ; 4
-	dw TCGCardGFX_CuboneLv13
-	dw TCGCardAttrMap_CuboneLv13
-	dw TCGCardPal_CuboneLv13
+	db BANK(TCGCardGFX_Cubone) ; 4
+	dw TCGCardGFX_Cubone
+	dw TCGCardAttrMap_Cubone
+	dw TCGCardPal_Cubone
 	db 3 ; npal
-	db BANK(TCGCardGFX_DratiniLv12) ; 5
-	dw TCGCardGFX_DratiniLv12
-	dw TCGCardAttrMap_DratiniLv12
-	dw TCGCardPal_DratiniLv12
+	db BANK(TCGCardGFX_Dratini) ; 5
+	dw TCGCardGFX_Dratini
+	dw TCGCardAttrMap_Dratini
+	dw TCGCardPal_Dratini
 	db 3 ; npal
-	db BANK(TCGCardGFX_EeveeLv5) ; 6
-	dw TCGCardGFX_EeveeLv5
-	dw TCGCardAttrMap_EeveeLv5
-	dw TCGCardPal_EeveeLv5
+	db BANK(TCGCardGFX_Eevee) ; 6
+	dw TCGCardGFX_Eevee
+	dw TCGCardAttrMap_Eevee
+	dw TCGCardPal_Eevee
 	db 2 ; npal
-	db BANK(TCGCardGFX_FossilExcavation) ; 7
-	dw TCGCardGFX_FossilExcavation
-	dw TCGCardAttrMap_FossilExcavation
-	dw TCGCardPal_FossilExcavation
+	db BANK(TCGCardGFX_Fossil) ; 7
+	dw TCGCardGFX_Fossil
+	dw TCGCardAttrMap_Fossil
+	dw TCGCardPal_Fossil
 	db 2 ; npal
-	db BANK(TCGCardGFX_GolduckLv28) ; 8
-	dw TCGCardGFX_GolduckLv28
-	dw TCGCardAttrMap_GolduckLv28
-	dw TCGCardPal_GolduckLv28
+	db BANK(TCGCardGFX_Mewtwo) ; 8
+	dw TCGCardGFX_Mewtwo
+	dw TCGCardAttrMap_Mewtwo
+	dw TCGCardPal_Mewtwo
 	db 3 ; npal
-	db BANK(TCGCardGFX_GrimerLv10) ; 9
-	dw TCGCardGFX_GrimerLv10
-	dw TCGCardAttrMap_GrimerLv10
-	dw TCGCardPal_GrimerLv10
+	db BANK(TCGCardGFX_Grimer) ; 9
+	dw TCGCardGFX_Grimer
+	dw TCGCardAttrMap_Grimer
+	dw TCGCardPal_Grimer
 	db 3 ; npal
-	db BANK(TCGCardGFX_GrowlitheLv12) ; 10
-	dw TCGCardGFX_GrowlitheLv12
-	dw TCGCardAttrMap_GrowlitheLv12
-	dw TCGCardPal_GrowlitheLv12
+	db BANK(TCGCardGFX_Growlithe) ; 10
+	dw TCGCardGFX_Growlithe
+	dw TCGCardAttrMap_Growlithe
+	dw TCGCardPal_Growlithe
 	db 3 ; npal
-	db BANK(TCGCardGFX_HitmonchanLv33) ; 11
-	dw TCGCardGFX_HitmonchanLv33
-	dw TCGCardAttrMap_HitmonchanLv33
-	dw TCGCardPal_HitmonchanLv33
+	db BANK(TCGCardGFX_Hitmonchan) ; 11
+	dw TCGCardGFX_Hitmonchan
+	dw TCGCardAttrMap_Hitmonchan
+	dw TCGCardPal_Hitmonchan
 	db 3 ; npal
-	db BANK(TCGCardGFX_HitmonleeLv30) ; 12
-	dw TCGCardGFX_HitmonleeLv30
-	dw TCGCardAttrMap_HitmonleeLv30
-	dw TCGCardPal_HitmonleeLv30
+	db BANK(TCGCardGFX_Hitmonlee) ; 12
+	dw TCGCardGFX_Hitmonlee
+	dw TCGCardAttrMap_Hitmonlee
+	dw TCGCardPal_Hitmonlee
 	db 3 ; npal
-	db BANK(TCGCardGFX_MagnetonLv30) ; 13
-	dw TCGCardGFX_MagnetonLv30
-	dw TCGCardAttrMap_MagnetonLv30
-	dw TCGCardPal_MagnetonLv30
+	db BANK(TCGCardGFX_Magneton) ; 13
+	dw TCGCardGFX_Magneton
+	dw TCGCardAttrMap_Magneton
+	dw TCGCardPal_Magneton
 	db 3 ; npal
-	db BANK(TCGCardGFX_MewLv8) ; 14
-	dw TCGCardGFX_MewLv8
-	dw TCGCardAttrMap_MewLv8
-	dw TCGCardPal_MewLv8
+	db BANK(TCGCardGFX_Mew) ; 14
+	dw TCGCardGFX_Mew
+	dw TCGCardAttrMap_Mew
+	dw TCGCardPal_Mew
 	db 2 ; npal
-	db BANK(TCGCardGFX_MoltresLv37) ; 15
-	dw TCGCardGFX_MoltresLv37
-	dw TCGCardAttrMap_MoltresLv37
-	dw TCGCardPal_MoltresLv37
+	db BANK(TCGCardGFX_Moltres) ; 15
+	dw TCGCardGFX_Moltres
+	dw TCGCardAttrMap_Moltres
+	dw TCGCardPal_Moltres
 	db 3 ; npal
 	db BANK(TCGCardGFX_MoonStone) ; 16
 	dw TCGCardGFX_MoonStone
@@ -97,63 +97,63 @@ TCGCardTable:
 	dw TCGCardAttrMap_MrFuji
 	dw TCGCardPal_MrFuji
 	db 3 ; npal
-	db BANK(TCGCardGFX_NidoranfLv12) ; 18
-	dw TCGCardGFX_NidoranfLv12
-	dw TCGCardAttrMap_NidoranfLv12
-	dw TCGCardPal_NidoranfLv12
+	db BANK(TCGCardGFX_Nidoranf) ; 18
+	dw TCGCardGFX_Nidoranf
+	dw TCGCardAttrMap_Nidoranf
+	dw TCGCardPal_Nidoranf
 	db 3 ; npal
-	db BANK(TCGCardGFX_PidgeyLv10) ; 19
-	dw TCGCardGFX_PidgeyLv10
-	dw TCGCardAttrMap_PidgeyLv10
-	dw TCGCardPal_PidgeyLv10
+	db BANK(TCGCardGFX_Pidgey) ; 19
+	dw TCGCardGFX_Pidgey
+	dw TCGCardAttrMap_Pidgey
+	dw TCGCardPal_Pidgey
 	db 3 ; npal
-	db BANK(TCGCardGFX_PikachuLv12) ; 20
-	dw TCGCardGFX_PikachuLv12
-	dw TCGCardAttrMap_PikachuLv12
-	dw TCGCardPal_PikachuLv12
+	db BANK(TCGCardGFX_PikachuFat) ; 20
+	dw TCGCardGFX_PikachuFat
+	dw TCGCardAttrMap_PikachuFat
+	dw TCGCardPal_PikachuFat
 	db 3 ; npal
-	db BANK(TCGCardGFX_PikachuLv5) ; 21
-	dw TCGCardGFX_PikachuLv5
-	dw TCGCardAttrMap_PikachuLv5
-	dw TCGCardPal_PikachuLv5
+	db BANK(TCGCardGFX_Pikachu) ; 21
+	dw TCGCardGFX_Pikachu
+	dw TCGCardAttrMap_Pikachu
+	dw TCGCardPal_Pikachu
 	db 1 ; npal
-	db BANK(TCGCardGFX_PorygonLv12) ; 22
-	dw TCGCardGFX_PorygonLv12
-	dw TCGCardAttrMap_PorygonLv12
-	dw TCGCardPal_PorygonLv12
+	db BANK(TCGCardGFX_Porygon) ; 22
+	dw TCGCardGFX_Porygon
+	dw TCGCardAttrMap_Porygon
+	dw TCGCardPal_Porygon
 	db 3 ; npal
-	db BANK(TCGCardGFX_RapidashLv33) ; 23
-	dw TCGCardGFX_RapidashLv33
-	dw TCGCardAttrMap_RapidashLv33
-	dw TCGCardPal_RapidashLv33
+	db BANK(TCGCardGFX_Rapidash) ; 23
+	dw TCGCardGFX_Rapidash
+	dw TCGCardAttrMap_Rapidash
+	dw TCGCardPal_Rapidash
 	db 3 ; npal
-	db BANK(TCGCardGFX_RattataLv15) ; 24
-	dw TCGCardGFX_RattataLv15
-	dw TCGCardAttrMap_RattataLv15
-	dw TCGCardPal_RattataLv15
+	db BANK(TCGCardGFX_Rattata) ; 24
+	dw TCGCardGFX_Rattata
+	dw TCGCardAttrMap_Rattata
+	dw TCGCardPal_Rattata
 	db 3 ; npal
-	db BANK(TCGCardGFX_SpearowLv12) ; 25
-	dw TCGCardGFX_SpearowLv12
-	dw TCGCardAttrMap_SpearowLv12
-	dw TCGCardPal_SpearowLv12
+	db BANK(TCGCardGFX_Spearow) ; 25
+	dw TCGCardGFX_Spearow
+	dw TCGCardAttrMap_Spearow
+	dw TCGCardPal_Spearow
 	db 3 ; npal
-	db BANK(TCGCardGFX_SquirtleLv15) ; 26
-	dw TCGCardGFX_SquirtleLv15
-	dw TCGCardAttrMap_SquirtleLv15
-	dw TCGCardPal_SquirtleLv15
+	db BANK(TCGCardGFX_Squirtle) ; 26
+	dw TCGCardGFX_Squirtle
+	dw TCGCardAttrMap_Squirtle
+	dw TCGCardPal_Squirtle
 	db 3 ; npal
-	db BANK(TCGCardGFX_SurfingPikachuLv13) ; 27
-	dw TCGCardGFX_SurfingPikachuLv13
-	dw TCGCardAttrMap_SurfingPikachuLv13
-	dw TCGCardPal_SurfingPikachuLv13
+	db BANK(TCGCardGFX_PikachuSurfer) ; 27
+	dw TCGCardGFX_PikachuSurfer
+	dw TCGCardAttrMap_PikachuSurfer
+	dw TCGCardPal_PikachuSurfer
 	db 3 ; npal
-	db BANK(TCGCardGFX_TaurosLv32) ; 28
-	dw TCGCardGFX_TaurosLv32
-	dw TCGCardAttrMap_TaurosLv32
-	dw TCGCardPal_TaurosLv32
+	db BANK(TCGCardGFX_Tauros) ; 28
+	dw TCGCardGFX_Tauros
+	dw TCGCardAttrMap_Tauros
+	dw TCGCardPal_Tauros
 	db 3 ; npal
-	db BANK(TCGCardGFX_ZapdosLv28) ; 29
-	dw TCGCardGFX_ZapdosLv28
-	dw TCGCardAttrMap_ZapdosLv28
-	dw TCGCardPal_ZapdosLv28
+	db BANK(TCGCardGFX_Zapdos) ; 29
+	dw TCGCardGFX_Zapdos
+	dw TCGCardAttrMap_Zapdos
+	dw TCGCardPal_Zapdos
 	db 2 ; npal

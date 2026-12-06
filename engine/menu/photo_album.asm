@@ -76,11 +76,8 @@ PhotoAlbumMenu::
 	ld c, PHOTO_ALBUM_W
 	call TextBoxBorder
 	; list rows: [sp] = this row's marker coord, +338 = running card index,
-	; +340 = one past the last index drawn (offset + PHOTO_ALBUM_ROWS).
-	; THE WINDOW CAP IS THE LIVE STOP: the scroll offset is clamped to
-	; TCG_CARD_COUNT - PHOTO_ALBUM_ROWS, so at most 13 cards remain below
-	; it and cp TCG_CARD_COUNT below can never fire first. The cap keeps the
-	; box's bottom border (the last screen line) from ever showing a row
+	; +340 = one past the last index drawn: the cap below is the only live
+	; stop (the offset is clamped), so the bottom border never shows a row
 	ld a, [wListScrollOffset]
 	ld [wTileMapBackup2+338], a
 	add PHOTO_ALBUM_ROWS
@@ -186,6 +183,10 @@ PhotoAlbumMenu::
 	ld a, [wCurrentMenuItem]
 	add b
 	ld b, a ; b = card index
+
+	CheckEventReuseA EVENT_COMPLETED_PHOTO_ALBUM
+	jr nz, .foundPhoto
+
 	call PhotoAlbumIsFound ; a = index; carry set = found; bc preserved
 	jr c, .foundPhoto
 	; missing photo: no full screen view. Show the location hint in a
@@ -261,11 +262,19 @@ PhotoAlbumMenu::
 PhotoAlbumIsFound:
 ; a = card index. Returns carry set if the photo's event flag is unlocked.
 ; Clobbers a, hl, de.
+; EVENT_COMPLETED_PHOTO_ALBUM short-circuits the 30 per-card flags: once
+; set, every card reads as unlocked. bit [hl] by hand,
 ; EVENT_PHOTO_ALBUM_0 % 8 = 2, so the flags of the 30 cards span 4 bytes
 ; of wEventFlags: the bit index (2..31) needs its whole carry split into a
 ; byte offset and a bit position, hence the loop below (a single fixup only
 ; reached the second byte and made cards 14+ read the wrong byte with a
 ; zero mask: never reported as found).
+	ld hl, wEventFlags + EVENT_COMPLETED_PHOTO_ALBUM / 8
+	bit EVENT_COMPLETED_PHOTO_ALBUM % 8, [hl]
+	jr z, .perCardFlags
+	scf
+	ret
+.perCardFlags
 	ld hl, wEventFlags + EVENT_PHOTO_ALBUM_0 / 8
 	ld e, a
 	ld a, EVENT_PHOTO_ALBUM_0 % 8
@@ -315,7 +324,7 @@ PhotoAlbumNames:
 	dw MinidracoName
 	dw EvoliName
 	dw FossilesName
-	dw AkwakwakName
+	dw MewtwoName
 	dw GrimerName
 	dw CaninosName
 	dw TygnonName
@@ -327,14 +336,14 @@ PhotoAlbumNames:
 	dw MrFujiName
 	dw NidoranfName
 	dw RoucoolName
-	dw PikachuLv12Name
+	dw PikachuFatName
 	dw PikachuName
 	dw PorygonName
 	dw GalopaName
 	dw RattataName
 	dw PiafabecName
 	dw CarapuceName
-	dw PikachuSurfName
+	dw PikachuSurferName
 	dw TaurosName
 	dw ElecthorName
 ASSERT (@ - PhotoAlbumNames) / 2 == TCG_CARD_COUNT, "photo album: add a name"
@@ -353,11 +362,11 @@ MinidracoName:
 EvoliName:
 	db "Evoli@"
 FossilesName:
-	db "Fossiles@"
-AkwakwakName:
-	db "Akwakwak@"
+	db "Site de fouilles@"
+MewtwoName:
+	db "Mewtwo@"
 GrimerName:
-	db "Grimer@"
+	db "Tadmorv@"
 CaninosName:
 	db "Caninos@"
 TygnonName:
@@ -378,8 +387,8 @@ NidoranfName:
 	db "Nidoran♀@"
 RoucoolName:
 	db "Roucool@"
-PikachuLv12Name:
-	db "Pikachu Lv12@"
+PikachuFatName:
+	db "Pika dodu@"
 PikachuName:
 	db "Pikachu@"
 PorygonName:
@@ -392,8 +401,8 @@ PiafabecName:
 	db "Piafabec@"
 CarapuceName:
 	db "Carapuce@"
-PikachuSurfName:
-	db "Pikachu Surf@"
+PikachuSurferName:
+	db "Pikachu Surfeur@"
 TaurosName:
 	db "Tauros@"
 ElecthorName:
@@ -418,7 +427,7 @@ PhotoAlbumCardNameTexts:
 	dw .MinidracoNameText
 	dw .EvoliNameText
 	dw .FossilesNameText
-	dw .AkwakwakNameText
+	dw .MewtwoNameText
 	dw .GrimerNameText
 	dw .CaninosNameText
 	dw .TygnonNameText
@@ -430,14 +439,14 @@ PhotoAlbumCardNameTexts:
 	dw .MrFujiNameText
 	dw .NidoranfNameText
 	dw .RoucoolNameText
-	dw .PikachuLv12NameText
+	dw .PikachuFatNameText
 	dw .PikachuNameText
 	dw .PorygonNameText
 	dw .GalopaNameText
 	dw .RattataNameText
 	dw .PiafabecNameText
 	dw .CarapuceNameText
-	dw .PikachuSurfNameText
+	dw .PikachuSurferNameText
 	dw .TaurosNameText
 	dw .ElecthorNameText
 ASSERT (@ - PhotoAlbumCardNameTexts) / 2 == TCG_CARD_COUNT, "photo album: add a name text"
@@ -473,8 +482,8 @@ ASSERT (@ - PhotoAlbumCardNameTexts) / 2 == TCG_CARD_COUNT, "photo album: add a 
 	TX_RAM FossilesName
 	TX_WAIT
 	db "@"
-.AkwakwakNameText:
-	TX_RAM AkwakwakName
+.MewtwoNameText:
+	TX_RAM MewtwoName
 	TX_WAIT
 	db "@"
 .GrimerNameText:
@@ -521,8 +530,8 @@ ASSERT (@ - PhotoAlbumCardNameTexts) / 2 == TCG_CARD_COUNT, "photo album: add a 
 	TX_RAM RoucoolName
 	TX_WAIT
 	db "@"
-.PikachuLv12NameText:
-	TX_RAM PikachuLv12Name
+.PikachuFatNameText:
+	TX_RAM PikachuFatName
 	TX_WAIT
 	db "@"
 .PikachuNameText:
@@ -549,8 +558,8 @@ ASSERT (@ - PhotoAlbumCardNameTexts) / 2 == TCG_CARD_COUNT, "photo album: add a 
 	TX_RAM CarapuceName
 	TX_WAIT
 	db "@"
-.PikachuSurfNameText:
-	TX_RAM PikachuSurfName
+.PikachuSurferNameText:
+	TX_RAM PikachuSurferName
 	TX_WAIT
 	db "@"
 .TaurosNameText:
@@ -573,7 +582,7 @@ PhotoAlbumTexts:
 	dw .MinidracoHint
 	dw .EvoliHint
 	dw .FossilesHint
-	dw .AkwakwakHint
+	dw .MewtwoHint
 	dw .GrimerHint
 	dw .CaninosHint
 	dw .TygnonHint
@@ -585,14 +594,14 @@ PhotoAlbumTexts:
 	dw .MrFujiHint
 	dw .NidoranfHint
 	dw .RoucoolHint
-	dw .PikachuLv12Hint
+	dw .PikachuFatHint
 	dw .PikachuHint
 	dw .PorygonHint
 	dw .GalopaHint
 	dw .RattataHint
 	dw .PiafabecHint
 	dw .CarapuceHint
-	dw .PikachuSurfHint
+	dw .PikachuSurferHint
 	dw .TaurosHint
 	dw .ElecthorHint
 ASSERT (@ - PhotoAlbumTexts) / 2 == TCG_CARD_COUNT, "photo album: add a hint text"
@@ -636,14 +645,14 @@ ASSERT (@ - PhotoAlbumTexts) / 2 == TCG_CARD_COUNT, "photo album: add a hint tex
 	line "pour Fossiles"
 	prompt
 	db "@"
-.AkwakwakHint:
+.MewtwoHint:
 	text "Indice a completer"
-	line "pour Akwakwak"
+	line "pour Mewtwo"
 	prompt
 	db "@"
 .GrimerHint:
 	text "Indice a completer"
-	line "pour Grimer"
+	line "pour Tadmorv"
 	prompt
 	db "@"
 .CaninosHint:
@@ -696,9 +705,9 @@ ASSERT (@ - PhotoAlbumTexts) / 2 == TCG_CARD_COUNT, "photo album: add a hint tex
 	line "pour Roucool"
 	prompt
 	db "@"
-.PikachuLv12Hint:
+.PikachuFatHint:
 	text "Indice a completer"
-	line "pour Pikachu Lv12"
+	line "pour Pika dodu"
 	prompt
 	db "@"
 .PikachuHint:
@@ -731,7 +740,7 @@ ASSERT (@ - PhotoAlbumTexts) / 2 == TCG_CARD_COUNT, "photo album: add a hint tex
 	line "pour Carapuce"
 	prompt
 	db "@"
-.PikachuSurfHint:
+.PikachuSurferHint:
 	text "Indice a completer"
 	line "pour Pikachu Surf"
 	prompt

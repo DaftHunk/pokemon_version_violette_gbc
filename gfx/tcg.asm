@@ -2,102 +2,102 @@
 ; Do not edit: the sections follow constants/tcg_cards.asm (the master list).
 ; One ROMX section per card: rgblink places them in the free banks
 ; (~4 cards per bank, a card is 16*12*16 + 16*12 + 32 bytes).
-SECTION "TCG card AbraLv8", ROMX
-TCGCardGFX_AbraLv8:: INCBIN "gfx/tcg/abra_lv8.2bpp"
-TCGCardAttrMap_AbraLv8:: INCBIN "gfx/tcg/abra_lv8.attrmap"
-TCGCardPal_AbraLv8:: INCBIN "gfx/tcg/abra_lv8.gbcpal"
-	ASSERT TCGCardAttrMap_AbraLv8 - TCGCardGFX_AbraLv8 == 16 * 12 * 16
-	ASSERT TCGCardPal_AbraLv8 - TCGCardAttrMap_AbraLv8 == 16 * 12
-SECTION "TCG card ArticunoLv34", ROMX
-TCGCardGFX_ArticunoLv34:: INCBIN "gfx/tcg/articuno_lv34.2bpp"
-TCGCardAttrMap_ArticunoLv34:: INCBIN "gfx/tcg/articuno_lv34.attrmap"
-TCGCardPal_ArticunoLv34:: INCBIN "gfx/tcg/articuno_lv34.gbcpal"
-	ASSERT TCGCardAttrMap_ArticunoLv34 - TCGCardGFX_ArticunoLv34 == 16 * 12 * 16
-	ASSERT TCGCardPal_ArticunoLv34 - TCGCardAttrMap_ArticunoLv34 == 16 * 12
-SECTION "TCG card BulbasaurLv12", ROMX
-TCGCardGFX_BulbasaurLv12:: INCBIN "gfx/tcg/bulbasaur_lv12.2bpp"
-TCGCardAttrMap_BulbasaurLv12:: INCBIN "gfx/tcg/bulbasaur_lv12.attrmap"
-TCGCardPal_BulbasaurLv12:: INCBIN "gfx/tcg/bulbasaur_lv12.gbcpal"
-	ASSERT TCGCardAttrMap_BulbasaurLv12 - TCGCardGFX_BulbasaurLv12 == 16 * 12 * 16
-	ASSERT TCGCardPal_BulbasaurLv12 - TCGCardAttrMap_BulbasaurLv12 == 16 * 12
-SECTION "TCG card CharmanderLv10", ROMX
-TCGCardGFX_CharmanderLv10:: INCBIN "gfx/tcg/charmander_lv10.2bpp"
-TCGCardAttrMap_CharmanderLv10:: INCBIN "gfx/tcg/charmander_lv10.attrmap"
-TCGCardPal_CharmanderLv10:: INCBIN "gfx/tcg/charmander_lv10.gbcpal"
-	ASSERT TCGCardAttrMap_CharmanderLv10 - TCGCardGFX_CharmanderLv10 == 16 * 12 * 16
-	ASSERT TCGCardPal_CharmanderLv10 - TCGCardAttrMap_CharmanderLv10 == 16 * 12
-SECTION "TCG card CuboneLv13", ROMX
-TCGCardGFX_CuboneLv13:: INCBIN "gfx/tcg/cubone_lv13.2bpp"
-TCGCardAttrMap_CuboneLv13:: INCBIN "gfx/tcg/cubone_lv13.attrmap"
-TCGCardPal_CuboneLv13:: INCBIN "gfx/tcg/cubone_lv13.gbcpal"
-	ASSERT TCGCardAttrMap_CuboneLv13 - TCGCardGFX_CuboneLv13 == 16 * 12 * 16
-	ASSERT TCGCardPal_CuboneLv13 - TCGCardAttrMap_CuboneLv13 == 16 * 12
-SECTION "TCG card DratiniLv12", ROMX
-TCGCardGFX_DratiniLv12:: INCBIN "gfx/tcg/dratini_lv12.2bpp"
-TCGCardAttrMap_DratiniLv12:: INCBIN "gfx/tcg/dratini_lv12.attrmap"
-TCGCardPal_DratiniLv12:: INCBIN "gfx/tcg/dratini_lv12.gbcpal"
-	ASSERT TCGCardAttrMap_DratiniLv12 - TCGCardGFX_DratiniLv12 == 16 * 12 * 16
-	ASSERT TCGCardPal_DratiniLv12 - TCGCardAttrMap_DratiniLv12 == 16 * 12
-SECTION "TCG card EeveeLv5", ROMX
-TCGCardGFX_EeveeLv5:: INCBIN "gfx/tcg/eevee_lv5.2bpp"
-TCGCardAttrMap_EeveeLv5:: INCBIN "gfx/tcg/eevee_lv5.attrmap"
-TCGCardPal_EeveeLv5:: INCBIN "gfx/tcg/eevee_lv5.gbcpal"
-	ASSERT TCGCardAttrMap_EeveeLv5 - TCGCardGFX_EeveeLv5 == 16 * 12 * 16
-	ASSERT TCGCardPal_EeveeLv5 - TCGCardAttrMap_EeveeLv5 == 16 * 12
-SECTION "TCG card FossilExcavation", ROMX
-TCGCardGFX_FossilExcavation:: INCBIN "gfx/tcg/fossil_excavation.2bpp"
-TCGCardAttrMap_FossilExcavation:: INCBIN "gfx/tcg/fossil_excavation.attrmap"
-TCGCardPal_FossilExcavation:: INCBIN "gfx/tcg/fossil_excavation.gbcpal"
-	ASSERT TCGCardAttrMap_FossilExcavation - TCGCardGFX_FossilExcavation == 16 * 12 * 16
-	ASSERT TCGCardPal_FossilExcavation - TCGCardAttrMap_FossilExcavation == 16 * 12
-SECTION "TCG card GolduckLv28", ROMX
-TCGCardGFX_GolduckLv28:: INCBIN "gfx/tcg/golduck_lv28.2bpp"
-TCGCardAttrMap_GolduckLv28:: INCBIN "gfx/tcg/golduck_lv28.attrmap"
-TCGCardPal_GolduckLv28:: INCBIN "gfx/tcg/golduck_lv28.gbcpal"
-	ASSERT TCGCardAttrMap_GolduckLv28 - TCGCardGFX_GolduckLv28 == 16 * 12 * 16
-	ASSERT TCGCardPal_GolduckLv28 - TCGCardAttrMap_GolduckLv28 == 16 * 12
-SECTION "TCG card GrimerLv10", ROMX
-TCGCardGFX_GrimerLv10:: INCBIN "gfx/tcg/grimer_lv10.2bpp"
-TCGCardAttrMap_GrimerLv10:: INCBIN "gfx/tcg/grimer_lv10.attrmap"
-TCGCardPal_GrimerLv10:: INCBIN "gfx/tcg/grimer_lv10.gbcpal"
-	ASSERT TCGCardAttrMap_GrimerLv10 - TCGCardGFX_GrimerLv10 == 16 * 12 * 16
-	ASSERT TCGCardPal_GrimerLv10 - TCGCardAttrMap_GrimerLv10 == 16 * 12
-SECTION "TCG card GrowlitheLv12", ROMX
-TCGCardGFX_GrowlitheLv12:: INCBIN "gfx/tcg/growlithe_lv12.2bpp"
-TCGCardAttrMap_GrowlitheLv12:: INCBIN "gfx/tcg/growlithe_lv12.attrmap"
-TCGCardPal_GrowlitheLv12:: INCBIN "gfx/tcg/growlithe_lv12.gbcpal"
-	ASSERT TCGCardAttrMap_GrowlitheLv12 - TCGCardGFX_GrowlitheLv12 == 16 * 12 * 16
-	ASSERT TCGCardPal_GrowlitheLv12 - TCGCardAttrMap_GrowlitheLv12 == 16 * 12
-SECTION "TCG card HitmonchanLv33", ROMX
-TCGCardGFX_HitmonchanLv33:: INCBIN "gfx/tcg/hitmonchan_lv33.2bpp"
-TCGCardAttrMap_HitmonchanLv33:: INCBIN "gfx/tcg/hitmonchan_lv33.attrmap"
-TCGCardPal_HitmonchanLv33:: INCBIN "gfx/tcg/hitmonchan_lv33.gbcpal"
-	ASSERT TCGCardAttrMap_HitmonchanLv33 - TCGCardGFX_HitmonchanLv33 == 16 * 12 * 16
-	ASSERT TCGCardPal_HitmonchanLv33 - TCGCardAttrMap_HitmonchanLv33 == 16 * 12
-SECTION "TCG card HitmonleeLv30", ROMX
-TCGCardGFX_HitmonleeLv30:: INCBIN "gfx/tcg/hitmonlee_lv30.2bpp"
-TCGCardAttrMap_HitmonleeLv30:: INCBIN "gfx/tcg/hitmonlee_lv30.attrmap"
-TCGCardPal_HitmonleeLv30:: INCBIN "gfx/tcg/hitmonlee_lv30.gbcpal"
-	ASSERT TCGCardAttrMap_HitmonleeLv30 - TCGCardGFX_HitmonleeLv30 == 16 * 12 * 16
-	ASSERT TCGCardPal_HitmonleeLv30 - TCGCardAttrMap_HitmonleeLv30 == 16 * 12
-SECTION "TCG card MagnetonLv30", ROMX
-TCGCardGFX_MagnetonLv30:: INCBIN "gfx/tcg/magneton_lv30.2bpp"
-TCGCardAttrMap_MagnetonLv30:: INCBIN "gfx/tcg/magneton_lv30.attrmap"
-TCGCardPal_MagnetonLv30:: INCBIN "gfx/tcg/magneton_lv30.gbcpal"
-	ASSERT TCGCardAttrMap_MagnetonLv30 - TCGCardGFX_MagnetonLv30 == 16 * 12 * 16
-	ASSERT TCGCardPal_MagnetonLv30 - TCGCardAttrMap_MagnetonLv30 == 16 * 12
-SECTION "TCG card MewLv8", ROMX
-TCGCardGFX_MewLv8:: INCBIN "gfx/tcg/mew_lv8.2bpp"
-TCGCardAttrMap_MewLv8:: INCBIN "gfx/tcg/mew_lv8.attrmap"
-TCGCardPal_MewLv8:: INCBIN "gfx/tcg/mew_lv8.gbcpal"
-	ASSERT TCGCardAttrMap_MewLv8 - TCGCardGFX_MewLv8 == 16 * 12 * 16
-	ASSERT TCGCardPal_MewLv8 - TCGCardAttrMap_MewLv8 == 16 * 12
-SECTION "TCG card MoltresLv37", ROMX
-TCGCardGFX_MoltresLv37:: INCBIN "gfx/tcg/moltres_lv37.2bpp"
-TCGCardAttrMap_MoltresLv37:: INCBIN "gfx/tcg/moltres_lv37.attrmap"
-TCGCardPal_MoltresLv37:: INCBIN "gfx/tcg/moltres_lv37.gbcpal"
-	ASSERT TCGCardAttrMap_MoltresLv37 - TCGCardGFX_MoltresLv37 == 16 * 12 * 16
-	ASSERT TCGCardPal_MoltresLv37 - TCGCardAttrMap_MoltresLv37 == 16 * 12
+SECTION "TCG card Abra", ROMX
+TCGCardGFX_Abra:: INCBIN "gfx/tcg/abra.2bpp"
+TCGCardAttrMap_Abra:: INCBIN "gfx/tcg/abra.attrmap"
+TCGCardPal_Abra:: INCBIN "gfx/tcg/abra.gbcpal"
+	ASSERT TCGCardAttrMap_Abra - TCGCardGFX_Abra == 16 * 12 * 16
+	ASSERT TCGCardPal_Abra - TCGCardAttrMap_Abra == 16 * 12
+SECTION "TCG card Articuno", ROMX
+TCGCardGFX_Articuno:: INCBIN "gfx/tcg/articuno.2bpp"
+TCGCardAttrMap_Articuno:: INCBIN "gfx/tcg/articuno.attrmap"
+TCGCardPal_Articuno:: INCBIN "gfx/tcg/articuno.gbcpal"
+	ASSERT TCGCardAttrMap_Articuno - TCGCardGFX_Articuno == 16 * 12 * 16
+	ASSERT TCGCardPal_Articuno - TCGCardAttrMap_Articuno == 16 * 12
+SECTION "TCG card Bulbasaur", ROMX
+TCGCardGFX_Bulbasaur:: INCBIN "gfx/tcg/bulbasaur.2bpp"
+TCGCardAttrMap_Bulbasaur:: INCBIN "gfx/tcg/bulbasaur.attrmap"
+TCGCardPal_Bulbasaur:: INCBIN "gfx/tcg/bulbasaur.gbcpal"
+	ASSERT TCGCardAttrMap_Bulbasaur - TCGCardGFX_Bulbasaur == 16 * 12 * 16
+	ASSERT TCGCardPal_Bulbasaur - TCGCardAttrMap_Bulbasaur == 16 * 12
+SECTION "TCG card Charmander", ROMX
+TCGCardGFX_Charmander:: INCBIN "gfx/tcg/charmander.2bpp"
+TCGCardAttrMap_Charmander:: INCBIN "gfx/tcg/charmander.attrmap"
+TCGCardPal_Charmander:: INCBIN "gfx/tcg/charmander.gbcpal"
+	ASSERT TCGCardAttrMap_Charmander - TCGCardGFX_Charmander == 16 * 12 * 16
+	ASSERT TCGCardPal_Charmander - TCGCardAttrMap_Charmander == 16 * 12
+SECTION "TCG card Cubone", ROMX
+TCGCardGFX_Cubone:: INCBIN "gfx/tcg/cubone.2bpp"
+TCGCardAttrMap_Cubone:: INCBIN "gfx/tcg/cubone.attrmap"
+TCGCardPal_Cubone:: INCBIN "gfx/tcg/cubone.gbcpal"
+	ASSERT TCGCardAttrMap_Cubone - TCGCardGFX_Cubone == 16 * 12 * 16
+	ASSERT TCGCardPal_Cubone - TCGCardAttrMap_Cubone == 16 * 12
+SECTION "TCG card Dratini", ROMX
+TCGCardGFX_Dratini:: INCBIN "gfx/tcg/dratini.2bpp"
+TCGCardAttrMap_Dratini:: INCBIN "gfx/tcg/dratini.attrmap"
+TCGCardPal_Dratini:: INCBIN "gfx/tcg/dratini.gbcpal"
+	ASSERT TCGCardAttrMap_Dratini - TCGCardGFX_Dratini == 16 * 12 * 16
+	ASSERT TCGCardPal_Dratini - TCGCardAttrMap_Dratini == 16 * 12
+SECTION "TCG card Eevee", ROMX
+TCGCardGFX_Eevee:: INCBIN "gfx/tcg/eevee.2bpp"
+TCGCardAttrMap_Eevee:: INCBIN "gfx/tcg/eevee.attrmap"
+TCGCardPal_Eevee:: INCBIN "gfx/tcg/eevee.gbcpal"
+	ASSERT TCGCardAttrMap_Eevee - TCGCardGFX_Eevee == 16 * 12 * 16
+	ASSERT TCGCardPal_Eevee - TCGCardAttrMap_Eevee == 16 * 12
+SECTION "TCG card Fossil", ROMX
+TCGCardGFX_Fossil:: INCBIN "gfx/tcg/fossil.2bpp"
+TCGCardAttrMap_Fossil:: INCBIN "gfx/tcg/fossil.attrmap"
+TCGCardPal_Fossil:: INCBIN "gfx/tcg/fossil.gbcpal"
+	ASSERT TCGCardAttrMap_Fossil - TCGCardGFX_Fossil == 16 * 12 * 16
+	ASSERT TCGCardPal_Fossil - TCGCardAttrMap_Fossil == 16 * 12
+SECTION "TCG card Mewtwo", ROMX
+TCGCardGFX_Mewtwo:: INCBIN "gfx/tcg/mewtwo.2bpp"
+TCGCardAttrMap_Mewtwo:: INCBIN "gfx/tcg/mewtwo.attrmap"
+TCGCardPal_Mewtwo:: INCBIN "gfx/tcg/mewtwo.gbcpal"
+	ASSERT TCGCardAttrMap_Mewtwo - TCGCardGFX_Mewtwo == 16 * 12 * 16
+	ASSERT TCGCardPal_Mewtwo - TCGCardAttrMap_Mewtwo == 16 * 12
+SECTION "TCG card Grimer", ROMX
+TCGCardGFX_Grimer:: INCBIN "gfx/tcg/grimer.2bpp"
+TCGCardAttrMap_Grimer:: INCBIN "gfx/tcg/grimer.attrmap"
+TCGCardPal_Grimer:: INCBIN "gfx/tcg/grimer.gbcpal"
+	ASSERT TCGCardAttrMap_Grimer - TCGCardGFX_Grimer == 16 * 12 * 16
+	ASSERT TCGCardPal_Grimer - TCGCardAttrMap_Grimer == 16 * 12
+SECTION "TCG card Growlithe", ROMX
+TCGCardGFX_Growlithe:: INCBIN "gfx/tcg/growlithe.2bpp"
+TCGCardAttrMap_Growlithe:: INCBIN "gfx/tcg/growlithe.attrmap"
+TCGCardPal_Growlithe:: INCBIN "gfx/tcg/growlithe.gbcpal"
+	ASSERT TCGCardAttrMap_Growlithe - TCGCardGFX_Growlithe == 16 * 12 * 16
+	ASSERT TCGCardPal_Growlithe - TCGCardAttrMap_Growlithe == 16 * 12
+SECTION "TCG card Hitmonchan", ROMX
+TCGCardGFX_Hitmonchan:: INCBIN "gfx/tcg/hitmonchan.2bpp"
+TCGCardAttrMap_Hitmonchan:: INCBIN "gfx/tcg/hitmonchan.attrmap"
+TCGCardPal_Hitmonchan:: INCBIN "gfx/tcg/hitmonchan.gbcpal"
+	ASSERT TCGCardAttrMap_Hitmonchan - TCGCardGFX_Hitmonchan == 16 * 12 * 16
+	ASSERT TCGCardPal_Hitmonchan - TCGCardAttrMap_Hitmonchan == 16 * 12
+SECTION "TCG card Hitmonlee", ROMX
+TCGCardGFX_Hitmonlee:: INCBIN "gfx/tcg/hitmonlee.2bpp"
+TCGCardAttrMap_Hitmonlee:: INCBIN "gfx/tcg/hitmonlee.attrmap"
+TCGCardPal_Hitmonlee:: INCBIN "gfx/tcg/hitmonlee.gbcpal"
+	ASSERT TCGCardAttrMap_Hitmonlee - TCGCardGFX_Hitmonlee == 16 * 12 * 16
+	ASSERT TCGCardPal_Hitmonlee - TCGCardAttrMap_Hitmonlee == 16 * 12
+SECTION "TCG card Magneton", ROMX
+TCGCardGFX_Magneton:: INCBIN "gfx/tcg/magneton.2bpp"
+TCGCardAttrMap_Magneton:: INCBIN "gfx/tcg/magneton.attrmap"
+TCGCardPal_Magneton:: INCBIN "gfx/tcg/magneton.gbcpal"
+	ASSERT TCGCardAttrMap_Magneton - TCGCardGFX_Magneton == 16 * 12 * 16
+	ASSERT TCGCardPal_Magneton - TCGCardAttrMap_Magneton == 16 * 12
+SECTION "TCG card Mew", ROMX
+TCGCardGFX_Mew:: INCBIN "gfx/tcg/mew.2bpp"
+TCGCardAttrMap_Mew:: INCBIN "gfx/tcg/mew.attrmap"
+TCGCardPal_Mew:: INCBIN "gfx/tcg/mew.gbcpal"
+	ASSERT TCGCardAttrMap_Mew - TCGCardGFX_Mew == 16 * 12 * 16
+	ASSERT TCGCardPal_Mew - TCGCardAttrMap_Mew == 16 * 12
+SECTION "TCG card Moltres", ROMX
+TCGCardGFX_Moltres:: INCBIN "gfx/tcg/moltres.2bpp"
+TCGCardAttrMap_Moltres:: INCBIN "gfx/tcg/moltres.attrmap"
+TCGCardPal_Moltres:: INCBIN "gfx/tcg/moltres.gbcpal"
+	ASSERT TCGCardAttrMap_Moltres - TCGCardGFX_Moltres == 16 * 12 * 16
+	ASSERT TCGCardPal_Moltres - TCGCardAttrMap_Moltres == 16 * 12
 SECTION "TCG card MoonStone", ROMX
 TCGCardGFX_MoonStone:: INCBIN "gfx/tcg/moon_stone.2bpp"
 TCGCardAttrMap_MoonStone:: INCBIN "gfx/tcg/moon_stone.attrmap"
@@ -110,75 +110,75 @@ TCGCardAttrMap_MrFuji:: INCBIN "gfx/tcg/mr_fuji.attrmap"
 TCGCardPal_MrFuji:: INCBIN "gfx/tcg/mr_fuji.gbcpal"
 	ASSERT TCGCardAttrMap_MrFuji - TCGCardGFX_MrFuji == 16 * 12 * 16
 	ASSERT TCGCardPal_MrFuji - TCGCardAttrMap_MrFuji == 16 * 12
-SECTION "TCG card NidoranfLv12", ROMX
-TCGCardGFX_NidoranfLv12:: INCBIN "gfx/tcg/nidoranf_lv12.2bpp"
-TCGCardAttrMap_NidoranfLv12:: INCBIN "gfx/tcg/nidoranf_lv12.attrmap"
-TCGCardPal_NidoranfLv12:: INCBIN "gfx/tcg/nidoranf_lv12.gbcpal"
-	ASSERT TCGCardAttrMap_NidoranfLv12 - TCGCardGFX_NidoranfLv12 == 16 * 12 * 16
-	ASSERT TCGCardPal_NidoranfLv12 - TCGCardAttrMap_NidoranfLv12 == 16 * 12
-SECTION "TCG card PidgeyLv10", ROMX
-TCGCardGFX_PidgeyLv10:: INCBIN "gfx/tcg/pidgey_lv10.2bpp"
-TCGCardAttrMap_PidgeyLv10:: INCBIN "gfx/tcg/pidgey_lv10.attrmap"
-TCGCardPal_PidgeyLv10:: INCBIN "gfx/tcg/pidgey_lv10.gbcpal"
-	ASSERT TCGCardAttrMap_PidgeyLv10 - TCGCardGFX_PidgeyLv10 == 16 * 12 * 16
-	ASSERT TCGCardPal_PidgeyLv10 - TCGCardAttrMap_PidgeyLv10 == 16 * 12
-SECTION "TCG card PikachuLv12", ROMX
-TCGCardGFX_PikachuLv12:: INCBIN "gfx/tcg/pikachu_lv12.2bpp"
-TCGCardAttrMap_PikachuLv12:: INCBIN "gfx/tcg/pikachu_lv12.attrmap"
-TCGCardPal_PikachuLv12:: INCBIN "gfx/tcg/pikachu_lv12.gbcpal"
-	ASSERT TCGCardAttrMap_PikachuLv12 - TCGCardGFX_PikachuLv12 == 16 * 12 * 16
-	ASSERT TCGCardPal_PikachuLv12 - TCGCardAttrMap_PikachuLv12 == 16 * 12
-SECTION "TCG card PikachuLv5", ROMX
-TCGCardGFX_PikachuLv5:: INCBIN "gfx/tcg/pikachu_lv5.2bpp"
-TCGCardAttrMap_PikachuLv5:: INCBIN "gfx/tcg/pikachu_lv5.attrmap"
-TCGCardPal_PikachuLv5:: INCBIN "gfx/tcg/pikachu_lv5.gbcpal"
-	ASSERT TCGCardAttrMap_PikachuLv5 - TCGCardGFX_PikachuLv5 == 16 * 12 * 16
-	ASSERT TCGCardPal_PikachuLv5 - TCGCardAttrMap_PikachuLv5 == 16 * 12
-SECTION "TCG card PorygonLv12", ROMX
-TCGCardGFX_PorygonLv12:: INCBIN "gfx/tcg/porygon_lv12.2bpp"
-TCGCardAttrMap_PorygonLv12:: INCBIN "gfx/tcg/porygon_lv12.attrmap"
-TCGCardPal_PorygonLv12:: INCBIN "gfx/tcg/porygon_lv12.gbcpal"
-	ASSERT TCGCardAttrMap_PorygonLv12 - TCGCardGFX_PorygonLv12 == 16 * 12 * 16
-	ASSERT TCGCardPal_PorygonLv12 - TCGCardAttrMap_PorygonLv12 == 16 * 12
-SECTION "TCG card RapidashLv33", ROMX
-TCGCardGFX_RapidashLv33:: INCBIN "gfx/tcg/rapidash_lv33.2bpp"
-TCGCardAttrMap_RapidashLv33:: INCBIN "gfx/tcg/rapidash_lv33.attrmap"
-TCGCardPal_RapidashLv33:: INCBIN "gfx/tcg/rapidash_lv33.gbcpal"
-	ASSERT TCGCardAttrMap_RapidashLv33 - TCGCardGFX_RapidashLv33 == 16 * 12 * 16
-	ASSERT TCGCardPal_RapidashLv33 - TCGCardAttrMap_RapidashLv33 == 16 * 12
-SECTION "TCG card RattataLv15", ROMX
-TCGCardGFX_RattataLv15:: INCBIN "gfx/tcg/rattata_lv15.2bpp"
-TCGCardAttrMap_RattataLv15:: INCBIN "gfx/tcg/rattata_lv15.attrmap"
-TCGCardPal_RattataLv15:: INCBIN "gfx/tcg/rattata_lv15.gbcpal"
-	ASSERT TCGCardAttrMap_RattataLv15 - TCGCardGFX_RattataLv15 == 16 * 12 * 16
-	ASSERT TCGCardPal_RattataLv15 - TCGCardAttrMap_RattataLv15 == 16 * 12
-SECTION "TCG card SpearowLv12", ROMX
-TCGCardGFX_SpearowLv12:: INCBIN "gfx/tcg/spearow_lv12.2bpp"
-TCGCardAttrMap_SpearowLv12:: INCBIN "gfx/tcg/spearow_lv12.attrmap"
-TCGCardPal_SpearowLv12:: INCBIN "gfx/tcg/spearow_lv12.gbcpal"
-	ASSERT TCGCardAttrMap_SpearowLv12 - TCGCardGFX_SpearowLv12 == 16 * 12 * 16
-	ASSERT TCGCardPal_SpearowLv12 - TCGCardAttrMap_SpearowLv12 == 16 * 12
-SECTION "TCG card SquirtleLv15", ROMX
-TCGCardGFX_SquirtleLv15:: INCBIN "gfx/tcg/squirtle_lv15.2bpp"
-TCGCardAttrMap_SquirtleLv15:: INCBIN "gfx/tcg/squirtle_lv15.attrmap"
-TCGCardPal_SquirtleLv15:: INCBIN "gfx/tcg/squirtle_lv15.gbcpal"
-	ASSERT TCGCardAttrMap_SquirtleLv15 - TCGCardGFX_SquirtleLv15 == 16 * 12 * 16
-	ASSERT TCGCardPal_SquirtleLv15 - TCGCardAttrMap_SquirtleLv15 == 16 * 12
-SECTION "TCG card SurfingPikachuLv13", ROMX
-TCGCardGFX_SurfingPikachuLv13:: INCBIN "gfx/tcg/surfing_pikachu_lv13.2bpp"
-TCGCardAttrMap_SurfingPikachuLv13:: INCBIN "gfx/tcg/surfing_pikachu_lv13.attrmap"
-TCGCardPal_SurfingPikachuLv13:: INCBIN "gfx/tcg/surfing_pikachu_lv13.gbcpal"
-	ASSERT TCGCardAttrMap_SurfingPikachuLv13 - TCGCardGFX_SurfingPikachuLv13 == 16 * 12 * 16
-	ASSERT TCGCardPal_SurfingPikachuLv13 - TCGCardAttrMap_SurfingPikachuLv13 == 16 * 12
-SECTION "TCG card TaurosLv32", ROMX
-TCGCardGFX_TaurosLv32:: INCBIN "gfx/tcg/tauros_lv32.2bpp"
-TCGCardAttrMap_TaurosLv32:: INCBIN "gfx/tcg/tauros_lv32.attrmap"
-TCGCardPal_TaurosLv32:: INCBIN "gfx/tcg/tauros_lv32.gbcpal"
-	ASSERT TCGCardAttrMap_TaurosLv32 - TCGCardGFX_TaurosLv32 == 16 * 12 * 16
-	ASSERT TCGCardPal_TaurosLv32 - TCGCardAttrMap_TaurosLv32 == 16 * 12
-SECTION "TCG card ZapdosLv28", ROMX
-TCGCardGFX_ZapdosLv28:: INCBIN "gfx/tcg/zapdos_lv28.2bpp"
-TCGCardAttrMap_ZapdosLv28:: INCBIN "gfx/tcg/zapdos_lv28.attrmap"
-TCGCardPal_ZapdosLv28:: INCBIN "gfx/tcg/zapdos_lv28.gbcpal"
-	ASSERT TCGCardAttrMap_ZapdosLv28 - TCGCardGFX_ZapdosLv28 == 16 * 12 * 16
-	ASSERT TCGCardPal_ZapdosLv28 - TCGCardAttrMap_ZapdosLv28 == 16 * 12
+SECTION "TCG card Nidoranf", ROMX
+TCGCardGFX_Nidoranf:: INCBIN "gfx/tcg/nidoranf.2bpp"
+TCGCardAttrMap_Nidoranf:: INCBIN "gfx/tcg/nidoranf.attrmap"
+TCGCardPal_Nidoranf:: INCBIN "gfx/tcg/nidoranf.gbcpal"
+	ASSERT TCGCardAttrMap_Nidoranf - TCGCardGFX_Nidoranf == 16 * 12 * 16
+	ASSERT TCGCardPal_Nidoranf - TCGCardAttrMap_Nidoranf == 16 * 12
+SECTION "TCG card Pidgey", ROMX
+TCGCardGFX_Pidgey:: INCBIN "gfx/tcg/pidgey.2bpp"
+TCGCardAttrMap_Pidgey:: INCBIN "gfx/tcg/pidgey.attrmap"
+TCGCardPal_Pidgey:: INCBIN "gfx/tcg/pidgey.gbcpal"
+	ASSERT TCGCardAttrMap_Pidgey - TCGCardGFX_Pidgey == 16 * 12 * 16
+	ASSERT TCGCardPal_Pidgey - TCGCardAttrMap_Pidgey == 16 * 12
+SECTION "TCG card PikachuFat", ROMX
+TCGCardGFX_PikachuFat:: INCBIN "gfx/tcg/pikachu_fat.2bpp"
+TCGCardAttrMap_PikachuFat:: INCBIN "gfx/tcg/pikachu_fat.attrmap"
+TCGCardPal_PikachuFat:: INCBIN "gfx/tcg/pikachu_fat.gbcpal"
+	ASSERT TCGCardAttrMap_PikachuFat - TCGCardGFX_PikachuFat == 16 * 12 * 16
+	ASSERT TCGCardPal_PikachuFat - TCGCardAttrMap_PikachuFat == 16 * 12
+SECTION "TCG card Pikachu", ROMX
+TCGCardGFX_Pikachu:: INCBIN "gfx/tcg/pikachu.2bpp"
+TCGCardAttrMap_Pikachu:: INCBIN "gfx/tcg/pikachu.attrmap"
+TCGCardPal_Pikachu:: INCBIN "gfx/tcg/pikachu.gbcpal"
+	ASSERT TCGCardAttrMap_Pikachu - TCGCardGFX_Pikachu == 16 * 12 * 16
+	ASSERT TCGCardPal_Pikachu - TCGCardAttrMap_Pikachu == 16 * 12
+SECTION "TCG card Porygon", ROMX
+TCGCardGFX_Porygon:: INCBIN "gfx/tcg/porygon.2bpp"
+TCGCardAttrMap_Porygon:: INCBIN "gfx/tcg/porygon.attrmap"
+TCGCardPal_Porygon:: INCBIN "gfx/tcg/porygon.gbcpal"
+	ASSERT TCGCardAttrMap_Porygon - TCGCardGFX_Porygon == 16 * 12 * 16
+	ASSERT TCGCardPal_Porygon - TCGCardAttrMap_Porygon == 16 * 12
+SECTION "TCG card Rapidash", ROMX
+TCGCardGFX_Rapidash:: INCBIN "gfx/tcg/rapidash.2bpp"
+TCGCardAttrMap_Rapidash:: INCBIN "gfx/tcg/rapidash.attrmap"
+TCGCardPal_Rapidash:: INCBIN "gfx/tcg/rapidash.gbcpal"
+	ASSERT TCGCardAttrMap_Rapidash - TCGCardGFX_Rapidash == 16 * 12 * 16
+	ASSERT TCGCardPal_Rapidash - TCGCardAttrMap_Rapidash == 16 * 12
+SECTION "TCG card Rattata", ROMX
+TCGCardGFX_Rattata:: INCBIN "gfx/tcg/rattata.2bpp"
+TCGCardAttrMap_Rattata:: INCBIN "gfx/tcg/rattata.attrmap"
+TCGCardPal_Rattata:: INCBIN "gfx/tcg/rattata.gbcpal"
+	ASSERT TCGCardAttrMap_Rattata - TCGCardGFX_Rattata == 16 * 12 * 16
+	ASSERT TCGCardPal_Rattata - TCGCardAttrMap_Rattata == 16 * 12
+SECTION "TCG card Spearow", ROMX
+TCGCardGFX_Spearow:: INCBIN "gfx/tcg/spearow.2bpp"
+TCGCardAttrMap_Spearow:: INCBIN "gfx/tcg/spearow.attrmap"
+TCGCardPal_Spearow:: INCBIN "gfx/tcg/spearow.gbcpal"
+	ASSERT TCGCardAttrMap_Spearow - TCGCardGFX_Spearow == 16 * 12 * 16
+	ASSERT TCGCardPal_Spearow - TCGCardAttrMap_Spearow == 16 * 12
+SECTION "TCG card Squirtle", ROMX
+TCGCardGFX_Squirtle:: INCBIN "gfx/tcg/squirtle.2bpp"
+TCGCardAttrMap_Squirtle:: INCBIN "gfx/tcg/squirtle.attrmap"
+TCGCardPal_Squirtle:: INCBIN "gfx/tcg/squirtle.gbcpal"
+	ASSERT TCGCardAttrMap_Squirtle - TCGCardGFX_Squirtle == 16 * 12 * 16
+	ASSERT TCGCardPal_Squirtle - TCGCardAttrMap_Squirtle == 16 * 12
+SECTION "TCG card PikachuSurfer", ROMX
+TCGCardGFX_PikachuSurfer:: INCBIN "gfx/tcg/pikachu_surfer.2bpp"
+TCGCardAttrMap_PikachuSurfer:: INCBIN "gfx/tcg/pikachu_surfer.attrmap"
+TCGCardPal_PikachuSurfer:: INCBIN "gfx/tcg/pikachu_surfer.gbcpal"
+	ASSERT TCGCardAttrMap_PikachuSurfer - TCGCardGFX_PikachuSurfer == 16 * 12 * 16
+	ASSERT TCGCardPal_PikachuSurfer - TCGCardAttrMap_PikachuSurfer == 16 * 12
+SECTION "TCG card Tauros", ROMX
+TCGCardGFX_Tauros:: INCBIN "gfx/tcg/tauros.2bpp"
+TCGCardAttrMap_Tauros:: INCBIN "gfx/tcg/tauros.attrmap"
+TCGCardPal_Tauros:: INCBIN "gfx/tcg/tauros.gbcpal"
+	ASSERT TCGCardAttrMap_Tauros - TCGCardGFX_Tauros == 16 * 12 * 16
+	ASSERT TCGCardPal_Tauros - TCGCardAttrMap_Tauros == 16 * 12
+SECTION "TCG card Zapdos", ROMX
+TCGCardGFX_Zapdos:: INCBIN "gfx/tcg/zapdos.2bpp"
+TCGCardAttrMap_Zapdos:: INCBIN "gfx/tcg/zapdos.attrmap"
+TCGCardPal_Zapdos:: INCBIN "gfx/tcg/zapdos.gbcpal"
+	ASSERT TCGCardAttrMap_Zapdos - TCGCardGFX_Zapdos == 16 * 12 * 16
+	ASSERT TCGCardPal_Zapdos - TCGCardAttrMap_Zapdos == 16 * 12
