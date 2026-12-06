@@ -26,7 +26,7 @@ PlaceTable:
 	dw PlaceGFX_Lavendertown
 	dw PlaceAttrMap_Lavendertown
 	dw PlacePal_Lavendertown
-	db 3 ; npal
+	db 1 ; npal
 	db BANK(PlaceGFX_Pallettown) ; 4
 	dw PlaceGFX_Pallettown
 	dw PlaceAttrMap_Pallettown
