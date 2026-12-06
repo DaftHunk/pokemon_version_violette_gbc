@@ -169,7 +169,7 @@ def card_state():
 			items.append('%s %d %d' % (s['consts'], st.st_size, int(st.st_mtime)))
 		except OSError:
 			items.append(s['consts'] + ' MANQUANT')  # forces a run: read_order will explain
-	for script in ('gen_photo.py', 'extract_photo_palette.py'):
+	for script in ('gen_photo.py', 'extract_photo_palette.py', 'bgb_lut.py'):
 		p = os.path.join(os.path.dirname(os.path.abspath(__file__)), script)
 		st = os.stat(p)
 		items.append('%s %d %d' % (script, st.st_size, int(st.st_mtime)))

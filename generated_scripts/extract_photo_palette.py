@@ -24,6 +24,11 @@ import struct
 import sys
 import zlib
 
+try:
+	import bgb_lut  # BGB LCD calibration table (generated)
+except ImportError:
+	bgb_lut = None
+
 MAX_PALS = 4		  # GBC BG has 8 palettes; the viewer maps card palettes to BG 4-7 only
 
 
@@ -212,6 +217,23 @@ def gen(path):
 		while len(pal_colors[0]) < 4:
 			pal_colors[0].append(pad_color(set(pal_colors[0])))
 		qpx = [nearest(c, pal_colors[0]) for c in px]
+	if bgb_lut is not None:
+		# BGB LCD calibration: feed BGB the palette entries its GBC LCD
+		# curve renders as the intended colors (see bgb_lut.py)
+		recolor = {}
+		for pc in pal_colors:
+			for c in pc:
+				if c not in recolor:
+					recolor[c] = bgb_lut.recolor(c)
+		for i, pc in enumerate(pal_colors):
+			fixed = []
+			for c in pc:
+				n = recolor[c]
+				if n in fixed:  # two entries converged: pad a fresh slot
+					n = pad_color(set(fixed))
+				fixed.append(n)
+			pal_colors[i] = sorted(fixed, key=lum, reverse=True)
+		qpx = [recolor[c] for c in qpx]
 	base = os.path.splitext(path)[0]
 	hex_data = ''.join('%02x%02x%02x\n' % c
 					  for pc in pal_colors for c in pc).encode('ascii')

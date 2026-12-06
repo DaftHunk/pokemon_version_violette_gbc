@@ -38,5 +38,6 @@ places/rockmountain.png 1256 1796575566
 places/seafoamislands.png 889 1796575631
 places/viridianforest.png 1273 1796574593
 constants/places.asm 675 1796573975
-gen_photo.py 8049 1796573975
-extract_photo_palette.py 7834 1796573975
+gen_photo.py 8063 1796594640
+extract_photo_palette.py 8489 1796594631
+bgb_lut.py 44728 1796594595
