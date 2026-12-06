@@ -28,6 +28,7 @@ tcg/squirtle_lv15.png 1562 1796492898
 tcg/surfing_pikachu_lv13.png 1245 1796492894
 tcg/tauros_lv32.png 1645 1796492890
 tcg/zapdos_lv28.png 1503 1796492886
+constants/tcg_cards.asm 1440 1796556810
 pinball/celadoncity.png 1050 1796492907
 pinball/cinnabarisland.png 1135 1796492930
 pinball/indigoplateau.png 1017 1796492926
@@ -35,5 +36,6 @@ pinball/lavendertown.png 932 1796492922
 pinball/pallettown.png 1137 1796492918
 pinball/rockmountain.png 1175 1796492915
 pinball/seafoamislands.png 912 1796492911
-gen_tcg_cards.py 9716 1796504082
+constants/pinball_places.asm 744 1796556826
+gen_tcg_cards.py 11062 1796556797
 extract_tcg_palette.py 7822 1796416255

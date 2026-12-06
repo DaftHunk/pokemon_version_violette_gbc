@@ -17,11 +17,7 @@ PHOTO_ALBUM_W EQU SCREEN_WIDTH - 2 ; interior width, boxes end on col 19
 PHOTO_ALBUM_ROWS EQU 13 ; visible list rows (interior of the list box)
 PHOTO_ALBUM_LIST_TOP EQU 4 ; first list row (title box rows 0-2, list box
                            ; rows 3-17 attached right below it)
-IF TCG_CARD_COUNT < 10
-PHOTO_ALBUM_COUNTER_X EQU SCREEN_WIDTH - 4 ; "n/9" ends on col 18
-ELSE
-PHOTO_ALBUM_COUNTER_X EQU SCREEN_WIDTH - 6 ; "nn/16" ends on col 18
-ENDC
+PHOTO_ALBUM_COUNTER_X EQU SCREEN_WIDTH - 5 ; "nn/30" ends on col 18
 ASSERT TCG_CARD_COUNT <= PHOTO_ALBUM_MAX_CARDS, "photo album: add event flag slots"
 
 PhotoAlbumMenu::
@@ -80,9 +76,11 @@ PhotoAlbumMenu::
 	ld c, PHOTO_ALBUM_W
 	call TextBoxBorder
 	; list rows: [sp] = this row's marker coord, +338 = running card index,
-	; +340 = one past the last index drawn: the window is capped at
-	; PHOTO_ALBUM_ROWS rows, so the box's bottom border (the last screen
-	; line) never shows a row
+	; +340 = one past the last index drawn (offset + PHOTO_ALBUM_ROWS).
+	; THE WINDOW CAP IS THE LIVE STOP: the scroll offset is clamped to
+	; TCG_CARD_COUNT - PHOTO_ALBUM_ROWS, so at most 13 cards remain below
+	; it and cp TCG_CARD_COUNT below can never fire first. The cap keeps the
+	; box's bottom border (the last screen line) from ever showing a row
 	ld a, [wListScrollOffset]
 	ld [wTileMapBackup2+338], a
 	add PHOTO_ALBUM_ROWS
@@ -140,12 +138,7 @@ PhotoAlbumMenu::
 	ld [hli], a ; top menu item Y
 	ld a, PHOTO_ALBUM_X + 1
 	ld [hli], a ; top menu item X (cursor column)
-	ld a, TCG_CARD_COUNT
-	cp PHOTO_ALBUM_ROWS + 1
-	jr c, .maxItem
-	ld a, PHOTO_ALBUM_ROWS
-.maxItem
-	dec a
+	ld a, PHOTO_ALBUM_ROWS - 1
 	ld [wMaxMenuItem], a
 	ld a, 1
 	ld [wMenuWatchMovingOutOfBounds], a ; edge up/down returns to scroll
@@ -180,13 +173,8 @@ PhotoAlbumMenu::
 .checkDown
 	bit BIT_D_DOWN, a
 	jp z, .menuLoop
-	ld a, TCG_CARD_COUNT
-	cp PHOTO_ALBUM_ROWS + 1
-	jp c, .menuLoop ; the whole list is visible
-	sub PHOTO_ALBUM_ROWS ; max scroll offset
-	ld b, a
 	ld a, [wListScrollOffset]
-	cp b
+	cp TCG_CARD_COUNT - PHOTO_ALBUM_ROWS ; max scroll offset
 	jp z, .menuLoop
 	inc a
 	ld [wListScrollOffset], a
@@ -310,14 +298,11 @@ PhotoAlbumTitleText:
 
 ; the total part of the counter: follows the found count printed by PrintNumber
 PhotoAlbumCounterText:
-	db "/"
-IF TCG_CARD_COUNT >= 10
-	db "0" + TCG_CARD_COUNT / 10
-ENDC
-	db "0" + (TCG_CARD_COUNT % 10)
-	db "@"
+	db "/30@" ; the total: TCG_CARD_COUNT is frozen at 30
 
-; keep in step with the cards (gfx/tcg/*.png, alphabetical order):
+; keep in step with the cards: entry i = the card on line i of the const
+; list in constants/tcg_cards.asm (the master list; reordering that list
+; means reordering these three tables and the unlock events with them):
 ; the list name is shown in the list (PlaceString, 12 chars max) and in
 ; the dialog box over the found card (TX_RAM): plain labels so the name
 ; strings stay reachable from PhotoAlbumCardNameTexts' scope below

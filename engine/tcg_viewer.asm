@@ -1,8 +1,12 @@
 ; TCG card viewer, Pokemon TCG 2 style: the card is drawn at native size in
 ; vChars2 on the window map (vBGMap1, $9C00) while the window covers the whole
 ; screen (hWY = 0). GBC: the card palettes go to BG palettes 4..npal+3 and the
-; attr map rows 0-11 select them per tile (attr = attrmap + 4; BG pals 0-3 keep
-; the game colors: pal 0 = UI, pals 1-3 = map and text box). On DMG a single packed
+; card's attr map selects them per tile (attr = attrmap + 4). Every other
+; window tile (the fond rows 0-11 and the name dialog rows 12-17) is pinned to
+; BG pal 0, the UI palette: the window attr map is otherwise stale (the last
+; OpenText transfer wrote per-position palettes derived from the map view,
+; values that can include the card pals 4 and 5, which checkerboarded the name
+; dialog with fossil's near-black color 0). On DMG a single packed
 ; palette is derived from the card's first palette.
 ; While the LCD is off, the tile map is written straight to $9C00 (20 bytes
 ; per 32-byte row) and the attributes straight to VRAM bank 1, so the first
@@ -172,7 +176,8 @@ TCGViewShared:
 	inc hl
 	dec e
 	jr nz, .fondTile
-	; build wTileMap: fond tile $00 on rows 0-11, card tiles $01.. centered
+	; build wTileMap: fond tiles on rows 0-11 ($7F blank on the UI palette on
+	; GBC, the solid white-index tile $00 on DMG), card tiles $01.. centered
 	; LCDC bit4=0 (signed addressing, base $9000): ids $00-$7f -> vChars2 ($9000), ids $80-$ff
 	ld a, SCREEN_WIDTH - TCG_CARD_WIDTH
 	srl a
@@ -181,8 +186,14 @@ TCGViewShared:
 	ld [wTileMapBackup2+11], a ; y0 = 12 - 12 = 0: bottom-aligned above the text box
 	ld hl, wTileMap
 	ld bc, 12 * SCREEN_WIDTH ; rows 0-11 only: rows 12-17 keep the text box
-	xor a
-	ld e, a ; fill value kept in e: a is clobbered by the bc == 0 test below
+	ld e, $7F ; GBC fond: the blank tile renders the UI palette's white
+	ldh a, [hGBC]
+	and a
+	jr nz, .fillValueReady
+	ld e, $00 ; DMG fond: the solid tile built from pal 0's white index
+	; (color 0 can be the card's darkest shade on DMG, a blank tile would
+	; be black: the solid white-index tile keeps the light fond)
+.fillValueReady ; fill value kept in e: a is clobbered by the bc == 0 test below
 .tileFill
 	ld a, e
 	ld [hli], a
@@ -263,22 +274,36 @@ TCGViewShared:
 	ld a, b
 	or c
 	jr nz, .gbcPal
-	; window attr rows 0-11 select palette 4 (the fond); rows 12-17 keep the
-	; text box attributes written by MakeAndTransfer..._OpenText. The BG
-	; attr map at $9800 is never touched: the window covers the whole
-	; screen, and the overworld attribute view there must stay pristine
+	; window attr rows 0-11: the fond, pinned to palette 0 (the UI white: a
+	; card can lack a pure white, and its brightest shade is still a card
+	; color, here orange). Rows 12-17: the name dialog, pinned to pal 0 too.
+	; The window attr map is otherwise stale: the last OpenText transfer
+	; wrote per-position palettes derived from the map view tiles behind
+	; that dialog, including values 4 and 5 (the card pals), which made the
+	; dialog checkerboard between fossil's near-black color 0 and the
+	; game's light colors. The BG attr map at $9800 is never touched: the
+	; window covers the whole screen, and the overworld attribute view
+	; there must stay pristine
 	ld a, 1
 	ldh [rVBK], a ; attr maps live in VRAM bank 1 (only bit 0 of rVBK matters)
-	ld e, 4 ; fond attr = palette 4, kept in e: a is clobbered by the bc == 0 test below
 	ld hl, vBGMap1
 	ld bc, 12 * 32
 .attrFill1
-	ld a, e
+	xor a ; attr 0 = BG pal 0 (a is re-set every iteration)
 	ld [hli], a
 	dec bc
 	ld a, b
 	or c
 	jr nz, .attrFill1
+	ld hl, vBGMap1 + 12 * 32
+	ld bc, 6 * 32
+.attrFill2
+	xor a
+	ld [hli], a
+	dec bc
+	ld a, b
+	or c
+	jr nz, .attrFill2
 	; per-tile palette attributes for the card: attr = attrmap + 4
 	; (the card uses BG pals 4..npal+3, the game keeps BG pals 0-3)
 	ld a, [wTileMapBackup2+11] ; y0
@@ -291,20 +316,11 @@ TCGViewShared:
 	ld e, a
 	ld d, 0
 	add hl, de ; hl = y0 * 32 + x0
-	ld a, l
-	ld [wTileMapBackup2+12], a
-	ld a, h
-	ld [wTileMapBackup2+13], a
-	ld hl, wTileMapBackup2+12
-	ld a, [hli]
-	ld c, a
-	ld a, [hl]
-	ld b, a ; bc = y0 * 32 + x0
-	ld hl, vBGMap1
-	add hl, bc
+	ld de, vBGMap1
+	add hl, de ; hl = vBGMap1 + y0 * 32 + x0
 	push hl
 	ld hl, wTileMapBackup2+128
-	pop de ; de = vBGMap1 + y0 * 32 + x0
+	pop de ; de = vBGMap1 + y0 * 32 + x0, hl = the attrmap copy
 	call .attrCard
 	xor a
 	ldh [rVBK], a

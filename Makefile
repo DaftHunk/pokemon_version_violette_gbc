@@ -146,19 +146,9 @@ gfx/tiles/game_boy.2bpp: tools/gfx += --remove-duplicates
 gfx/tiles/theend.2bpp: tools/gfx += --interleave --png=$<
 gfx/tilesets/%.2bpp: tools/gfx += --trim-whitespace
 
-### TCG cards and Pinball places: after adding or removing PNGs in gfx/tcg
-### or gfx/pinball, run the generator BY HAND (make never runs it):
-###   python generated_scripts/gen_tcg_cards.py
-### It regenerates both sets: the palettes (.hex + quantized .q.png via
-### extract_tcg_palette.py), the card binaries (.2bpp/.gbcpal/.attrmap via
-### rgbgfx), the asm files (gfx/tcg.asm, data/tcg_cards.asm,
-### constants/tcg_cards.asm, gfx/pinball.asm, data/pinball_places.asm,
-### constants/pinball_places.asm) and it deletes the generated files of
-### removed images. It must run before make: scan_includes reads the
-### generated gfx/*.asm while make parses the rules, so they have to be
-### up to date already. The state file gfx/tcg.state makes a run with no
-### changes a no-op. The pattern rules below only remain as a fallback for
-### binaries deleted by hand.
+### TCG cards and Pinball places: add or remove PNGs in gfx/tcg or gfx/pinball
+### Then add constants in constants\pinball_places.asm or constants\tcg_cards.asm
+### Then run python generated_scripts\gen_tcg_cards.py
 data/tcg_cards.asm: gfx/tcg.asm ;
 constants/tcg_cards.asm: gfx/tcg.asm ;
 gfx/tcg/%.2bpp: gfx/tcg/%.q.png gfx/tcg/%.hex
