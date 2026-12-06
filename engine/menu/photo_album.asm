@@ -1,12 +1,12 @@
-; Photo album: the PHOTO_ALBUM item browses the TCG card collection.
+; Photo album: the PHOTO_ALBUM item browses the Photo collection.
 ; Full width title box with the completion counter, complete list box below.
 ; Left side of each row: cursor, <BALL> = photo found (its event flag is
-; set), "×" = still missing. A opens the full screen photo via DisplayTCGCard
+; set), "×" = still missing. A opens the full screen photo via DisplayPhoto
 ; (found photos only: a missing photo just shows its location hint in a
 ; dialog box over the album). B returns to the item flow (the bag
 ; loop restores the screen from wTileMapBackup2, so the exit re-saves a fresh
 ; map view there: the card viewer used the buffer as scratch).
-; Lives in the TCG Viewer bank so DisplayTCGCard and the texts are local.
+; Lives in the Photo Viewer bank so DisplayPhoto and the texts are local.
 ; Borrows wTileMapBackup2+338 as the running list index, +339 as the found
 ; count and +340 as the scroll window bottom (all free between views).
 
@@ -18,7 +18,7 @@ PHOTO_ALBUM_ROWS EQU 13 ; visible list rows (interior of the list box)
 PHOTO_ALBUM_LIST_TOP EQU 4 ; first list row (title box rows 0-2, list box
                            ; rows 3-17 attached right below it)
 PHOTO_ALBUM_COUNTER_X EQU SCREEN_WIDTH - 5 ; "nn/30" ends on col 18
-ASSERT TCG_CARD_COUNT <= PHOTO_ALBUM_MAX_CARDS, "photo album: add event flag slots"
+ASSERT PHOTO_COUNT <= PHOTO_ALBUM_MAX_CARDS, "photo album: add event flag slots"
 
 PhotoAlbumMenu::
 	callba HideFollowerForMenu
@@ -50,7 +50,7 @@ PhotoAlbumMenu::
 	; count the found photos for the "found/total" counter
 	xor a
 	ld [wTileMapBackup2+339], a
-	ld b, TCG_CARD_COUNT
+	ld b, PHOTO_COUNT
 .countLoop
 	ld a, b
 	dec a
@@ -86,7 +86,7 @@ PhotoAlbumMenu::
 	push hl
 .rowLoop
 	ld a, [wTileMapBackup2+338]
-	cp TCG_CARD_COUNT
+	cp PHOTO_COUNT
 	jr nc, .rowsDone
 	; window bottom reached: stop instead of drawing past the box
 	ld b, a
@@ -171,7 +171,7 @@ PhotoAlbumMenu::
 	bit BIT_D_DOWN, a
 	jp z, .menuLoop
 	ld a, [wListScrollOffset]
-	cp TCG_CARD_COUNT - PHOTO_ALBUM_ROWS ; max scroll offset
+	cp PHOTO_COUNT - PHOTO_ALBUM_ROWS ; max scroll offset
 	jp z, .menuLoop
 	inc a
 	ld [wListScrollOffset], a
@@ -205,7 +205,7 @@ PhotoAlbumMenu::
 	jp .menuLoop
 .foundPhoto
 	ld d, b
-	call DisplayTCGCard
+	call DisplayPhoto
 	ld a, [wTileMapBackup2+337] ; the viewer's own copy (b does not survive)
 	add a
 	ld e, a
@@ -219,7 +219,7 @@ PhotoAlbumMenu::
 .photoShown
 	; Hide the card and its name dialog, then redraw the album straight through
 	; the text window (hWY stays 0, like the printer menu does), instead of
-	; going through RestoreAfterTCGCard: closing the window would expose
+	; going through RestoreAfterPhoto: closing the window would expose
 	; the map, and on GBC RunDefaultPaletteCommand's palette reinstall
 	; (two InitGBCPalettes pumps + its own Delay3) is exactly the leftover
 	; overworld flash. On GBC the card's own entry transition hides it
@@ -227,7 +227,7 @@ PhotoAlbumMenu::
 	; DMG the fade is a no-op, so the whiteout hides it instead. Nothing
 	; pumps palettes until .menuLoop's SET_PAL_GENERIC + GBPalNormal,
 	; which pop the colors once the album is fully drawn on screen.
-	call TCGSyncCardPalsAndFadeAllToBlack
+	call PhotoSyncCardPalsAndFadeAllToBlack
 	call GBPalWhiteOutWithDelay3
 	ld a, 1
 	ld [wUpdateSpritesEnabled], a ; the display froze sprite updates
@@ -307,10 +307,10 @@ PhotoAlbumTitleText:
 
 ; the total part of the counter: follows the found count printed by PrintNumber
 PhotoAlbumCounterText:
-	db "/30@" ; the total: TCG_CARD_COUNT is frozen at 30
+	db "/30@" ; the total: PHOTO_COUNT is frozen at 30
 
 ; keep in step with the cards: entry i = the card on line i of the const
-; list in constants/tcg_cards.asm (the master list; reordering that list
+; list in constants/photo.asm (the master list; reordering that list
 ; means reordering these three tables and the unlock events with them):
 ; the list name is shown in the list (PlaceString, 12 chars max) and in
 ; the dialog box over the found card (TX_RAM): plain labels so the name
@@ -346,7 +346,7 @@ PhotoAlbumNames:
 	dw PikachuSurferName
 	dw TaurosName
 	dw ElecthorName
-ASSERT (@ - PhotoAlbumNames) / 2 == TCG_CARD_COUNT, "photo album: add a name"
+ASSERT (@ - PhotoAlbumNames) / 2 == PHOTO_COUNT, "photo album: add a name"
 AbraName:
 	db "Abra@"
 ArticunoName:
@@ -449,7 +449,7 @@ PhotoAlbumCardNameTexts:
 	dw .PikachuSurferNameText
 	dw .TaurosNameText
 	dw .ElecthorNameText
-ASSERT (@ - PhotoAlbumCardNameTexts) / 2 == TCG_CARD_COUNT, "photo album: add a name text"
+ASSERT (@ - PhotoAlbumCardNameTexts) / 2 == PHOTO_COUNT, "photo album: add a name text"
 .AbraNameText:
 	TX_RAM AbraName
 	TX_WAIT
@@ -604,7 +604,7 @@ PhotoAlbumTexts:
 	dw .PikachuSurferHint
 	dw .TaurosHint
 	dw .ElecthorHint
-ASSERT (@ - PhotoAlbumTexts) / 2 == TCG_CARD_COUNT, "photo album: add a hint text"
+ASSERT (@ - PhotoAlbumTexts) / 2 == PHOTO_COUNT, "photo album: add a hint text"
 .AbraHint:
 	text "Indice a completer"
 	line "pour Abra"

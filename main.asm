@@ -2326,12 +2326,12 @@ INCLUDE "engine/printer/printer.asm"
 INCLUDE "engine/printer/printer2.asm"
 INCLUDE "engine/printer/printer_menu.asm"
 
-SECTION "TCG Viewer", ROMX
+SECTION "Photo Viewer", ROMX
 
-INCLUDE "engine/tcg_viewer.asm"
-INCLUDE "data/tcg_cards.asm"
-INCLUDE "data/pinball_places.asm"
+INCLUDE "engine/photo_viewer.asm"
+INCLUDE "data/photo.asm"
+INCLUDE "data/places.asm"
 INCLUDE "engine/menu/photo_album.asm"
 
-INCLUDE "gfx/tcg.asm"
-INCLUDE "gfx/pinball.asm"
+INCLUDE "gfx/photo.asm"
+INCLUDE "gfx/places.asm"

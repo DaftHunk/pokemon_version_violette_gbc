@@ -2530,7 +2530,7 @@ const_value = 0
 	const EVENT_9DF                                  ; 9DF, (D882, bit 7)
 	const EVENT_9E0                                  ; 9E0, (D883, bit 0)
 	const EVENT_COMPLETED_PHOTO_ALBUM                ; 9E1, (D883, bit 1)
-	; TCG photo album: one event per card, EVENT_PHOTO_ALBUM_0 + card index
+	; Photo album: one event per card, EVENT_PHOTO_ALBUM_0 + card index
 	; (set by the map script that shows the photo). 30 slots reserved: the
 	; album now uses every free event flag, a 31st card needs new WRAM space.
 	const EVENT_PHOTO_ALBUM_0                       ; 9E2, (D883, bit 2)

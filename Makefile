@@ -146,27 +146,27 @@ gfx/tiles/game_boy.2bpp: tools/gfx += --remove-duplicates
 gfx/tiles/theend.2bpp: tools/gfx += --interleave --png=$<
 gfx/tilesets/%.2bpp: tools/gfx += --trim-whitespace
 
-### TCG cards and Pinball places: add or remove PNGs in gfx/tcg or gfx/pinball
-### Then add constants in constants\pinball_places.asm or constants\tcg_cards.asm
-### Then run python generated_scripts\gen_tcg_cards.py
-data/tcg_cards.asm: gfx/tcg.asm ;
-constants/tcg_cards.asm: gfx/tcg.asm ;
-gfx/tcg/%.2bpp: gfx/tcg/%.q.png gfx/tcg/%.hex
-	$(RGBGFX) --colors hex:gfx/tcg/$*.hex -o $@ -p gfx/tcg/$*.gbcpal -a gfx/tcg/$*.attrmap $<
-gfx/tcg/%.gbcpal: gfx/tcg/%.q.png gfx/tcg/%.hex
-	$(RGBGFX) --colors hex:gfx/tcg/$*.hex -o gfx/tcg/$*.2bpp -p $@ -a gfx/tcg/$*.attrmap $<
-gfx/tcg/%.attrmap: gfx/tcg/%.q.png gfx/tcg/%.hex
-	$(RGBGFX) --colors hex:gfx/tcg/$*.hex -o gfx/tcg/$*.2bpp -p gfx/tcg/$*.gbcpal -a $@ $<
-gfx/tcg/%.hex: ;
-data/pinball_places.asm: gfx/pinball.asm ;
-constants/pinball_places.asm: gfx/pinball.asm ;
-gfx/pinball/%.2bpp: gfx/pinball/%.q.png gfx/pinball/%.hex
-	$(RGBGFX) --colors hex:gfx/pinball/$*.hex -o $@ -p gfx/pinball/$*.gbcpal -a gfx/pinball/$*.attrmap $<
-gfx/pinball/%.gbcpal: gfx/pinball/%.q.png gfx/pinball/%.hex
-	$(RGBGFX) --colors hex:gfx/pinball/$*.hex -o gfx/pinball/$*.2bpp -p $@ -a gfx/pinball/$*.attrmap $<
-gfx/pinball/%.attrmap: gfx/pinball/%.q.png gfx/pinball/%.hex
-	$(RGBGFX) --colors hex:gfx/pinball/$*.hex -o gfx/pinball/$*.2bpp -p gfx/pinball/$*.gbcpal -a $@ $<
-gfx/pinball/%.hex: ;
+### Photos and Places: add or remove PNGs in gfx/photo or gfx/places
+### Then add constants in constants\places.asm or constants\photo.asm
+### Then run python generated_scripts\gen_photo.py
+data/photo.asm: gfx/photo.asm ;
+constants/photo.asm: gfx/photo.asm ;
+gfx/photo/%.2bpp: gfx/photo/%.q.png gfx/photo/%.hex
+	$(RGBGFX) --colors hex:gfx/photo/$*.hex -o $@ -p gfx/photo/$*.gbcpal -a gfx/photo/$*.attrmap $<
+gfx/photo/%.gbcpal: gfx/photo/%.q.png gfx/photo/%.hex
+	$(RGBGFX) --colors hex:gfx/photo/$*.hex -o gfx/photo/$*.2bpp -p $@ -a gfx/photo/$*.attrmap $<
+gfx/photo/%.attrmap: gfx/photo/%.q.png gfx/photo/%.hex
+	$(RGBGFX) --colors hex:gfx/photo/$*.hex -o gfx/photo/$*.2bpp -p gfx/photo/$*.gbcpal -a $@ $<
+gfx/photo/%.hex: ;
+data/places.asm: gfx/places.asm ;
+constants/places.asm: gfx/places.asm ;
+gfx/places/%.2bpp: gfx/places/%.q.png gfx/places/%.hex
+	$(RGBGFX) --colors hex:gfx/places/$*.hex -o $@ -p gfx/places/$*.gbcpal -a gfx/places/$*.attrmap $<
+gfx/places/%.gbcpal: gfx/places/%.q.png gfx/places/%.hex
+	$(RGBGFX) --colors hex:gfx/places/$*.hex -o gfx/places/$*.2bpp -p $@ -a gfx/places/$*.attrmap $<
+gfx/places/%.attrmap: gfx/places/%.q.png gfx/places/%.hex
+	$(RGBGFX) --colors hex:gfx/places/$*.hex -o gfx/places/$*.2bpp -p gfx/places/$*.gbcpal -a $@ $<
+gfx/places/%.hex: ;
 
 %.png: ;
 

@@ -1,4 +1,4 @@
-; TCG card viewer, Pokemon TCG 2 style: the card is drawn at native size in
+; Photo viewer, Pokemon TCG 2 style: the card is drawn at native size in
 ; vChars2 on the window map (vBGMap1, $9C00) while the window covers the whole
 ; screen (hWY = 0). GBC: the card palettes go to BG palettes 4..npal+3 and the
 ; card's attr map selects them per tile (attr = attrmap + 4). Every other
@@ -15,31 +15,31 @@
 ; the whole screen, and the overworld view there (a wrapped 32-row window
 ; at wMapViewVRAMPointer, not screen-aligned rows) stays pristine for the
 ; exit reveal.
-; DisplayTCGCard and DisplayPinballPlace take the image index in d, saved to
+; DisplayPhoto and DisplayPhotoLocation take the image index in d, saved to
 ; wTileMapBackup2+337 by each entry BEFORE its ld de (the table load would
 ; clobber d; d, not a: the callba far-call stub loads the bank into a), and saves hTilesetType in
-; wTileMapBackup2+336; RestoreAfterTCGCard restores it and redraws the map.
+; wTileMapBackup2+336; RestoreAfterPhoto restores it and redraws the map.
 ; Every card is the same frozen size, the full overlay above the text box:
-; gen_tcg_cards.py rejects PNGs of any other size.
-; The same viewer shows the Pinball places (gfx/pinball, PinballPlaceTable):
-; DisplayPinballPlace takes the place index in d; no photo album, no unlock
+; gen_photo.py rejects PNGs of any other size.
+; The same viewer shows the places (gfx/places, PlaceTable):
+; DisplayPhotoLocation takes the place index in d; no photo album, no unlock
 ; event, the place is always shown straight from the map scripts.
-TCG_CARD_WIDTH  EQU 16 ; tiles
-TCG_CARD_HEIGHT EQU 12 ; tiles (BG rows 0-11)
+PHOTO_WIDTH  EQU 16 ; tiles
+PHOTO_HEIGHT EQU 12 ; tiles (BG rows 0-11)
 
-DisplayTCGCard::
+DisplayPhoto::
 	ld a, d ; save the card index BEFORE ld de: it would clobber d
 	ld [wTileMapBackup2+337], a
-	ld de, TCGCardTable
-	jr TCGViewShared
-; Pinball places (gfx/pinball) go through the same viewer, only the table
+	ld de, PhotoTable
+	jr PhotoViewShared
+; places (gfx/places) go through the same viewer, only the table
 ; differs: shown straight from the map scripts, no photo album, no unlock
-; event. The pinball table lives in this same bank (SECTION "TCG Viewer").
-DisplayPinballPlace::
+; event. The place table lives in this same bank (SECTION "Photo Viewer").
+DisplayPhotoLocation::
 	ld a, d
 	ld [wTileMapBackup2+337], a
-	ld de, PinballPlaceTable
-TCGViewShared:
+	ld de, PlaceTable
+PhotoViewShared:
 	ldh a, [hTilesetType]
 	ld [wTileMapBackup2+336], a ; in WRAM, never on the stack: our ret would pop it
 	xor a
@@ -80,7 +80,7 @@ TCGViewShared:
 	ld a, b
 	or c
 	jr nz, .entryCopy
-	call TCGFadeAllToBlack ; smooth fade to black, no whiteout flash
+	call PhotoFadeAllToBlack ; smooth fade to black, no whiteout flash
 	xor a
 	ld [wUpdateSpritesEnabled], a
 	call ClearSprites
@@ -104,8 +104,8 @@ TCGViewShared:
 	pop hl
 	call FarCopyData
 	; copy the attrmap (w * h bytes) to wTileMapBackup2+128
-	ld e, TCG_CARD_WIDTH
-	ld d, TCG_CARD_HEIGHT
+	ld e, PHOTO_WIDTH
+	ld d, PHOTO_HEIGHT
 	xor a
 	ld c, a
 .attrSize
@@ -179,10 +179,10 @@ TCGViewShared:
 	; build wTileMap: fond tiles on rows 0-11 ($7F blank on the UI palette on
 	; GBC, the solid white-index tile $00 on DMG), card tiles $01.. centered
 	; LCDC bit4=0 (signed addressing, base $9000): ids $00-$7f -> vChars2 ($9000), ids $80-$ff
-	ld a, SCREEN_WIDTH - TCG_CARD_WIDTH
+	ld a, SCREEN_WIDTH - PHOTO_WIDTH
 	srl a
 	ld [wTileMapBackup2+10], a ; x0 = (20 - 16) / 2
-	ld a, SCREEN_HEIGHT - 6 - TCG_CARD_HEIGHT
+	ld a, SCREEN_HEIGHT - 6 - PHOTO_HEIGHT
 	ld [wTileMapBackup2+11], a ; y0 = 12 - 12 = 0: bottom-aligned above the text box
 	ld hl, wTileMap
 	ld bc, 12 * SCREEN_WIDTH ; rows 0-11 only: rows 12-17 keep the text box
@@ -218,12 +218,12 @@ TCGViewShared:
 	add hl, de ; hl = y0 * 20 + x0
 	ld de, wTileMap
 	add hl, de ; hl = wTileMap + y0 * 20 + x0
-	ld d, TCG_CARD_HEIGHT ; rows left
+	ld d, PHOTO_HEIGHT ; rows left
 	ld a, $00 ; card tile ids start at $01 (inc c below); card gfx is at vChars2+16
 	ld c, a ; tile counter
 .cardRow
 	push hl
-	ld e, TCG_CARD_WIDTH ; cols left
+	ld e, PHOTO_WIDTH ; cols left
 .cardCol
 	inc c
 	ld a, c
@@ -414,8 +414,8 @@ TCGViewShared:
 	ld bc, 16
 	call FarCopyData2
 	; card gfx : vChars2 tile 1
-	ld e, TCG_CARD_WIDTH
-	ld d, TCG_CARD_HEIGHT
+	ld e, PHOTO_WIDTH
+	ld d, PHOTO_HEIGHT
 	xor a
 	ld c, a
 .gfxBytes
@@ -524,10 +524,10 @@ TCGViewShared:
 .attrCard ; hl = src attrmap (WRAM), de = VRAM attr dest at (x0,y0); fixed card size
 	xor a
 	ld [wTileMapBackup2+14], a ; tile counter, 1-based like .cardCol
-	ld b, TCG_CARD_HEIGHT ; rows
+	ld b, PHOTO_HEIGHT ; rows
 .attrRowC
 	push bc
-	ld c, TCG_CARD_WIDTH ; cols
+	ld c, PHOTO_WIDTH ; cols
 .attrColC
 	ld a, [hli]
 	add a, 4 ; attr = palette index + 4 (card pals live in BG pals 4..7)
@@ -552,7 +552,7 @@ TCGViewShared:
 	inc d
 .attrNC
 	ld a, e
-	sub TCG_CARD_WIDTH
+	sub PHOTO_WIDTH
 	ld e, a
 	jr nc, .attrRowNext
 	inc d
@@ -561,7 +561,7 @@ TCGViewShared:
 	jr nz, .attrRowC
 	ret
 
-TCGFadeAllToBlack:
+PhotoFadeAllToBlack:
 ; fade all 8 BG palettes to near-black, one vblank per step, the same
 ; cumulative steps as the stock smooth GBC fade (c = 2, 4, ..., 30).
 ; DecrementAllColorsGBC_improved works on w2GBCFullPalBuffer destructively
@@ -585,8 +585,8 @@ TCGFadeAllToBlack:
 	jr c, .loop
 	ret
 
-TCGSyncCardPalsAndFadeAllToBlack::
-; The hide-the-card half of RestoreAfterTCGCard, shared with the photo
+PhotoSyncCardPalsAndFadeAllToBlack::
+; The hide-the-card half of RestoreAfterPhoto, shared with the photo
 ; album's return path (.photoShown): on GBC, sync ALL 8 BG pals from the
 ; hardware into w2GBCFullPalBuffer, then fade them to near-black, one
 ; vblank per step, the same cumulative steps as the stock smooth GBC fade.
@@ -625,11 +625,11 @@ TCGSyncCardPalsAndFadeAllToBlack::
 	ld [rSVBK], a
 	pop af
 	ld [rIE], a
-	call TCGFadeAllToBlack ; the whole screen fades from its real colors
+	call PhotoFadeAllToBlack ; the whole screen fades from its real colors
 	ret
 
-RestoreAfterTCGCard::
-; fade the whole screen to black to hide the exit (TCGSyncCardPalsAndFadeAllToBlack,
+RestoreAfterPhoto::
+; fade the whole screen to black to hide the exit (PhotoSyncCardPalsAndFadeAllToBlack,
 ; shared with the photo album return), then put the map back.
 ; The stock fade helpers either flash the DMG palettes (GBFadeDecCommon ramps
 ; BGP brighter toward $ff, the classic warp flashes) or run the smooth GBC
@@ -638,7 +638,7 @@ RestoreAfterTCGCard::
 ; directly (one vblank per step, all 8 BG pals), like the smooth fade does.
 ; The card wrote its palettes straight to the hardware: sync ALL 8 BG pals
 ; from the hardware into w2GBCFullPalBuffer first (see
-; TCGSyncCardPalsAndFadeAllToBlack; the fade pumps the whole buffer, so any
+; PhotoSyncCardPalsAndFadeAllToBlack; the fade pumps the whole buffer, so any
 ; pal left stale there would repaint its tiles mid-fade).
 ; After the fade everything is rebuilt like the printer's exit and
 ; CloseTextDisplay do it: map view, attributes and tileset tiles. The BG
@@ -647,7 +647,7 @@ RestoreAfterTCGCard::
 ; any dialogue. The overworld palettes are reinstalled
 ; last, which pops the restored map back on screen; the text engine's own
 ; CloseTextDisplay after TextScriptEnd then finishes the job idempotently.
-	call TCGSyncCardPalsAndFadeAllToBlack
+	call PhotoSyncCardPalsAndFadeAllToBlack
 	ld a, 1
 	ld [wUpdateSpritesEnabled], a ; the display froze sprite updates
 	call LoadCurrentMapView ; wTileMap = full map view again (rows 0-11 were card)

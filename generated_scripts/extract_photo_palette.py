@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Generate GBC palette files for every PNG in the TCG gfx folder.
+"""Generate GBC palette files for every PNG in the Photo gfx folder.
 
-Usage: python generated_scripts/extract_tcg_palette.py [folder]   (default: gfx/tcg)
+Usage: python generated_scripts/extract_photo_palette.py [folder]   (default: gfx/photo)
 
 For each <name>.png this writes:
   <name>.hex	palettes of 4 colors (one group of 4 lines per palette)
@@ -16,7 +16,7 @@ When that exact split is possible no pixel is recolored; otherwise the script
 falls back to k-means quantization (fewer colors, some loss).
 
 The original PNGs are never modified. rgbgfx itself converts <name>.q.png to
-.2bpp / .gbcpal / .attrmap at build time (see the gfx/tcg/%.2bpp Makefile rule).
+.2bpp / .gbcpal / .attrmap at build time (see the gfx/photo/%.2bpp Makefile rule).
 Idempotent: re-running only refreshes the .hex / .q.png files.
 """
 import os
@@ -226,9 +226,9 @@ def gen(path):
 
 def main():
 	root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo root
-	folder = sys.argv[1] if len(sys.argv) > 1 else os.path.join(root, 'gfx', 'tcg')
+	folder = sys.argv[1] if len(sys.argv) > 1 else os.path.join(root, 'gfx', 'photo')
 	if not os.path.isdir(folder):
-		raise SystemExit('dossier introuvable: ' + folder + ' -> crée gfx/tcg et mets les PNG dedans')
+		raise SystemExit('dossier introuvable: ' + folder + ' -> crée gfx/photo et mets les PNG dedans')
 	pngs = sorted(f for f in os.listdir(folder)
 				  if f.lower().endswith('.png') and not f.lower().endswith('.q.png'))
 	if not pngs:
