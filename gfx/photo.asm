@@ -2,72 +2,90 @@
 ; Do not edit: the sections follow constants/photo.asm (the master list).
 ; One ROMX section per card: rgblink places them in the free banks
 ; (~4 cards per bank, a card is 16*12*16 + 16*12 + 32 bytes).
+SECTION "Photo Spearow", ROMX
+PhotoGFX_Spearow:: INCBIN "gfx/photo/spearow.2bpp"
+PhotoAttrMap_Spearow:: INCBIN "gfx/photo/spearow.attrmap"
+PhotoPal_Spearow:: INCBIN "gfx/photo/spearow.gbcpal"
+	ASSERT PhotoAttrMap_Spearow - PhotoGFX_Spearow == 16 * 12 * 16
+	ASSERT PhotoPal_Spearow - PhotoAttrMap_Spearow == 16 * 12
+SECTION "Photo Nidoranf", ROMX
+PhotoGFX_Nidoranf:: INCBIN "gfx/photo/nidoranf.2bpp"
+PhotoAttrMap_Nidoranf:: INCBIN "gfx/photo/nidoranf.attrmap"
+PhotoPal_Nidoranf:: INCBIN "gfx/photo/nidoranf.gbcpal"
+	ASSERT PhotoAttrMap_Nidoranf - PhotoGFX_Nidoranf == 16 * 12 * 16
+	ASSERT PhotoPal_Nidoranf - PhotoAttrMap_Nidoranf == 16 * 12
 SECTION "Photo Abra", ROMX
 PhotoGFX_Abra:: INCBIN "gfx/photo/abra.2bpp"
 PhotoAttrMap_Abra:: INCBIN "gfx/photo/abra.attrmap"
 PhotoPal_Abra:: INCBIN "gfx/photo/abra.gbcpal"
 	ASSERT PhotoAttrMap_Abra - PhotoGFX_Abra == 16 * 12 * 16
 	ASSERT PhotoPal_Abra - PhotoAttrMap_Abra == 16 * 12
-SECTION "Photo Articuno", ROMX
-PhotoGFX_Articuno:: INCBIN "gfx/photo/articuno.2bpp"
-PhotoAttrMap_Articuno:: INCBIN "gfx/photo/articuno.attrmap"
-PhotoPal_Articuno:: INCBIN "gfx/photo/articuno.gbcpal"
-	ASSERT PhotoAttrMap_Articuno - PhotoGFX_Articuno == 16 * 12 * 16
-	ASSERT PhotoPal_Articuno - PhotoAttrMap_Articuno == 16 * 12
 SECTION "Photo Bulbasaur", ROMX
 PhotoGFX_Bulbasaur:: INCBIN "gfx/photo/bulbasaur.2bpp"
 PhotoAttrMap_Bulbasaur:: INCBIN "gfx/photo/bulbasaur.attrmap"
 PhotoPal_Bulbasaur:: INCBIN "gfx/photo/bulbasaur.gbcpal"
 	ASSERT PhotoAttrMap_Bulbasaur - PhotoGFX_Bulbasaur == 16 * 12 * 16
 	ASSERT PhotoPal_Bulbasaur - PhotoAttrMap_Bulbasaur == 16 * 12
-SECTION "Photo Charmander", ROMX
-PhotoGFX_Charmander:: INCBIN "gfx/photo/charmander.2bpp"
-PhotoAttrMap_Charmander:: INCBIN "gfx/photo/charmander.attrmap"
-PhotoPal_Charmander:: INCBIN "gfx/photo/charmander.gbcpal"
-	ASSERT PhotoAttrMap_Charmander - PhotoGFX_Charmander == 16 * 12 * 16
-	ASSERT PhotoPal_Charmander - PhotoAttrMap_Charmander == 16 * 12
-SECTION "Photo Cubone", ROMX
-PhotoGFX_Cubone:: INCBIN "gfx/photo/cubone.2bpp"
-PhotoAttrMap_Cubone:: INCBIN "gfx/photo/cubone.attrmap"
-PhotoPal_Cubone:: INCBIN "gfx/photo/cubone.gbcpal"
-	ASSERT PhotoAttrMap_Cubone - PhotoGFX_Cubone == 16 * 12 * 16
-	ASSERT PhotoPal_Cubone - PhotoAttrMap_Cubone == 16 * 12
-SECTION "Photo Dratini", ROMX
-PhotoGFX_Dratini:: INCBIN "gfx/photo/dratini.2bpp"
-PhotoAttrMap_Dratini:: INCBIN "gfx/photo/dratini.attrmap"
-PhotoPal_Dratini:: INCBIN "gfx/photo/dratini.gbcpal"
-	ASSERT PhotoAttrMap_Dratini - PhotoGFX_Dratini == 16 * 12 * 16
-	ASSERT PhotoPal_Dratini - PhotoAttrMap_Dratini == 16 * 12
-SECTION "Photo Eevee", ROMX
-PhotoGFX_Eevee:: INCBIN "gfx/photo/eevee.2bpp"
-PhotoAttrMap_Eevee:: INCBIN "gfx/photo/eevee.attrmap"
-PhotoPal_Eevee:: INCBIN "gfx/photo/eevee.gbcpal"
-	ASSERT PhotoAttrMap_Eevee - PhotoGFX_Eevee == 16 * 12 * 16
-	ASSERT PhotoPal_Eevee - PhotoAttrMap_Eevee == 16 * 12
+SECTION "Photo Rapidash", ROMX
+PhotoGFX_Rapidash:: INCBIN "gfx/photo/rapidash.2bpp"
+PhotoAttrMap_Rapidash:: INCBIN "gfx/photo/rapidash.attrmap"
+PhotoPal_Rapidash:: INCBIN "gfx/photo/rapidash.gbcpal"
+	ASSERT PhotoAttrMap_Rapidash - PhotoGFX_Rapidash == 16 * 12 * 16
+	ASSERT PhotoPal_Rapidash - PhotoAttrMap_Rapidash == 16 * 12
+SECTION "Photo Pidgey", ROMX
+PhotoGFX_Pidgey:: INCBIN "gfx/photo/pidgey.2bpp"
+PhotoAttrMap_Pidgey:: INCBIN "gfx/photo/pidgey.attrmap"
+PhotoPal_Pidgey:: INCBIN "gfx/photo/pidgey.gbcpal"
+	ASSERT PhotoAttrMap_Pidgey - PhotoGFX_Pidgey == 16 * 12 * 16
+	ASSERT PhotoPal_Pidgey - PhotoAttrMap_Pidgey == 16 * 12
+SECTION "Photo Rattata", ROMX
+PhotoGFX_Rattata:: INCBIN "gfx/photo/rattata.2bpp"
+PhotoAttrMap_Rattata:: INCBIN "gfx/photo/rattata.attrmap"
+PhotoPal_Rattata:: INCBIN "gfx/photo/rattata.gbcpal"
+	ASSERT PhotoAttrMap_Rattata - PhotoGFX_Rattata == 16 * 12 * 16
+	ASSERT PhotoPal_Rattata - PhotoAttrMap_Rattata == 16 * 12
+SECTION "Photo Pikachu", ROMX
+PhotoGFX_Pikachu:: INCBIN "gfx/photo/pikachu.2bpp"
+PhotoAttrMap_Pikachu:: INCBIN "gfx/photo/pikachu.attrmap"
+PhotoPal_Pikachu:: INCBIN "gfx/photo/pikachu.gbcpal"
+	ASSERT PhotoAttrMap_Pikachu - PhotoGFX_Pikachu == 16 * 12 * 16
+	ASSERT PhotoPal_Pikachu - PhotoAttrMap_Pikachu == 16 * 12
 SECTION "Photo Fossil", ROMX
 PhotoGFX_Fossil:: INCBIN "gfx/photo/fossil.2bpp"
 PhotoAttrMap_Fossil:: INCBIN "gfx/photo/fossil.attrmap"
 PhotoPal_Fossil:: INCBIN "gfx/photo/fossil.gbcpal"
 	ASSERT PhotoAttrMap_Fossil - PhotoGFX_Fossil == 16 * 12 * 16
 	ASSERT PhotoPal_Fossil - PhotoAttrMap_Fossil == 16 * 12
-SECTION "Photo Mewtwo", ROMX
-PhotoGFX_Mewtwo:: INCBIN "gfx/photo/mewtwo.2bpp"
-PhotoAttrMap_Mewtwo:: INCBIN "gfx/photo/mewtwo.attrmap"
-PhotoPal_Mewtwo:: INCBIN "gfx/photo/mewtwo.gbcpal"
-	ASSERT PhotoAttrMap_Mewtwo - PhotoGFX_Mewtwo == 16 * 12 * 16
-	ASSERT PhotoPal_Mewtwo - PhotoAttrMap_Mewtwo == 16 * 12
-SECTION "Photo Grimer", ROMX
-PhotoGFX_Grimer:: INCBIN "gfx/photo/grimer.2bpp"
-PhotoAttrMap_Grimer:: INCBIN "gfx/photo/grimer.attrmap"
-PhotoPal_Grimer:: INCBIN "gfx/photo/grimer.gbcpal"
-	ASSERT PhotoAttrMap_Grimer - PhotoGFX_Grimer == 16 * 12 * 16
-	ASSERT PhotoPal_Grimer - PhotoAttrMap_Grimer == 16 * 12
+SECTION "Photo Cubone", ROMX
+PhotoGFX_Cubone:: INCBIN "gfx/photo/cubone.2bpp"
+PhotoAttrMap_Cubone:: INCBIN "gfx/photo/cubone.attrmap"
+PhotoPal_Cubone:: INCBIN "gfx/photo/cubone.gbcpal"
+	ASSERT PhotoAttrMap_Cubone - PhotoGFX_Cubone == 16 * 12 * 16
+	ASSERT PhotoPal_Cubone - PhotoAttrMap_Cubone == 16 * 12
+SECTION "Photo Eevee", ROMX
+PhotoGFX_Eevee:: INCBIN "gfx/photo/eevee.2bpp"
+PhotoAttrMap_Eevee:: INCBIN "gfx/photo/eevee.attrmap"
+PhotoPal_Eevee:: INCBIN "gfx/photo/eevee.gbcpal"
+	ASSERT PhotoAttrMap_Eevee - PhotoGFX_Eevee == 16 * 12 * 16
+	ASSERT PhotoPal_Eevee - PhotoAttrMap_Eevee == 16 * 12
 SECTION "Photo Growlithe", ROMX
 PhotoGFX_Growlithe:: INCBIN "gfx/photo/growlithe.2bpp"
 PhotoAttrMap_Growlithe:: INCBIN "gfx/photo/growlithe.attrmap"
 PhotoPal_Growlithe:: INCBIN "gfx/photo/growlithe.gbcpal"
 	ASSERT PhotoAttrMap_Growlithe - PhotoGFX_Growlithe == 16 * 12 * 16
 	ASSERT PhotoPal_Growlithe - PhotoAttrMap_Growlithe == 16 * 12
+SECTION "Photo Grimer", ROMX
+PhotoGFX_Grimer:: INCBIN "gfx/photo/grimer.2bpp"
+PhotoAttrMap_Grimer:: INCBIN "gfx/photo/grimer.attrmap"
+PhotoPal_Grimer:: INCBIN "gfx/photo/grimer.gbcpal"
+	ASSERT PhotoAttrMap_Grimer - PhotoGFX_Grimer == 16 * 12 * 16
+	ASSERT PhotoPal_Grimer - PhotoAttrMap_Grimer == 16 * 12
+SECTION "Photo Magneton", ROMX
+PhotoGFX_Magneton:: INCBIN "gfx/photo/magneton.2bpp"
+PhotoAttrMap_Magneton:: INCBIN "gfx/photo/magneton.attrmap"
+PhotoPal_Magneton:: INCBIN "gfx/photo/magneton.gbcpal"
+	ASSERT PhotoAttrMap_Magneton - PhotoGFX_Magneton == 16 * 12 * 16
+	ASSERT PhotoPal_Magneton - PhotoAttrMap_Magneton == 16 * 12
 SECTION "Photo Hitmonchan", ROMX
 PhotoGFX_Hitmonchan:: INCBIN "gfx/photo/hitmonchan.2bpp"
 PhotoAttrMap_Hitmonchan:: INCBIN "gfx/photo/hitmonchan.attrmap"
@@ -80,105 +98,87 @@ PhotoAttrMap_Hitmonlee:: INCBIN "gfx/photo/hitmonlee.attrmap"
 PhotoPal_Hitmonlee:: INCBIN "gfx/photo/hitmonlee.gbcpal"
 	ASSERT PhotoAttrMap_Hitmonlee - PhotoGFX_Hitmonlee == 16 * 12 * 16
 	ASSERT PhotoPal_Hitmonlee - PhotoAttrMap_Hitmonlee == 16 * 12
-SECTION "Photo Magneton", ROMX
-PhotoGFX_Magneton:: INCBIN "gfx/photo/magneton.2bpp"
-PhotoAttrMap_Magneton:: INCBIN "gfx/photo/magneton.attrmap"
-PhotoPal_Magneton:: INCBIN "gfx/photo/magneton.gbcpal"
-	ASSERT PhotoAttrMap_Magneton - PhotoGFX_Magneton == 16 * 12 * 16
-	ASSERT PhotoPal_Magneton - PhotoAttrMap_Magneton == 16 * 12
-SECTION "Photo Mew", ROMX
-PhotoGFX_Mew:: INCBIN "gfx/photo/mew.2bpp"
-PhotoAttrMap_Mew:: INCBIN "gfx/photo/mew.attrmap"
-PhotoPal_Mew:: INCBIN "gfx/photo/mew.gbcpal"
-	ASSERT PhotoAttrMap_Mew - PhotoGFX_Mew == 16 * 12 * 16
-	ASSERT PhotoPal_Mew - PhotoAttrMap_Mew == 16 * 12
-SECTION "Photo Moltres", ROMX
-PhotoGFX_Moltres:: INCBIN "gfx/photo/moltres.2bpp"
-PhotoAttrMap_Moltres:: INCBIN "gfx/photo/moltres.attrmap"
-PhotoPal_Moltres:: INCBIN "gfx/photo/moltres.gbcpal"
-	ASSERT PhotoAttrMap_Moltres - PhotoGFX_Moltres == 16 * 12 * 16
-	ASSERT PhotoPal_Moltres - PhotoAttrMap_Moltres == 16 * 12
-SECTION "Photo MoonStone", ROMX
-PhotoGFX_MoonStone:: INCBIN "gfx/photo/moon_stone.2bpp"
-PhotoAttrMap_MoonStone:: INCBIN "gfx/photo/moon_stone.attrmap"
-PhotoPal_MoonStone:: INCBIN "gfx/photo/moon_stone.gbcpal"
-	ASSERT PhotoAttrMap_MoonStone - PhotoGFX_MoonStone == 16 * 12 * 16
-	ASSERT PhotoPal_MoonStone - PhotoAttrMap_MoonStone == 16 * 12
-SECTION "Photo MrFuji", ROMX
-PhotoGFX_MrFuji:: INCBIN "gfx/photo/mr_fuji.2bpp"
-PhotoAttrMap_MrFuji:: INCBIN "gfx/photo/mr_fuji.attrmap"
-PhotoPal_MrFuji:: INCBIN "gfx/photo/mr_fuji.gbcpal"
-	ASSERT PhotoAttrMap_MrFuji - PhotoGFX_MrFuji == 16 * 12 * 16
-	ASSERT PhotoPal_MrFuji - PhotoAttrMap_MrFuji == 16 * 12
-SECTION "Photo Nidoranf", ROMX
-PhotoGFX_Nidoranf:: INCBIN "gfx/photo/nidoranf.2bpp"
-PhotoAttrMap_Nidoranf:: INCBIN "gfx/photo/nidoranf.attrmap"
-PhotoPal_Nidoranf:: INCBIN "gfx/photo/nidoranf.gbcpal"
-	ASSERT PhotoAttrMap_Nidoranf - PhotoGFX_Nidoranf == 16 * 12 * 16
-	ASSERT PhotoPal_Nidoranf - PhotoAttrMap_Nidoranf == 16 * 12
-SECTION "Photo Pidgey", ROMX
-PhotoGFX_Pidgey:: INCBIN "gfx/photo/pidgey.2bpp"
-PhotoAttrMap_Pidgey:: INCBIN "gfx/photo/pidgey.attrmap"
-PhotoPal_Pidgey:: INCBIN "gfx/photo/pidgey.gbcpal"
-	ASSERT PhotoAttrMap_Pidgey - PhotoGFX_Pidgey == 16 * 12 * 16
-	ASSERT PhotoPal_Pidgey - PhotoAttrMap_Pidgey == 16 * 12
-SECTION "Photo PikachuFat", ROMX
-PhotoGFX_PikachuFat:: INCBIN "gfx/photo/pikachu_fat.2bpp"
-PhotoAttrMap_PikachuFat:: INCBIN "gfx/photo/pikachu_fat.attrmap"
-PhotoPal_PikachuFat:: INCBIN "gfx/photo/pikachu_fat.gbcpal"
-	ASSERT PhotoAttrMap_PikachuFat - PhotoGFX_PikachuFat == 16 * 12 * 16
-	ASSERT PhotoPal_PikachuFat - PhotoAttrMap_PikachuFat == 16 * 12
-SECTION "Photo Pikachu", ROMX
-PhotoGFX_Pikachu:: INCBIN "gfx/photo/pikachu.2bpp"
-PhotoAttrMap_Pikachu:: INCBIN "gfx/photo/pikachu.attrmap"
-PhotoPal_Pikachu:: INCBIN "gfx/photo/pikachu.gbcpal"
-	ASSERT PhotoAttrMap_Pikachu - PhotoGFX_Pikachu == 16 * 12 * 16
-	ASSERT PhotoPal_Pikachu - PhotoAttrMap_Pikachu == 16 * 12
 SECTION "Photo Porygon", ROMX
 PhotoGFX_Porygon:: INCBIN "gfx/photo/porygon.2bpp"
 PhotoAttrMap_Porygon:: INCBIN "gfx/photo/porygon.attrmap"
 PhotoPal_Porygon:: INCBIN "gfx/photo/porygon.gbcpal"
 	ASSERT PhotoAttrMap_Porygon - PhotoGFX_Porygon == 16 * 12 * 16
 	ASSERT PhotoPal_Porygon - PhotoAttrMap_Porygon == 16 * 12
-SECTION "Photo Rapidash", ROMX
-PhotoGFX_Rapidash:: INCBIN "gfx/photo/rapidash.2bpp"
-PhotoAttrMap_Rapidash:: INCBIN "gfx/photo/rapidash.attrmap"
-PhotoPal_Rapidash:: INCBIN "gfx/photo/rapidash.gbcpal"
-	ASSERT PhotoAttrMap_Rapidash - PhotoGFX_Rapidash == 16 * 12 * 16
-	ASSERT PhotoPal_Rapidash - PhotoAttrMap_Rapidash == 16 * 12
-SECTION "Photo Rattata", ROMX
-PhotoGFX_Rattata:: INCBIN "gfx/photo/rattata.2bpp"
-PhotoAttrMap_Rattata:: INCBIN "gfx/photo/rattata.attrmap"
-PhotoPal_Rattata:: INCBIN "gfx/photo/rattata.gbcpal"
-	ASSERT PhotoAttrMap_Rattata - PhotoGFX_Rattata == 16 * 12 * 16
-	ASSERT PhotoPal_Rattata - PhotoAttrMap_Rattata == 16 * 12
-SECTION "Photo Spearow", ROMX
-PhotoGFX_Spearow:: INCBIN "gfx/photo/spearow.2bpp"
-PhotoAttrMap_Spearow:: INCBIN "gfx/photo/spearow.attrmap"
-PhotoPal_Spearow:: INCBIN "gfx/photo/spearow.gbcpal"
-	ASSERT PhotoAttrMap_Spearow - PhotoGFX_Spearow == 16 * 12 * 16
-	ASSERT PhotoPal_Spearow - PhotoAttrMap_Spearow == 16 * 12
 SECTION "Photo Squirtle", ROMX
 PhotoGFX_Squirtle:: INCBIN "gfx/photo/squirtle.2bpp"
 PhotoAttrMap_Squirtle:: INCBIN "gfx/photo/squirtle.attrmap"
 PhotoPal_Squirtle:: INCBIN "gfx/photo/squirtle.gbcpal"
 	ASSERT PhotoAttrMap_Squirtle - PhotoGFX_Squirtle == 16 * 12 * 16
 	ASSERT PhotoPal_Squirtle - PhotoAttrMap_Squirtle == 16 * 12
-SECTION "Photo PikachuSurfer", ROMX
-PhotoGFX_PikachuSurfer:: INCBIN "gfx/photo/pikachu_surfer.2bpp"
-PhotoAttrMap_PikachuSurfer:: INCBIN "gfx/photo/pikachu_surfer.attrmap"
-PhotoPal_PikachuSurfer:: INCBIN "gfx/photo/pikachu_surfer.gbcpal"
-	ASSERT PhotoAttrMap_PikachuSurfer - PhotoGFX_PikachuSurfer == 16 * 12 * 16
-	ASSERT PhotoPal_PikachuSurfer - PhotoAttrMap_PikachuSurfer == 16 * 12
 SECTION "Photo Tauros", ROMX
 PhotoGFX_Tauros:: INCBIN "gfx/photo/tauros.2bpp"
 PhotoAttrMap_Tauros:: INCBIN "gfx/photo/tauros.attrmap"
 PhotoPal_Tauros:: INCBIN "gfx/photo/tauros.gbcpal"
 	ASSERT PhotoAttrMap_Tauros - PhotoGFX_Tauros == 16 * 12 * 16
 	ASSERT PhotoPal_Tauros - PhotoAttrMap_Tauros == 16 * 12
+SECTION "Photo PikachuSurfer", ROMX
+PhotoGFX_PikachuSurfer:: INCBIN "gfx/photo/pikachu_surfer.2bpp"
+PhotoAttrMap_PikachuSurfer:: INCBIN "gfx/photo/pikachu_surfer.attrmap"
+PhotoPal_PikachuSurfer:: INCBIN "gfx/photo/pikachu_surfer.gbcpal"
+	ASSERT PhotoAttrMap_PikachuSurfer - PhotoGFX_PikachuSurfer == 16 * 12 * 16
+	ASSERT PhotoPal_PikachuSurfer - PhotoAttrMap_PikachuSurfer == 16 * 12
+SECTION "Photo Dratini", ROMX
+PhotoGFX_Dratini:: INCBIN "gfx/photo/dratini.2bpp"
+PhotoAttrMap_Dratini:: INCBIN "gfx/photo/dratini.attrmap"
+PhotoPal_Dratini:: INCBIN "gfx/photo/dratini.gbcpal"
+	ASSERT PhotoAttrMap_Dratini - PhotoGFX_Dratini == 16 * 12 * 16
+	ASSERT PhotoPal_Dratini - PhotoAttrMap_Dratini == 16 * 12
+SECTION "Photo MoonStone", ROMX
+PhotoGFX_MoonStone:: INCBIN "gfx/photo/moon_stone.2bpp"
+PhotoAttrMap_MoonStone:: INCBIN "gfx/photo/moon_stone.attrmap"
+PhotoPal_MoonStone:: INCBIN "gfx/photo/moon_stone.gbcpal"
+	ASSERT PhotoAttrMap_MoonStone - PhotoGFX_MoonStone == 16 * 12 * 16
+	ASSERT PhotoPal_MoonStone - PhotoAttrMap_MoonStone == 16 * 12
+SECTION "Photo Charmander", ROMX
+PhotoGFX_Charmander:: INCBIN "gfx/photo/charmander.2bpp"
+PhotoAttrMap_Charmander:: INCBIN "gfx/photo/charmander.attrmap"
+PhotoPal_Charmander:: INCBIN "gfx/photo/charmander.gbcpal"
+	ASSERT PhotoAttrMap_Charmander - PhotoGFX_Charmander == 16 * 12 * 16
+	ASSERT PhotoPal_Charmander - PhotoAttrMap_Charmander == 16 * 12
+SECTION "Photo MrFuji", ROMX
+PhotoGFX_MrFuji:: INCBIN "gfx/photo/mr_fuji.2bpp"
+PhotoAttrMap_MrFuji:: INCBIN "gfx/photo/mr_fuji.attrmap"
+PhotoPal_MrFuji:: INCBIN "gfx/photo/mr_fuji.gbcpal"
+	ASSERT PhotoAttrMap_MrFuji - PhotoGFX_MrFuji == 16 * 12 * 16
+	ASSERT PhotoPal_MrFuji - PhotoAttrMap_MrFuji == 16 * 12
 SECTION "Photo Zapdos", ROMX
 PhotoGFX_Zapdos:: INCBIN "gfx/photo/zapdos.2bpp"
 PhotoAttrMap_Zapdos:: INCBIN "gfx/photo/zapdos.attrmap"
 PhotoPal_Zapdos:: INCBIN "gfx/photo/zapdos.gbcpal"
 	ASSERT PhotoAttrMap_Zapdos - PhotoGFX_Zapdos == 16 * 12 * 16
 	ASSERT PhotoPal_Zapdos - PhotoAttrMap_Zapdos == 16 * 12
+SECTION "Photo Moltres", ROMX
+PhotoGFX_Moltres:: INCBIN "gfx/photo/moltres.2bpp"
+PhotoAttrMap_Moltres:: INCBIN "gfx/photo/moltres.attrmap"
+PhotoPal_Moltres:: INCBIN "gfx/photo/moltres.gbcpal"
+	ASSERT PhotoAttrMap_Moltres - PhotoGFX_Moltres == 16 * 12 * 16
+	ASSERT PhotoPal_Moltres - PhotoAttrMap_Moltres == 16 * 12
+SECTION "Photo Articuno", ROMX
+PhotoGFX_Articuno:: INCBIN "gfx/photo/articuno.2bpp"
+PhotoAttrMap_Articuno:: INCBIN "gfx/photo/articuno.attrmap"
+PhotoPal_Articuno:: INCBIN "gfx/photo/articuno.gbcpal"
+	ASSERT PhotoAttrMap_Articuno - PhotoGFX_Articuno == 16 * 12 * 16
+	ASSERT PhotoPal_Articuno - PhotoAttrMap_Articuno == 16 * 12
+SECTION "Photo Mew", ROMX
+PhotoGFX_Mew:: INCBIN "gfx/photo/mew.2bpp"
+PhotoAttrMap_Mew:: INCBIN "gfx/photo/mew.attrmap"
+PhotoPal_Mew:: INCBIN "gfx/photo/mew.gbcpal"
+	ASSERT PhotoAttrMap_Mew - PhotoGFX_Mew == 16 * 12 * 16
+	ASSERT PhotoPal_Mew - PhotoAttrMap_Mew == 16 * 12
+SECTION "Photo PikachuFat", ROMX
+PhotoGFX_PikachuFat:: INCBIN "gfx/photo/pikachu_fat.2bpp"
+PhotoAttrMap_PikachuFat:: INCBIN "gfx/photo/pikachu_fat.attrmap"
+PhotoPal_PikachuFat:: INCBIN "gfx/photo/pikachu_fat.gbcpal"
+	ASSERT PhotoAttrMap_PikachuFat - PhotoGFX_PikachuFat == 16 * 12 * 16
+	ASSERT PhotoPal_PikachuFat - PhotoAttrMap_PikachuFat == 16 * 12
+SECTION "Photo Mewtwo", ROMX
+PhotoGFX_Mewtwo:: INCBIN "gfx/photo/mewtwo.2bpp"
+PhotoAttrMap_Mewtwo:: INCBIN "gfx/photo/mewtwo.attrmap"
+PhotoPal_Mewtwo:: INCBIN "gfx/photo/mewtwo.gbcpal"
+	ASSERT PhotoAttrMap_Mewtwo - PhotoGFX_Mewtwo == 16 * 12 * 16
+	ASSERT PhotoPal_Mewtwo - PhotoAttrMap_Mewtwo == 16 * 12

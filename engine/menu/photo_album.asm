@@ -17,7 +17,7 @@ PHOTO_ALBUM_W EQU SCREEN_WIDTH - 2 ; interior width, boxes end on col 19
 PHOTO_ALBUM_ROWS EQU 13 ; visible list rows (interior of the list box)
 PHOTO_ALBUM_LIST_TOP EQU 4 ; first list row (title box rows 0-2, list box
                            ; rows 3-17 attached right below it)
-PHOTO_ALBUM_COUNTER_X EQU SCREEN_WIDTH - 5 ; "nn/30" ends on col 18
+PHOTO_ALBUM_COUNTER_X EQU SCREEN_WIDTH - 6 ; "nn/30" ends on col 18
 ASSERT PHOTO_COUNT <= PHOTO_ALBUM_MAX_CARDS, "photo album: add event flag slots"
 
 PhotoAlbumMenu::
@@ -62,7 +62,7 @@ PhotoAlbumMenu::
 	dec b
 	jr nz, .countLoop
 	coord hl, PHOTO_ALBUM_COUNTER_X, 1
-	lb bc, LEFT_ALIGN | 1, 2
+	lb bc, 1, 2 ; no LEFT_ALIGN: the 2-digit field is right-aligned, "/30" never moves
 	ld de, wTileMapBackup2+339
 	call PrintNumber
 	ld de, PhotoAlbumCounterText ; "/" + total, follows the digits
@@ -316,97 +316,97 @@ PhotoAlbumCounterText:
 ; the dialog box over the found card (TX_RAM): plain labels so the name
 ; strings stay reachable from PhotoAlbumCardNameTexts' scope below
 PhotoAlbumNames:
+	dw SpearowName
+	dw NidoranFName
 	dw AbraName
-	dw ArticunoName
-	dw BulbizarreName
-	dw SalamecheName
-	dw OsselaitName
-	dw MinidracoName
-	dw EvoliName
-	dw FossilesName
-	dw MewtwoName
-	dw GrimerName
-	dw CaninosName
-	dw TygnonName
-	dw KickleeName
-	dw MagnetonName
-	dw MewName
-	dw SulfuraName
-	dw PierreLuneName
-	dw MrFujiName
-	dw NidoranfName
-	dw RoucoolName
-	dw PikachuFatName
-	dw PikachuName
-	dw PorygonName
-	dw GalopaName
+	dw BulbasaurName
+	dw RapidashName
+	dw PidgeyName
 	dw RattataName
-	dw PiafabecName
-	dw CarapuceName
-	dw PikachuSurferName
+	dw PikachuName
+	dw FossilName
+	dw CuboneName
+	dw EeveeName
+	dw GrowlitheName
+	dw GrimerName
+	dw MagnetonName
+	dw HitmonchanName
+	dw HitmonleeName
+	dw PorygonName
+	dw SquirtleName
 	dw TaurosName
-	dw ElecthorName
+	dw PikachuSurferName
+	dw DratiniName
+	dw MoonStoneName
+	dw CharmanderName
+	dw MrFujiName
+	dw ZapdosName
+	dw MoltresName
+	dw ArticunoName
+	dw MewName
+	dw PikachuFatName
+	dw MewtwoName
 ASSERT (@ - PhotoAlbumNames) / 2 == PHOTO_COUNT, "photo album: add a name"
+SpearowName:
+	db " 1.Piafabec@"
+NidoranFName:
+	db " 2.Nidoran♀@"
 AbraName:
-	db "Abra@"
-ArticunoName:
-	db "Artikodin@"
-BulbizarreName:
-	db "Bulbizarre@"
-SalamecheName:
-	db "Salamèche@"
-OsselaitName:
-	db "Osselait@"
-MinidracoName:
-	db "Minidraco@"
-EvoliName:
-	db "Evoli@"
-FossilesName:
-	db "Site de fouilles@"
-MewtwoName:
-	db "Mewtwo@"
-GrimerName:
-	db "Tadmorv@"
-CaninosName:
-	db "Caninos@"
-TygnonName:
-	db "Tygnon@"
-KickleeName:
-	db "Kicklee@"
-MagnetonName:
-	db "Magnéton@"
-MewName:
-	db "Mew@"
-SulfuraName:
-	db "Sulfura@"
-PierreLuneName:
-	db "Pierre Lune@"
-MrFujiName:
-	db "Mr. Fuji@"
-NidoranfName:
-	db "Nidoran♀@"
-RoucoolName:
-	db "Roucool@"
-PikachuFatName:
-	db "Pika dodu@"
-PikachuName:
-	db "Pikachu@"
-PorygonName:
-	db "Porygon@"
-GalopaName:
-	db "Galopa@"
+	db " 3.Abra@"
+BulbasaurName:
+	db " 4.Bulbizarre@"
+RapidashName:
+	db " 5.Galopa@"
+PidgeyName:
+	db " 6.Roucool@"
 RattataName:
-	db "Rattata@"
-PiafabecName:
-	db "Piafabec@"
-CarapuceName:
-	db "Carapuce@"
-PikachuSurferName:
-	db "Pikachu Surfeur@"
+	db " 7.Rattata@"
+PikachuName:
+	db " 8.Pikachu@"
+FossilName:
+	db " 9.Fossiles@"
+CuboneName:
+	db "10.Osselait@"
+EeveeName:
+	db "11.Evoli@"
+GrowlitheName:
+	db "12.Caninos@"
+GrimerName:
+	db "13.Tadmorv@"
+MagnetonName:
+	db "14.Magnéton@"
+HitmonchanName:
+	db "15.Tygnon@"
+HitmonleeName:
+	db "16.Kicklee@"
+PorygonName:
+	db "17.Porygon@"
+SquirtleName:
+	db "18.Carapuce@"
 TaurosName:
-	db "Tauros@"
-ElecthorName:
-	db "Electhor@"
+	db "19.Tauros@"
+PikachuSurferName:
+	db "20.Pikachu Surf@"
+DratiniName:
+	db "21.Minidraco@"
+MoonStoneName:
+	db "22.Pierre Lune@"
+CharmanderName:
+	db "23.Salamèche@"
+MrFujiName:
+	db "24.Mr.Fuji@"
+ZapdosName:
+	db "25.Electhor@"
+MoltresName:
+	db "26.Sulfura@"
+ArticunoName:
+	db "27.Artikodin@"
+MewName:
+	db "28.Mew@"
+PikachuFatName:
+	db "29.Pika dodu@"
+MewtwoName:
+	db "30.Mewtwo@"
 
 ; text box texts shown over the card when the photo is found (TX format):
 ; TX_RAM prints the card's list name straight out of PhotoAlbumNames above
@@ -419,310 +419,220 @@ ElecthorName:
 ; music engine). TX_WAIT ($0D, ManualTextScroll with the press beep) is the
 ; correct button-wait after TX_RAM (same pattern as oaks_pc/prize_menu).
 PhotoAlbumCardNameTexts:
+	dw .SpearowNameText
+	dw .NidoranFNameText
 	dw .AbraNameText
-	dw .ArticunoNameText
-	dw .BulbizarreNameText
-	dw .SalamecheNameText
-	dw .OsselaitNameText
-	dw .MinidracoNameText
-	dw .EvoliNameText
-	dw .FossilesNameText
-	dw .MewtwoNameText
-	dw .GrimerNameText
-	dw .CaninosNameText
-	dw .TygnonNameText
-	dw .KickleeNameText
-	dw .MagnetonNameText
-	dw .MewNameText
-	dw .SulfuraNameText
-	dw .PierreLuneNameText
-	dw .MrFujiNameText
-	dw .NidoranfNameText
-	dw .RoucoolNameText
-	dw .PikachuFatNameText
-	dw .PikachuNameText
-	dw .PorygonNameText
-	dw .GalopaNameText
+	dw .BulbasaurNameText
+	dw .RapidashNameText
+	dw .PidgeyNameText
 	dw .RattataNameText
-	dw .PiafabecNameText
-	dw .CarapuceNameText
-	dw .PikachuSurferNameText
+	dw .PikachuNameText
+	dw .FossilNameText
+	dw .CuboneNameText
+	dw .EeveeNameText
+	dw .GrowlitheNameText
+	dw .GrimerNameText
+	dw .MagnetonNameText
+	dw .HitmonchanNameText
+	dw .HitmonleeNameText
+	dw .PorygonNameText
+	dw .SquirtleNameText
 	dw .TaurosNameText
-	dw .ElecthorNameText
+	dw .PikachuSurferNameText
+	dw .DratiniNameText
+	dw .MoonStoneNameText
+	dw .CharmanderNameText
+	dw .MrFujiNameText
+	dw .ZapdosNameText
+	dw .MoltresNameText
+	dw .ArticunoNameText
+	dw .MewNameText
+	dw .PikachuFatNameText
+	dw .MewtwoNameText
 ASSERT (@ - PhotoAlbumCardNameTexts) / 2 == PHOTO_COUNT, "photo album: add a name text"
+.SpearowNameText:
+	TX_RAM SpearowName
+	TX_WAIT
+	db "@"
+.NidoranFNameText:
+	TX_RAM NidoranFName
+	TX_WAIT
+	db "@"
 .AbraNameText:
 	TX_RAM AbraName
 	TX_WAIT
 	db "@"
-.ArticunoNameText:
-	TX_RAM ArticunoName
+.BulbasaurNameText:
+	TX_RAM BulbasaurName
 	TX_WAIT
 	db "@"
-.BulbizarreNameText:
-	TX_RAM BulbizarreName
+.RapidashNameText:
+	TX_RAM RapidashName
 	TX_WAIT
 	db "@"
-.SalamecheNameText:
-	TX_RAM SalamecheName
-	TX_WAIT
-	db "@"
-.OsselaitNameText:
-	TX_RAM OsselaitName
-	TX_WAIT
-	db "@"
-.MinidracoNameText:
-	TX_RAM MinidracoName
-	TX_WAIT
-	db "@"
-.EvoliNameText:
-	TX_RAM EvoliName
-	TX_WAIT
-	db "@"
-.FossilesNameText:
-	TX_RAM FossilesName
-	TX_WAIT
-	db "@"
-.MewtwoNameText:
-	TX_RAM MewtwoName
-	TX_WAIT
-	db "@"
-.GrimerNameText:
-	TX_RAM GrimerName
-	TX_WAIT
-	db "@"
-.CaninosNameText:
-	TX_RAM CaninosName
-	TX_WAIT
-	db "@"
-.TygnonNameText:
-	TX_RAM TygnonName
-	TX_WAIT
-	db "@"
-.KickleeNameText:
-	TX_RAM KickleeName
-	TX_WAIT
-	db "@"
-.MagnetonNameText:
-	TX_RAM MagnetonName
-	TX_WAIT
-	db "@"
-.MewNameText:
-	TX_RAM MewName
-	TX_WAIT
-	db "@"
-.SulfuraNameText:
-	TX_RAM SulfuraName
-	TX_WAIT
-	db "@"
-.PierreLuneNameText:
-	TX_RAM PierreLuneName
-	TX_WAIT
-	db "@"
-.MrFujiNameText:
-	TX_RAM MrFujiName
-	TX_WAIT
-	db "@"
-.NidoranfNameText:
-	TX_RAM NidoranfName
-	TX_WAIT
-	db "@"
-.RoucoolNameText:
-	TX_RAM RoucoolName
-	TX_WAIT
-	db "@"
-.PikachuFatNameText:
-	TX_RAM PikachuFatName
-	TX_WAIT
-	db "@"
-.PikachuNameText:
-	TX_RAM PikachuName
-	TX_WAIT
-	db "@"
-.PorygonNameText:
-	TX_RAM PorygonName
-	TX_WAIT
-	db "@"
-.GalopaNameText:
-	TX_RAM GalopaName
+.PidgeyNameText:
+	TX_RAM PidgeyName
 	TX_WAIT
 	db "@"
 .RattataNameText:
 	TX_RAM RattataName
 	TX_WAIT
 	db "@"
-.PiafabecNameText:
-	TX_RAM PiafabecName
+.PikachuNameText:
+	TX_RAM PikachuName
 	TX_WAIT
 	db "@"
-.CarapuceNameText:
-	TX_RAM CarapuceName
+.FossilNameText:
+	TX_RAM FossilName
 	TX_WAIT
 	db "@"
-.PikachuSurferNameText:
-	TX_RAM PikachuSurferName
+.CuboneNameText:
+	TX_RAM CuboneName
+	TX_WAIT
+	db "@"
+.EeveeNameText:
+	TX_RAM EeveeName
+	TX_WAIT
+	db "@"
+.GrowlitheNameText:
+	TX_RAM GrowlitheName
+	TX_WAIT
+	db "@"
+.GrimerNameText:
+	TX_RAM GrimerName
+	TX_WAIT
+	db "@"
+.MagnetonNameText:
+	TX_RAM MagnetonName
+	TX_WAIT
+	db "@"
+.HitmonchanNameText:
+	TX_RAM HitmonchanName
+	TX_WAIT
+	db "@"
+.HitmonleeNameText:
+	TX_RAM HitmonleeName
+	TX_WAIT
+	db "@"
+.PorygonNameText:
+	TX_RAM PorygonName
+	TX_WAIT
+	db "@"
+.SquirtleNameText:
+	TX_RAM SquirtleName
 	TX_WAIT
 	db "@"
 .TaurosNameText:
 	TX_RAM TaurosName
 	TX_WAIT
 	db "@"
-.ElecthorNameText:
-	TX_RAM ElecthorName
+.PikachuSurferNameText:
+	TX_RAM PikachuSurferName
+	TX_WAIT
+	db "@"
+.DratiniNameText:
+	TX_RAM DratiniName
+	TX_WAIT
+	db "@"
+.MoonStoneNameText:
+	TX_RAM MoonStoneName
+	TX_WAIT
+	db "@"
+.CharmanderNameText:
+	TX_RAM CharmanderName
+	TX_WAIT
+	db "@"
+.MrFujiNameText:
+	TX_RAM MrFujiName
+	TX_WAIT
+	db "@"
+.ZapdosNameText:
+	TX_RAM ZapdosName
+	TX_WAIT
+	db "@"
+.MoltresNameText:
+	TX_RAM MoltresName
+	TX_WAIT
+	db "@"
+.ArticunoNameText:
+	TX_RAM ArticunoName
+	TX_WAIT
+	db "@"
+.MewNameText:
+	TX_RAM MewName
+	TX_WAIT
+	db "@"
+.PikachuFatNameText:
+	TX_RAM PikachuFatName
+	TX_WAIT
+	db "@"
+.MewtwoNameText:
+	TX_RAM MewtwoName
 	TX_WAIT
 	db "@"
 
 ; location hints (TX format): shown in the text box when the photo is not
 ; found yet
 PhotoAlbumTexts:
+	dw .SpearowHint
+	dw .NidoranFHint
 	dw .AbraHint
-	dw .ArticunoHint
-	dw .BulbizarreHint
-	dw .SalamecheHint
-	dw .OsselaitHint
-	dw .MinidracoHint
-	dw .EvoliHint
-	dw .FossilesHint
-	dw .MewtwoHint
-	dw .GrimerHint
-	dw .CaninosHint
-	dw .TygnonHint
-	dw .KickleeHint
-	dw .MagnetonHint
-	dw .MewHint
-	dw .SulfuraHint
-	dw .PierreLuneHint
-	dw .MrFujiHint
-	dw .NidoranfHint
-	dw .RoucoolHint
-	dw .PikachuFatHint
-	dw .PikachuHint
-	dw .PorygonHint
-	dw .GalopaHint
+	dw .BulbasaurHint
+	dw .RapidashHint
+	dw .PidgeyHint
 	dw .RattataHint
-	dw .PiafabecHint
-	dw .CarapuceHint
-	dw .PikachuSurferHint
+	dw .PikachuHint
+	dw .FossilHint
+	dw .CuboneHint
+	dw .EeveeHint
+	dw .GrowlitheHint
+	dw .GrimerHint
+	dw .MagnetonHint
+	dw .HitmonchanHint
+	dw .HitmonleeHint
+	dw .PorygonHint
+	dw .SquirtleHint
 	dw .TaurosHint
-	dw .ElecthorHint
+	dw .PikachuSurferHint
+	dw .DratiniHint
+	dw .MoonStoneHint
+	dw .CharmanderHint
+	dw .MrFujiHint
+	dw .ZapdosHint
+	dw .MoltresHint
+	dw .ArticunoHint
+	dw .MewHint
+	dw .PikachuFatHint
+	dw .MewtwoHint
 ASSERT (@ - PhotoAlbumTexts) / 2 == PHOTO_COUNT, "photo album: add a hint text"
+.SpearowHint:
+	text "Indice a completer"
+	line "pour Piafabec"
+	prompt
+	db "@"
+.NidoranFHint:
+	text "Indice a completer"
+	line "pour Nidoran♀"
+	prompt
+	db "@"
 .AbraHint:
 	text "Indice a completer"
 	line "pour Abra"
 	prompt
 	db "@"
-.ArticunoHint:
-	text "Indice a completer"
-	line "pour Artikodin"
-	prompt
-	db "@"
-.BulbizarreHint:
+.BulbasaurHint:
 	text "Indice a completer"
 	line "pour Bulbizarre"
 	prompt
 	db "@"
-.SalamecheHint:
-	text "Indice a completer"
-	line "pour Salamèche"
-	prompt
-	db "@"
-.OsselaitHint:
-	text "Indice a completer"
-	line "pour Osselait"
-	prompt
-	db "@"
-.MinidracoHint:
-	text "Indice a completer"
-	line "pour Minidraco"
-	prompt
-	db "@"
-.EvoliHint:
-	text "Indice a completer"
-	line "pour Evoli"
-	prompt
-	db "@"
-.FossilesHint:
-	text "Indice a completer"
-	line "pour Fossiles"
-	prompt
-	db "@"
-.MewtwoHint:
-	text "Indice a completer"
-	line "pour Mewtwo"
-	prompt
-	db "@"
-.GrimerHint:
-	text "Indice a completer"
-	line "pour Tadmorv"
-	prompt
-	db "@"
-.CaninosHint:
-	text "Indice a completer"
-	line "pour Caninos"
-	prompt
-	db "@"
-.TygnonHint:
-	text "Indice a completer"
-	line "pour Tygnon"
-	prompt
-	db "@"
-.KickleeHint:
-	text "Indice a completer"
-	line "pour Kicklee"
-	prompt
-	db "@"
-.MagnetonHint:
-	text "Indice a completer"
-	line "pour Magnéton"
-	prompt
-	db "@"
-.MewHint:
-	text "Indice a completer"
-	line "pour Mew"
-	prompt
-	db "@"
-.SulfuraHint:
-	text "Indice a completer"
-	line "pour Sulfura"
-	prompt
-	db "@"
-.PierreLuneHint:
-	text "Indice a completer"
-	line "pour Pierre Lune"
-	prompt
-	db "@"
-.MrFujiHint:
-	text "Indice a completer"
-	line "pour Mr. Fuji"
-	prompt
-	db "@"
-.NidoranfHint:
-	text "Indice a completer"
-	line "pour Nidoran♀"
-	prompt
-	db "@"
-.RoucoolHint:
-	text "Indice a completer"
-	line "pour Roucool"
-	prompt
-	db "@"
-.PikachuFatHint:
-	text "Indice a completer"
-	line "pour Pika dodu"
-	prompt
-	db "@"
-.PikachuHint:
-	text "Indice a completer"
-	line "pour Pikachu"
-	prompt
-	db "@"
-.PorygonHint:
-	text "Indice a completer"
-	line "pour Porygon"
-	prompt
-	db "@"
-.GalopaHint:
+.RapidashHint:
 	text "Indice a completer"
 	line "pour Galopa"
+	prompt
+	db "@"
+.PidgeyHint:
+	text "Indice a completer"
+	line "pour Roucool"
 	prompt
 	db "@"
 .RattataHint:
@@ -730,19 +640,59 @@ ASSERT (@ - PhotoAlbumTexts) / 2 == PHOTO_COUNT, "photo album: add a hint text"
 	line "pour Rattata"
 	prompt
 	db "@"
-.PiafabecHint:
+.PikachuHint:
 	text "Indice a completer"
-	line "pour Piafabec"
+	line "pour Pikachu"
 	prompt
 	db "@"
-.CarapuceHint:
+.FossilHint:
+	text "Indice a completer"
+	line "pour Fossiles"
+	prompt
+	db "@"
+.CuboneHint:
+	text "Indice a completer"
+	line "pour Osselait"
+	prompt
+	db "@"
+.EeveeHint:
+	text "Indice a completer"
+	line "pour Evoli"
+	prompt
+	db "@"
+.GrowlitheHint:
+	text "Indice a completer"
+	line "pour Caninos"
+	prompt
+	db "@"
+.GrimerHint:
+	text "Indice a completer"
+	line "pour Tadmorv"
+	prompt
+	db "@"
+.MagnetonHint:
+	text "Indice a completer"
+	line "pour Magnéton"
+	prompt
+	db "@"
+.HitmonchanHint:
+	text "Indice a completer"
+	line "pour Tygnon"
+	prompt
+	db "@"
+.HitmonleeHint:
+	text "Indice a completer"
+	line "pour Kicklee"
+	prompt
+	db "@"
+.PorygonHint:
+	text "Indice a completer"
+	line "pour Porygon"
+	prompt
+	db "@"
+.SquirtleHint:
 	text "Indice a completer"
 	line "pour Carapuce"
-	prompt
-	db "@"
-.PikachuSurferHint:
-	text "Indice a completer"
-	line "pour Pikachu Surf"
 	prompt
 	db "@"
 .TaurosHint:
@@ -750,8 +700,58 @@ ASSERT (@ - PhotoAlbumTexts) / 2 == PHOTO_COUNT, "photo album: add a hint text"
 	line "pour Tauros"
 	prompt
 	db "@"
-.ElecthorHint:
+.PikachuSurferHint:
+	text "Indice a completer"
+	line "pour Pikachu Surf"
+	prompt
+	db "@"
+.DratiniHint:
+	text "Indice a completer"
+	line "pour Minidraco"
+	prompt
+	db "@"
+.MoonStoneHint:
+	text "Indice a completer"
+	line "pour Pierre Lune"
+	prompt
+	db "@"
+.CharmanderHint:
+	text "Indice a completer"
+	line "pour Salamèche"
+	prompt
+	db "@"
+.MrFujiHint:
+	text "Indice a completer"
+	line "pour Mr. Fuji"
+	prompt
+	db "@"
+.ZapdosHint:
 	text "Indice a completer"
 	line "pour Electhor"
+	prompt
+	db "@"
+.MoltresHint:
+	text "Indice a completer"
+	line "pour Sulfura"
+	prompt
+	db "@"
+.ArticunoHint:
+	text "Indice a completer"
+	line "pour Artikodin"
+	prompt
+	db "@"
+.MewHint:
+	text "Indice a completer"
+	line "pour Mew"
+	prompt
+	db "@"
+.PikachuFatHint:
+	text "Indice a completer"
+	line "pour Pika dodu"
+	prompt
+	db "@"
+.MewtwoHint:
+	text "Indice a completer"
+	line "pour Mewtwo"
 	prompt
 	db "@"

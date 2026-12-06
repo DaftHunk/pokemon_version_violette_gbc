@@ -7,153 +7,153 @@
 ; +0 bank, +1 gfx (2bpp), +3 attrmap, +5 gbcpal, +7 npal
 
 PhotoTable:
-	db BANK(PhotoGFX_Abra) ; 0
+	db BANK(PhotoGFX_Spearow) ; 0
+	dw PhotoGFX_Spearow
+	dw PhotoAttrMap_Spearow
+	dw PhotoPal_Spearow
+	db 3 ; npal
+	db BANK(PhotoGFX_Nidoranf) ; 1
+	dw PhotoGFX_Nidoranf
+	dw PhotoAttrMap_Nidoranf
+	dw PhotoPal_Nidoranf
+	db 3 ; npal
+	db BANK(PhotoGFX_Abra) ; 2
 	dw PhotoGFX_Abra
 	dw PhotoAttrMap_Abra
 	dw PhotoPal_Abra
 	db 3 ; npal
-	db BANK(PhotoGFX_Articuno) ; 1
-	dw PhotoGFX_Articuno
-	dw PhotoAttrMap_Articuno
-	dw PhotoPal_Articuno
-	db 3 ; npal
-	db BANK(PhotoGFX_Bulbasaur) ; 2
+	db BANK(PhotoGFX_Bulbasaur) ; 3
 	dw PhotoGFX_Bulbasaur
 	dw PhotoAttrMap_Bulbasaur
 	dw PhotoPal_Bulbasaur
 	db 3 ; npal
-	db BANK(PhotoGFX_Charmander) ; 3
-	dw PhotoGFX_Charmander
-	dw PhotoAttrMap_Charmander
-	dw PhotoPal_Charmander
+	db BANK(PhotoGFX_Rapidash) ; 4
+	dw PhotoGFX_Rapidash
+	dw PhotoAttrMap_Rapidash
+	dw PhotoPal_Rapidash
 	db 3 ; npal
-	db BANK(PhotoGFX_Cubone) ; 4
-	dw PhotoGFX_Cubone
-	dw PhotoAttrMap_Cubone
-	dw PhotoPal_Cubone
+	db BANK(PhotoGFX_Pidgey) ; 5
+	dw PhotoGFX_Pidgey
+	dw PhotoAttrMap_Pidgey
+	dw PhotoPal_Pidgey
 	db 3 ; npal
-	db BANK(PhotoGFX_Dratini) ; 5
-	dw PhotoGFX_Dratini
-	dw PhotoAttrMap_Dratini
-	dw PhotoPal_Dratini
+	db BANK(PhotoGFX_Rattata) ; 6
+	dw PhotoGFX_Rattata
+	dw PhotoAttrMap_Rattata
+	dw PhotoPal_Rattata
 	db 3 ; npal
-	db BANK(PhotoGFX_Eevee) ; 6
-	dw PhotoGFX_Eevee
-	dw PhotoAttrMap_Eevee
-	dw PhotoPal_Eevee
-	db 2 ; npal
-	db BANK(PhotoGFX_Fossil) ; 7
+	db BANK(PhotoGFX_Pikachu) ; 7
+	dw PhotoGFX_Pikachu
+	dw PhotoAttrMap_Pikachu
+	dw PhotoPal_Pikachu
+	db 1 ; npal
+	db BANK(PhotoGFX_Fossil) ; 8
 	dw PhotoGFX_Fossil
 	dw PhotoAttrMap_Fossil
 	dw PhotoPal_Fossil
 	db 2 ; npal
-	db BANK(PhotoGFX_Mewtwo) ; 8
-	dw PhotoGFX_Mewtwo
-	dw PhotoAttrMap_Mewtwo
-	dw PhotoPal_Mewtwo
+	db BANK(PhotoGFX_Cubone) ; 9
+	dw PhotoGFX_Cubone
+	dw PhotoAttrMap_Cubone
+	dw PhotoPal_Cubone
 	db 3 ; npal
-	db BANK(PhotoGFX_Grimer) ; 9
-	dw PhotoGFX_Grimer
-	dw PhotoAttrMap_Grimer
-	dw PhotoPal_Grimer
-	db 3 ; npal
-	db BANK(PhotoGFX_Growlithe) ; 10
+	db BANK(PhotoGFX_Eevee) ; 10
+	dw PhotoGFX_Eevee
+	dw PhotoAttrMap_Eevee
+	dw PhotoPal_Eevee
+	db 2 ; npal
+	db BANK(PhotoGFX_Growlithe) ; 11
 	dw PhotoGFX_Growlithe
 	dw PhotoAttrMap_Growlithe
 	dw PhotoPal_Growlithe
 	db 3 ; npal
-	db BANK(PhotoGFX_Hitmonchan) ; 11
-	dw PhotoGFX_Hitmonchan
-	dw PhotoAttrMap_Hitmonchan
-	dw PhotoPal_Hitmonchan
-	db 3 ; npal
-	db BANK(PhotoGFX_Hitmonlee) ; 12
-	dw PhotoGFX_Hitmonlee
-	dw PhotoAttrMap_Hitmonlee
-	dw PhotoPal_Hitmonlee
+	db BANK(PhotoGFX_Grimer) ; 12
+	dw PhotoGFX_Grimer
+	dw PhotoAttrMap_Grimer
+	dw PhotoPal_Grimer
 	db 3 ; npal
 	db BANK(PhotoGFX_Magneton) ; 13
 	dw PhotoGFX_Magneton
 	dw PhotoAttrMap_Magneton
 	dw PhotoPal_Magneton
 	db 3 ; npal
-	db BANK(PhotoGFX_Mew) ; 14
-	dw PhotoGFX_Mew
-	dw PhotoAttrMap_Mew
-	dw PhotoPal_Mew
-	db 2 ; npal
-	db BANK(PhotoGFX_Moltres) ; 15
-	dw PhotoGFX_Moltres
-	dw PhotoAttrMap_Moltres
-	dw PhotoPal_Moltres
+	db BANK(PhotoGFX_Hitmonchan) ; 14
+	dw PhotoGFX_Hitmonchan
+	dw PhotoAttrMap_Hitmonchan
+	dw PhotoPal_Hitmonchan
 	db 3 ; npal
-	db BANK(PhotoGFX_MoonStone) ; 16
-	dw PhotoGFX_MoonStone
-	dw PhotoAttrMap_MoonStone
-	dw PhotoPal_MoonStone
-	db 2 ; npal
-	db BANK(PhotoGFX_MrFuji) ; 17
-	dw PhotoGFX_MrFuji
-	dw PhotoAttrMap_MrFuji
-	dw PhotoPal_MrFuji
+	db BANK(PhotoGFX_Hitmonlee) ; 15
+	dw PhotoGFX_Hitmonlee
+	dw PhotoAttrMap_Hitmonlee
+	dw PhotoPal_Hitmonlee
 	db 3 ; npal
-	db BANK(PhotoGFX_Nidoranf) ; 18
-	dw PhotoGFX_Nidoranf
-	dw PhotoAttrMap_Nidoranf
-	dw PhotoPal_Nidoranf
-	db 3 ; npal
-	db BANK(PhotoGFX_Pidgey) ; 19
-	dw PhotoGFX_Pidgey
-	dw PhotoAttrMap_Pidgey
-	dw PhotoPal_Pidgey
-	db 3 ; npal
-	db BANK(PhotoGFX_PikachuFat) ; 20
-	dw PhotoGFX_PikachuFat
-	dw PhotoAttrMap_PikachuFat
-	dw PhotoPal_PikachuFat
-	db 3 ; npal
-	db BANK(PhotoGFX_Pikachu) ; 21
-	dw PhotoGFX_Pikachu
-	dw PhotoAttrMap_Pikachu
-	dw PhotoPal_Pikachu
-	db 1 ; npal
-	db BANK(PhotoGFX_Porygon) ; 22
+	db BANK(PhotoGFX_Porygon) ; 16
 	dw PhotoGFX_Porygon
 	dw PhotoAttrMap_Porygon
 	dw PhotoPal_Porygon
 	db 3 ; npal
-	db BANK(PhotoGFX_Rapidash) ; 23
-	dw PhotoGFX_Rapidash
-	dw PhotoAttrMap_Rapidash
-	dw PhotoPal_Rapidash
-	db 3 ; npal
-	db BANK(PhotoGFX_Rattata) ; 24
-	dw PhotoGFX_Rattata
-	dw PhotoAttrMap_Rattata
-	dw PhotoPal_Rattata
-	db 3 ; npal
-	db BANK(PhotoGFX_Spearow) ; 25
-	dw PhotoGFX_Spearow
-	dw PhotoAttrMap_Spearow
-	dw PhotoPal_Spearow
-	db 3 ; npal
-	db BANK(PhotoGFX_Squirtle) ; 26
+	db BANK(PhotoGFX_Squirtle) ; 17
 	dw PhotoGFX_Squirtle
 	dw PhotoAttrMap_Squirtle
 	dw PhotoPal_Squirtle
 	db 3 ; npal
-	db BANK(PhotoGFX_PikachuSurfer) ; 27
-	dw PhotoGFX_PikachuSurfer
-	dw PhotoAttrMap_PikachuSurfer
-	dw PhotoPal_PikachuSurfer
-	db 3 ; npal
-	db BANK(PhotoGFX_Tauros) ; 28
+	db BANK(PhotoGFX_Tauros) ; 18
 	dw PhotoGFX_Tauros
 	dw PhotoAttrMap_Tauros
 	dw PhotoPal_Tauros
 	db 3 ; npal
-	db BANK(PhotoGFX_Zapdos) ; 29
+	db BANK(PhotoGFX_PikachuSurfer) ; 19
+	dw PhotoGFX_PikachuSurfer
+	dw PhotoAttrMap_PikachuSurfer
+	dw PhotoPal_PikachuSurfer
+	db 3 ; npal
+	db BANK(PhotoGFX_Dratini) ; 20
+	dw PhotoGFX_Dratini
+	dw PhotoAttrMap_Dratini
+	dw PhotoPal_Dratini
+	db 3 ; npal
+	db BANK(PhotoGFX_MoonStone) ; 21
+	dw PhotoGFX_MoonStone
+	dw PhotoAttrMap_MoonStone
+	dw PhotoPal_MoonStone
+	db 2 ; npal
+	db BANK(PhotoGFX_Charmander) ; 22
+	dw PhotoGFX_Charmander
+	dw PhotoAttrMap_Charmander
+	dw PhotoPal_Charmander
+	db 3 ; npal
+	db BANK(PhotoGFX_MrFuji) ; 23
+	dw PhotoGFX_MrFuji
+	dw PhotoAttrMap_MrFuji
+	dw PhotoPal_MrFuji
+	db 3 ; npal
+	db BANK(PhotoGFX_Zapdos) ; 24
 	dw PhotoGFX_Zapdos
 	dw PhotoAttrMap_Zapdos
 	dw PhotoPal_Zapdos
 	db 2 ; npal
+	db BANK(PhotoGFX_Moltres) ; 25
+	dw PhotoGFX_Moltres
+	dw PhotoAttrMap_Moltres
+	dw PhotoPal_Moltres
+	db 3 ; npal
+	db BANK(PhotoGFX_Articuno) ; 26
+	dw PhotoGFX_Articuno
+	dw PhotoAttrMap_Articuno
+	dw PhotoPal_Articuno
+	db 3 ; npal
+	db BANK(PhotoGFX_Mew) ; 27
+	dw PhotoGFX_Mew
+	dw PhotoAttrMap_Mew
+	dw PhotoPal_Mew
+	db 2 ; npal
+	db BANK(PhotoGFX_PikachuFat) ; 28
+	dw PhotoGFX_PikachuFat
+	dw PhotoAttrMap_PikachuFat
+	dw PhotoPal_PikachuFat
+	db 3 ; npal
+	db BANK(PhotoGFX_Mewtwo) ; 29
+	dw PhotoGFX_Mewtwo
+	dw PhotoAttrMap_Mewtwo
+	dw PhotoPal_Mewtwo
+	db 3 ; npal
