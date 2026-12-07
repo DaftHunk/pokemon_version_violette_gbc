@@ -57,20 +57,20 @@ PhotoTable:
 	dw PhotoAttrMap_Cubone
 	dw PhotoPal_Cubone
 	db 3 ; npal
-	db BANK(PhotoGFX_Eevee) ; 10
+	db BANK(PhotoGFX_MrFuji) ; 10
+	dw PhotoGFX_MrFuji
+	dw PhotoAttrMap_MrFuji
+	dw PhotoPal_MrFuji
+	db 3 ; npal
+	db BANK(PhotoGFX_Eevee) ; 11
 	dw PhotoGFX_Eevee
 	dw PhotoAttrMap_Eevee
 	dw PhotoPal_Eevee
 	db 2 ; npal
-	db BANK(PhotoGFX_Growlithe) ; 11
+	db BANK(PhotoGFX_Growlithe) ; 12
 	dw PhotoGFX_Growlithe
 	dw PhotoAttrMap_Growlithe
 	dw PhotoPal_Growlithe
-	db 3 ; npal
-	db BANK(PhotoGFX_Grimer) ; 12
-	dw PhotoGFX_Grimer
-	dw PhotoAttrMap_Grimer
-	dw PhotoPal_Grimer
 	db 3 ; npal
 	db BANK(PhotoGFX_Magneton) ; 13
 	dw PhotoGFX_Magneton
@@ -122,10 +122,10 @@ PhotoTable:
 	dw PhotoAttrMap_Charmander
 	dw PhotoPal_Charmander
 	db 3 ; npal
-	db BANK(PhotoGFX_MrFuji) ; 23
-	dw PhotoGFX_MrFuji
-	dw PhotoAttrMap_MrFuji
-	dw PhotoPal_MrFuji
+	db BANK(PhotoGFX_Grimer) ; 23
+	dw PhotoGFX_Grimer
+	dw PhotoAttrMap_Grimer
+	dw PhotoPal_Grimer
 	db 3 ; npal
 	db BANK(PhotoGFX_Zapdos) ; 24
 	dw PhotoGFX_Zapdos

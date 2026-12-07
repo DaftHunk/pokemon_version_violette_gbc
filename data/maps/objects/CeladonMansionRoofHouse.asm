@@ -1,4 +1,4 @@
-CeladonMansion5Object:
+CeladonMansionRoofHouseObject:
 	db $a ; border block
 
 	db 2 ; warps

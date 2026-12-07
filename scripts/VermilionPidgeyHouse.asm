@@ -1,23 +1,23 @@
-VermilionHouse1Script:
+VermilionPidgeyHouseScript:
 	call EnableAutoTextBoxDrawing
 	ret
 
-VermilionHouse1TextPointers:
-	dw VermilionHouse1Text1
-	dw VermilionHouse1Text2
-	dw VermilionHouse1Text3
+VermilionPidgeyHouseTextPointers:
+	dw VermilionPidgeyHouseText1
+	dw VermilionPidgeyHouseText2
+	dw VermilionPidgeyHouseText3
 
-VermilionHouse1Text1:
-	TX_FAR _VermilionHouse1Text1
+VermilionPidgeyHouseText1:
+	TX_FAR _VermilionPidgeyHouseText1
 	db "@"
 
-VermilionHouse1Text2:
-	TX_FAR _VermilionHouse1Text2
+VermilionPidgeyHouseText2:
+	TX_FAR _VermilionPidgeyHouseText2
 	TX_ASM
 	ld a, PIDGEY
 	call DisplayPokedex
 	jp TextScriptEnd
 
-VermilionHouse1Text3:
-	TX_FAR _VermilionHouse1Text3
+VermilionPidgeyHouseText3:
+	TX_FAR _VermilionPidgeyHouseText3
 	db "@"

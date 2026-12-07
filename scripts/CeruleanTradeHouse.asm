@@ -1,15 +1,15 @@
-CeruleanHouse1Script:
+CeruleanTradeHouseScript:
 	jp EnableAutoTextBoxDrawing
 
-CeruleanHouse1TextPointers:
-	dw CeruleanHouse1Text1
-	dw CeruleanHouse1Text2
+CeruleanTradeHouseTextPointers:
+	dw CeruleanTradeHouseText1
+	dw CeruleanTradeHouseText2
 
-CeruleanHouse1Text1:
-	TX_FAR _CeruleanHouse1Text1
+CeruleanTradeHouseText1:
+	TX_FAR _CeruleanTradeHouseText1
 	db "@"
 
-CeruleanHouse1Text2:
+CeruleanTradeHouseText2:
 	TX_ASM
 	ld a, $6
 	ld [wWhichTrade], a

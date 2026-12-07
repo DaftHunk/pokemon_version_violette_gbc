@@ -1,4 +1,4 @@
-VermilionHouse1Object:
+VermilionPidgeyHouseObject:
 	db $a ; border block
 
 	db 2 ; warps

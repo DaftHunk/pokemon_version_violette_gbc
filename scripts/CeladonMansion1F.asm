@@ -31,7 +31,7 @@ CeladonMansion1Text3:
 CeladonMansion1Text4:
 	TX_FAR _CeladonMansion1Text4
 	TX_ASM
-	ld a, NIDORAN_F
+	ld a, NIDORAN_M
 	jp CeladonMansion1_486a1
 
 CeladonMansion1Text5:

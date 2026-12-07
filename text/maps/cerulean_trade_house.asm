@@ -1,4 +1,4 @@
-_CeruleanHouse1Text1::
+_CeruleanTradeHouseText1::
 	text "Mon mari aime"
 	line "les échanges de"
 	cont "#mon."

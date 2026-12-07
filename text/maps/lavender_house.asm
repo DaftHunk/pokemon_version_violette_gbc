@@ -1,8 +1,8 @@
-_LavenderHouse2Text1::
+_LavenderCuboneHouseText1::
 	text "Osselait: Lailaii!"
 	prompt
 
-_LavenderHouse2Text_1d9dc::
+_LavenderCuboneHouseText_1d9dc::
 	text "Je déteste ces"
 	line "méchants Rocket!"
 
@@ -15,7 +15,7 @@ _LavenderHouse2Text_1d9dc::
 	cont "Team Rocket!"
 	done
 
-_LavenderHouse2Text_1d9e1::
+_LavenderCuboneHouseText_1d9e1::
 	text "Le Spectre de"
 	line "la Tour #mon"
 	cont "est parti!"

@@ -1,27 +1,27 @@
-SaffronHouse1Script:
+SaffronPidgeyHouseScript:
 	jp EnableAutoTextBoxDrawing
 
-SaffronHouse1TextPointers:
-	dw SaffronHouse1Text1
-	dw SaffronHouse1Text2
-	dw SaffronHouse1Text3
-	dw SaffronHouse1Text4
+SaffronPidgeyHouseTextPointers:
+	dw SaffronPidgeyHouseText1
+	dw SaffronPidgeyHouseText2
+	dw SaffronPidgeyHouseText3
+	dw SaffronPidgeyHouseText4
 
-SaffronHouse1Text1:
-	TX_FAR _SaffronHouse1Text1
+SaffronPidgeyHouseText1:
+	TX_FAR _SaffronPidgeyHouseText1
 	db "@"
 
-SaffronHouse1Text2:
-	TX_FAR _SaffronHouse1Text2
+SaffronPidgeyHouseText2:
+	TX_FAR _SaffronPidgeyHouseText2
 	TX_ASM
 	ld a, PIDGEY
 	call DisplayPokedex
 	jp TextScriptEnd
 
-SaffronHouse1Text3:
-	TX_FAR _SaffronHouse1Text3
+SaffronPidgeyHouseText3:
+	TX_FAR _SaffronPidgeyHouseText3
 	db "@"
 
-SaffronHouse1Text4:
-	TX_FAR _SaffronHouse1Text4
+SaffronPidgeyHouseText4:
+	TX_FAR _SaffronPidgeyHouseText4
 	db "@"

@@ -50,7 +50,7 @@ NoBookCaseTextMaps:
 BookshelfTileIDs:
 	db PLATEAU,           $30
 	db_tx_pre IndigoPlateauStatues
-	db HOUSE,             $3D
+	db HOUSE,             $75
 	db_tx_pre TownMapText
 	db HOUSE,             $1E
 	db_tx_pre BookOrSculptureText

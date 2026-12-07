@@ -1,4 +1,4 @@
-_CeladonMansion5Text1::
+_CeladonMansionRoofHouseText1::
 	text "Je sais tout sur"
 	line "le monde des"
 	cont "#mon! Et sur"

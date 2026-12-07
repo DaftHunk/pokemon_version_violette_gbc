@@ -1,4 +1,4 @@
-LavenderHouse2Object:
+LavenderCuboneHouseObject:
 	db $a ; border block
 
 	db 2 ; warps

@@ -62,6 +62,12 @@ PhotoAttrMap_Cubone:: INCBIN "gfx/photo/cubone.attrmap"
 PhotoPal_Cubone:: INCBIN "gfx/photo/cubone.gbcpal"
 	ASSERT PhotoAttrMap_Cubone - PhotoGFX_Cubone == 16 * 12 * 16
 	ASSERT PhotoPal_Cubone - PhotoAttrMap_Cubone == 16 * 12
+SECTION "Photo MrFuji", ROMX
+PhotoGFX_MrFuji:: INCBIN "gfx/photo/mr_fuji.2bpp"
+PhotoAttrMap_MrFuji:: INCBIN "gfx/photo/mr_fuji.attrmap"
+PhotoPal_MrFuji:: INCBIN "gfx/photo/mr_fuji.gbcpal"
+	ASSERT PhotoAttrMap_MrFuji - PhotoGFX_MrFuji == 16 * 12 * 16
+	ASSERT PhotoPal_MrFuji - PhotoAttrMap_MrFuji == 16 * 12
 SECTION "Photo Eevee", ROMX
 PhotoGFX_Eevee:: INCBIN "gfx/photo/eevee.2bpp"
 PhotoAttrMap_Eevee:: INCBIN "gfx/photo/eevee.attrmap"
@@ -74,12 +80,6 @@ PhotoAttrMap_Growlithe:: INCBIN "gfx/photo/growlithe.attrmap"
 PhotoPal_Growlithe:: INCBIN "gfx/photo/growlithe.gbcpal"
 	ASSERT PhotoAttrMap_Growlithe - PhotoGFX_Growlithe == 16 * 12 * 16
 	ASSERT PhotoPal_Growlithe - PhotoAttrMap_Growlithe == 16 * 12
-SECTION "Photo Grimer", ROMX
-PhotoGFX_Grimer:: INCBIN "gfx/photo/grimer.2bpp"
-PhotoAttrMap_Grimer:: INCBIN "gfx/photo/grimer.attrmap"
-PhotoPal_Grimer:: INCBIN "gfx/photo/grimer.gbcpal"
-	ASSERT PhotoAttrMap_Grimer - PhotoGFX_Grimer == 16 * 12 * 16
-	ASSERT PhotoPal_Grimer - PhotoAttrMap_Grimer == 16 * 12
 SECTION "Photo Magneton", ROMX
 PhotoGFX_Magneton:: INCBIN "gfx/photo/magneton.2bpp"
 PhotoAttrMap_Magneton:: INCBIN "gfx/photo/magneton.attrmap"
@@ -140,12 +140,12 @@ PhotoAttrMap_Charmander:: INCBIN "gfx/photo/charmander.attrmap"
 PhotoPal_Charmander:: INCBIN "gfx/photo/charmander.gbcpal"
 	ASSERT PhotoAttrMap_Charmander - PhotoGFX_Charmander == 16 * 12 * 16
 	ASSERT PhotoPal_Charmander - PhotoAttrMap_Charmander == 16 * 12
-SECTION "Photo MrFuji", ROMX
-PhotoGFX_MrFuji:: INCBIN "gfx/photo/mr_fuji.2bpp"
-PhotoAttrMap_MrFuji:: INCBIN "gfx/photo/mr_fuji.attrmap"
-PhotoPal_MrFuji:: INCBIN "gfx/photo/mr_fuji.gbcpal"
-	ASSERT PhotoAttrMap_MrFuji - PhotoGFX_MrFuji == 16 * 12 * 16
-	ASSERT PhotoPal_MrFuji - PhotoAttrMap_MrFuji == 16 * 12
+SECTION "Photo Grimer", ROMX
+PhotoGFX_Grimer:: INCBIN "gfx/photo/grimer.2bpp"
+PhotoAttrMap_Grimer:: INCBIN "gfx/photo/grimer.attrmap"
+PhotoPal_Grimer:: INCBIN "gfx/photo/grimer.gbcpal"
+	ASSERT PhotoAttrMap_Grimer - PhotoGFX_Grimer == 16 * 12 * 16
+	ASSERT PhotoPal_Grimer - PhotoAttrMap_Grimer == 16 * 12
 SECTION "Photo Zapdos", ROMX
 PhotoGFX_Zapdos:: INCBIN "gfx/photo/zapdos.2bpp"
 PhotoAttrMap_Zapdos:: INCBIN "gfx/photo/zapdos.attrmap"

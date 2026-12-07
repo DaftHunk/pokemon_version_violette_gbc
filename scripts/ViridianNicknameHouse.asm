@@ -1,30 +1,34 @@
-ViridianHouseScript:
+ViridianNicknameHouseScript:
 	jp EnableAutoTextBoxDrawing
 
-ViridianHouseTextPointers:
-	dw ViridianHouseText1
-	dw ViridianHouseText2
-	dw ViridianHouseText3
-	dw ViridianHouseText4
+ViridianNicknameHouseTextPointers:
+	dw ViridianNicknameHouseText1
+	dw ViridianNicknameHouseText2
+	dw ViridianNicknameHouseText3
+	dw ViridianNicknameHouseText4
 
-ViridianHouseText1:
-	TX_FAR _ViridianHouseText1
+ViridianNicknameHouseText1:
+	TX_FAR _ViridianNicknameHouseText1
 	db "@"
 
-ViridianHouseText2:
-	TX_FAR _ViridianHouseText2
+ViridianNicknameHouseText2:
+	TX_FAR _ViridianNicknameHouseText2
 	db "@"
 
-ViridianHouseText3:
+ViridianNicknameHouseText3:
 	TX_ASM
-	ld hl, ViridianHouseText_1d5b1
+	ld hl, ViridianNicknameHouseText_1d5b1
 	call PrintText
 	ld a, SPEAROW
 	call DisplayPokedex
 	jp TextScriptEnd
 
-ViridianHouseText_1d5b1:
-	TX_FAR _ViridianHouseText_1d5b1
+ViridianNicknameHouseText_1d5b1:
+	TX_FAR _ViridianNicknameHouseText_1d5b1
+	db "@"
+
+ViridianNicknameHouseText4:
+	TX_FAR _ViridianNicknameHouseText4
 	db "@"
 
 ViridianHouseText4:

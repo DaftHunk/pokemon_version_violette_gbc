@@ -1,11 +1,11 @@
-LavenderHouse1Script:
+LavenderFujisHouseScript:
 	call EnableAutoTextBoxDrawing
 	ld a, [wCurMapScript]
 	cp $AA
-	jp z, LavenderHouse1ScriptAA
+	jp z, LavenderFujisHouseScriptAA
 	ret
 
-LavenderHouse1ScriptAA:	;joenote - adding this function to set a flag if you beat the special trainer
+LavenderFujisHouseScriptAA:	;joenote - adding this function to set a flag if you beat the special trainer
 	xor a
 	ld [wJoyIgnore], a
 	ld [wCurMapScript], a
@@ -18,75 +18,75 @@ LavenderHouse1ScriptAA:	;joenote - adding this function to set a flag if you bea
 	ld [wBeatSpecial4Flags], a
 	ret
 
-LavenderHouse1TextPointers:
-	dw LavenderHouse1Text1
-	dw LavenderHouse1Text2
-	dw LavenderHouse1Text3
-	dw LavenderHouse1Text4
-	dw LavenderHouse1Text5
-	dw LavenderHouse1Text6
+LavenderFujisHouseTextPointers:
+	dw LavenderFujisHouseText1
+	dw LavenderFujisHouseText2
+	dw LavenderFujisHouseText3
+	dw LavenderFujisHouseText4
+	dw LavenderFujisHouseText5
+	dw LavenderFujisHouseText6
 
-LavenderHouse1Text1:
+LavenderFujisHouseText1:
 	TX_ASM
 	CheckEvent EVENT_RESCUED_MR_FUJI
 	jr nz, .asm_72e5d
-	ld hl, LavenderHouse1Text_1d8d1
+	ld hl, LavenderFujisHouseText_1d8d1
 	call PrintText
 	jr .asm_6957f
 .asm_72e5d
-	ld hl, LavenderHouse1Text_1d8d6
+	ld hl, LavenderFujisHouseText_1d8d6
 	call PrintText
 .asm_6957f
 	jp TextScriptEnd
 
-LavenderHouse1Text_1d8d1:
-	TX_FAR _LavenderHouse1Text_1d8d1
+LavenderFujisHouseText_1d8d1:
+	TX_FAR _LavenderFujisHouseText_1d8d1
 	db "@"
 
-LavenderHouse1Text_1d8d6:
-	TX_FAR _LavenderHouse1Text_1d8d6
+LavenderFujisHouseText_1d8d6:
+	TX_FAR _LavenderFujisHouseText_1d8d6
 	db "@"
 
-LavenderHouse1Text2:
+LavenderFujisHouseText2:
 	TX_ASM
 	CheckEvent EVENT_RESCUED_MR_FUJI
 	jr nz, .asm_06470
-	ld hl, LavenderHouse1Text_1d8f4
+	ld hl, LavenderFujisHouseText_1d8f4
 	call PrintText
 	jr .asm_3d208
 .asm_06470
-	ld hl, LavenderHouse1Text_1d8f9
+	ld hl, LavenderFujisHouseText_1d8f9
 	call PrintText
 .asm_3d208
 	jp TextScriptEnd
 
-LavenderHouse1Text_1d8f4:
-	TX_FAR _LavenderHouse1Text_1d8f4
+LavenderFujisHouseText_1d8f4:
+	TX_FAR _LavenderFujisHouseText_1d8f4
 	db "@"
 
-LavenderHouse1Text_1d8f9:
-	TX_FAR _LavenderHouse1Text_1d8f9
+LavenderFujisHouseText_1d8f9:
+	TX_FAR _LavenderFujisHouseText_1d8f9
 	db "@"
 
-LavenderHouse1Text3:
-	TX_FAR _LavenderHouse1Text3
+LavenderFujisHouseText3:
+	TX_FAR _LavenderFujisHouseText3
 	TX_ASM
 	ld a, PSYDUCK
 	call DisplayPokedex
 	jp TextScriptEnd
 
-LavenderHouse1Text4:
-	TX_FAR _LavenderHouse1Text4
+LavenderFujisHouseText4:
+	TX_FAR _LavenderFujisHouseText4
 	TX_ASM
 	ld a, NIDORINO
 	call DisplayPokedex
 	jp TextScriptEnd
 
-LavenderHouse1Text5:
+LavenderFujisHouseText5:
 	TX_ASM
 	CheckEvent EVENT_GOT_POKE_FLUTE
 	jr nz, .asm_15ac2
-	ld hl, LavenderHouse1Text_1d94c
+	ld hl, LavenderFujisHouseText_1d94c
 	call PrintText
 	lb bc, POKE_FLUTE, 1
 	call GiveItem
@@ -155,8 +155,8 @@ LavenderHouse1Text5:
 .asm_da749
 	jp TextScriptEnd
 
-LavenderHouse1Text_1d94c:
-	TX_FAR _LavenderHouse1Text_1d94c
+LavenderFujisHouseText_1d94c:
+	TX_FAR _LavenderFujisHouseText_1d94c
 	db "@"
 
 ReceivedFluteText:
@@ -173,8 +173,8 @@ MrFujiAfterFluteText:
 	TX_FAR _MrFujiAfterFluteText
 	db "@"
 
-LavenderHouse1Text6:
-	TX_FAR _LavenderHouse1Text6
+LavenderFujisHouseText6:
+	TX_FAR _LavenderFujisHouseText6
 	db "@"
 
 FujiText_challenge:

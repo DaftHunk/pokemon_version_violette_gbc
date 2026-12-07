@@ -3,20 +3,20 @@
 ; Every card needs its PNG in gfx/photo (same name lowercased)
 ; Included before the map scripts, which use these at assembly time.
 	const_def 0
-	const PHOTO_SPEAROW        ; ViridianHouseSign_Photo
-	const PHOTO_NIDORANF       ; PewterHouse1Sign_Photo
-	const PHOTO_ABRA           ;
-	const PHOTO_BULBASAUR      ;
-	const PHOTO_RAPIDASH       ;
-	const PHOTO_PIDGEY         ;
-	const PHOTO_RATTATA        ;
+	const PHOTO_SPEAROW        ; ViridianNicknameHouseSign_Photo
+	const PHOTO_NIDORANF       ; PewterNidoranHouseSign_Photo
+	const PHOTO_ABRA           ; CeruleanPrinterSign_Photo
+	const PHOTO_BULBASAUR      ; CeruleanMelanieHouseSign_Photo
+	const PHOTO_RAPIDASH       ; FanClubText_Sign1_Photo, FanClubText_Sign2_Photo
+	const PHOTO_PIDGEY         ; SaffronPidgeyHouseSign_Photo
+	const PHOTO_RATTATA        ; TODO Noisy Forest Gate
 	const PHOTO_PIKACHU        ; Route2GateSign_Photo
 	const PHOTO_FOSSIL         ; Museum1FSign_Photo
-	const PHOTO_CUBONE         ;
-	const PHOTO_EEVEE          ;
-	const PHOTO_GROWLITHE      ;
-	const PHOTO_GRIMER         ;
-	const PHOTO_MAGNETON       ;
+	const PHOTO_CUBONE         ; LavenderCuboneHouseSign_Photo
+	const PHOTO_MR_FUJI        ; LavenderFujisHouseSign_Photo
+	const PHOTO_EEVEE          ; CeladonMansionRoofHouseSign_Photo
+	const PHOTO_GROWLITHE      ; CeladonDinerSign_Photo
+	const PHOTO_MAGNETON       ; TODO Underground passage base
 	const PHOTO_HITMONCHAN     ;
 	const PHOTO_HITMONLEE      ;
 	const PHOTO_PORYGON        ;
@@ -26,7 +26,7 @@
 	const PHOTO_DRATINI        ;
 	const PHOTO_MOON_STONE     ;
 	const PHOTO_CHARMANDER     ;
-	const PHOTO_MR_FUJI        ;
+	const PHOTO_GRIMER         ;
 	const PHOTO_ZAPDOS         ;
 	const PHOTO_MOLTRES        ;
 	const PHOTO_ARTICUNO       ;

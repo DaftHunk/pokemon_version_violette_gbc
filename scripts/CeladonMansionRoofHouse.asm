@@ -1,15 +1,15 @@
-CeladonMansion5Script:
+CeladonMansionRoofHouseScript:
 	jp EnableAutoTextBoxDrawing
 
-CeladonMansion5TextPointers:
-	dw CeladonMansion5Text1
-	dw CeladonMansion5Text2
+CeladonMansionRoofHouseTextPointers:
+	dw CeladonMansionRoofHouseText1
+	dw CeladonMansionRoofHouseText2
 
-CeladonMansion5Text1:
-	TX_FAR _CeladonMansion5Text1
+CeladonMansionRoofHouseText1:
+	TX_FAR _CeladonMansionRoofHouseText1
 	db "@"
 
-CeladonMansion5Text2:
+CeladonMansionRoofHouseText2:
 	TX_ASM
 	lb bc, EEVEE, 25
 	call GivePokemon

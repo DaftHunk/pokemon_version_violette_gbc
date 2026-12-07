@@ -50,7 +50,7 @@ MapHeaderPointers::
 	dw ViridianPokecenter_h
 	dw ViridianMart_h
 	dw ViridianSchool_h
-	dw ViridianHouse_h
+	dw ViridianNicknameHouse_h
 	dw ViridianGym_h
 	dw DiglettsCaveRoute2_h
 	dw ViridianForestExit_h
@@ -61,15 +61,15 @@ MapHeaderPointers::
 	dw Museum1F_h
 	dw Museum2F_h
 	dw PewterGym_h
-	dw PewterHouse1_h
+	dw PewterNidoranHouse_h
 	dw PewterMart_h
-	dw PewterHouse2_h
+	dw PewterSpeechHouse_h
 	dw PewterPokecenter_h
 	dw MtMoon1F_h
 	dw MtMoonB1F_h ;id=66
 	dw MtMoonB2F_h
 	dw CeruleanHouseTrashed_h
-	dw CeruleanHouse1_h
+	dw CeruleanTradeHouse_h
 	dw CeruleanPokecenter_h
 	dw CeruleanGym_h
 	dw BikeShop_h
@@ -99,7 +99,7 @@ MapHeaderPointers::
 	dw FanClub_h ;id=96
 	dw VermilionMart_h
 	dw VermilionGym_h
-	dw VermilionHouse1_h
+	dw VermilionPidgeyHouse_h
 	dw VermilionDock_h
 	dw SSAnne1_h
 	dw SSAnne2_h
@@ -133,7 +133,7 @@ MapHeaderPointers::
 	dw CeladonMansion2F_h
 	dw CeladonMansion3F_h ;id=131
 	dw CeladonMansionRoof_h
-	dw CeladonMansion5_h
+	dw CeladonMansionRoofHouse_h
 	dw CeladonPokecenter_h
 	dw CeladonGym_h
 	dw CeladonGameCorner_h
@@ -150,9 +150,9 @@ MapHeaderPointers::
 	dw PokemonTower5_h
 	dw PokemonTower6_h
 	dw PokemonTower7_h
-	dw LavenderHouse1_h
+	dw LavenderFujisHouse_h
 	dw LavenderMart_h ;id=151
-	dw LavenderHouse2_h
+	dw LavenderCuboneHouse_h
 	dw FuchsiaMart_h
 	dw FuchsiaHouse1_h
 	dw FuchsiaPokecenter_h
@@ -180,11 +180,11 @@ MapHeaderPointers::
 	dw CopycatsHouse2F_h
 	dw FightingDojo_h
 	dw SaffronGym_h
-	dw SaffronHouse1_h
+	dw SaffronPidgeyHouse_h
 	dw SaffronMart_h ;id=181
 	dw SilphCo1_h
 	dw SaffronPokecenter_h
-	dw SaffronHouse2_h
+	dw SaffronMrPsyHouse_h
 	dw Route15Gate_h
 	dw Route15GateUpstairs_h
 	dw Route16Gate_h

@@ -326,9 +326,9 @@ PhotoAlbumNames:
 	dw PikachuName
 	dw FossilName
 	dw CuboneName
+	dw MrFujiName
 	dw EeveeName
 	dw GrowlitheName
-	dw GrimerName
 	dw MagnetonName
 	dw HitmonchanName
 	dw HitmonleeName
@@ -339,7 +339,7 @@ PhotoAlbumNames:
 	dw DratiniName
 	dw MoonStoneName
 	dw CharmanderName
-	dw MrFujiName
+	dw GrimerName
 	dw ZapdosName
 	dw MoltresName
 	dw ArticunoName
@@ -367,12 +367,12 @@ FossilName:
 	db " 9.Fossiles@"
 CuboneName:
 	db "10.Osselait@"
+MrFujiName:
+	db "11.Mr.Fuji@"
 EeveeName:
-	db "11.Evoli@"
+	db "12.Evoli@"
 GrowlitheName:
-	db "12.Caninos@"
-GrimerName:
-	db "13.Tadmorv@"
+	db "13.Caninos@"
 MagnetonName:
 	db "14.Magnéton@"
 HitmonchanName:
@@ -386,15 +386,15 @@ SquirtleName:
 TaurosName:
 	db "19.Tauros@"
 PikachuSurferName:
-	db "20.Pikachu Surf@"
+	db "20.Pika Surf@"
 DratiniName:
 	db "21.Minidraco@"
 MoonStoneName:
 	db "22.Pierre Lune@"
 CharmanderName:
 	db "23.Salamèche@"
-MrFujiName:
-	db "24.Mr.Fuji@"
+GrimerName:
+	db "24.Tadmorv@"
 ZapdosName:
 	db "25.Electhor@"
 MoltresName:
@@ -404,7 +404,7 @@ ArticunoName:
 MewName:
 	db "28.Mew@"
 PikachuFatName:
-	db "29.Pika dodu@"
+	db "29.Pika Dodu@"
 MewtwoName:
 	db "30.Mewtwo@"
 
@@ -429,9 +429,9 @@ PhotoAlbumCardNameTexts:
 	dw .PikachuNameText
 	dw .FossilNameText
 	dw .CuboneNameText
+	dw .MrFujiNameText
 	dw .EeveeNameText
 	dw .GrowlitheNameText
-	dw .GrimerNameText
 	dw .MagnetonNameText
 	dw .HitmonchanNameText
 	dw .HitmonleeNameText
@@ -442,7 +442,7 @@ PhotoAlbumCardNameTexts:
 	dw .DratiniNameText
 	dw .MoonStoneNameText
 	dw .CharmanderNameText
-	dw .MrFujiNameText
+	dw .GrimerNameText
 	dw .ZapdosNameText
 	dw .MoltresNameText
 	dw .ArticunoNameText
@@ -490,16 +490,16 @@ ASSERT (@ - PhotoAlbumCardNameTexts) / 2 == PHOTO_COUNT, "photo album: add a nam
 	TX_RAM CuboneName
 	TX_WAIT
 	db "@"
+.MrFujiNameText:
+	TX_RAM MrFujiName
+	TX_WAIT
+	db "@"
 .EeveeNameText:
 	TX_RAM EeveeName
 	TX_WAIT
 	db "@"
 .GrowlitheNameText:
 	TX_RAM GrowlitheName
-	TX_WAIT
-	db "@"
-.GrimerNameText:
-	TX_RAM GrimerName
 	TX_WAIT
 	db "@"
 .MagnetonNameText:
@@ -542,8 +542,8 @@ ASSERT (@ - PhotoAlbumCardNameTexts) / 2 == PHOTO_COUNT, "photo album: add a nam
 	TX_RAM CharmanderName
 	TX_WAIT
 	db "@"
-.MrFujiNameText:
-	TX_RAM MrFujiName
+.GrimerNameText:
+	TX_RAM GrimerName
 	TX_WAIT
 	db "@"
 .ZapdosNameText:
@@ -584,9 +584,9 @@ PhotoAlbumTexts:
 	dw .PikachuHint
 	dw .FossilHint
 	dw .CuboneHint
+	dw .MrFujiHint
 	dw .EeveeHint
 	dw .GrowlitheHint
-	dw .GrimerHint
 	dw .MagnetonHint
 	dw .HitmonchanHint
 	dw .HitmonleeHint
@@ -597,7 +597,7 @@ PhotoAlbumTexts:
 	dw .DratiniHint
 	dw .MoonStoneHint
 	dw .CharmanderHint
-	dw .MrFujiHint
+	dw .GrimerHint
 	dw .ZapdosHint
 	dw .MoltresHint
 	dw .ArticunoHint
@@ -655,6 +655,11 @@ ASSERT (@ - PhotoAlbumTexts) / 2 == PHOTO_COUNT, "photo album: add a hint text"
 	line "pour Osselait"
 	prompt
 	db "@"
+.MrFujiHint:
+	text "Indice a completer"
+	line "pour Mr. Fuji"
+	prompt
+	db "@"
 .EeveeHint:
 	text "Indice a completer"
 	line "pour Evoli"
@@ -663,11 +668,6 @@ ASSERT (@ - PhotoAlbumTexts) / 2 == PHOTO_COUNT, "photo album: add a hint text"
 .GrowlitheHint:
 	text "Indice a completer"
 	line "pour Caninos"
-	prompt
-	db "@"
-.GrimerHint:
-	text "Indice a completer"
-	line "pour Tadmorv"
 	prompt
 	db "@"
 .MagnetonHint:
@@ -720,9 +720,9 @@ ASSERT (@ - PhotoAlbumTexts) / 2 == PHOTO_COUNT, "photo album: add a hint text"
 	line "pour Salamèche"
 	prompt
 	db "@"
-.MrFujiHint:
+.GrimerHint:
 	text "Indice a completer"
-	line "pour Mr. Fuji"
+	line "pour Tadmorv"
 	prompt
 	db "@"
 .ZapdosHint:

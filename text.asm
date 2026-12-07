@@ -1150,7 +1150,8 @@ _ElevatorText::
 	done
 
 _TownMapText::
-	text "Une Carte.@"
+	text "C'est la Carte"
+	line "de Kanto!@"
 	text_end
 
 _PokemonStuffText::

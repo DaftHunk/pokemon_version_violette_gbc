@@ -1,4 +1,4 @@
-ViridianHouseObject:
+ViridianNicknameHouseObject:
 	db $a ; border block
 
 	db 2 ; warps

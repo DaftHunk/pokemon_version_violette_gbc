@@ -179,9 +179,9 @@ HiddenObjectPointers:
 	dw SafariZoneRestHouse3HiddenObjects
 	dw SafariZoneRestHouse4HiddenObjects
 	dw Route15GateUpstairsHiddenObjects
-	dw LavenderHouse1HiddenObjects
+	dw LavenderFujisHouseHiddenObjects
 	dw CeladonMansionRoofHiddenObjects
-	dw CeladonMansion5HiddenObjects
+	dw CeladonMansionRoofHouseHiddenObjects
 	dw FightingDojoHiddenObjects
 	dw Route10HiddenObjects
 	dw Route10SouthHiddenObjects
@@ -813,7 +813,7 @@ Route15GateUpstairsHiddenObjects:
 	db BANK(Route15GateLeftBinoculars)
 	dw Route15GateLeftBinoculars
 	db $FF
-LavenderHouse1HiddenObjects:
+LavenderFujisHouseHiddenObjects:
 	db $01,$00,$00
 	db BANK(PrintMagazinesText)
 	dw PrintMagazinesText
@@ -828,7 +828,7 @@ CeladonMansionRoofHiddenObjects:
 	db $0a,$00,RARE_CANDY
 	dbw BANK(HiddenItems),HiddenItems
 	db $FF
-CeladonMansion5HiddenObjects:
+CeladonMansionRoofHouseHiddenObjects:
 	db $00,$03,(LinkCableHelp_id - TextPredefs) / 2 + 1
 	db BANK(PrintBlackboardLinkCableText)
 	dw PrintBlackboardLinkCableText

@@ -1,4 +1,4 @@
-CeruleanHouse1Object:
+CeruleanTradeHouseObject:
 	db $a ; border block
 
 	db 2 ; warps

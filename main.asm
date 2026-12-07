@@ -339,20 +339,23 @@ UndergroundPathEntranceRoute8Blocks: INCBIN "maps/UndergroundPathRoute8.blk"
 
 OaksLabBlocks: INCBIN "maps/PalletOaksLab.blk"
 
+; Houses with default layout
 Route16HouseBlocks:
 Route2HouseBlocks:
-SaffronHouse1Blocks:
-SaffronHouse2Blocks:
-VermilionHouse1Blocks:
-NameRaterBlocks:
-LavenderHouse1Blocks:
-LavenderHouse2Blocks:
-CeruleanHouse1Blocks:
-PewterHouse1Blocks:
-PewterHouse2Blocks:
-ViridianHouseBlocks: INCBIN "maps/Route16FlyHouse.blk"
+SaffronPidgeyHouseBlocks:
+SaffronMrPsyHouseBlocks:
+LavenderNameRaterBlocks:
+CeruleanTradeHouseBlocks:
+PewterSpeechHouseBlocks: INCBIN "maps/Route16FlyHouse.blk"
 
-CeladonMansion5Blocks: INCBIN "maps/CeladonMansionRoofHouse.blk"
+; Houses with Photo Frame
+LavenderFujisHouseBlocks:
+LavenderCuboneHouseBlocks:
+ViridianNicknameHouseBlocks:
+VermilionPidgeyHouseBlocks:
+PewterNidoranHouseBlocks: INCBIN "maps/PewterNidoranHouse.blk"
+
+CeladonMansionRoofHouseBlocks: INCBIN "maps/CeladonMansionRoofHouse.blk"
 
 CeladonSchoolBlocks:
 ViridianSchoolBlocks: INCBIN "maps/CeladonSchool.blk"
@@ -534,22 +537,10 @@ INCLUDE "data/maps/headers/RuggedRoad.asm"
 INCLUDE "data/maps/headers/UndergroundPathWestEastCasino.asm"
 INCLUDE "data/maps/headers/ForgottenTownHouses.asm"
 INCLUDE "data/maps/headers/SaffronUniversity.asm"
-
-INCLUDE "data/maps/headers/CeruleanPrinter.asm"
-INCLUDE "scripts/CeruleanPrinter.asm"
-INCLUDE "data/maps/objects/CeruleanPrinter.asm"
-CeruleanPrinterBlocks: INCBIN "maps/CeruleanPrinter.blk"
-
-INCLUDE "data/maps/headers/CeruleanMelanieHouse.asm"
-INCLUDE "scripts/CeruleanMelanieHouse.asm"
-INCLUDE "data/maps/objects/CeruleanMelanieHouse.asm"
-CeruleanMelanieHouseBlocks: INCBIN "maps/CeruleanMelanieHouse.blk"
-
 INCLUDE "data/maps/headers/ForgottenDungeon1F.asm"
 INCLUDE "data/maps/headers/ForgottenDungeonB1F.asm"
 INCLUDE "data/maps/headers/ForgottenDungeonRoof.asm"
 INCLUDE "data/maps/headers/NoisyForest.asm"
-
 
 INCLUDE "engine/menu/oaks_pc.asm"
 
@@ -798,6 +789,16 @@ SECTION "bank12",ROMX,BANK[$12]
 INCLUDE "data/maps/headers/Route7.asm"
 INCLUDE "data/maps/objects/Route7.asm"
 Route7Blocks: INCBIN "maps/Route7.blk"
+
+INCLUDE "data/maps/headers/CeruleanPrinter.asm"
+INCLUDE "scripts/CeruleanPrinter.asm"
+INCLUDE "data/maps/objects/CeruleanPrinter.asm"
+CeruleanPrinterBlocks: INCBIN "maps/CeruleanPrinter.blk"
+
+INCLUDE "data/maps/headers/CeruleanMelanieHouse.asm"
+INCLUDE "scripts/CeruleanMelanieHouse.asm"
+INCLUDE "data/maps/objects/CeruleanMelanieHouse.asm"
+CeruleanMelanieHouseBlocks: INCBIN "maps/CeruleanMelanieHouse.blk"
 
 CeladonPokecenterBlocks:
 RockTunnelPokecenterBlocks:
