@@ -1,4 +1,4 @@
-Lab1Object:
+CinnabarLabObject:
 	db $17 ; border block
 
 	db 5 ; warps
@@ -15,7 +15,7 @@ Lab1Object:
 	sign 17, 4, 5 ; Lab1Text5
 
 	db 1 ; objects
-	object SPRITE_FISHER, 1, 3, STAY, NONE, 1 ; person
+	object SPRITE_FISHER,  1,  4, STAY, NONE, 1 ; person
 
 	; warp-to
 	warp_to 2, 7, CINNABAR_LAB_WIDTH

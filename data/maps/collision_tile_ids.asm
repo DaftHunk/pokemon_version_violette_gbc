@@ -63,7 +63,7 @@ Cavern_Coll::
 	coll_tiles $05, $15, $18, $1a, $20, $21, $22, $2a, $2d, $38
 
 Lobby_Coll::
-	coll_tiles $14, $17, $1a, $1c, $20, $38, $45
+	coll_tiles $14, $17, $1a, $1c, $20, $38, $45, $6e
 
 Mansion_Coll::
 	coll_tiles $01, $05, $11, $12, $14, $1a, $1c, $2c, $53

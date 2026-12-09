@@ -1,4 +1,4 @@
-Lab2Object:
+CinnabarLabTradeRoomObject:
 	db $17 ; border block
 
 	db 2 ; warps

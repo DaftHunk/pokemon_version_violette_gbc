@@ -328,6 +328,11 @@ INCLUDE "scripts/CinnabarIsland.asm"
 INCLUDE "data/maps/objects/CinnabarIsland.asm"
 CinnabarIslandBlocks: INCBIN "maps/CinnabarIsland.blk"
 
+INCLUDE "data/maps/headers/Lighthouse.asm"
+INCLUDE "scripts/Lighthouse.asm"
+INCLUDE "data/maps/objects/Lighthouse.asm"
+LighthouseBlocks: INCBIN "maps/Lighthouse.blk"
+
 
 SECTION "bank7",ROMX,BANK[$7]
 
@@ -507,16 +512,6 @@ INCLUDE "data/maps/headers/Route16FlyHouse.asm"
 INCLUDE "scripts/Route16FlyHouse.asm"
 INCLUDE "data/maps/objects/Route16FlyHouse.asm"
 
-INCLUDE "data/maps/headers/Route22Gate1F.asm"
-INCLUDE "scripts/Route22Gate1F.asm"
-INCLUDE "data/maps/objects/Route22Gate1F.asm"
-Route22GateBlocks: INCBIN "maps/Route22Gate1F.blk"
-
-INCLUDE "data/maps/headers/Route22Gate2F.asm"
-INCLUDE "scripts/Route22Gate2F.asm"
-INCLUDE "data/maps/objects/Route22Gate2F.asm"
-Route22GateUpstairsBlocks: INCBIN "maps/Route22Gate2F.blk"
-
 INCLUDE "data/maps/headers/BillsHouse.asm"
 INCLUDE "scripts/BillsHouse.asm"
 INCLUDE "data/maps/objects/BillsHouse.asm"
@@ -526,11 +521,6 @@ INCLUDE "data/maps/headers/BillsGarden.asm"
 INCLUDE "scripts/BillsGarden.asm"
 INCLUDE "data/maps/objects/BillsGarden.asm"
 BillsGardenBlocks: INCBIN "maps/BillsGarden.blk"
-
-INCLUDE "data/maps/headers/Lighthouse.asm"
-INCLUDE "scripts/Lighthouse.asm"
-INCLUDE "data/maps/objects/Lighthouse.asm"
-LighthouseBlocks: INCBIN "maps/Lighthouse.blk"
 
 INCLUDE "data/maps/headers/ForgottenPassage.asm"
 INCLUDE "data/maps/headers/RuggedRoad.asm"
@@ -813,6 +803,16 @@ Route16GateUpstairsBlocks:
 Route12GateUpstairsBlocks:
 Route15GateUpstairsBlocks:
 Route11GateUpstairsBlocks: INCBIN "maps/Route18Gate2F.blk"
+
+INCLUDE "data/maps/headers/Route22Gate1F.asm"
+INCLUDE "scripts/Route22Gate1F.asm"
+INCLUDE "data/maps/objects/Route22Gate1F.asm"
+Route22GateBlocks: INCBIN "maps/Route22Gate1F.blk"
+
+INCLUDE "data/maps/headers/Route22Gate2F.asm"
+INCLUDE "scripts/Route22Gate2F.asm"
+INCLUDE "data/maps/objects/Route22Gate2F.asm"
+Route22GateUpstairsBlocks: INCBIN "maps/Route22Gate2F.blk"
 
 INCLUDE "engine/predefs12.asm"
 
@@ -1449,6 +1449,11 @@ INCLUDE "scripts/VictoryRoad1F.asm"
 INCLUDE "data/maps/objects/VictoryRoad1F.asm"
 VictoryRoad1Blocks: INCBIN "maps/VictoryRoad1F.blk"
 
+INCLUDE "data/maps/headers/Route19BeachHouse.asm"
+INCLUDE "scripts/Route19BeachHouse.asm"
+INCLUDE "data/maps/objects/Route19BeachHouse.asm"
+Route19BeachHouseBlocks: INCBIN "maps/Route19BeachHouse.blk"
+
 INCLUDE "engine/predefs17_2.asm"
 
 INCLUDE "engine/hidden_object_functions17.asm"
@@ -1731,22 +1736,22 @@ CinnabarGymBlocks: INCBIN "maps/CinnabarGym.blk"
 INCLUDE "data/maps/headers/CinnabarLab.asm"
 INCLUDE "scripts/CinnabarLab.asm"
 INCLUDE "data/maps/objects/CinnabarLab.asm"
-Lab1Blocks: INCBIN "maps/CinnabarLab.blk"
+CinnabarLabBlocks: INCBIN "maps/CinnabarLab.blk"
 
 INCLUDE "data/maps/headers/CinnabarLabTradeRoom.asm"
 INCLUDE "scripts/CinnabarLabTradeRoom.asm"
 INCLUDE "data/maps/objects/CinnabarLabTradeRoom.asm"
-Lab2Blocks: INCBIN "maps/CinnabarLabTradeRoom.blk"
+CinnabarLabTradeRoomBlocks: INCBIN "maps/CinnabarLabTradeRoom.blk"
 
 INCLUDE "data/maps/headers/CinnabarLabMetronomeRoom.asm"
 INCLUDE "scripts/CinnabarLabMetronomeRoom.asm"
 INCLUDE "data/maps/objects/CinnabarLabMetronomeRoom.asm"
-Lab3Blocks: INCBIN "maps/CinnabarLabMetronomeRoom.blk"
+CinnabarLabMetronomeRoomBlocks: INCBIN "maps/CinnabarLabMetronomeRoom.blk"
 
 INCLUDE "data/maps/headers/CinnabarLabFossilRoom.asm"
 INCLUDE "scripts/CinnabarLabFossilRoom.asm"
 INCLUDE "data/maps/objects/CinnabarLabFossilRoom.asm"
-Lab4Blocks: INCBIN "maps/CinnabarLabFossilRoom.blk"
+CinnabarLabFossilRoomBlocks: INCBIN "maps/CinnabarLabFossilRoom.blk"
 
 INCLUDE "data/maps/headers/CinnabarPokecenter.asm"
 INCLUDE "scripts/CinnabarPokecenter.asm"
@@ -1794,11 +1799,6 @@ INCLUDE "data/maps/headers/Route16WestGate.asm"
 INCLUDE "scripts/Route16WestGate.asm"
 INCLUDE "data/maps/objects/Route16WestGate.asm"
 Route16WestGateBlocks: INCBIN "maps/Route16WestGate.blk"
-
-INCLUDE "data/maps/headers/Route19BeachHouse.asm"
-INCLUDE "scripts/Route19BeachHouse.asm"
-INCLUDE "data/maps/objects/Route19BeachHouse.asm"
-Route19BeachHouseBlocks: INCBIN "maps/Route19BeachHouse.blk"
 
 INCLUDE "engine/menu/league_pc.asm"
 

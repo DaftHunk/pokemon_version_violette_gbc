@@ -1,33 +1,34 @@
-Lab2Script:
+CinnabarLabTradeRoomScript:
 	jp EnableAutoTextBoxDrawing
 
-Lab2TextPointers:
-	dw Lab2Text1
-	dw Lab2Text2
-	dw Lab2Text3
+CinnabarLabTradeRoomTextPointers:
+	dw CinnabarLabTradeRoomText1
+	dw CinnabarLabTradeRoomText2
+	dw CinnabarLabTradeRoomText3
 
-Lab2Text1:
+
+CinnabarLabTradeRoomText1:
 	TX_ASM
 	CheckBothEventsSet EVENT_GOT_DOME_FOSSIL, EVENT_GOT_HELIX_FOSSIL
 	jr z, .showAlreadyBoughtText ;already bought fossils
 	;else
-	ld hl, Lab2TextFossileChampion
+	ld hl, CinnabarLabTradeRoomTextFossileChampion
 	call PrintText
 	call ManualTextScroll
 	CheckEvent EVENT_GOT_DOME_FOSSIL
 	;if player choose dome ask for helix
 	jr nz, .displayHelixText
 	;otherwise ask for dome
-	ld hl, Lab2TextFossileDome
+	ld hl, CinnabarLabTradeRoomTextFossileDome
 	call PrintText
 	call ManualTextScroll
 	jr .askForBuyingFossile
 .showAlreadyBoughtText
-	ld hl, Lab2TextFossile2
+	ld hl, CinnabarLabTradeRoomTextFossile2
 	call PrintText
 	jp .textEnd
 .displayHelixText
-	ld hl, Lab2TextFossileHelix
+	ld hl, CinnabarLabTradeRoomTextFossileHelix
 	call PrintText
 	jr .askForBuyingFossile
 .askForBuyingFossile
@@ -46,11 +47,11 @@ Lab2Text1:
 	call HasEnoughMoney
 	jr nc, .enoughMoney
 	; not enough money
-	ld hl, Lab2TextFossileNoMoney
+	ld hl, CinnabarLabTradeRoomTextFossileNoMoney
 	call PrintText
 	jr .textEnd
 .textNo
-	ld hl, Lab2TextFossileNo
+	ld hl, CinnabarLabTradeRoomTextFossileNo
 	call PrintText
 	jr .textEnd
 .enoughMoney
@@ -79,51 +80,51 @@ Lab2Text1:
 	ld de, wPlayerMoney + 2
 	ld c, $3
 	predef SubBCDPredef
-	ld hl, Lab2TextFossileYes
+	ld hl, CinnabarLabTradeRoomTextFossileYes
 	call PrintText
 	jr .textEnd
 .bagFull
-	ld hl, Lab2TextFossileBagFull
+	ld hl, CinnabarLabTradeRoomTextFossileBagFull
 	call PrintText
 	jr .textEnd
 .textEnd
 	jp TextScriptEnd
 
-Lab2TextFossile2:
-	TX_FAR _Lab2TextFossile2
+CinnabarLabTradeRoomTextFossile2:
+	TX_FAR _CinnabarLabTradeRoomTextFossile2
 	db "@"
-Lab2TextFossileChampion:
-	TX_FAR _Lab2TextFossileChampion
+CinnabarLabTradeRoomTextFossileChampion:
+	TX_FAR _CinnabarLabTradeRoomTextFossileChampion
 	db "@"
-Lab2TextFossileDome:
-	TX_FAR _Lab2TextFossileDome
+CinnabarLabTradeRoomTextFossileDome:
+	TX_FAR _CinnabarLabTradeRoomTextFossileDome
 	db "@"
-Lab2TextFossileHelix:
-	TX_FAR _Lab2TextFossileHelix
+CinnabarLabTradeRoomTextFossileHelix:
+	TX_FAR _CinnabarLabTradeRoomTextFossileHelix
 	db "@"
-Lab2TextFossileYes:
-	TX_FAR _Lab2TextFossileYes
+CinnabarLabTradeRoomTextFossileYes:
+	TX_FAR _CinnabarLabTradeRoomTextFossileYes
 	db "@"
-Lab2TextFossileNo:
-	TX_FAR _Lab2TextFossileNo
+CinnabarLabTradeRoomTextFossileNo:
+	TX_FAR _CinnabarLabTradeRoomTextFossileNo
 	db "@"
-Lab2TextFossileNoMoney:
-	TX_FAR _Lab2TextFossileNoMoney
+CinnabarLabTradeRoomTextFossileNoMoney:
+	TX_FAR _CinnabarLabTradeRoomTextFossileNoMoney
 	db "@"
-Lab2TextFossileBagFull:
-	TX_FAR _Lab2TextFossileBagFull
+CinnabarLabTradeRoomTextFossileBagFull:
+	TX_FAR _CinnabarLabTradeRoomTextFossileBagFull
 	db "@"
 
-Lab2Text2:
+CinnabarLabTradeRoomText2:
 	TX_ASM
 	ld a, $7
 	ld [wWhichTrade], a
-	jr Lab2DoTrade
+	jr CinnabarLabTradeRoomDoTrade
 
-Lab2Text3:
+CinnabarLabTradeRoomText3:
 	TX_ASM
 	ld a, $8
 	ld [wWhichTrade], a
-Lab2DoTrade:
+CinnabarLabTradeRoomDoTrade:
 	predef DoInGameTradeDialogue
 	jp TextScriptEnd

@@ -168,10 +168,10 @@ MapHeaderPointers::
 	dw FuchsiaHouse3_h
 	dw Mansion1_h
 	dw CinnabarGym_h
-	dw Lab1_h
-	dw Lab2_h
-	dw Lab3_h
-	dw Lab4_h ;id=171
+	dw CinnabarLab_h
+	dw CinnabarLabTradeRoom_h
+	dw CinnabarLabMetronomeRoom_h
+	dw CinnabarLabFossilRoom_h ;id=171
 	dw CinnabarPokecenter_h
 	dw CinnabarMart_h
 	dw Lighthouse_h

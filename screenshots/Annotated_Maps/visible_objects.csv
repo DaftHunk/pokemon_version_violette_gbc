@@ -30,7 +30,7 @@ CeladonDiner;CELADON_DINER;SPRITE_GYM_HELPER;34;gym_helper.png;1;0;1;STAY;DOWN;5
 CeladonDiner;CELADON_DINER;SPRITE_OAK_AIDE;30;oak_aide.png;;5;5;STAY;RIGHT;6;personnage;;;
 CeladonGameCorner;CELADON_GAME_CORNER;SPRITE_FOULARD_WOMAN;13;foulard_woman.png;;2;6;STAY;DOWN;1;personnage;;;
 CeladonGameCorner;CELADON_GAME_CORNER;SPRITE_MART_GUY;36;mart_guy.png;;5;6;STAY;DOWN;2;personnage;;;
-CeladonGameCorner;CELADON_GAME_CORNER;SPRITE_FAT_BALD_GUY;8;fat_bald_guy.png;;2;10;STAY;LEFT;3;personnage;;;
+CeladonGameCorner;CELADON_GAME_CORNER;SPRITE_GAMBLER;9;gambler.png;;2;10;STAY;LEFT;3;personnage;;;
 CeladonGameCorner;CELADON_GAME_CORNER;SPRITE_FOULARD_WOMAN;13;foulard_woman.png;;2;13;STAY;LEFT;4;personnage;;;
 CeladonGameCorner;CELADON_GAME_CORNER;SPRITE_FISHER;37;fisher.png;;5;11;STAY;RIGHT;5;personnage;;;
 CeladonGameCorner;CELADON_GAME_CORNER;SPRITE_MOM_GEISHA;26;mom_geisha.png;;8;11;STAY;LEFT;6;personnage;;;
@@ -102,8 +102,8 @@ CeladonMart4F;CELADON_MART_4F;SPRITE_BLACK_HAIR_BOY_2;10;black_hair_boy_2.png;;1
 CeladonMart4F;CELADON_MART_4F;SPRITE_BUG_CATCHER;4;bug_catcher.png;;5;2;WALK;2;3;personnage;;;
 CeladonMart5F;CELADON_MART_5F;SPRITE_GENTLEMAN;14;gentleman.png;;14;5;WALK;1;1;personnage;;;
 CeladonMart5F;CELADON_MART_5F;SPRITE_SAILOR;17;sailor.png;;2;6;STAY;NONE;2;personnage;;;
-CeladonMart5F;CELADON_MART_5F;SPRITE_MART_GUY;36;mart_guy.png;1;5;3;STAY;DOWN;3;magasin;X_ACCURACY,GUARD_SPEC,DIRE_HIT,X_ATTACK,X_DEFEND,X_SPEED,X_SP_ATK;;
-CeladonMart5F;CELADON_MART_5F;SPRITE_MART_GUY;36;mart_guy.png;2;6;3;STAY;DOWN;4;magasin;HP_UP,PP_UP,PROTEIN,IRON,CARBOS,CALCIUM;;
+CeladonMart5F;CELADON_MART_5F;SPRITE_MART_GUY;36;mart_guy.png;1;5;3;STAY;DOWN;3;magasin;X_ACCURACY,GUARD_SPEC,DIRE_HIT,X_ATTACK,X_DEFEND,X_SPEED,X_SP_ATK,X_SP_DEF;;
+CeladonMart5F;CELADON_MART_5F;SPRITE_MART_GUY;36;mart_guy.png;2;6;3;STAY;DOWN;4;magasin;HP_UP,PP_UP,PROTEIN,IRON,CARBOS,CALCIUM,ZINC;;
 CeladonMartRoof;CELADON_MART_ROOF;SPRITE_BLACK_HAIR_BOY_2;10;black_hair_boy_2.png;;10;4;STAY;LEFT;1;personnage;;;
 CeladonMartRoof;CELADON_MART_ROOF;SPRITE_LITTLE_GIRL;7;little_girl.png;;5;5;WALK;0;2;personnage;;;
 CeladonMartRoof;CELADON_MART_ROOF;;;;1;5;5;;;;objet_offert;TM13_ICE_BEAM;;
@@ -191,7 +191,7 @@ CinnabarGym;CINNABAR_GYM;SPRITE_NERD;73;nerd.png;8;3;10;STAY;DOWN;8;dresseur;OPP
 CinnabarGym;CINNABAR_GYM;SPRITE_GYM_HELPER;34;gym_helper.png;;16;13;STAY;DOWN;9;personnage;;;
 CinnabarIsland;CINNABAR_ISLAND;SPRITE_GIRL;11;girl.png;;12;5;WALK;2;1;personnage;;;
 CinnabarIsland;CINNABAR_ISLAND;SPRITE_GAMBLER;9;gambler.png;;14;6;STAY;NONE;2;personnage;;;
-CinnabarLab;CINNABAR_LAB;SPRITE_FISHER;37;fisher.png;;1;3;STAY;NONE;1;personnage;;;
+CinnabarLab;CINNABAR_LAB;SPRITE_FISHER;37;fisher.png;;1;4;STAY;NONE;1;personnage;;;
 CinnabarLabFossilRoom;CINNABAR_LAB_FOSSIL_ROOM;SPRITE_OAK_AIDE;30;oak_aide.png;1;5;2;WALK;2;1;pnj_libelle;Cloneur;;
 CinnabarLabFossilRoom;CINNABAR_LAB_FOSSIL_ROOM;SPRITE_OAK_AIDE;30;oak_aide.png;2;7;6;STAY;UP;2;pnj_libelle;Résurecteur de fossile;;
 CinnabarLabFossilRoom;CINNABAR_LAB_FOSSIL_ROOM;SPRITE_OAK_AIDE;30;oak_aide.png;;0;5;STAY;UP;3;personnage;;;
@@ -269,9 +269,9 @@ FuchsiaGym;FUCHSIA_GYM;SPRITE_GYM_HELPER;34;gym_helper.png;;7;15;STAY;DOWN;8;per
 FuchsiaMart;FUCHSIA_MART;SPRITE_MART_GUY;36;mart_guy.png;1;0;5;STAY;RIGHT;1;magasin;ULTRA_BALL,GREAT_BALL,SUPER_POTION,HYPER_POTION,REVIVE,FULL_HEAL,SUPER_REPEL,TM06_TOXIC,TM37_SLUDGE_BOMB,TM33_REFLECT,TM18_COUNTER,TM39_SWIFT,TM20_X_SCISSOR;;
 FuchsiaMart;FUCHSIA_MART;SPRITE_FAT_BALD_GUY;8;fat_bald_guy.png;;4;2;STAY;NONE;2;personnage;;;
 FuchsiaMart;FUCHSIA_MART;SPRITE_LASS;5;lass.png;;6;5;WALK;1;3;personnage;;;
-FuchsiaMeetingRoom;FUCHSIA_MEETING_ROOM;SPRITE_WHITE_PLAYER;33;white_player.png;;4;1;STAY;DOWN;1;personnage;;;
-FuchsiaMeetingRoom;FUCHSIA_MEETING_ROOM;SPRITE_WHITE_PLAYER;33;white_player.png;;0;2;STAY;UP;2;personnage;;;
-FuchsiaMeetingRoom;FUCHSIA_MEETING_ROOM;SPRITE_WHITE_PLAYER;33;white_player.png;;10;1;STAY;DOWN;3;personnage;;;
+FuchsiaMeetingRoom;FUCHSIA_MEETING_ROOM;SPRITE_WHITE_PLAYER;33;white_player.png;;6;2;WALK;0;1;personnage;;;
+FuchsiaMeetingRoom;FUCHSIA_MEETING_ROOM;SPRITE_WHITE_PLAYER;33;white_player.png;;0;3;STAY;DOWN;2;personnage;;;
+FuchsiaMeetingRoom;FUCHSIA_MEETING_ROOM;SPRITE_WHITE_PLAYER;33;white_player.png;;11;4;STAY;NONE;3;personnage;;;
 FuchsiaPokecenter;FUCHSIA_POKECENTER;SPRITE_NURSE;39;nurse.png;1;3;1;STAY;DOWN;1;dresseur;OPP_JOY;;
 FuchsiaPokecenter;FUCHSIA_POKECENTER;SPRITE_ROCKER;31;rocker.png;;2;3;STAY;NONE;2;personnage;;;
 FuchsiaPokecenter;FUCHSIA_POKECENTER;SPRITE_LASS;5;lass.png;;6;5;WALK;2;3;personnage;;;
@@ -382,10 +382,10 @@ MtMoonPokecenter;MT_MOON_POKECENTER;SPRITE_FAT_BALD_GUY;8;fat_bald_guy.png;1;10;
 MtMoonPokecenter;MT_MOON_POKECENTER;SPRITE_CLIPBOARD;121;clipboard.png;;7;2;STAY;NONE;5;personnage;;;
 MtMoonPokecenter;MT_MOON_POKECENTER;SPRITE_CABLE_CLUB_WOMAN;40;cable_club_woman.png;;11;2;STAY;DOWN;6;personnage;;;
 MtMoonPokecenter;MT_MOON_POKECENTER;SPRITE_CHANSEY;81;chansey.png;;4;1;STAY;DOWN;7;personnage;;;
-MtMoonSquare;MT_MOON_SQUARE;SPRITE_CLEFAIRY;79;clefairy.png;;7;8;WALK;0;1;personnage;;;
-MtMoonSquare;MT_MOON_SQUARE;SPRITE_CLEFAIRY;79;clefairy.png;;9;8;WALK;0;2;personnage;;;
+MtMoonSquare;MT_MOON_SQUARE;SPRITE_CLEFAIRY;79;clefairy.png;;6;8;WALK;0;1;personnage;;;
+MtMoonSquare;MT_MOON_SQUARE;SPRITE_CLEFAIRY;79;clefairy.png;;8;8;WALK;0;2;personnage;;;
 MtMoonSquare;MT_MOON_SQUARE;SPRITE_BALL;112;ball.png;1;24;5;STAY;NONE;3;objet;SOUL_STONE;;
-MtMoonSquare;MT_MOON_SQUARE;;;;2;8;8;;;;cache_objet;MOON_STONE;oui;
+MtMoonSquare;MT_MOON_SQUARE;;;;2;7;8;;;;cache_objet;MOON_STONE;oui;
 PalletBluesHouse;PALLET_BLUES_HOUSE;SPRITE_DAISY;15;daisy.png;;2;3;STAY;RIGHT;1;personnage;;;
 PalletBluesHouse;PALLET_BLUES_HOUSE;SPRITE_DAISY;15;daisy.png;;6;4;WALK;1;2;personnage;;oui;invisible au début du jeu (hide_show_data)
 PalletBluesHouse;PALLET_BLUES_HOUSE;SPRITE_MAP;119;map.png;1;3;3;STAY;NONE;3;objet_offert;TOWN_MAP;;
@@ -526,8 +526,8 @@ Route11;ROUTE_11;SPRITE_GAMBLER;9;gambler.png;7;33;3;STAY;UP;7;dresseur;OPP_GAMB
 Route11;ROUTE_11;SPRITE_BUG_CATCHER;4;bug_catcher.png;8;43;5;STAY;RIGHT;8;dresseur;OPP_YOUNGSTER 8;;
 Route11;ROUTE_11;SPRITE_BLACK_HAIR_BOY_2;10;black_hair_boy_2.png;9;45;16;STAY;LEFT;9;dresseur;OPP_ENGINEER 2;;
 Route11;ROUTE_11;SPRITE_BUG_CATCHER;4;bug_catcher.png;10;22;12;STAY;UP;10;dresseur;OPP_YOUNGSTER 9;;
-Route11;ROUTE_11;;;;11;48;5;;;;cache_objet;ESCAPE_ROPE;oui;
-Route11;ROUTE_11;;;;12;55;17;;;;cache_objet;MAX_REVIVE;oui;
+Route11;ROUTE_11;;;;11;55;0;;;;cache_objet;MAX_REVIVE;oui;
+Route11;ROUTE_11;;;;12;48;15;;;;cache_objet;ESCAPE_ROPE;oui;
 Route11Gate1F;ROUTE_11_GATE_1F;SPRITE_GUARD;47;guard.png;;4;1;STAY;NONE;1;personnage;;;
 Route11Gate2F;ROUTE_11_GATE_2F;SPRITE_BUG_CATCHER;4;bug_catcher.png;1;4;2;WALK;2;1;echange;HERACROSS/MANKEY;;
 Route11Gate2F;ROUTE_11_GATE_2F;SPRITE_OAK_AIDE;30;oak_aide.png;2;2;6;STAY;NONE;2;recompense;ITEMFINDER/30;;
@@ -794,7 +794,6 @@ SaffronCity;SAFFRON_CITY;SPRITE_GENTLEMAN;14;gentleman.png;;30;12;STAY;DOWN;11;p
 SaffronCity;SAFFRON_CITY;SPRITE_PIDGEOT;89;pidgeot.png;;31;12;STAY;DOWN;12;personnage;;oui;invisible au début du jeu (hide_show_data)
 SaffronCity;SAFFRON_CITY;SPRITE_ROCKER;31;rocker.png;;18;8;STAY;UP;13;personnage;;oui;invisible au début du jeu (hide_show_data)
 SaffronCity;SAFFRON_CITY;SPRITE_ROCKET;22;rocket.png;;18;22;STAY;DOWN;14;personnage;;;
-SaffronCity;SAFFRON_CITY;SPRITE_ROCKET;22;rocket.png;;19;22;STAY;DOWN;15;personnage;;oui;invisible au début du jeu (hide_show_data)
 SaffronCopycatsHouse1F;SAFFRON_COPYCATS_HOUSE_1F;SPRITE_MOM_GEISHA;26;mom_geisha.png;;2;2;STAY;DOWN;1;personnage;;;
 SaffronCopycatsHouse1F;SAFFRON_COPYCATS_HOUSE_1F;SPRITE_FAT_BALD_GUY;8;fat_bald_guy.png;;5;4;STAY;LEFT;2;personnage;;;
 SaffronCopycatsHouse1F;SAFFRON_COPYCATS_HOUSE_1F;SPRITE_CHANSEY;81;chansey.png;;1;4;WALK;1;3;personnage;;;
@@ -1083,8 +1082,8 @@ ViridianForest;VIRIDIAN_FOREST;SPRITE_LASS;5;lass.png;7;3;41;STAY;RIGHT;9;dresse
 ViridianForest;VIRIDIAN_FOREST;;;;8;1;18;;;;cache_objet;POTION;oui;
 ViridianForest;VIRIDIAN_FOREST;;;;9;17;42;;;;cache_objet;ANTIDOTE;oui;
 ViridianForestNorthGate;VIRIDIAN_FOREST_NORTH_GATE;SPRITE_BLACK_HAIR_BOY_2;10;black_hair_boy_2.png;;3;2;STAY;NONE;1;personnage;;;
-ViridianForestNorthGate;VIRIDIAN_FOREST_NORTH_GATE;SPRITE_OLD_PERSON;35;old_person.png;;2;5;STAY;NONE;2;personnage;;;
-ViridianForestSouthGate;VIRIDIAN_FOREST_SOUTH_GATE;SPRITE_GIRL;11;girl.png;;8;4;STAY;LEFT;1;personnage;;;
+ViridianForestNorthGate;VIRIDIAN_FOREST_NORTH_GATE;SPRITE_OLD_PERSON;35;old_person.png;;6;5;STAY;NONE;2;personnage;;;
+ViridianForestSouthGate;VIRIDIAN_FOREST_SOUTH_GATE;SPRITE_GIRL;11;girl.png;;8;5;STAY;LEFT;1;personnage;;;
 ViridianForestSouthGate;VIRIDIAN_FOREST_SOUTH_GATE;SPRITE_LITTLE_GIRL;7;little_girl.png;1;2;4;WALK;1;2;objet_offert;POKE_BALL;;
 ViridianGym;VIRIDIAN_GYM;SPRITE_GIOVANNI;21;giovanni.png;1;2;1;STAY;DOWN;1;dresseur;OPP_GIOVANNI 3|TM27_FISSURE;;
 ViridianGym;VIRIDIAN_GYM;SPRITE_BLACK_HAIR_BOY_1;6;black_hair_boy_1.png;2;12;7;STAY;DOWN;2;dresseur;OPP_COOLTRAINER_M 5;;
@@ -1104,7 +1103,7 @@ ViridianMart;VIRIDIAN_MART;SPRITE_BLACK_HAIR_BOY_1;6;black_hair_boy_1.png;;3;3;S
 ViridianNicknameHouse;VIRIDIAN_NICKNAME_HOUSE;SPRITE_BALDING_GUY;50;balding_guy.png;;5;3;STAY;NONE;1;personnage;;;
 ViridianNicknameHouse;VIRIDIAN_NICKNAME_HOUSE;SPRITE_LITTLE_GIRL;7;little_girl.png;;1;4;WALK;1;2;personnage;;;
 ViridianNicknameHouse;VIRIDIAN_NICKNAME_HOUSE;SPRITE_SPEAROW;93;spearow.png;;5;5;WALK;2;3;personnage;;;
-ViridianNicknameHouse;VIRIDIAN_NICKNAME_HOUSE;SPRITE_CLIPBOARD;121;clipboard.png;;4;0;STAY;NONE;4;personnage;;;
+ViridianNicknameHouse;VIRIDIAN_NICKNAME_HOUSE;SPRITE_CLIPBOARD;121;clipboard.png;;4;3;STAY;NONE;4;personnage;;;
 ViridianPokecenter;VIRIDIAN_POKECENTER;SPRITE_NURSE;39;nurse.png;;3;1;STAY;DOWN;1;personnage;;;
 ViridianPokecenter;VIRIDIAN_POKECENTER;SPRITE_GENTLEMAN;14;gentleman.png;;10;5;WALK;1;2;personnage;;;
 ViridianPokecenter;VIRIDIAN_POKECENTER;SPRITE_BLACK_HAIR_BOY_1;6;black_hair_boy_1.png;;4;3;STAY;NONE;3;personnage;;;

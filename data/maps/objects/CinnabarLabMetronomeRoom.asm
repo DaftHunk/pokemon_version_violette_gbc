@@ -1,4 +1,4 @@
-Lab3Object:
+CinnabarLabMetronomeRoomObject:
 	db $17 ; border block
 
 	db 2 ; warps

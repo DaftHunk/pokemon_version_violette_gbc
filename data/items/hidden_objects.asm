@@ -186,7 +186,7 @@ HiddenObjectPointers:
 	dw Route10HiddenObjects
 	dw Route10SouthHiddenObjects
 	dw IndigoPlateauLobbyHiddenObjects
-	dw CinnabarLab4HiddenObjects
+	dw CinnabarCinnabarLabFossilRoomHiddenObjects
 	dw BikeShopHiddenObjects
 	dw Route11HiddenObjects
 	dw Route12HiddenObjects
@@ -858,7 +858,7 @@ IndigoPlateauLobbyHiddenObjects:
 	db BANK(OpenPokemonCenterPC)
 	dw OpenPokemonCenterPC
 	db $FF
-CinnabarLab4HiddenObjects:
+CinnabarCinnabarLabFossilRoomHiddenObjects:
 	db $04,$00,$04
 	db BANK(OpenPokemonCenterPC)
 	dw OpenPokemonCenterPC
