@@ -1,4 +1,4 @@
-_Lab1Text1::
+_CinnabarLabText1::
 	text "Ici on étudie"
 	line "les #mon."
 
@@ -8,25 +8,25 @@ _Lab1Text1::
 	cont "pour les étudier."
 	done
 
-_Lab1Text2::
+_CinnabarLabText2::
 	text "Voici une photo"
 	line "du créateur de ce"
 	cont "Labo: Le Dr.Fuji!"
 	done
 
-_Lab1Text3::
+_CinnabarLabText3::
 	text "Salle de réunion"
 	line "du Labo #mon"
 	done
 
-_Lab1Text4::
+_CinnabarLabText4::
 	text "Département"
 	line "Recherche et"
 	cont "Développement du"
 	cont "Labo #mon"
 	done
 
-_Lab1Text5::
+_CinnabarLabText5::
 	text "Salle de test du"
 	line "Labo #mon"
 	done

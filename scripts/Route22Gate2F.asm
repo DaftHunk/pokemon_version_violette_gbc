@@ -1,5 +1,5 @@
 Route22GateUpstairsScript:
-	jp EnableAutoTextBoxDrawing
+	jp DisableAutoTextBoxDrawing
 
 Route22GateUpstairsTextPointers:
 	dw Route22GateUpstairsText_Assistant
@@ -7,7 +7,7 @@ Route22GateUpstairsTextPointers:
 	dw Route22GateUpstairsText_Cup
 	dw Route22GateUpstairsText_Champion
 	dw Route22GateUpstairsText_Champion
-	dw Route22GateUpstairsText_Binoculars
+	dw Route22GateUpstairsText_Place
 
 Route22GateUpstairsText_Assistant:
 	TX_ASM
@@ -51,11 +51,44 @@ Route22GateUpstairsText_ExpCatchUp:
 	db "@"
 
 Route22GateUpstairsText_Cup:
+	TX_ASM
+	ld hl, Route22GateUpstairsText_CupText
+	call PrintText
+	jp TextScriptEnd
+
+Route22GateUpstairsText_CupText:
 	TX_FAR _Route22GateUpstairsText_Cup
 	db "@"
 
 Route22GateUpstairsText_Champion:
+	TX_ASM
+	ld hl, Route22GateUpstairsText_ChampionText
+	call PrintText
+	jp TextScriptEnd
+
+Route22GateUpstairsText_ChampionText:
 	TX_FAR _Route22GateUpstairsText_Champion
+	db "@"
+
+Route22GateUpstairsText_Place:
+	TX_ASM
+	ld hl, Route22GateUpstairsText_Binoculars
+	ld b, SPRITE_FACING_UP
+
+	call PrintTextIfFacing
+	jp c, TextScriptEnd ; wrong direction: no interaction
+
+	ld d, PLACE_INDIGOPLATEAU
+	callba DisplayPhotoLocation
+	ld hl, .caption
+	call PrintText
+	callba RestoreAfterPhoto
+	jp TextScriptEnd
+.caption
+	text "La mythique Route"
+	line "Victoire s'étend"
+	cont "devant vos yeux!"
+	prompt
 	db "@"
 
 Route22GateUpstairsText_Binoculars:

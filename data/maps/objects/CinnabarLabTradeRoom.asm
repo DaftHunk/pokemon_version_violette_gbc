@@ -1,11 +1,12 @@
-Lab2Object:
+CinnabarLabTradeRoomObject:
 	db $17 ; border block
 
 	db 2 ; warps
 	warp 2, 7, 2, CINNABAR_LAB
 	warp 3, 7, 2, CINNABAR_LAB
 
-	db 0 ; signs
+	db 1 ; signs	
+	sign  3,  0, 4 ; CinnabarLabTradeRoomSign_Photo
 
 	db 3 ; objects
 	object SPRITE_NERD, 3, 2, STAY, DOWN, 1 ; person

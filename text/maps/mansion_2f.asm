@@ -27,13 +27,6 @@ _Mansion2FText3::
 	cont "découvert."
 	done
 
-_Mansion2FText4::
-	text "Rapport:"
-	line "10 Juillet."
-	cont "Le #mon fut"
-	cont "baptisé Mew."
-	done
-
 _Mansion2FText_520c2::
 	text "Un interrupteur!"
 

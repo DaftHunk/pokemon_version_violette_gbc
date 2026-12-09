@@ -375,6 +375,14 @@ _XSpDefDescription::
 	next "en combat."
 	prompt
 
+_PhotoAlbumDescription::
+	text "Album regroupant"
+	line "les photos."
+
+	para "Utiliser pour"
+	line "l'ouvrir."
+	prompt
+
 _HM01Description::
 	text "Appuyer sur SELECT"
 	line "devant un buisson"

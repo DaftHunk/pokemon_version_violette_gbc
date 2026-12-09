@@ -9,23 +9,17 @@ _Route16GateUpstairsText_4982f::
 	line "ensemble!"
 	done
 
-_Route16GateUpstairsText_4983b::
+_Route16GateUpstairsText_Binoculars::
 	text "Vous regardez"
-	line "dans les"
-	cont "jumelles qui"
-	cont "pointent vers"
+	line "dans les jumelles"
+	cont "qui pointent vers"
 	cont "l'Est."
-
-	para "Vous voyez le"
-	line "centre commercial"
-	cont "de Céladopole!"
 	done
 
 _Route16GateUpstairsBinocularsHoohText::
 	text "Vous regardez"
-	line "dans les"
-	cont "jumelles qui"
-	cont "pointent vers"
+	line "dans les jumelles"
+	cont "qui pointent vers"
 	cont "le Nord..."
 
 	para "Vous apercevez"

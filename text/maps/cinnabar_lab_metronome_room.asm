@@ -33,13 +33,13 @@ _TM35NoRoomText::
 	line "est plein!"
 	done
 
-_Lab3Text2::
+_CinnabarLabMetronomeRoomText2::
 	text "Evoli évolue en"
 	line "4 #mon de"
 	cont "type différent."
 	done
 
-_Lab3Text3::
+_CinnabarLabMetronomeRoomText3::
 	text "Il y a un e-mail!"
 
 	para "..."
@@ -64,6 +64,6 @@ _Lab3Text3::
 	para "..."
 	done
 
-_Lab3Text5::
+_CinnabarLabMetronomeRoomText5::
 	text "Un tuyau à ambre!"
 	done

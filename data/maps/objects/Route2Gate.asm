@@ -7,7 +7,8 @@ Route2GateObject:
 	warp 4, 7, 4, -1
 	warp 5, 7, 4, -1
 
-	db 0 ; signs
+	db 1 ; signs
+	sign 2,  0, 3 ; Route2GateSign_Photo
 
 	db 2 ; objects
 	object SPRITE_OAK_AIDE, 1, 4, STAY, LEFT, 1 ; person

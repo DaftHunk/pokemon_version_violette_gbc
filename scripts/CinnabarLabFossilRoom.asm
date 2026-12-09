@@ -1,15 +1,15 @@
-Lab4Script:
+CinnabarLabFossilRoomScript:
 	jp EnableAutoTextBoxDrawing
 
-Lab4TextPointers:
-	dw Lab4Text1
-	dw Lab4Text2
-	dw Lab4Text3
-	dw Lab4Text4
-	dw Lab4Text5
-	dw Lab4Text6
+CinnabarLabFossilRoomTextPointers:
+	dw CinnabarLabFossilRoomText1
+	dw CinnabarLabFossilRoomText2
+	dw CinnabarLabFossilRoomText3
+	dw CinnabarLabFossilRoomText4
+	dw CinnabarLabFossilRoomText5
+	dw CinnabarLabFossilRoomText6
 
-Lab4Script_GetFossilsInBag:
+CinnabarLabFossilRoomScript_GetFossilsInBag:
 ; construct a list of all fossils in the player's bag
 	xor a
 	ld [wFilteredBagItemsCount], a
@@ -50,11 +50,11 @@ FossilsList:
 	db OLD_AMBER
 	db $00
 
-Lab4Text1:
+CinnabarLabFossilRoomText1:
 	TX_ASM
 	
 	;joenote - do not allow if the cloning event sequence has been initiated
-	ld hl, Lab4Text_MachineUsed
+	ld hl, CinnabarLabFossilRoomText_MachineUsed
 	CheckEvent EVENT_GAVE_GENE_TO_LAB
 	jr nz, .done
 	CheckEvent EVENT_CLONING_STILL_GESTATING
@@ -62,16 +62,16 @@ Lab4Text1:
 
 	CheckEvent EVENT_GAVE_FOSSIL_TO_LAB
 	jr nz, .asm_75d96
-	ld hl, Lab4Text_75dc6
+	ld hl, CinnabarLabFossilRoomText_75dc6
 	call PrintText
-	call Lab4Script_GetFossilsInBag
+	call CinnabarLabFossilRoomScript_GetFossilsInBag
 	ld a, [wFilteredBagItemsCount]
 	and a
 	jr z, .asm_75d8d
 	callba GiveFossilToCinnabarLab
 	jr .asm_75d93
 .asm_75d8d
-	ld hl, Lab4Text_75dcb
+	ld hl, CinnabarLabFossilRoomText_75dcb
 .done
 	call PrintText
 .asm_75d93
@@ -79,12 +79,12 @@ Lab4Text1:
 .asm_75d96
 	CheckEventAfterBranchReuseA EVENT_LAB_STILL_REVIVING_FOSSIL, EVENT_GAVE_FOSSIL_TO_LAB
 	jr z, .asm_75da2
-	ld hl, Lab4Text_75dd0
+	ld hl, CinnabarLabFossilRoomText_75dd0
 	call PrintText
 	jr .asm_75d93
 .asm_75da2
 	call LoadFossilItemAndMonNameBank1D
-	ld hl, Lab4Text_75dd5
+	ld hl, CinnabarLabFossilRoomText_75dd5
 	call PrintText
 	SetEvent EVENT_LAB_HANDING_OVER_FOSSIL_MON
 	ld a, [wFossilMon]
@@ -95,23 +95,23 @@ Lab4Text1:
 	ResetEvents EVENT_GAVE_FOSSIL_TO_LAB, EVENT_LAB_STILL_REVIVING_FOSSIL, EVENT_LAB_HANDING_OVER_FOSSIL_MON
 	jr .asm_75d93
 
-Lab4Text_75dc6:
-	TX_FAR _Lab4Text_75dc6
+CinnabarLabFossilRoomText_75dc6:
+	TX_FAR _CinnabarLabFossilRoomText_75dc6
 	db "@"
 
-Lab4Text_75dcb:
-	TX_FAR _Lab4Text_75dcb
+CinnabarLabFossilRoomText_75dcb:
+	TX_FAR _CinnabarLabFossilRoomText_75dcb
 	db "@"
 
-Lab4Text_75dd0:
-	TX_FAR _Lab4Text_75dd0
+CinnabarLabFossilRoomText_75dd0:
+	TX_FAR _CinnabarLabFossilRoomText_75dd0
 	db "@"
 
-Lab4Text_75dd5:
-	TX_FAR _Lab4Text_75dd5
+CinnabarLabFossilRoomText_75dd5:
+	TX_FAR _CinnabarLabFossilRoomText_75dd5
 	db "@"
 
-Lab4Text2:
+CinnabarLabFossilRoomText2:
 	TX_ASM
 	ld a, $3
 	ld [wWhichTrade], a
@@ -123,10 +123,10 @@ LoadFossilItemAndMonNameBank1D:
 
 	
 ;joenote - adding a cloning NPC
-Lab4Text3:
+CinnabarLabFossilRoomText3:
 	TX_ASM
 ;do not allow if the fossil event sequence has been initiated
-	ld hl, Lab4Text_MachineUsed
+	ld hl, CinnabarLabFossilRoomText_MachineUsed
 	CheckEvent EVENT_GAVE_FOSSIL_TO_LAB
 	jp nz, .done
 	CheckEvent EVENT_LAB_STILL_REVIVING_FOSSIL
@@ -136,7 +136,7 @@ Lab4Text3:
 	CheckEvent EVENT_CLONING_STILL_GESTATING	;still gestating pokemon
 	jp nz, .done
 	
-	ld hl, Lab4Text_Party
+	ld hl, CinnabarLabFossilRoomText_Party
 	ld a, [wPartyCount]
 	cp 2
 	jp c, .done
@@ -148,7 +148,7 @@ Lab4Text3:
 	
 ;do not allow cloning of legendary pokemon
 	ld a, [wPartyMon1Species]
-	ld hl, Lab4Text_Legend
+	ld hl, CinnabarLabFossilRoomText_Legend
 	cp MEW
 	jp z, .done
 	cp MEWTWO
@@ -165,10 +165,10 @@ Lab4Text3:
 	jp z, .done
 
 	callba GenericMoneyDisplayScript
-	ld hl, Lab4Text_Clone0
+	ld hl, CinnabarLabFossilRoomText_Clone0
 	call PrintText
 	call YesNoChoice
-	ld hl, Lab4Text_Bye
+	ld hl, CinnabarLabFossilRoomText_Bye
 	ld a, [wCurrentMenuItem]
 	and a
 	jp nz, .done
@@ -182,7 +182,7 @@ Lab4Text3:
 	call HasEnoughMoney
 	jr nc, .enoughMoney
 	; not enough money
-	ld hl, Lab4Text_NoMoney
+	ld hl, CinnabarLabFossilRoomText_NoMoney
 	jp .done
 .enoughMoney
 	; Charge 200 money
@@ -228,18 +228,18 @@ Lab4Text3:
 	and $0F
 	ld [wBuffer+3], a
 	
-	ld hl, Lab4Text_Clone1
+	ld hl, CinnabarLabFossilRoomText_Clone1
 	call PrintText
 	call YesNoChoice
-	ld hl, Lab4Text_Bye
+	ld hl, CinnabarLabFossilRoomText_Bye
 	ld a, [wCurrentMenuItem]
 	and a
 	jr nz, .done
 	
-	ld hl, Lab4Text_Clone2
+	ld hl, CinnabarLabFossilRoomText_Clone2
 	call PrintText
 	call YesNoChoice
-	ld hl, Lab4Text_Bye
+	ld hl, CinnabarLabFossilRoomText_Bye
 	ld a, [wCurrentMenuItem]
 	and a
 	jr nz, .done
@@ -253,7 +253,7 @@ Lab4Text3:
 	call HasEnoughMoney
 	jr nc, .enoughMoney2
 	; not enough money
-	ld hl, Lab4Text_NoMoney
+	ld hl, CinnabarLabFossilRoomText_NoMoney
 	jr .done
 .enoughMoney2
 	; Charge 10000 money
@@ -277,7 +277,7 @@ Lab4Text3:
 	ld [wFossilMon], a
 	SetEvent EVENT_GAVE_GENE_TO_LAB
 	SetEvent EVENT_CLONING_STILL_GESTATING
-	ld hl, Lab4Text_Clone3
+	ld hl, CinnabarLabFossilRoomText_Clone3
 
 .done
 	call PrintText
@@ -285,7 +285,7 @@ Lab4Text3:
 	jp TextScriptEnd
 
 .getMon
-	ld hl, Lab4Text_Clone4
+	ld hl, CinnabarLabFossilRoomText_Clone4
 	call PrintText
 	
 	ld a, [wFossilMon]
@@ -314,104 +314,104 @@ Lab4Text3:
 	jr .end
 	
 
-Lab4Text4:
+CinnabarLabFossilRoomText4:
 	TX_ASM
-	ld hl, Lab4Text_Book1A
+	ld hl, CinnabarLabFossilRoomText_Book1A
 	call PrintText
-	ld hl, Lab4Text_Book0
+	ld hl, CinnabarLabFossilRoomText_Book0
 	call PrintText
 	call YesNoChoice
-	ld hl, Lab4Text_Bye
+	ld hl, CinnabarLabFossilRoomText_Bye
 	ld a, [wCurrentMenuItem]
 	and a
 	jr nz, .done
-	ld hl, Lab4Text_Book1B
+	ld hl, CinnabarLabFossilRoomText_Book1B
 .done
 	call PrintText
 	jp TextScriptEnd
 
-Lab4Text5:
+CinnabarLabFossilRoomText5:
 	TX_ASM
-	ld hl, Lab4Text_Book2A
+	ld hl, CinnabarLabFossilRoomText_Book2A
 	call PrintText
-	ld hl, Lab4Text_Book0
+	ld hl, CinnabarLabFossilRoomText_Book0
 	call PrintText
 	call YesNoChoice
-	ld hl, Lab4Text_Bye
+	ld hl, CinnabarLabFossilRoomText_Bye
 	ld a, [wCurrentMenuItem]
 	and a
 	jr nz, .done
-	ld hl, Lab4Text_Book2B
+	ld hl, CinnabarLabFossilRoomText_Book2B
 .done
 	call PrintText
 	jp TextScriptEnd
 
-Lab4Text6:
+CinnabarLabFossilRoomText6:
 	TX_ASM
-	ld hl, Lab4Text_Book3A
+	ld hl, CinnabarLabFossilRoomText_Book3A
 	call PrintText
-	ld hl, Lab4Text_Book0
+	ld hl, CinnabarLabFossilRoomText_Book0
 	call PrintText
 	call YesNoChoice
-	ld hl, Lab4Text_Bye
+	ld hl, CinnabarLabFossilRoomText_Bye
 	ld a, [wCurrentMenuItem]
 	and a
 	jr nz, .done
-	ld hl, Lab4Text_Book3B
+	ld hl, CinnabarLabFossilRoomText_Book3B
 .done
 	call PrintText
 	jp TextScriptEnd
 
 
 
-Lab4Text_Clone0:
-	TX_FAR _Lab4Text_Clone0
+CinnabarLabFossilRoomText_Clone0:
+	TX_FAR _CinnabarLabFossilRoomText_Clone0
 	db "@"
-Lab4Text_Clone1:
-	TX_FAR _Lab4Text_Clone1
+CinnabarLabFossilRoomText_Clone1:
+	TX_FAR _CinnabarLabFossilRoomText_Clone1
 	db "@"
-Lab4Text_Clone2:
-	TX_FAR _Lab4Text_Clone2
+CinnabarLabFossilRoomText_Clone2:
+	TX_FAR _CinnabarLabFossilRoomText_Clone2
 	db "@"
-Lab4Text_Clone3:
-	TX_FAR _Lab4Text_Clone3
+CinnabarLabFossilRoomText_Clone3:
+	TX_FAR _CinnabarLabFossilRoomText_Clone3
 	db "@"
-Lab4Text_Clone4:
-	TX_FAR _Lab4Text_Clone4
+CinnabarLabFossilRoomText_Clone4:
+	TX_FAR _CinnabarLabFossilRoomText_Clone4
 	db "@"
-Lab4Text_MachineUsed:
-	TX_FAR _Lab4Text_MachineUsed
+CinnabarLabFossilRoomText_MachineUsed:
+	TX_FAR _CinnabarLabFossilRoomText_MachineUsed
 	db "@"
-Lab4Text_Bye:
-	TX_FAR _Lab4Text_Bye
+CinnabarLabFossilRoomText_Bye:
+	TX_FAR _CinnabarLabFossilRoomText_Bye
 	db "@"
-Lab4Text_NoMoney:
-	TX_FAR _Lab4Text_NoMoney
+CinnabarLabFossilRoomText_NoMoney:
+	TX_FAR _CinnabarLabFossilRoomText_NoMoney
 	db "@"
-Lab4Text_Party:
-	TX_FAR _Lab4Text_Party
+CinnabarLabFossilRoomText_Party:
+	TX_FAR _CinnabarLabFossilRoomText_Party
 	db "@"
-Lab4Text_Legend:
-	TX_FAR _Lab4Text_Legend
+CinnabarLabFossilRoomText_Legend:
+	TX_FAR _CinnabarLabFossilRoomText_Legend
 	db "@"
-Lab4Text_Book0:
-	TX_FAR _Lab4Text_Book0
+CinnabarLabFossilRoomText_Book0:
+	TX_FAR _CinnabarLabFossilRoomText_Book0
 	db "@"
-Lab4Text_Book1A:
-	TX_FAR _Lab4Text_Book1A
+CinnabarLabFossilRoomText_Book1A:
+	TX_FAR _CinnabarLabFossilRoomText_Book1A
 	db "@"
-Lab4Text_Book1B:
-	TX_FAR _Lab4Text_Book1B
+CinnabarLabFossilRoomText_Book1B:
+	TX_FAR _CinnabarLabFossilRoomText_Book1B
 	db "@"
-Lab4Text_Book2A:
-	TX_FAR _Lab4Text_Book2A
+CinnabarLabFossilRoomText_Book2A:
+	TX_FAR _CinnabarLabFossilRoomText_Book2A
 	db "@"
-Lab4Text_Book2B:
-	TX_FAR _Lab4Text_Book2B
+CinnabarLabFossilRoomText_Book2B:
+	TX_FAR _CinnabarLabFossilRoomText_Book2B
 	db "@"
-Lab4Text_Book3A:
-	TX_FAR _Lab4Text_Book3A
+CinnabarLabFossilRoomText_Book3A:
+	TX_FAR _CinnabarLabFossilRoomText_Book3A
 	db "@"
-Lab4Text_Book3B:
-	TX_FAR _Lab4Text_Book3B
+CinnabarLabFossilRoomText_Book3B:
+	TX_FAR _CinnabarLabFossilRoomText_Book3B
 	db "@"

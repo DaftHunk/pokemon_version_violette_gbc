@@ -46,7 +46,7 @@ SilphCo10TextPointers:
 	dw PickUpItemText
 	dw PickUpItemText
 	dw PickUpItemText
-	dw SilphCo10Text_Porygon
+	dw SilphCo10Text_PorygonPhoto
 
 SilphCo10TrainerHeader0:
 	dbEventFlagBit EVENT_BEAT_SAFFRON_SILPH_CO_10F_TRAINER_0
@@ -122,14 +122,30 @@ SilphCo10AfterBattleText2:
 	TX_FAR _SilphCo10AfterBattleText2
 	db "@"
 
-SilphCo10Text_Porygon:
+SilphCo10Text_PorygonPhoto:
 	TX_ASM
-	ld hl, SilphCo10Text_PorygonText
+	SetEvent EVENT_PHOTO_ALBUM_0 + PHOTO_PORYGON
+	ld d, PHOTO_PORYGON
+	callba DisplayPhoto
+	ld hl, .caption
 	call PrintText
+	callba RestoreAfterPhoto
+
+	xor a
+	ldh [hWY], a ; fix to allow DisplayPokedex after RestoreAfterPhoto
 	ld a, PORYGON
 	call DisplayPokedex
+
 	jp TextScriptEnd
 
-SilphCo10Text_PorygonText:
-	TX_FAR _SilphCo10Text_PorygonText
+.caption
+	text "Un Porygon fait"
+	line "plein de lumière"
+	cont "sur le moniteur!"
+
+	para "Oulah!"
+	line "C'est un coup à"
+	cont "faire une crise"
+	cont "d'épilepsie!"
+	prompt
 	db "@"

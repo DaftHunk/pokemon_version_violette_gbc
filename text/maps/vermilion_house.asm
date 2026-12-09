@@ -1,15 +1,15 @@
-_VermilionHouse1Text1::
+_VermilionPidgeyHouseText1::
 	text "Mon Roucool va"
 	line "apporter une"
 	cont "lettre jusqu'à"
 	cont "Safrania au Nord!"
 	done
 
-_VermilionHouse1Text2::
+_VermilionPidgeyHouseText2::
 	text "Roucool: Rourou!"
 	prompt
 
-_VermilionHouse1Text3::
+_VermilionPidgeyHouseText3::
 	text "Cher Julio,"
 	line "j'espère te voir"
 	cont "très bientôt."

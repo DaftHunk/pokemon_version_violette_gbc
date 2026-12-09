@@ -57,7 +57,7 @@ _BluesHouseText2AfterElite4::
 	done
 
 _BluesHouseText3::
-	text "Une carte de"
+	text "Une Carte de"
 	line "Kanto! Ça serait"
 	cont "cool de l'avoir,"
 	cont "non?"

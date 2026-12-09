@@ -7,7 +7,7 @@ CeruleanPrinterObject:
 
 	db 4 ; signs
 	sign 7, 1, 2 ; CeruleanPrinterText_Printer
-	sign 6, 0, 3 ; CeruleanPrinterSign_Poster
+	sign 6, 0, 3 ; CeruleanPrinterSign_Photo
 	sign 0, 1, 4 ; CeruleanPrinterSign_Sheves
 	sign 1, 1, 4 ; CeruleanPrinterSign_Sheves
 

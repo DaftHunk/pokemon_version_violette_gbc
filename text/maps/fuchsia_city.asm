@@ -41,7 +41,7 @@ _FuchsiaCityText_Town::
 
 _FuchsiaCityText_Museum::
 	text "Parc Safari"
-	line "Aquariums"
+	line "Salle de réunion"
 	done
 
 _FuchsiaCityText_Safari::

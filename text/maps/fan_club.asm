@@ -161,14 +161,3 @@ _FanClubText7::
 	line "C'est vraiment"
 	cont "pas cool..."
 	done
-
-_FanClubText_Sign1::
-	text "Ecoutons donc"
-	line "l'avis des"
-	cont "autres dresseurs!"
-	done
-
-_FanClubText_Sign2::
-	text "Si on te nargue,"
-	line "nargue en retour!"
-	done

@@ -1,17 +1,17 @@
-_LavenderHouse1Text_1d8d1::
+_LavenderFujisHouseText_1d8d1::
 	text "Ce sacré M.Fuji"
 	line "n'est pas là."
 	cont "Où est-il?"
 	done
 
-_LavenderHouse1Text_1d8d6::
+_LavenderFujisHouseText_1d8d6::
 	text "M.Fuji a prié"
 	line "pour le repos de"
 	cont "la mère de"
 	cont "Osselait."
 	done
 
-_LavenderHouse1Text_1d8f4::
+_LavenderFujisHouseText_1d8f4::
 	text "Voici la maison"
 	line "de M.Fuji."
 
@@ -24,22 +24,22 @@ _LavenderHouse1Text_1d8f4::
 	cont "et abandonnés!"
 	done
 
-_LavenderHouse1Text_1d8f9::
+_LavenderFujisHouseText_1d8f9::
 	text "C'est si doux!"
 	line "Faire un câlin à"
 	cont "un #mon,"
 	cont "c'est chou!"
 	done
 
-_LavenderHouse1Text3::
+_LavenderFujisHouseText3::
 	text "Psykokwak: Kwak!"
 	prompt
 
-_LavenderHouse1Text4::
+_LavenderFujisHouseText4::
 	text "Nidorino: Nido!"
 	prompt
 
-_LavenderHouse1Text_1d94c::
+_LavenderFujisHouseText_1d94c::
 	text "M.Fuji: <PLAYER>."
 
 	para "Ta quête pour"
@@ -81,7 +81,7 @@ _MrFujiAfterFluteText::
 	line "t'a été utile?"
 	done
 
-_LavenderHouse1Text6::
+_LavenderFujisHouseText6::
 	text "Grand concours de"
 	line "dessin de"
 	cont "#mon!"

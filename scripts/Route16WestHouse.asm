@@ -35,6 +35,7 @@ Route16WestHouseCannotAccessCheck:
 Route16WestHouseTextPointers:
 	dw Route16WestHouseTextLetter
 	dw Route16WestHouseTextStairs
+	dw Route16WestHouseSign_Photo
 
 Route16WestHouseTextLetter:
 	TX_FAR _Route16WestHouseTextLetter
@@ -42,4 +43,19 @@ Route16WestHouseTextLetter:
 
 Route16WestHouseTextStairs:
 	TX_FAR _Route16WestHouseTextStairs
+	db "@"
+
+Route16WestHouseSign_Photo:
+	TX_ASM
+	SetEvent EVENT_PHOTO_ALBUM_0 + PHOTO_CHARMANDER
+	ld d, PHOTO_CHARMANDER
+	callba DisplayPhoto
+	ld hl, .caption
+	call PrintText
+	callba RestoreAfterPhoto
+	jp TextScriptEnd
+.caption
+	text "Salamèche, mon"
+	line "premier Pokémon"
+	prompt
 	db "@"

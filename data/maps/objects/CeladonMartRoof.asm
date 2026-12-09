@@ -4,11 +4,13 @@ CeladonMartRoofObject:
 	db 1 ; warps
 	warp 15, 2, 0, CELADON_MART_5F
 
-	db 4 ; signs
+	db 6 ; signs
 	sign 10, 1, 3 ; CeladonMartRoofText3
 	sign 11, 1, 4 ; CeladonMartRoofText4
 	sign 12, 2, 5 ; CeladonMartRoofText5
 	sign 13, 2, 6 ; CeladonMartRoofText6
+	sign 17, 4, 7 ; CeladonMartRoofSign_Place
+	sign 17, 5, 7 ; CeladonMartRoofSign_Place
 
 	db 2 ; objects
 	object SPRITE_BLACK_HAIR_BOY_2, 10, 4, STAY, LEFT, 1 ; person

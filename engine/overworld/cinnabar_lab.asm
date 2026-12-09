@@ -73,19 +73,19 @@ GiveFossilToCinnabarLab:
 	ret
 
 LabFossil_610ae:
-	TX_FAR _Lab4Text_610ae
+	TX_FAR _CinnabarLabFossilRoomText_610ae
 	db "@"
 
 LabFossil_610b3:
-	TX_FAR _Lab4Text_610b3
+	TX_FAR _CinnabarLabFossilRoomText_610b3
 	db "@"
 
 LabFossil_610b8:
-	TX_FAR _Lab4Text_610b8
+	TX_FAR _CinnabarLabFossilRoomText_610b8
 	db "@"
 
 LabFossil_610bd:
-	TX_FAR _Lab4Text_610bd
+	TX_FAR _CinnabarLabFossilRoomText_610bd
 	db "@"
 
 PrintFossilsInBag:

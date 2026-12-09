@@ -1,30 +1,30 @@
-Lab1Script:
+CinnabarLabScript:
 	call EnableAutoTextBoxDrawing
 	ret
 
-Lab1TextPointers:
-	dw Lab1Text1
-	dw Lab1Text2
-	dw Lab1Text3
-	dw Lab1Text4
-	dw Lab1Text5
+CinnabarLabTextPointers:
+	dw CinnabarLabText1
+	dw CinnabarLabText2
+	dw CinnabarLabText3
+	dw CinnabarLabText4
+	dw CinnabarLabText5
 
-Lab1Text1:
-	TX_FAR _Lab1Text1
+CinnabarLabText1:
+	TX_FAR _CinnabarLabText1
 	db "@"
 
-Lab1Text2:
-	TX_FAR _Lab1Text2
+CinnabarLabText2:
+	TX_FAR _CinnabarLabText2
 	db "@"
 
-Lab1Text3:
-	TX_FAR _Lab1Text3
+CinnabarLabText3:
+	TX_FAR _CinnabarLabText3
 	db "@"
 
-Lab1Text4:
-	TX_FAR _Lab1Text4
+CinnabarLabText4:
+	TX_FAR _CinnabarLabText4
 	db "@"
 
-Lab1Text5:
-	TX_FAR _Lab1Text5
+CinnabarLabText5:
+	TX_FAR _CinnabarLabText5
 	db "@"

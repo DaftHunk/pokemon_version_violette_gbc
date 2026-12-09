@@ -1,14 +1,14 @@
-PewterHouse2Script:
+PewterSpeechHouseScript:
 	jp EnableAutoTextBoxDrawing
 
-PewterHouse2TextPointers:
-	dw PewterHouse2Text1
-	dw PewterHouse2Text2
+PewterSpeechHouseTextPointers:
+	dw PewterSpeechHouseText1
+	dw PewterSpeechHouseText2
 
-PewterHouse2Text1:
-	TX_FAR _PewterHouse2Text1
+PewterSpeechHouseText1:
+	TX_FAR _PewterSpeechHouseText1
 	db "@"
 
-PewterHouse2Text2:
-	TX_FAR _PewterHouse2Text2
+PewterSpeechHouseText2:
+	TX_FAR _PewterSpeechHouseText2
 	db "@"

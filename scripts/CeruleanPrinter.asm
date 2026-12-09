@@ -4,7 +4,7 @@ CeruleanPrinterScript:
 CeruleanPrinterTextPointers:
 	dw CeruleanPrinterText
 	dw CeruleanPrinterText_Printer
-	dw CeruleanPrinterSign_Poster
+	dw CeruleanPrinterSign_Photo
 	dw CeruleanPrinterSign_Sheves
 
 CeruleanPrinterText:
@@ -37,8 +37,19 @@ CeruleanPrinterText_Printer:
 	prompt
 	db "@"
 
-CeruleanPrinterSign_Poster:
-	TX_FAR _CeruleanPrinterSign_Poster
+CeruleanPrinterSign_Photo:
+	TX_ASM
+	SetEvent EVENT_PHOTO_ALBUM_0 + PHOTO_ABRA
+	ld d, PHOTO_ABRA
+	callba DisplayPhoto
+	ld hl, .caption
+	call PrintText
+	callba RestoreAfterPhoto
+	jp TextScriptEnd
+.caption
+	text "Abra se reposant"
+	line "face à Azuria"
+	prompt
 	db "@"
 
 CeruleanPrinterSign_Sheves:

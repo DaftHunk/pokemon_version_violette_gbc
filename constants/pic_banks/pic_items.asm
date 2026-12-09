@@ -60,113 +60,115 @@ ItemIcons:: ; anchor label: gives the ROM bank to CopyVideoData
 	SoulStoneIcon:     INCBIN "gfx/items/soul_stone.2bpp"
 	MistStoneIcon:     INCBIN "gfx/items/mist_stone.2bpp"
 	TMHMIcon:          INCBIN "gfx/items/tm_hm.2bpp"        ; shared by every TM/HM
-	
+	PhotoAlbum:        INCBIN "gfx/items/photo_album.2bpp"
+
 ; one pointer per item ID ($01-$65), indexed by (item ID - 1) * 2
 ; 0 = no icon (badges, COIN, elevator floors); TMs/HMs ($C4	) are handled in code
 ItemIconPointers::
-    dw MasterBallIcon     ; $01 MASTER_BALL
-    dw UltraBallIcon      ; $02 ULTRA_BALL
-    dw GreatBallIcon      ; $03 GREAT_BALL
-    dw PokeBallIcon       ; $04 POKE_BALL
-    dw 0                  ; $05 TOWN_MAP (no icon)
-    dw BicycleIcon        ; $06 BICYCLE
-    dw SurfboardIcon      ; $07 SURFBOARD
-    dw 0                  ; $08 SAFARI_BALL (no icon)
-    dw 0                  ; $09 POKEDEX (no icon)
-    dw MoonStoneIcon      ; $0A MOON_STONE
-    dw StatusHealIcon     ; $0B ANTIDOTE
-    dw StatusHealIcon     ; $0C BURN_HEAL
-    dw StatusHealIcon     ; $0D ICE_HEAL
-    dw StatusHealIcon     ; $0E AWAKENING
-    dw StatusHealIcon     ; $0F PARLYZ_HEAL
-    dw FullRestoreIcon    ; $10 FULL_RESTORE
-    dw HyperPotionIcon    ; $11 MAX_POTION
-    dw HyperPotionIcon    ; $12 HYPER_POTION
-    dw PotionIcon         ; $13 SUPER_POTION
-    dw PotionIcon         ; $14 POTION
-    dw 0                  ; $15 BOULDERBADGE (no icon)
-    dw 0                  ; $16 CASCADEBADGE (no icon)
-    dw 0                  ; $17 THUNDERBADGE (no icon)
-    dw 0                  ; $18 RAINBOWBADGE (no icon)
-    dw 0                  ; $19 SOULBADGE (no icon)
-    dw 0                  ; $1A MARSHBADGE (no icon)
-    dw 0                  ; $1B VOLCANOBADGE (no icon)
-    dw 0                  ; $1C EARTHBADGE (no icon)
-    dw EscapeRopeIcon     ; $1D ESCAPE_ROPE
-    dw RepelIcon          ; $1E REPEL
-    dw OldAmberIcon       ; $1F OLD_AMBER
-    dw FireStoneIcon      ; $20 FIRE_STONE
-    dw ThunderStoneIcon   ; $21 THUNDER_STONE
-    dw WaterStoneIcon     ; $22 WATER_STONE
-    dw HpUpIcon           ; $23 HP_UP
-    dw VitaminIcon        ; $24 PROTEIN
-    dw VitaminIcon        ; $25 IRON
-    dw VitaminIcon        ; $26 CARBOS
-    dw VitaminIcon        ; $27 CALCIUM
-    dw VitaminIcon        ; $28 ZINC
-    dw RareCandyIcon      ; $29 RARE_CANDY
-    dw DomeFossilIcon     ; $2A DOME_FOSSIL
-    dw HelixFossilIcon    ; $2B HELIX_FOSSIL
-    dw SecretKeyIcon      ; $2C SECRET_KEY
-    dw AdnIcon            ; $2D BERSERK_ADN
-    dw BikeVoucherIcon    ; $2E BIKE_VOUCHER
-    dw XItemIcon          ; $2F X_ACCURACY
-    dw LeafStoneIcon      ; $30 LEAF_STONE
-    dw CardKeyIcon        ; $31 CARD_KEY
-    dw NuggetIcon         ; $32 NUGGET
-    dw AdnIcon            ; $33 M_GENE
-    dw PokeDollIcon       ; $34 POKE_DOLL
-    dw FullRestoreIcon    ; $35 FULL_HEAL
-    dw ReviveIcon         ; $36 REVIVE
-    dw MaxReviveIcon      ; $37 MAX_REVIVE
-    dw XItemIcon          ; $38 GUARD_SPEC
-    dw RepelIcon          ; $39 SUPER_REPEL
-    dw RepelIcon          ; $3A MAX_REPEL
-    dw XItemIcon          ; $3B DIRE_HIT
-    dw 0                  ; $3C COIN (no icon)
-    dw FreshWaterIcon     ; $3D FRESH_WATER
-    dw SodaPopIcon        ; $3E SODA_POP
-    dw LemonadeIcon       ; $3F LEMONADE
-    dw SSTicketIcon       ; $40 S_S_TICKET
-    dw GoldTeethIcon      ; $41 GOLD_TEETH
-    dw XItemIcon          ; $42 X_ATTACK
-    dw XItemIcon          ; $43 X_DEFEND
-    dw XItemIcon          ; $44 X_SPEED
-    dw XItemIcon          ; $45 X_SP_ATK
-    dw XItemIcon          ; $46 X_SP_DEF
-    dw CoinCaseIcon       ; $47 COIN_CASE
-    dw OaksParcelIcon     ; $48 OAKS_PARCEL
-    dw ItemfinderIcon     ; $49 ITEMFINDER
-    dw SilphScopeIcon     ; $4A SILPH_SCOPE
-    dw PokefluteIcon      ; $4B POKE_FLUTE
-    dw LiftKeyIcon        ; $4C LIFT_KEY
-    dw ExpAllIcon         ; $4D EXP_ALL
-    dw OldRodIcon         ; $4E OLD_ROD
-    dw GoodRodIcon        ; $4F GOOD_ROD
-    dw SuperRodIcon       ; $50 SUPER_ROD
-    dw PPUpIcon           ; $51 PP_UP
-    dw EtherIcon          ; $52 ETHER
-    dw EtherIcon          ; $53 MAX_ETHER
-    dw EtherIcon          ; $54 ELIXER
-    dw EtherIcon          ; $55 MAX_ELIXER
-    dw 0                  ; $56 FLOOR_B2F (no icon)
-    dw 0                  ; $57 FLOOR_B1F (no icon)
-    dw 0                  ; $58 FLOOR_1F (no icon)
-    dw 0                  ; $59 FLOOR_2F (no icon)
-    dw 0                  ; $5A FLOOR_3F (no icon)
-    dw 0                  ; $5B FLOOR_4F (no icon)
-    dw 0                  ; $5C FLOOR_5F (no icon)
-    dw 0                  ; $5D FLOOR_6F (no icon)
-    dw 0                  ; $5E FLOOR_7F (no icon)
-    dw 0                  ; $5F FLOOR_8F (no icon)
-    dw 0                  ; $60 FLOOR_9F (no icon)
-    dw 0                  ; $61 FLOOR_10F (no icon)
-    dw 0                  ; $62 FLOOR_11F (no icon)
-    dw 0                  ; $63 FLOOR_B4F (no icon)
-    dw MetalCoatIcon      ; $64 METAL_COAT
-    dw ExpCatchUpIcon     ; $65 EXP_CATCH_UP
-    dw SoulStoneIcon      ; $66 SOUL_STONE
-    dw MistStoneIcon      ; $67 MIST_STONE
+	dw MasterBallIcon     ; $01 MASTER_BALL
+	dw UltraBallIcon      ; $02 ULTRA_BALL
+	dw GreatBallIcon      ; $03 GREAT_BALL
+	dw PokeBallIcon       ; $04 POKE_BALL
+	dw 0                  ; $05 TOWN_MAP (no icon)
+	dw BicycleIcon        ; $06 BICYCLE
+	dw SurfboardIcon      ; $07 SURFBOARD
+	dw 0                  ; $08 SAFARI_BALL (no icon)
+	dw 0                  ; $09 POKEDEX (no icon)
+	dw MoonStoneIcon      ; $0A MOON_STONE
+	dw StatusHealIcon     ; $0B ANTIDOTE
+	dw StatusHealIcon     ; $0C BURN_HEAL
+	dw StatusHealIcon     ; $0D ICE_HEAL
+	dw StatusHealIcon     ; $0E AWAKENING
+	dw StatusHealIcon     ; $0F PARLYZ_HEAL
+	dw FullRestoreIcon    ; $10 FULL_RESTORE
+	dw HyperPotionIcon    ; $11 MAX_POTION
+	dw HyperPotionIcon    ; $12 HYPER_POTION
+	dw PotionIcon         ; $13 SUPER_POTION
+	dw PotionIcon         ; $14 POTION
+	dw 0                  ; $15 BOULDERBADGE (no icon)
+	dw 0                  ; $16 CASCADEBADGE (no icon)
+	dw 0                  ; $17 THUNDERBADGE (no icon)
+	dw 0                  ; $18 RAINBOWBADGE (no icon)
+	dw 0                  ; $19 SOULBADGE (no icon)
+	dw 0                  ; $1A MARSHBADGE (no icon)
+	dw 0                  ; $1B VOLCANOBADGE (no icon)
+	dw 0                  ; $1C EARTHBADGE (no icon)
+	dw EscapeRopeIcon     ; $1D ESCAPE_ROPE
+	dw RepelIcon          ; $1E REPEL
+	dw OldAmberIcon       ; $1F OLD_AMBER
+	dw FireStoneIcon      ; $20 FIRE_STONE
+	dw ThunderStoneIcon   ; $21 THUNDER_STONE
+	dw WaterStoneIcon     ; $22 WATER_STONE
+	dw HpUpIcon           ; $23 HP_UP
+	dw VitaminIcon        ; $24 PROTEIN
+	dw VitaminIcon        ; $25 IRON
+	dw VitaminIcon        ; $26 CARBOS
+	dw VitaminIcon        ; $27 CALCIUM
+	dw VitaminIcon        ; $28 ZINC
+	dw RareCandyIcon      ; $29 RARE_CANDY
+	dw DomeFossilIcon     ; $2A DOME_FOSSIL
+	dw HelixFossilIcon    ; $2B HELIX_FOSSIL
+	dw SecretKeyIcon      ; $2C SECRET_KEY
+	dw AdnIcon            ; $2D BERSERK_ADN
+	dw BikeVoucherIcon    ; $2E BIKE_VOUCHER
+	dw XItemIcon          ; $2F X_ACCURACY
+	dw LeafStoneIcon      ; $30 LEAF_STONE
+	dw CardKeyIcon        ; $31 CARD_KEY
+	dw NuggetIcon         ; $32 NUGGET
+	dw AdnIcon            ; $33 M_GENE
+	dw PokeDollIcon       ; $34 POKE_DOLL
+	dw FullRestoreIcon    ; $35 FULL_HEAL
+	dw ReviveIcon         ; $36 REVIVE
+	dw MaxReviveIcon      ; $37 MAX_REVIVE
+	dw XItemIcon          ; $38 GUARD_SPEC
+	dw RepelIcon          ; $39 SUPER_REPEL
+	dw RepelIcon          ; $3A MAX_REPEL
+	dw XItemIcon          ; $3B DIRE_HIT
+	dw 0                  ; $3C COIN (no icon)
+	dw FreshWaterIcon     ; $3D FRESH_WATER
+	dw SodaPopIcon        ; $3E SODA_POP
+	dw LemonadeIcon       ; $3F LEMONADE
+	dw SSTicketIcon       ; $40 S_S_TICKET
+	dw GoldTeethIcon      ; $41 GOLD_TEETH
+	dw XItemIcon          ; $42 X_ATTACK
+	dw XItemIcon          ; $43 X_DEFEND
+	dw XItemIcon          ; $44 X_SPEED
+	dw XItemIcon          ; $45 X_SP_ATK
+	dw XItemIcon          ; $46 X_SP_DEF
+	dw CoinCaseIcon       ; $47 COIN_CASE
+	dw OaksParcelIcon     ; $48 OAKS_PARCEL
+	dw ItemfinderIcon     ; $49 ITEMFINDER
+	dw SilphScopeIcon     ; $4A SILPH_SCOPE
+	dw PokefluteIcon      ; $4B POKE_FLUTE
+	dw LiftKeyIcon        ; $4C LIFT_KEY
+	dw ExpAllIcon         ; $4D EXP_ALL
+	dw OldRodIcon         ; $4E OLD_ROD
+	dw GoodRodIcon        ; $4F GOOD_ROD
+	dw SuperRodIcon       ; $50 SUPER_ROD
+	dw PPUpIcon           ; $51 PP_UP
+	dw EtherIcon          ; $52 ETHER
+	dw EtherIcon          ; $53 MAX_ETHER
+	dw EtherIcon          ; $54 ELIXER
+	dw EtherIcon          ; $55 MAX_ELIXER
+	dw 0                  ; $56 FLOOR_B2F (no icon)
+	dw 0                  ; $57 FLOOR_B1F (no icon)
+	dw 0                  ; $58 FLOOR_1F (no icon)
+	dw 0                  ; $59 FLOOR_2F (no icon)
+	dw 0                  ; $5A FLOOR_3F (no icon)
+	dw 0                  ; $5B FLOOR_4F (no icon)
+	dw 0                  ; $5C FLOOR_5F (no icon)
+	dw 0                  ; $5D FLOOR_6F (no icon)
+	dw 0                  ; $5E FLOOR_7F (no icon)
+	dw 0                  ; $5F FLOOR_8F (no icon)
+	dw 0                  ; $60 FLOOR_9F (no icon)
+	dw 0                  ; $61 FLOOR_10F (no icon)
+	dw 0                  ; $62 FLOOR_11F (no icon)
+	dw 0                  ; $63 FLOOR_B4F (no icon)
+	dw MetalCoatIcon      ; $64 METAL_COAT
+	dw ExpCatchUpIcon     ; $65 EXP_CATCH_UP
+	dw SoulStoneIcon      ; $66 SOUL_STONE
+	dw MistStoneIcon      ; $67 MIST_STONE
+	dw PhotoAlbum         ; $68 PHOTO_ALBUM
 
 GetItemIconPointer::
 ; input: de = byte offset within ItemIconPointers

@@ -127,9 +127,9 @@ endif
 
 #gbcnote - use Cjsv to compile as CGB-only rom; the audio engine needs WRAM bank switching
 #pokeblue_opt 	= -cjsv -k 01 -l 0x33 -m 0x13 -p 0 -r 03 -t "POKEMON BLUE"
-pokeblue_pad       = 0x00
+pokeblue_pad	   = 0x00
 pokeblue_debug_pad = 0xff
-pokeblue_opt       = -Cjsv -n 0 -k 01 -l 0x33 -m 0x13 -r 03 -t "PKMN VIOLETTE"
+pokeblue_opt	   = -Cjsv -n 0 -k 01 -l 0x33 -m 0x13 -r 03 -t "PKMN VIOLETTE"
 pokeblue_debug_opt = -Cjsv -n 0 -k 01 -l 0x33 -m 0x13 -r 03 -t "PKMN VIOLETTE"
 
 %.gbc: $$(%_obj) layout.link
@@ -145,6 +145,28 @@ gfx/mainmenu/intro_nido_3.2bpp: rgbgfx += -Z
 gfx/tiles/game_boy.2bpp: tools/gfx += --remove-duplicates
 gfx/tiles/theend.2bpp: tools/gfx += --interleave --png=$<
 gfx/tilesets/%.2bpp: tools/gfx += --trim-whitespace
+
+### Photos and Places: add or remove PNGs in gfx/photo or gfx/places
+### Then add constants in constants\places.asm or constants\photo.asm
+### Then run python generated_scripts\gen_photo.py
+data/photo.asm: gfx/photo.asm ;
+constants/photo.asm: gfx/photo.asm ;
+gfx/photo/%.2bpp: gfx/photo/%.q.png gfx/photo/%.hex
+	$(RGBGFX) --colors hex:gfx/photo/$*.hex -o $@ -p gfx/photo/$*.gbcpal -a gfx/photo/$*.attrmap $<
+gfx/photo/%.gbcpal: gfx/photo/%.q.png gfx/photo/%.hex
+	$(RGBGFX) --colors hex:gfx/photo/$*.hex -o gfx/photo/$*.2bpp -p $@ -a gfx/photo/$*.attrmap $<
+gfx/photo/%.attrmap: gfx/photo/%.q.png gfx/photo/%.hex
+	$(RGBGFX) --colors hex:gfx/photo/$*.hex -o gfx/photo/$*.2bpp -p gfx/photo/$*.gbcpal -a $@ $<
+gfx/photo/%.hex: ;
+data/places.asm: gfx/places.asm ;
+constants/places.asm: gfx/places.asm ;
+gfx/places/%.2bpp: gfx/places/%.q.png gfx/places/%.hex
+	$(RGBGFX) --colors hex:gfx/places/$*.hex -o $@ -p gfx/places/$*.gbcpal -a gfx/places/$*.attrmap $<
+gfx/places/%.gbcpal: gfx/places/%.q.png gfx/places/%.hex
+	$(RGBGFX) --colors hex:gfx/places/$*.hex -o gfx/places/$*.2bpp -p $@ -a gfx/places/$*.attrmap $<
+gfx/places/%.attrmap: gfx/places/%.q.png gfx/places/%.hex
+	$(RGBGFX) --colors hex:gfx/places/$*.hex -o gfx/places/$*.2bpp -p gfx/places/$*.gbcpal -a $@ $<
+gfx/places/%.hex: ;
 
 %.png: ;
 

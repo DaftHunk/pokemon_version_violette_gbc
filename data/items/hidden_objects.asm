@@ -179,14 +179,14 @@ HiddenObjectPointers:
 	dw SafariZoneRestHouse3HiddenObjects
 	dw SafariZoneRestHouse4HiddenObjects
 	dw Route15GateUpstairsHiddenObjects
-	dw LavenderHouse1HiddenObjects
+	dw LavenderFujisHouseHiddenObjects
 	dw CeladonMansionRoofHiddenObjects
-	dw CeladonMansion5HiddenObjects
+	dw CeladonMansionRoofHouseHiddenObjects
 	dw FightingDojoHiddenObjects
 	dw Route10HiddenObjects
 	dw Route10SouthHiddenObjects
 	dw IndigoPlateauLobbyHiddenObjects
-	dw CinnabarLab4HiddenObjects
+	dw CinnabarCinnabarLabFossilRoomHiddenObjects
 	dw BikeShopHiddenObjects
 	dw Route11HiddenObjects
 	dw Route12HiddenObjects
@@ -813,7 +813,7 @@ Route15GateUpstairsHiddenObjects:
 	db BANK(Route15GateLeftBinoculars)
 	dw Route15GateLeftBinoculars
 	db $FF
-LavenderHouse1HiddenObjects:
+LavenderFujisHouseHiddenObjects:
 	db $01,$00,$00
 	db BANK(PrintMagazinesText)
 	dw PrintMagazinesText
@@ -828,7 +828,7 @@ CeladonMansionRoofHiddenObjects:
 	db $0a,$00,RARE_CANDY
 	dbw BANK(HiddenItems),HiddenItems
 	db $FF
-CeladonMansion5HiddenObjects:
+CeladonMansionRoofHouseHiddenObjects:
 	db $00,$03,(LinkCableHelp_id - TextPredefs) / 2 + 1
 	db BANK(PrintBlackboardLinkCableText)
 	dw PrintBlackboardLinkCableText
@@ -847,18 +847,18 @@ FightingDojoHiddenObjects:
 	db BANK(PrintFightingDojoText)
 	dw PrintFightingDojoText
 	db $00,$04,$04
-	db BANK(PrintFightingDojoText2)
-	dw PrintFightingDojoText2
+	db BANK(PrintFightingDojoText_Photo1)
+	dw PrintFightingDojoText_Photo1
 	db $00,$05,$04
-	db BANK(PrintFightingDojoText3)
-	dw PrintFightingDojoText3
+	db BANK(PrintFightingDojoText_Photo2)
+	dw PrintFightingDojoText_Photo2
 	db $FF
 IndigoPlateauLobbyHiddenObjects:
 	db $07,$0f,$04
 	db BANK(OpenPokemonCenterPC)
 	dw OpenPokemonCenterPC
 	db $FF
-CinnabarLab4HiddenObjects:
+CinnabarCinnabarLabFossilRoomHiddenObjects:
 	db $04,$00,$04
 	db BANK(OpenPokemonCenterPC)
 	dw OpenPokemonCenterPC
@@ -996,7 +996,7 @@ Route20HiddenObjects:
 	dbw BANK(HiddenItems),HiddenItems
 	db $FF
 MtMoonSquareHiddenObjects:
-	db $08,$08,MOON_STONE
+	db $08,$07,MOON_STONE
 	dbw BANK(HiddenItems),HiddenItems
 	db $FF
 Route16HiddenObjects:

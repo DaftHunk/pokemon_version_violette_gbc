@@ -328,6 +328,11 @@ INCLUDE "scripts/CinnabarIsland.asm"
 INCLUDE "data/maps/objects/CinnabarIsland.asm"
 CinnabarIslandBlocks: INCBIN "maps/CinnabarIsland.blk"
 
+INCLUDE "data/maps/headers/Lighthouse.asm"
+INCLUDE "scripts/Lighthouse.asm"
+INCLUDE "data/maps/objects/Lighthouse.asm"
+LighthouseBlocks: INCBIN "maps/Lighthouse.blk"
+
 
 SECTION "bank7",ROMX,BANK[$7]
 
@@ -339,20 +344,23 @@ UndergroundPathEntranceRoute8Blocks: INCBIN "maps/UndergroundPathRoute8.blk"
 
 OaksLabBlocks: INCBIN "maps/PalletOaksLab.blk"
 
+; Houses with default layout
 Route16HouseBlocks:
 Route2HouseBlocks:
-SaffronHouse1Blocks:
-SaffronHouse2Blocks:
-VermilionHouse1Blocks:
-NameRaterBlocks:
-LavenderHouse1Blocks:
-LavenderHouse2Blocks:
-CeruleanHouse1Blocks:
-PewterHouse1Blocks:
-PewterHouse2Blocks:
-ViridianHouseBlocks: INCBIN "maps/Route16FlyHouse.blk"
+SaffronPidgeyHouseBlocks:
+SaffronMrPsyHouseBlocks:
+LavenderNameRaterBlocks:
+CeruleanTradeHouseBlocks:
+PewterSpeechHouseBlocks: INCBIN "maps/Route16FlyHouse.blk"
 
-CeladonMansion5Blocks: INCBIN "maps/CeladonMansionRoofHouse.blk"
+; Houses with Photo Frame
+LavenderFujisHouseBlocks:
+LavenderCuboneHouseBlocks:
+ViridianNicknameHouseBlocks:
+VermilionPidgeyHouseBlocks:
+PewterNidoranHouseBlocks: INCBIN "maps/PewterNidoranHouse.blk"
+
+CeladonMansionRoofHouseBlocks: INCBIN "maps/CeladonMansionRoofHouse.blk"
 
 CeladonSchoolBlocks:
 ViridianSchoolBlocks: INCBIN "maps/CeladonSchool.blk"
@@ -504,16 +512,6 @@ INCLUDE "data/maps/headers/Route16FlyHouse.asm"
 INCLUDE "scripts/Route16FlyHouse.asm"
 INCLUDE "data/maps/objects/Route16FlyHouse.asm"
 
-INCLUDE "data/maps/headers/Route22Gate1F.asm"
-INCLUDE "scripts/Route22Gate1F.asm"
-INCLUDE "data/maps/objects/Route22Gate1F.asm"
-Route22GateBlocks: INCBIN "maps/Route22Gate1F.blk"
-
-INCLUDE "data/maps/headers/Route22Gate2F.asm"
-INCLUDE "scripts/Route22Gate2F.asm"
-INCLUDE "data/maps/objects/Route22Gate2F.asm"
-Route22GateUpstairsBlocks: INCBIN "maps/Route22Gate2F.blk"
-
 INCLUDE "data/maps/headers/BillsHouse.asm"
 INCLUDE "scripts/BillsHouse.asm"
 INCLUDE "data/maps/objects/BillsHouse.asm"
@@ -524,32 +522,15 @@ INCLUDE "scripts/BillsGarden.asm"
 INCLUDE "data/maps/objects/BillsGarden.asm"
 BillsGardenBlocks: INCBIN "maps/BillsGarden.blk"
 
-INCLUDE "data/maps/headers/Lighthouse.asm"
-INCLUDE "scripts/Lighthouse.asm"
-INCLUDE "data/maps/objects/Lighthouse.asm"
-LighthouseBlocks: INCBIN "maps/Lighthouse.blk"
-
 INCLUDE "data/maps/headers/ForgottenPassage.asm"
 INCLUDE "data/maps/headers/RuggedRoad.asm"
 INCLUDE "data/maps/headers/UndergroundPathWestEastCasino.asm"
 INCLUDE "data/maps/headers/ForgottenTownHouses.asm"
 INCLUDE "data/maps/headers/SaffronUniversity.asm"
-
-INCLUDE "data/maps/headers/CeruleanPrinter.asm"
-INCLUDE "scripts/CeruleanPrinter.asm"
-INCLUDE "data/maps/objects/CeruleanPrinter.asm"
-CeruleanPrinterBlocks: INCBIN "maps/CeruleanPrinter.blk"
-
-INCLUDE "data/maps/headers/CeruleanMelanieHouse.asm"
-INCLUDE "scripts/CeruleanMelanieHouse.asm"
-INCLUDE "data/maps/objects/CeruleanMelanieHouse.asm"
-CeruleanMelanieHouseBlocks: INCBIN "maps/CeruleanMelanieHouse.blk"
-
 INCLUDE "data/maps/headers/ForgottenDungeon1F.asm"
 INCLUDE "data/maps/headers/ForgottenDungeonB1F.asm"
 INCLUDE "data/maps/headers/ForgottenDungeonRoof.asm"
 INCLUDE "data/maps/headers/NoisyForest.asm"
-
 
 INCLUDE "engine/menu/oaks_pc.asm"
 
@@ -799,6 +780,16 @@ INCLUDE "data/maps/headers/Route7.asm"
 INCLUDE "data/maps/objects/Route7.asm"
 Route7Blocks: INCBIN "maps/Route7.blk"
 
+INCLUDE "data/maps/headers/CeruleanPrinter.asm"
+INCLUDE "scripts/CeruleanPrinter.asm"
+INCLUDE "data/maps/objects/CeruleanPrinter.asm"
+CeruleanPrinterBlocks: INCBIN "maps/CeruleanPrinter.blk"
+
+INCLUDE "data/maps/headers/CeruleanMelanieHouse.asm"
+INCLUDE "scripts/CeruleanMelanieHouse.asm"
+INCLUDE "data/maps/objects/CeruleanMelanieHouse.asm"
+CeruleanMelanieHouseBlocks: INCBIN "maps/CeruleanMelanieHouse.blk"
+
 CeladonPokecenterBlocks:
 RockTunnelPokecenterBlocks:
 MtMoonPokecenterBlocks: INCBIN "maps/CeladonPokecenter.blk"
@@ -812,6 +803,16 @@ Route16GateUpstairsBlocks:
 Route12GateUpstairsBlocks:
 Route15GateUpstairsBlocks:
 Route11GateUpstairsBlocks: INCBIN "maps/Route18Gate2F.blk"
+
+INCLUDE "data/maps/headers/Route22Gate1F.asm"
+INCLUDE "scripts/Route22Gate1F.asm"
+INCLUDE "data/maps/objects/Route22Gate1F.asm"
+Route22GateBlocks: INCBIN "maps/Route22Gate1F.blk"
+
+INCLUDE "data/maps/headers/Route22Gate2F.asm"
+INCLUDE "scripts/Route22Gate2F.asm"
+INCLUDE "data/maps/objects/Route22Gate2F.asm"
+Route22GateUpstairsBlocks: INCBIN "maps/Route22Gate2F.blk"
 
 INCLUDE "engine/predefs12.asm"
 
@@ -1448,6 +1449,11 @@ INCLUDE "scripts/VictoryRoad1F.asm"
 INCLUDE "data/maps/objects/VictoryRoad1F.asm"
 VictoryRoad1Blocks: INCBIN "maps/VictoryRoad1F.blk"
 
+INCLUDE "data/maps/headers/Route19BeachHouse.asm"
+INCLUDE "scripts/Route19BeachHouse.asm"
+INCLUDE "data/maps/objects/Route19BeachHouse.asm"
+Route19BeachHouseBlocks: INCBIN "maps/Route19BeachHouse.blk"
+
 INCLUDE "engine/predefs17_2.asm"
 
 INCLUDE "engine/hidden_object_functions17.asm"
@@ -1730,22 +1736,22 @@ CinnabarGymBlocks: INCBIN "maps/CinnabarGym.blk"
 INCLUDE "data/maps/headers/CinnabarLab.asm"
 INCLUDE "scripts/CinnabarLab.asm"
 INCLUDE "data/maps/objects/CinnabarLab.asm"
-Lab1Blocks: INCBIN "maps/CinnabarLab.blk"
+CinnabarLabBlocks: INCBIN "maps/CinnabarLab.blk"
 
 INCLUDE "data/maps/headers/CinnabarLabTradeRoom.asm"
 INCLUDE "scripts/CinnabarLabTradeRoom.asm"
 INCLUDE "data/maps/objects/CinnabarLabTradeRoom.asm"
-Lab2Blocks: INCBIN "maps/CinnabarLabTradeRoom.blk"
+CinnabarLabTradeRoomBlocks: INCBIN "maps/CinnabarLabTradeRoom.blk"
 
 INCLUDE "data/maps/headers/CinnabarLabMetronomeRoom.asm"
 INCLUDE "scripts/CinnabarLabMetronomeRoom.asm"
 INCLUDE "data/maps/objects/CinnabarLabMetronomeRoom.asm"
-Lab3Blocks: INCBIN "maps/CinnabarLabMetronomeRoom.blk"
+CinnabarLabMetronomeRoomBlocks: INCBIN "maps/CinnabarLabMetronomeRoom.blk"
 
 INCLUDE "data/maps/headers/CinnabarLabFossilRoom.asm"
 INCLUDE "scripts/CinnabarLabFossilRoom.asm"
 INCLUDE "data/maps/objects/CinnabarLabFossilRoom.asm"
-Lab4Blocks: INCBIN "maps/CinnabarLabFossilRoom.blk"
+CinnabarLabFossilRoomBlocks: INCBIN "maps/CinnabarLabFossilRoom.blk"
 
 INCLUDE "data/maps/headers/CinnabarPokecenter.asm"
 INCLUDE "scripts/CinnabarPokecenter.asm"
@@ -1793,11 +1799,6 @@ INCLUDE "data/maps/headers/Route16WestGate.asm"
 INCLUDE "scripts/Route16WestGate.asm"
 INCLUDE "data/maps/objects/Route16WestGate.asm"
 Route16WestGateBlocks: INCBIN "maps/Route16WestGate.blk"
-
-INCLUDE "data/maps/headers/Route19BeachHouse.asm"
-INCLUDE "scripts/Route19BeachHouse.asm"
-INCLUDE "data/maps/objects/Route19BeachHouse.asm"
-Route19BeachHouseBlocks: INCBIN "maps/Route19BeachHouse.blk"
 
 INCLUDE "engine/menu/league_pc.asm"
 
@@ -2325,3 +2326,13 @@ INCLUDE "engine/printer/serial.asm"
 INCLUDE "engine/printer/printer.asm"
 INCLUDE "engine/printer/printer2.asm"
 INCLUDE "engine/printer/printer_menu.asm"
+
+SECTION "Photo Viewer", ROMX
+
+INCLUDE "engine/photo_viewer.asm"
+INCLUDE "data/photo.asm"
+INCLUDE "data/places.asm"
+INCLUDE "engine/menu/photo_album.asm"
+
+INCLUDE "gfx/photo.asm"
+INCLUDE "gfx/places.asm"

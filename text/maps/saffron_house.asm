@@ -1,4 +1,4 @@
-_SaffronHouse1Text1::
+_SaffronPidgeyHouseText1::
 	text "Merci pour cette"
 	line "belle lettre, à"
 	cont "bientôt!"
@@ -8,18 +8,18 @@ _SaffronHouse1Text1::
 	cont "J'suis amoureuse!"
 	done
 
-_SaffronHouse1Text2::
+_SaffronPidgeyHouseText2::
 	text "Roucool: Rourou!"
 	prompt
 
-_SaffronHouse1Text3::
+_SaffronPidgeyHouseText3::
 	text "La Copieuse est"
 	line "mignonne! Je vais"
 	cont "lui offrir une"
 	cont "#Poupée!"
 	done
 
-_SaffronHouse1Text4::
+_SaffronPidgeyHouseText4::
 	text "J'ai reçu comme"
 	line "récompense un"
 	cont "PP Plus."

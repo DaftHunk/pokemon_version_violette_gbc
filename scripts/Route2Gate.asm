@@ -4,6 +4,7 @@ Route2GateScript:
 Route2GateTextPointers:
 	dw Route2GateText1
 	dw Route2GateText2
+	dw Route2GateSign_Photo
 
 Route2GateText1:
 	TX_ASM
@@ -36,4 +37,19 @@ Route2GateText_5d616:
 
 Route2GateText2:
 	TX_FAR _Route2GateText2
+	db "@"
+
+Route2GateSign_Photo:
+	TX_ASM
+	SetEvent EVENT_PHOTO_ALBUM_0 + PHOTO_PIKACHU
+	ld d, PHOTO_PIKACHU
+	callba DisplayPhoto
+	ld hl, .caption
+	call PrintText
+	callba RestoreAfterPhoto
+	jp TextScriptEnd
+.caption
+	text "Pikachu sauvage,"
+	line "Forêt de Jade"
+	prompt
 	db "@"

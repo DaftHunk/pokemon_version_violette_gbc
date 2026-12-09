@@ -1,4 +1,4 @@
-_Route11GateUpstairsText_494a3::
+_Route11GateUpstairsText_ItemFinder::
 	text "Il y a des objets"
 	line "invisibles sur"
 	cont "le sol."
@@ -14,9 +14,8 @@ _Route11GateUpstairsText_494a3::
 
 _BinocularsSnorlaxText::
 	text "Vous regardez"
-	line "dans les"
-	cont "jumelles qui"
-	cont "pointent vers"
+	line "dans les jumelles"
+	cont "qui pointent vers"
 	cont "l'Est."
 
 	para "Un énorme"
@@ -26,9 +25,8 @@ _BinocularsSnorlaxText::
 
 _BinocularsNoSnorlaxText::
 	text "Vous regardez"
-	line "dans les"
-	cont "jumelles qui"
-	cont "pointent vers"
+	line "dans les jumelles"
+	cont "qui pointent vers"
 	cont "l'Est."
 
 	para "C'est très beau!"
@@ -36,16 +34,9 @@ _BinocularsNoSnorlaxText::
 	cont "Bon! On y va?"
 	done
 
-_Route11GateUpstairsText_494d5::
+_Route11GateUpstairsText_Binoculars::
 	text "Vous regardez"
-	line "dans les"
-	cont "jumelles qui"
-	cont "pointent vers"
+	line "dans les jumelles"
+	cont "qui pointent vers"
 	cont "le Nord."
-
-	para "Il n'y a qu'un"
-	line "seul chemin pour"
-	cont "aller de Azuria"
-	cont "à Lavanville:"
-	cont "la Grotte Sombre!"
 	done

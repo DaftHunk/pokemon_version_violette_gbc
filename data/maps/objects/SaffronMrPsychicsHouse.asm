@@ -1,4 +1,4 @@
-SaffronHouse2Object:
+SaffronMrPsyHouseObject:
 	db $a ; border block
 
 	db 2 ; warps

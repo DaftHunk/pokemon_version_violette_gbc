@@ -5,7 +5,8 @@ Route16WestHouseObject:
 	warp 2, 7, 0, -1 ; exit1
 	warp 3, 7, 0, -1 ; exit2
 
-	db 0 ; signs
+	db 1 ; signs	
+	sign  6,  0, 3 ; Route16WestHouseSign_Photo
 
 	db 1 ; objects
 	object SPRITE_BOOK, 3, 3, STAY, NONE, 1, 0

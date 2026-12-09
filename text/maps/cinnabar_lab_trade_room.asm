@@ -1,4 +1,4 @@
-;_Lab2TextFossile::
+;_CinnabarLabTradeRoomTextFossile::
 ;	text "J'ai trouvé cet"
 ;	line "étrange fossile"
 ;	cont "sur le Mont"
@@ -9,13 +9,13 @@
 ;	cont "préhistorique!"
 ;	done
 
-_Lab2TextFossile2::
+_CinnabarLabTradeRoomTextFossile2::
 	text "Bon j'ai pas mal"
 	line "de choses à finir"
 	cont "avant de partir."
 	done
 
-_Lab2TextFossileChampion::
+_CinnabarLabTradeRoomTextFossileChampion::
 	text "J'ai trouvé cet"
 	line "étrange fossile"
 	cont "sur le Mont"
@@ -45,18 +45,18 @@ _Lab2TextFossileChampion::
 	cont "valeur longtemps."
 	done
 
-_Lab2TextFossileDome::
+_CinnabarLabTradeRoomTextFossileDome::
 	text "Proposer de"
 	line "lui acheter son"
 	cont "fossile Dôme?"
 	done
-_Lab2TextFossileHelix::
+_CinnabarLabTradeRoomTextFossileHelix::
 	text "Proposer de"
 	line "lui acheter son"
 	cont "Nautile?"
 	done
 
-_Lab2TextFossileYes::
+_CinnabarLabTradeRoomTextFossileYes::
 	text "Quoi?! Tu veux"
 	line "vraiment me"
 	cont "l'acheter?"
@@ -71,12 +71,12 @@ _Lab2TextFossileYes::
 	cont "Pierre, me voilà!"
 	done
 
-_Lab2TextFossileNo::
+_CinnabarLabTradeRoomTextFossileNo::
 	text "Ravi de t'avoir"
 	line "rencontré!"
 	done
 
-_Lab2TextFossileNoMoney::
+_CinnabarLabTradeRoomTextFossileNoMoney::
 	text "C'est gentil de"
 	line "proposer mais ne"
 	cont "me fait pas de"
@@ -84,7 +84,7 @@ _Lab2TextFossileNoMoney::
 	cont "n'as pas l'argent."
 	done
 
-_Lab2TextFossileBagFull::
+_CinnabarLabTradeRoomTextFossileBagFull::
 	text "Je serais ravi"
 	line "de te le vendre"
 	cont "mais il te faut"

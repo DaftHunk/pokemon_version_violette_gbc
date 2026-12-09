@@ -1,11 +1,12 @@
-PewterHouse1Object:
+PewterNidoranHouseObject:
 	db $a ; border block
 
 	db 2 ; warps
 	warp 2, 7, 3, -1
 	warp 3, 7, 3, -1
 
-	db 0 ; signs
+	db 1 ; signs
+	sign 6,  0, 4 ; PewterNidoranHouseSign_Photo
 
 	db 3 ; objects
 	object SPRITE_NIDORANM, 4, 5, STAY, LEFT, 1 ; person

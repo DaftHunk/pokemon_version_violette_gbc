@@ -212,6 +212,7 @@ CeladonMartRoofTextPointers:
 	dw CeladonMartRoofText5
 	dw CeladonMartRoofText5
 	dw CeladonMartRoofText6
+	dw CeladonMartRoofSign_Place
 
 CeladonMartRoofText1:
 	TX_FAR _CeladonMartRoofText1
@@ -252,4 +253,31 @@ CeladonMartRoofText5:
 
 CeladonMartRoofText6:
 	TX_FAR _CeladonMartRoofText6
+	db "@"
+
+CeladonMartRoofSign_Place:
+	TX_ASM
+	ld hl, .binoculars
+	ld b, SPRITE_FACING_RIGHT
+
+	call PrintTextIfFacing
+	jp c, TextScriptEnd ; wrong direction: no interaction
+
+	ld d, PLACE_SAFFRONCITY
+	callba DisplayPhotoLocation
+	ld hl, .caption
+	call PrintText
+	callba RestoreAfterPhoto
+	jp TextScriptEnd
+.binoculars
+	text "Vous regardez"
+	line "dans les jumelles"
+	cont "qui pointent vers"
+	cont "l'Est."
+	prompt
+	db "@"
+.caption
+	text "On peut voir"
+	line "Saffrania d'ici!"
+	prompt
 	db "@"

@@ -102,3 +102,4 @@ ItemNames:
 	db "Exp Booster@"
 	db "Pierre Ame@"
 	db "Pierre Brume@"
+	db "Album Photo@"

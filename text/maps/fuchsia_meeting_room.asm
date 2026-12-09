@@ -30,3 +30,9 @@ _FuchsiaMeetingRoomText3::
 	line "un problème pour"
 	cont "parler!"
 	done
+
+_FuchsiaMeetingRoomSign_Aquarium::
+	text "Un aquarium"
+	line "rempli de bô p'ti"
+	cont "Hypotrempe!"
+	done

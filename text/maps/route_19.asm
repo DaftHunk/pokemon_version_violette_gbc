@@ -176,6 +176,5 @@ _Route19Text11::
 
 _Route19BeachSign::
 	text "Bungalow"
-	line "d'Eté"
+	line "de la Plage"
 	done
-	

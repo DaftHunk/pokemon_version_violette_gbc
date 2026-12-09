@@ -1,10 +1,10 @@
-SaffronHouse2Script:
+SaffronMrPsyHouseScript:
 	jp EnableAutoTextBoxDrawing
 
-SaffronHouse2TextPointers:
-	dw SaffronHouse2Text1
+SaffronMrPsyHouseTextPointers:
+	dw SaffronMrPsyHouseText1
 
-SaffronHouse2Text1:
+SaffronMrPsyHouseText1:
 	TX_ASM
 	CheckEvent EVENT_GOT_TM46
 	jr nz, .asm_9e72b

@@ -30,28 +30,9 @@ _TM39NoRoomText::
 	line "est plein!"
 	done
 
-_Route12GateUpstairsZapdosText::
+_Route12GateUpstairsText_Binoculars::
 	text "Vous regardez"
-	line "dans les"
-	cont "jumelles qui"
-	cont "pointent vers"
+	line "dans les jumelles"
+	cont "qui pointent vers"
 	cont "le Nord."
-
-	para "Vous voyez la"
-	line "Centrale!"
-
-	para "Oh! Un magnifique"
-	line "oiseau vole au"
-	cont "dessus!"
-	done
-
-_Route12GateUpstairsText_495c4::
-	text "Vous regardez"
-	line "dans les"
-	cont "jumelles qui"
-	cont "pointent vers"
-	cont "le Nord."
-
-	para "Vous voyez la"
-	line "Tour #mon!"
 	done

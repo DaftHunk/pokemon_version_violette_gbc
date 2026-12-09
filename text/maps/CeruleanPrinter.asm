@@ -8,23 +8,18 @@ _CeruleanPrinterText::
 	cont "de la pièce pour"
 	cont "crâner devant"
 	cont "les copains!"
-	done
 
-_CeruleanPrinterSign_Poster::
-	text "Un tableau"
-	line "avec diverses"
-	cont "impressions de"
-	cont "#mon."
-
-	para "Elles sont mêmes"
-	line "autocollantes,"
-	cont "la classe!"
+	para "TODO Mission"
+	line "Appareil Photo"
 	done
 
 _CeruleanPrinterSign_Sheves::
 	text "Des étagères"
-	line "pleines de cart-"
-	cont "ouches d'encre"
+	line "pleines de"
+	cont "cartouches"
+	cont "d'encre"
 	cont "d'Hypotrempe"
-	cont "et de papier!"
+	cont "et de papier"
+	cont "d'imprimante"
+	cont "autocollant!"
 	done

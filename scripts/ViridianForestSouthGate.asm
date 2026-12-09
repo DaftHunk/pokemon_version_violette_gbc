@@ -4,6 +4,7 @@ ViridianForestEntranceScript:
 ViridianForestEntranceTextPointers:
 	dw ViridianForestEntranceText1
 	dw ViridianForestEntranceText2
+	dw ViridianForestEntranceSign_Place
 
 ViridianForestEntranceText1:
 	TX_FAR _ViridianForestEntranceText1
@@ -59,4 +60,17 @@ ViridianForestEntranceNoMoreRoomForItemText:
 
 ViridianForestEntranceAfterMonText:
 	TX_FAR _ViridianForestEntranceAfterMonText
+	db "@"
+
+ViridianForestEntranceSign_Place:
+	TX_ASM
+	ld d, PLACE_VIRIDIANFOREST
+	callba DisplayPhotoLocation
+	ld hl, .caption
+	call PrintText
+	callba RestoreAfterPhoto
+	jp TextScriptEnd
+.caption
+	text "Forêt de Jade"
+	prompt
 	db "@"

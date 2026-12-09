@@ -1,12 +1,12 @@
-_PewterHouse1Text1::
+_PewterNidoranHouseText1::
 	text "Nidoran: Nidoni!"
 	prompt
 
-_PewterHouse1Text2::
+_PewterNidoranHouseText2::
 	text "Nidoran, assis!"
 	done
 
-_PewterHouse1Text3::
+_PewterNidoranHouseText3::
 	text "Notre #mon est"
 	line "un échangé, il"
 	cont "est difficile à"

@@ -12,7 +12,7 @@ _MtMoonSquareText_Clefairy::
 	cont "quelqu'un."
 	prompt
 
-_MtMoonSquareText_Sign::
+_MtMoonSquareSign_Panel::
 	text "Mont Sélénite"
 	line "Aire de repos"
 	done

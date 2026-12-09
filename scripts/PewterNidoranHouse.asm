@@ -1,22 +1,38 @@
-PewterHouse1Script:
+PewterNidoranHouseScript:
 	jp EnableAutoTextBoxDrawing
 
-PewterHouse1TextPointers:
-	dw PewterHouse1Text1
-	dw PewterHouse1Text2
-	dw PewterHouse1Text3
+PewterNidoranHouseTextPointers:
+	dw PewterNidoranHouseText1
+	dw PewterNidoranHouseText2
+	dw PewterNidoranHouseText3
+	dw PewterNidoranHouseSign_Photo
 
-PewterHouse1Text1:
-	TX_FAR _PewterHouse1Text1
+PewterNidoranHouseText1:
+	TX_FAR _PewterNidoranHouseText1
 	TX_ASM
-	ld a, NIDORAN_M
+	ld a, NIDORAN_F
 	call DisplayPokedex
 	jp TextScriptEnd
 
-PewterHouse1Text2:
-	TX_FAR _PewterHouse1Text2
+PewterNidoranHouseText2:
+	TX_FAR _PewterNidoranHouseText2
 	db "@"
 
-PewterHouse1Text3:
-	TX_FAR _PewterHouse1Text3
+PewterNidoranHouseText3:
+	TX_FAR _PewterNidoranHouseText3
+	db "@"
+
+PewterNidoranHouseSign_Photo:
+	TX_ASM
+	SetEvent EVENT_PHOTO_ALBUM_0 + PHOTO_NIDORANF
+	ld d, PHOTO_NIDORANF
+	callba DisplayPhoto
+	ld hl, .caption
+	call PrintText
+	callba RestoreAfterPhoto
+	jp TextScriptEnd
+.caption
+	text "Nidoran♀ enterrant"
+	line "une #ball"
+	prompt
 	db "@"

@@ -874,16 +874,6 @@ _ViridianSchoolNotebookText4::
 	cont "#mon!"
 	prompt
 
-_EnemiesOnEverySideText::
-	text "La victoire..."
-	line "C'est bien!"
-	done
-
-_WhatGoesAroundComesAroundText::
-	text "La défaite..."
-	line "C'est mal!"
-	done
-
 _FightingDojoText::
 	text "Dojo"
 	done
@@ -1150,7 +1140,8 @@ _ElevatorText::
 	done
 
 _TownMapText::
-	text "Une Carte.@"
+	text "C'est la Carte"
+	line "de Kanto!@"
 	text_end
 
 _PokemonStuffText::

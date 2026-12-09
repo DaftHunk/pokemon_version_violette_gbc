@@ -1,14 +1,14 @@
-Lab3Script:
+CinnabarLabMetronomeRoomScript:
 	jp EnableAutoTextBoxDrawing
 
-Lab3TextPointers:
-	dw Lab3Text1
-	dw Lab3Text2
-	dw Lab3Text3
-	dw Lab3Text4
-	dw Lab3Text5
+CinnabarLabMetronomeRoomTextPointers:
+	dw CinnabarLabMetronomeRoomText1
+	dw CinnabarLabMetronomeRoomText2
+	dw CinnabarLabMetronomeRoomText3
+	dw CinnabarLabMetronomeRoomText4
+	dw CinnabarLabMetronomeRoomText5
 
-Lab3Text1:
+CinnabarLabMetronomeRoomText1:
 	TX_ASM
 	CheckEvent EVENT_GOT_TM35
 	jr nz, .asm_e551a
@@ -48,15 +48,15 @@ TM35NoRoomText:
 	TX_FAR _TM35NoRoomText
 	db "@"
 
-Lab3Text2:
-	TX_FAR _Lab3Text2
+CinnabarLabMetronomeRoomText2:
+	TX_FAR _CinnabarLabMetronomeRoomText2
 	db "@"
 
-Lab3Text4:
-Lab3Text3:
-	TX_FAR _Lab3Text3
+CinnabarLabMetronomeRoomText4:
+CinnabarLabMetronomeRoomText3:
+	TX_FAR _CinnabarLabMetronomeRoomText3
 	db "@"
 
-Lab3Text5:
-	TX_FAR _Lab3Text5
+CinnabarLabMetronomeRoomText5:
+	TX_FAR _CinnabarLabMetronomeRoomText5
 	db "@"

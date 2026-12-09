@@ -1,4 +1,4 @@
-PewterHouse2Object:
+PewterSpeechHouseObject:
 	db $a ; border block
 
 	db 2 ; warps
