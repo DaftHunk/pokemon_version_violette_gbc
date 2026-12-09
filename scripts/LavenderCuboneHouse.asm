@@ -5,6 +5,7 @@ LavenderCuboneHouseScript:
 LavenderCuboneHouseTextPointers:
 	dw LavenderCuboneHouseText1
 	dw LavenderCuboneHouseText2
+	dw LavenderCuboneHouseSign_Photo
 
 LavenderCuboneHouseText1:
 	TX_FAR _LavenderCuboneHouseText1
@@ -34,6 +35,17 @@ LavenderCuboneHouseText_1d9e1:
 	TX_FAR _LavenderCuboneHouseText_1d9e1
 	db "@"
 
-LavenderHouse2Text_1d9e1:
-	TX_FAR _LavenderHouse2Text_1d9e1
+LavenderCuboneHouseSign_Photo:
+	TX_ASM
+	SetEvent EVENT_PHOTO_ALBUM_0 + PHOTO_CUBONE
+	ld d, PHOTO_CUBONE
+	callba DisplayPhoto
+	ld hl, .caption
+	call PrintText
+	callba RestoreAfterPhoto
+	jp TextScriptEnd
+.caption
+	text "Osselait"
+	line "mélancolique?"
+	prompt
 	db "@"

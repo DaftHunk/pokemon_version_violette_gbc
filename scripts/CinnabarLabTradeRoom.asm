@@ -5,7 +5,7 @@ CinnabarLabTradeRoomTextPointers:
 	dw CinnabarLabTradeRoomText1
 	dw CinnabarLabTradeRoomText2
 	dw CinnabarLabTradeRoomText3
-
+	dw CinnabarLabTradeRoomSign_Photo
 
 CinnabarLabTradeRoomText1:
 	TX_ASM
@@ -128,3 +128,18 @@ CinnabarLabTradeRoomText3:
 CinnabarLabTradeRoomDoTrade:
 	predef DoInGameTradeDialogue
 	jp TextScriptEnd
+
+CinnabarLabTradeRoomSign_Photo:
+	TX_ASM
+	SetEvent EVENT_PHOTO_ALBUM_0 + PHOTO_GRIMER
+	ld d, PHOTO_GRIMER
+	callba DisplayPhoto
+	ld hl, .caption
+	call PrintText
+	callba RestoreAfterPhoto
+	jp TextScriptEnd
+.caption
+	text "Tadmorv, créé par"
+	line "la pollution"
+	prompt
+	db "@"

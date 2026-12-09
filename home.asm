@@ -4736,7 +4736,7 @@ const_value = 1
 	add_tx_pre StrengthsAndWeaknessesText           ; 07
 	add_tx_pre OakLabEmailText                      ; 08
 	add_tx_pre AerodactylFossilText                 ; 09
-	add_tx_pre Route15UpstairsBinocularsText        ; 0A
+	add_tx_pre Route15UpstairsBinocularsText_Photo  ; 0A
 	add_tx_pre KabutopsFossilText                   ; 0B
 	add_tx_pre GymStatueText1                       ; 0C
 	add_tx_pre GymStatueText2                       ; 0D
@@ -4754,9 +4754,9 @@ const_value = 1
 	add_tx_pre MtMoonPokecenterBenchGuyText         ; 19
 	add_tx_pre RockTunnelPokecenterBenchGuyText     ; 1A
 	add_tx_pre Route11UpstairsBinocularsText        ; 1B
-	add_tx_pre Route12UpstairsBinocularsText        ; 1C
+	add_tx_pre Route12UpstairsBinocularsText_Photo  ; 1C
 	add_tx_pre Route16UpstairsBinocularsText        ; 1D
-	add_tx_pre Route18UpstairsBinocularsText        ; 1E
+	add_tx_pre Route18UpstairsBinocularsText_Photo  ; 1E
 	add_tx_pre PokemonCenterPCText                  ; 1F
 	add_tx_pre ViridianSchoolNotebook               ; 20
 	add_tx_pre ViridianSchoolBlackboard             ; 21

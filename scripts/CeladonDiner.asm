@@ -9,6 +9,7 @@ CeladonDinerTextPointers:
 	dw CeladonDinerText4
 	dw CeladonDinerText5
 	dw CeladonDinerText6
+	dw CeladonDinerSign_Photo
 
 CeladonDinerText1:
 	TX_FAR _CeladonDinerText1
@@ -68,4 +69,19 @@ CeladonDinerText_491b7:
 
 CeladonDinerText6:
 	TX_FAR _CeladonDiner_Aide
+	db "@"
+
+CeladonDinerSign_Photo:
+	TX_ASM
+	SetEvent EVENT_PHOTO_ALBUM_0 + PHOTO_GROWLITHE
+	ld d, PHOTO_GROWLITHE
+	callba DisplayPhoto
+	ld hl, .caption
+	call PrintText
+	callba RestoreAfterPhoto
+	jp TextScriptEnd
+.caption
+	text "Au Caninos"
+	line "mal léché"
+	prompt
 	db "@"

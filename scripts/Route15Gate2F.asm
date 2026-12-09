@@ -3,7 +3,7 @@ Route15GateUpstairsScript:
 
 Route15GateUpstairsTextPointers:
 	dw Route15GateUpstairsText1
-	dw Route15GateUpstairsText
+	dw Route15GateUpstairsText_Place
 
 Route15GateUpstairsText1:
 	TX_ASM
@@ -44,11 +44,26 @@ Route15GateUpstairsText_4968c:
 	TX_FAR _Route15GateUpstairsText_4968c
 	db "@"
 
-Route15GateUpstairsText:
+Route15GateUpstairsText_Place:
 	TX_ASM
-	ld hl, Route15UpstairsText
-	jp GateUpstairsScript_PrintIfFacingUp
+	ld hl, Route15UpstairsText_Binoculars
+	ld b, SPRITE_FACING_UP
 
-Route15UpstairsText:
+	call PrintTextIfFacing
+	jp c, TextScriptEnd ; wrong direction: no interaction
+
+	ld d, PLACE_SEAFOAMISLANDS
+	callba DisplayPhotoLocation
+	ld hl, .caption
+	call PrintText
+	callba RestoreAfterPhoto
+	jp TextScriptEnd
+.caption
+	text "Vous voyez deux"
+	line "petites îles!"
+	prompt
+	db "@"
+
+Route15UpstairsText_Binoculars:
 	TX_FAR _Route15UpstairsBinocularsText
 	db "@"

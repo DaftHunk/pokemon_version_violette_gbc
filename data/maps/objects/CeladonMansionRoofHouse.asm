@@ -5,7 +5,8 @@ CeladonMansionRoofHouseObject:
 	warp 2, 7, 2, CELADON_MANSION_ROOF
 	warp 3, 7, 2, CELADON_MANSION_ROOF
 
-	db 0 ; signs
+	db 1 ; signs
+	sign 6,  0, 3 ; CeladonMansionRoofHouseSign_Photo
 
 	db 2 ; objects
 	object SPRITE_HIKER, 2, 2, STAY, DOWN, 1 ; person

@@ -32,12 +32,7 @@ _Route22GateUpstairsText_Champion::
 
 _Route22GateUpstairsText_Binoculars::
 	text "Vous regardez"
-	line "dans les"
-	cont "jumelles qui"
-	cont "pointent vers"
+	line "dans les jumelles"
+	cont "qui pointent vers"
 	cont "le Nord..."
-
-	para "La mythique Route"
-	line "Victoire s'étend"
-	cont "devant vos yeux!"
 	done

@@ -7,7 +7,8 @@ ViridianForestExitObject:
 	warp 4, 7, 0, VIRIDIAN_FOREST
 	warp 5, 7, 0, VIRIDIAN_FOREST
 
-	db 0 ; signs
+	db 1 ; signs
+	sign 2,  0, 3 ; ViridianForestExitSign_Place
 
 	db 2 ; objects
 	object SPRITE_BLACK_HAIR_BOY_2,  3,  2, STAY, NONE, 1 ; person

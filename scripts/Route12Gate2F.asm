@@ -3,7 +3,7 @@ Route12GateUpstairsScript:
 
 Route12GateUpstairsTextPointers:
 	dw Route12GateUpstairsText1
-	dw Route12GateUpstairsText
+	dw Route12GateUpstairsText_Place
 
 Route12GateUpstairsText1:
 	TX_ASM
@@ -45,24 +45,42 @@ TM39NoRoomText:
 	TX_FAR _TM39NoRoomText
 	db "@"
 
-Route12GateUpstairsText:
+Route12GateUpstairsText_Place:
 	TX_ASM
-	ld hl, Route12GateUpstairsText_495c4
-	jp GateUpstairsScript_PrintIfFacingUp
+	ld hl, Route12GateUpstairsText_Binoculars
+	ld b, SPRITE_FACING_UP
 
-Route12GateUpstairsText_495c4:
-	TX_FAR _Route12GateUpstairsText_495c4
+	call PrintTextIfFacing
+	jp c, TextScriptEnd ; wrong direction: no interaction
+
+	ld d, PLACE_LAVENDERTOWN
+	callba DisplayPhotoLocation
+	ld hl, .caption
+	call PrintText
+	callba RestoreAfterPhoto
+	jp TextScriptEnd
+.caption
+	text "Vous voyez la"
+	line "Tour #mon!"
+	prompt
 	db "@"
 
-GateUpstairsScript_PrintIfFacingUp:
+Route12GateUpstairsText_Binoculars:
+	TX_FAR _Route12GateUpstairsText_Binoculars
+	db "@"
+
+; Print the text in hl if the player faces the direction in b (SPRITE_FACING_*).
+; Carry set = wrong direction: the caller must end the script right away.
+PrintTextIfFacing:
 	ld a, [wSpriteStateData1 + 9]
-	cp SPRITE_FACING_UP
-	jr z, .up
+	cp b
+	jr z, .facing
+	scf ; wrong direction
 	ld a, $1
 	jr .done
-.up
+.facing
 	call PrintText
 	xor a
 .done
 	ld [wDoNotWaitForButtonPressAfterDisplayingText], a
-	jp TextScriptEnd
+	ret

@@ -5,10 +5,14 @@ CinnabarLabMetronomeRoomObject:
 	warp 2, 7, 3, CINNABAR_LAB
 	warp 3, 7, 3, CINNABAR_LAB
 
-	db 3 ; signs
-	sign 0, 4, 3 ; Lab3Text3
-	sign 1, 4, 4 ; Lab3Text4
-	sign 2, 1, 5 ; Lab3Text5
+	db 7 ; signs
+	sign 0, 4, 3 ; CinnabarLabMetronomeRoomText3
+	sign 1, 4, 4 ; CinnabarLabMetronomeRoomText4
+	sign 0, 1, 5 ; CinnabarLabMetronomeRoomText5
+	sign 1, 1, 5 ; CinnabarLabMetronomeRoomText5
+	sign 2, 1, 5 ; CinnabarLabMetronomeRoomText5
+	sign 3, 1, 5 ; CinnabarLabMetronomeRoomText5
+	sign 4, 1, 5 ; CinnabarLabMetronomeRoomText5
 
 	db 2 ; objects
 	object SPRITE_OAK_AIDE, 7, 2, STAY, DOWN, 1 ; person

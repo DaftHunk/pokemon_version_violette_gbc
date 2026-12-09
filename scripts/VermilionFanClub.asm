@@ -19,8 +19,8 @@ FanClubTextPointers:
 	dw FanClubText5
 	dw FanClubText6
 	dw FanClubText7
-	dw FanClubText_Sign1
-	dw FanClubText_Sign2
+	dw FanClubText_Sign1_Photo
+	dw FanClubText_Sign2_Photo
 
 FanClubText1:
 ; pikachu fan
@@ -167,10 +167,32 @@ FanClubText7:
 	TX_FAR _FanClubText7
 	db "@"
 
-FanClubText_Sign1:
-	TX_FAR _FanClubText_Sign1
+FanClubText_Sign1_Photo:
+	TX_ASM
+	SetEvent EVENT_PHOTO_ALBUM_0 + PHOTO_RAPIDASH
+	ld d, PHOTO_RAPIDASH
+	callba DisplayPhoto
+	ld hl, .caption
+	call PrintText
+	callba RestoreAfterPhoto
+	jp TextScriptEnd
+.caption
+	text "Ecoutons l'avis"
+	line "des autres!"
+	prompt
 	db "@"
 
-FanClubText_Sign2:
-	TX_FAR _FanClubText_Sign2
+FanClubText_Sign2_Photo:
+	TX_ASM
+	SetEvent EVENT_PHOTO_ALBUM_0 + PHOTO_RAPIDASH
+	ld d, PHOTO_RAPIDASH
+	callba DisplayPhoto
+	ld hl, .caption
+	call PrintText
+	callba RestoreAfterPhoto
+	jp TextScriptEnd
+.caption
+	text "Si on te nargue,"
+	line "nargue en retour!"
+	prompt
 	db "@"

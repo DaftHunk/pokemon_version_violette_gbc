@@ -4,8 +4,9 @@ MtMoonSquareObject:
 	db 1 ; warps
 	warp 16, 5, 3, ROUTE_4
 
-	db 1 ; signs
-	sign 14, 6, 4 ; MtMoonSquareText_Sign
+	db 2 ; signs
+	sign 14,  6, 4 ; MtMoonSquareSign_Panel
+	sign  9, 11, 5 ; MtMoonSquareSign_Photo
 
 	db 3 ; objects
 	object SPRITE_CLEFAIRY,  6,  8, WALK, 0,    1

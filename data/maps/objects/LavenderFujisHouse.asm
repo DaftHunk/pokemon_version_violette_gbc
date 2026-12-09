@@ -5,7 +5,8 @@ LavenderFujisHouseObject:
 	warp 2, 7, 2, -1
 	warp 3, 7, 2, -1
 
-	db 0 ; signs
+	db 1 ; signs
+	sign 6,  0, 7 ; LavenderFujisHouseSign_Photo
 
 	db 6 ; objects
 	object SPRITE_BLACK_HAIR_BOY_2, 3, 5, STAY, NONE, 1 ; person

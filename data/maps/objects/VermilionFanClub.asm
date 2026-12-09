@@ -6,8 +6,8 @@ FanClubObject:
 	warp 3, 7, 1, -1
 
 	db 2 ; signs
-	sign 1, 0, 8 ; FanClubText_Sign1
-	sign 6, 0, 9 ; FanClubText_Sign2
+	sign 1, 0, 8 ; FanClubText_Sign1_Photo
+	sign 6, 0, 9 ; FanClubText_Sign2_Photo
 
 	db 7 ; objects
 	object SPRITE_FISHER2,          6, 3, STAY, LEFT,  1 ; FanClubText1

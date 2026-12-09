@@ -60,7 +60,7 @@ Mansion2FTextPointers:
 	dw Mansion2FText1
 	dw PickUpItemText
 	dw Mansion2FText3
-	dw Mansion2FText4
+	dw Mansion2FText_Photo
 	dw Mansion2FText5
 
 Mansion2FTrainerHeader0:
@@ -96,8 +96,21 @@ Mansion2FText3:
 	TX_FAR _Mansion2FText3
 	db "@"
 
-Mansion2FText4:
-	TX_FAR _Mansion2FText4
+Mansion2FText_Photo:
+	TX_ASM
+	SetEvent EVENT_PHOTO_ALBUM_0 + PHOTO_MEW
+	ld d, PHOTO_MEW
+	callba DisplayPhoto
+	ld hl, .caption
+	call PrintText
+	callba RestoreAfterPhoto
+	jp TextScriptEnd
+.caption
+	text "Rapport:"
+	line "10 Juillet."
+	cont "Le #mon fut"
+	cont "baptisé Mew."
+	prompt
 	db "@"
 
 Mansion3FText6:

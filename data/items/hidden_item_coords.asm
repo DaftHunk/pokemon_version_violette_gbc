@@ -81,6 +81,6 @@ HiddenItemCoords:
 	db VOLCANO_B2F,13,13
 	db CELADON_MANSION_ROOF,$0a,$00
 	db ROUTE_20,$12,$35
-	db MT_MOON_SQUARE,$08,$08
+	db MT_MOON_SQUARE,$08,$07
 	db ROUTE_16,$0f,$18
 	db $ff

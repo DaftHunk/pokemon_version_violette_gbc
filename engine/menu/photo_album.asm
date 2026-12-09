@@ -187,6 +187,7 @@ PhotoAlbumMenu::
 	CheckEventReuseA EVENT_COMPLETED_PHOTO_ALBUM
 	jr nz, .foundPhoto
 
+	ld a, b ; CheckEventReuseA put the event flags byte in a, not the index
 	call PhotoAlbumIsFound ; a = index; carry set = found; bc preserved
 	jr c, .foundPhoto
 	; missing photo: no full screen view. Show the location hint in a

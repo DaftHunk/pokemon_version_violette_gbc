@@ -11,7 +11,8 @@ LighthouseObject:
 	warp  5, 11, 7, LIGHTHOUSE
 	warp  0,  1, 6, LIGHTHOUSE
 
-	db 0 ; signs
+	db 1 ; signs	
+	sign  5,  1, 3 ; LighthouseSign_Photo
 
 	db 2 ; objects
 	object SPRITE_KEEPER,       4,  5, STAY, DOWN, 1 ; LighthouseText_Keeper

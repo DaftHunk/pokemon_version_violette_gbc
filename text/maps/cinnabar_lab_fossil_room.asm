@@ -1,4 +1,4 @@
-_Lab4Text_75dc6::
+_CinnabarLabFossilRoomText_75dc6::
 	text "Salut!"
 
 	para "Je suis un"
@@ -14,12 +14,12 @@ _Lab4Text_75dc6::
 	cont "fossile pour moi?"
 	prompt
 
-_Lab4Text_75dcb::
+_CinnabarLabFossilRoomText_75dcb::
 	text "Non? C'est bien"
 	line "dommage!"
 	done
 
-_Lab4Text_75dd0::
+_CinnabarLabFossilRoomText_75dd0::
 	text "Ça va prendre du"
 	line "temps!"
 
@@ -28,7 +28,7 @@ _Lab4Text_75dd0::
 	cont "bosse!"
 	done
 
-_Lab4Text_75dd5::
+_CinnabarLabFossilRoomText_75dd5::
 	text "Ben alors! Où"
 	line "étais-tu passé?"
 
@@ -41,7 +41,7 @@ _Lab4Text_75dd5::
 	text "!"
 	prompt
 
-_Lab4Text_610ae::
+_CinnabarLabFossilRoomText_610ae::
 	text "Oh! C'est un"
 	line "@"
 	text_ram wcd6d
@@ -60,7 +60,7 @@ _Lab4Text_610ae::
 	cont "ancien #mon!"
 	done
 
-_Lab4Text_610b3::
+_CinnabarLabFossilRoomText_610b3::
 	text "Tu te grouilles,"
 	line "file-moi ça!"
 
@@ -70,7 +70,7 @@ _Lab4Text_610b3::
 	text "!"
 	prompt
 
-_Lab4Text_610b8::
+_CinnabarLabFossilRoomText_610b8::
 	text "Ça va prendre un"
 	line "peu de temps!"
 
@@ -79,20 +79,20 @@ _Lab4Text_610b8::
 	cont "faire un tour!"
 	done
 
-_Lab4Text_610bd::
+_CinnabarLabFossilRoomText_610bd::
 	text "Argayahhaha!"
 	line "Tu reviendras!"
 	done
 
 ;joenote - text for cloning guy
-_Lab4Text_Clone0::
+_CinnabarLabFossilRoomText_Clone0::
 	text "Une analyse du"
 	line "carré de Punnett"
 	cont "pour 200¥, ça"
 	cont "t'intéresse?"
 	done
 	
-_Lab4Text_Clone1::
+_CinnabarLabFossilRoomText_Clone1::
 	text "Séquence du gene:"
 	line "@"
 ;	TX_NUM hDexRatingNumMonsOwned, 1, 3
@@ -107,41 +107,41 @@ _Lab4Text_Clone1::
 	text " Okay?" 
 	done
 
-_Lab4Text_Clone2::
+_CinnabarLabFossilRoomText_Clone2::
 	text "C'est 10000¥ pour"
 	line "cloner ces gènes."
 	cont "Toujours"
 	cont "intéressé?"
 	done
 
-_Lab4Text_Clone3::
+_CinnabarLabFossilRoomText_Clone3::
 	text "Reviens plus tard"
 	line "pendant que nous"
 	cont "travaillons sur"
 	cont "la gestation."
 	done
 
-_Lab4Text_Clone4::
+_CinnabarLabFossilRoomText_Clone4::
 	text "Ton tout nouveau"
 	line "#mon est prêt!"
 	prompt
 
-_Lab4Text_MachineUsed::
+_CinnabarLabFossilRoomText_MachineUsed::
 	text "Nos machines sont"
 	line "déjà en cours"
 	cont "d'opération."
 	done
 
-_Lab4Text_Bye::
+_CinnabarLabFossilRoomText_Bye::
 	text "A plus tard."
 	done
 
-_Lab4Text_NoMoney::
+_CinnabarLabFossilRoomText_NoMoney::
 	text "Tu n'as pas assez"
 	line "d'argent."
 	done	
 
-_Lab4Text_Party::
+_CinnabarLabFossilRoomText_Party::
 	text "Tu es intéressé"
 	line "par le clonage?"
 
@@ -150,7 +150,7 @@ _Lab4Text_Party::
 	cont "2 à 5 #mon."
 	done	
 
-_Lab4Text_Legend::
+_CinnabarLabFossilRoomText_Legend::
 	text "Nos ordinateurs"
 	line "ne peuvent"
 	cont "analyser ton"
@@ -160,14 +160,14 @@ _Lab4Text_Legend::
 	line "leurs capacités."
 	done	
 
-_Lab4Text_Book0::
+_CinnabarLabFossilRoomText_Book0::
 	text "Le lire?"
 	done
 	
-_Lab4Text_Book1A::
+_CinnabarLabFossilRoomText_Book1A::
 	text "Clones modifiés"
 	prompt
-_Lab4Text_Book1B::
+_CinnabarLabFossilRoomText_Book1B::
 	text "Créé un clone du"
 	line "premier #mon"
 	cont "avec l'ADN du"
@@ -183,10 +183,10 @@ _Lab4Text_Book1B::
 	cont "la gestation."
 	done
  
-_Lab4Text_Book2A::
+_CinnabarLabFossilRoomText_Book2A::
 	text "Gènes #mon"
 	prompt
-_Lab4Text_Book2B::
+_CinnabarLabFossilRoomText_Book2B::
 	text "Tous les #mon"
 	line "ont des Valeurs"
 	cont "Determinées qui"
@@ -218,10 +218,10 @@ _Lab4Text_Book2B::
 	cont "Spécial."
 	done
 
-_Lab4Text_Book3A::
+_CinnabarLabFossilRoomText_Book3A::
 	text "Mêler ADN #mon"
 	prompt
-_Lab4Text_Book3B::
+_CinnabarLabFossilRoomText_Book3B::
 	text "Le carré de Pun-"
 	line "net mêle 2 gènes"
 	cont "A et 2 gènes B."

@@ -5,7 +5,8 @@ ViridianNicknameHouseObject:
 	warp 2, 7, 3, -1
 	warp 3, 7, 3, -1
 
-	db 0 ; signs
+	db 1 ; signs
+	sign 6,  0, 5 ; ViridianNicknameHouseSign_Photo
 
 	db 4 ; objects
 	object SPRITE_BALDING_GUY, 5, 3, STAY, NONE, 1 ; person

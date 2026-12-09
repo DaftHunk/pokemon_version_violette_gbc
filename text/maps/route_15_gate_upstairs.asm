@@ -13,22 +13,7 @@ _Route15GateUpstairsText_4968c::
 
 _Route15UpstairsBinocularsText::
 	text "Vous regardez"
-	line "dans les"
-	cont "jumelles qui"
-	cont "pointent vers"
-	cont "l'Ouest."
-
-	para "Vous voyez une"
-	line "petite île!"
-	done
-
-_Route15UpstairsBinocularsArticunoText::
-	text "Vous regardez"
-	line "dans les"
-	cont "pointent vers"
-	cont "l'Ouest..."
-
-	para "Un grand et bel"
-	line "oiseau vole vers"
-	cont "la mer."
+	line "dans les jumelles"
+	cont "qui pointent vers"
+	cont "le Sud-Ouest."
 	done

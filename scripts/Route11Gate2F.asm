@@ -4,7 +4,7 @@ Route11GateUpstairsScript:
 Route11GateUpstairsTextPointers:
 	dw Route11GateUpstairsText1
 	dw Route11GateUpstairsText2
-	dw Route11GateUpstairsText
+	dw Route11GateUpstairsText_Place
 
 Route11GateUpstairsText1:
 	TX_ASM
@@ -44,20 +44,38 @@ Route11GateUpstairsText2:
 	jr nz, .asm_494a1
 	SetEvent EVENT_GOT_ITEMFINDER
 .asm_4949b
-	ld hl, Route11GateUpstairsText_494a3
+	ld hl, Route11GateUpstairsText_ItemFinder
 	call PrintText
 .asm_494a1
 	jr Route11GateUpstairsScriptEnd
 
-Route11GateUpstairsText_494a3:
-	TX_FAR _Route11GateUpstairsText_494a3
+Route11GateUpstairsText_ItemFinder:
+	TX_FAR _Route11GateUpstairsText_ItemFinder
 	db "@"
 
-Route11GateUpstairsText:
+Route11GateUpstairsText_Place:
 	TX_ASM
-	ld hl, Route11GateUpstairsText_494d5
-	jp GateUpstairsScript_PrintIfFacingUp
+	ld hl, Route11GateUpstairsText_Binoculars
+	ld b, SPRITE_FACING_UP
 
-Route11GateUpstairsText_494d5:
-	TX_FAR _Route11GateUpstairsText_494d5
+	call PrintTextIfFacing
+	jp c, TextScriptEnd ; wrong direction: no interaction
+
+	ld d, PLACE_ROCKMOUNTAIN
+	callba DisplayPhotoLocation
+	ld hl, .caption
+	call PrintText
+	callba RestoreAfterPhoto
+	jp TextScriptEnd
+.caption
+	text "Il n'y a qu'un"
+	line "seul chemin pour"
+	cont "aller de Azuria"
+	cont "à Lavanville:"
+	cont "la Grotte Sombre!"
+	prompt
+	db "@"
+
+Route11GateUpstairsText_Binoculars:
+	TX_FAR _Route11GateUpstairsText_Binoculars
 	db "@"

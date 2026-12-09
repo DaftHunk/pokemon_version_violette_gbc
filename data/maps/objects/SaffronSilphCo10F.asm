@@ -10,7 +10,7 @@ SilphCo10Object:
 	warp 13, 7, 6, SAFFRON_SILPH_CO_4F
 
 	db 1 ; signs
-	sign 9, 5, 7 ; SilphCo10Text_Porygon
+	sign 9, 5, 7 ; SilphCo10Text_PorygonPhoto
 
 	db 6 ; objects
 	object SPRITE_ROCKET, 1, 9, STAY, RIGHT, 1, OPP_ROCKET, 35

@@ -37,6 +37,7 @@ Museum1FTextPointers:
 	dw Museum1FText3
 	dw Museum1FText4
 	dw Museum1FText5
+	dw Museum1FSign_Photo
 
 Museum1FText1:
 	TX_ASM
@@ -244,4 +245,19 @@ Museum1FText5:
 
 Museum1FText_5c2bc:
 	TX_FAR _Museum1FText_5c2bc
+	db "@"
+
+Museum1FSign_Photo:
+	TX_ASM
+	SetEvent EVENT_PHOTO_ALBUM_0 + PHOTO_FOSSIL
+	ld d, PHOTO_FOSSIL
+	callba DisplayPhoto
+	ld hl, .caption
+	call PrintText
+	callba RestoreAfterPhoto
+	jp TextScriptEnd
+.caption
+	text "Site de fouilles,"
+	line "Mont Sélénite"
+	prompt
 	db "@"

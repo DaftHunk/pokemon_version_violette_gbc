@@ -17,20 +17,20 @@
 	const PHOTO_EEVEE          ; CeladonMansionRoofHouseSign_Photo
 	const PHOTO_GROWLITHE      ; CeladonDinerSign_Photo
 	const PHOTO_MAGNETON       ; TODO Underground passage base
-	const PHOTO_HITMONCHAN     ;
-	const PHOTO_HITMONLEE      ;
-	const PHOTO_PORYGON        ;
-	const PHOTO_SQUIRTLE       ;
-	const PHOTO_TAUROS         ;
-	const PHOTO_PIKACHU_SURFER ;
-	const PHOTO_DRATINI        ;
-	const PHOTO_MOON_STONE     ;
-	const PHOTO_CHARMANDER     ;
-	const PHOTO_GRIMER         ;
-	const PHOTO_ZAPDOS         ;
-	const PHOTO_MOLTRES        ;
-	const PHOTO_ARTICUNO       ;
-	const PHOTO_MEW            ;
-	const PHOTO_PIKACHU_FAT    ;
-	const PHOTO_MEWTWO         ;
+	const PHOTO_HITMONCHAN     ; PrintFightingDojoText_Photo2
+	const PHOTO_HITMONLEE      ; PrintFightingDojoText_Photo1
+	const PHOTO_PORYGON        ; SilphCo10Text_PorygonPhoto
+	const PHOTO_SQUIRTLE       ; TODO Pokémon Academia
+	const PHOTO_TAUROS         ; FuchsiaMeetingRoomSign_Photo
+	const PHOTO_PIKACHU_SURFER ; Route19BeachHouseSign_Photo
+	const PHOTO_DRATINI        ; LighthouseSign_Photo
+	const PHOTO_MOON_STONE     ; MtMoonSquareSign_Photo
+	const PHOTO_CHARMANDER     ; Route16WestHouseSign_Photo
+	const PHOTO_GRIMER         ; CinnabarLabTradeRoomSign_Photo
+	const PHOTO_ZAPDOS         ; Route12UpstairsBinocularsText_Photo
+	const PHOTO_MOLTRES        ; Route18UpstairsBinocularsText_Photo
+	const PHOTO_ARTICUNO       ; Route15UpstairsBinocularsText_Photo
+	const PHOTO_MEW            ; Mansion2FText_Photo
+	const PHOTO_PIKACHU_FAT    ; TODO Forgotten Town
+	const PHOTO_MEWTWO         ; TODO Forgotten Lab
 PHOTO_COUNT EQU const_value

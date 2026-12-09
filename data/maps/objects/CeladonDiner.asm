@@ -5,7 +5,8 @@ CeladonDinerObject:
 	warp 3, 7, 9, -1
 	warp 4, 7, 9, -1
 
-	db 0 ; signs
+	db 1 ; signs
+	sign 3,  0, 7 ; CeladonDinerSign_Photo
 
 	db 6 ; objects
 	object SPRITE_COOK, 8, 5, WALK, 2, 1 ; person

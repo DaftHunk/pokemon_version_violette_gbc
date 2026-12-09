@@ -64,20 +64,42 @@ ViridianSchoolNotebookText4:
 	TX_FAR _ViridianSchoolNotebookText4
 	db "@"
 
-PrintFightingDojoText2:
+PrintFightingDojoText_Photo1:
 	call EnableAutoTextBoxDrawing
 	tx_pre_jump EnemiesOnEverySideText
 
 EnemiesOnEverySideText:
-	TX_FAR _EnemiesOnEverySideText
+	TX_ASM
+	SetEvent EVENT_PHOTO_ALBUM_0 + PHOTO_HITMONLEE
+	ld d, PHOTO_HITMONLEE
+	callba DisplayPhoto
+	ld hl, .caption
+	call PrintText
+	callba RestoreAfterPhoto
+	jp TextScriptEnd
+.caption
+	text "La victoire..."
+	line "C'est bien!"
+	prompt
 	db "@"
 
-PrintFightingDojoText3:
+PrintFightingDojoText_Photo2:
 	call EnableAutoTextBoxDrawing
 	tx_pre_jump WhatGoesAroundComesAroundText
 
 WhatGoesAroundComesAroundText:
-	TX_FAR _WhatGoesAroundComesAroundText
+	TX_ASM
+	SetEvent EVENT_PHOTO_ALBUM_0 + PHOTO_HITMONCHAN
+	ld d, PHOTO_HITMONCHAN
+	callba DisplayPhoto
+	ld hl, .caption
+	call PrintText
+	callba RestoreAfterPhoto
+	jp TextScriptEnd
+.caption
+	text "La défaite..."
+	line "C'est mal!"
+	prompt
 	db "@"
 
 PrintFightingDojoText:

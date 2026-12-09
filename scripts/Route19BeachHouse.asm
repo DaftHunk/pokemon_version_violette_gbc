@@ -6,7 +6,7 @@ Route19BeachHouseTextPointers:
 	dw Route19BeachHouseText_Fisher
 	dw Route19BeachHouseText_Pikachu
 	dw Route19BeachHouseSign_Poster1
-	dw Route19BeachHouseSign_Poster2
+	dw Route19BeachHouseSign_Photo
 	dw Route19BeachHouseSign_Printer
 	dw Route19BeachHouseSign_Shelves
 
@@ -214,10 +214,6 @@ Route19BeachHouseSign_Poster1:
 	TX_FAR _Route19BeachHouseSign_Poster1
 	db "@"
 
-Route19BeachHouseSign_Poster2:
-	TX_FAR _Route19BeachHouseSign_Poster2
-	db "@"
-
 Route19BeachHouseSign_Printer:
 	TX_ASM
 	;display the PC-style power-on text, then open the printer menu
@@ -246,4 +242,20 @@ Route19BeachHouseSign_Printer:
 
 Route19BeachHouseSign_Shelves:
 	TX_FAR _Route19BeachHouseSign_Shelves
+	db "@"
+
+Route19BeachHouseSign_Photo:
+	TX_ASM
+	SetEvent EVENT_PHOTO_ALBUM_0 + PHOTO_PIKACHU_SURFER
+	ld d, PHOTO_PIKACHU_SURFER
+	callba DisplayPhoto
+	ld hl, .caption
+	call PrintText
+	callba RestoreAfterPhoto
+	jp TextScriptEnd
+.caption
+	text "Record à battre:"
+	line "Dave le Surfer"
+	cont "7511 points!"
+	prompt
 	db "@"

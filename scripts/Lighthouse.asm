@@ -4,6 +4,7 @@ LighthouseScript:
 LighthouseTextPointers:
 	dw LighthouseText_Keeper
 	dw LighthouseText_Trade
+	dw LighthouseSign_Photo
 
 LighthouseText_Keeper:
 	TX_ASM
@@ -66,3 +67,18 @@ LighthouseText_Trade:
 	ld [wWhichTrade], a
 	predef DoInGameTradeDialogue
 	jp TextScriptEnd
+
+LighthouseSign_Photo:
+	TX_ASM
+	SetEvent EVENT_PHOTO_ALBUM_0 + PHOTO_DRATINI
+	ld d, PHOTO_DRATINI
+	callba DisplayPhoto
+	ld hl, .caption
+	call PrintText
+	callba RestoreAfterPhoto
+	jp TextScriptEnd
+.caption
+	text "Dernier Minidraco"
+	line "du Parc Safari"
+	prompt
+	db "@"

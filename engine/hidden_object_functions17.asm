@@ -42,13 +42,37 @@ Route12GateLeftBinoculars:
 	cp SPRITE_FACING_UP
 	ret nz
 	call EnableAutoTextBoxDrawing
-	tx_pre Route12UpstairsBinocularsText
-	ld a, ZAPDOS
-	ld [wcf91], a
-	jp DisplayMonFrontSpriteInBox
+	tx_pre Route12UpstairsBinocularsText_Photo
+	ret
 
-Route12UpstairsBinocularsText:
-	TX_FAR _Route12GateUpstairsZapdosText
+Route12UpstairsBinocularsText_Photo:
+	TX_ASM
+	ld hl, .binocularsText
+	call PrintText
+	SetEvent EVENT_PHOTO_ALBUM_0 + PHOTO_ZAPDOS
+	ld d, PHOTO_ZAPDOS
+	callba DisplayPhoto
+	ld a, ZAPDOS
+	call PlayCry
+	ld hl, .caption
+	call PrintText
+	callba RestoreAfterPhoto
+	jp TextScriptEnd
+.binocularsText
+	text "Vous regardez"
+	line "dans les jumelles"
+	cont "qui pointent vers"
+	cont "le Nord."
+
+	para "Vous voyez la"
+	line "Centrale!"
+	prompt
+	db "@"
+.caption
+	text "Oh! Un magnifique"
+	line "oiseau vole au"
+	cont "dessus!"
+	prompt
 	db "@"
 
 Route15GateLeftBinoculars:
@@ -56,13 +80,34 @@ Route15GateLeftBinoculars:
 	cp SPRITE_FACING_UP
 	ret nz
 	call EnableAutoTextBoxDrawing
-	tx_pre Route15UpstairsBinocularsText
-	ld a, ARTICUNO
-	ld [wcf91], a
-	jp DisplayMonFrontSpriteInBox
+	tx_pre Route15UpstairsBinocularsText_Photo
+	ret
 
-Route15UpstairsBinocularsText:
-	TX_FAR _Route15UpstairsBinocularsArticunoText
+Route15UpstairsBinocularsText_Photo:
+	TX_ASM
+	ld hl, .binocularsText
+	call PrintText
+	SetEvent EVENT_PHOTO_ALBUM_0 + PHOTO_ARTICUNO
+	ld d, PHOTO_ARTICUNO
+	callba DisplayPhoto
+	ld a, ARTICUNO
+	call PlayCry
+	ld hl, .caption
+	call PrintText
+	callba RestoreAfterPhoto
+	jp TextScriptEnd
+.binocularsText
+	text "Vous regardez"
+	line "dans les jumelles"
+	cont "qui pointent vers"
+	cont "le Sud-Ouest..."
+	prompt
+	db "@"
+.caption
+	text "Un grand et bel"
+	line "oiseau vole vers"
+	cont "la mer."
+	prompt
 	db "@"
 
 Route16GateLeftBinoculars:
@@ -84,13 +129,38 @@ Route18GateRightBinoculars:
 	cp SPRITE_FACING_UP
 	ret nz
 	call EnableAutoTextBoxDrawing
-	tx_pre Route18UpstairsBinocularsText
-	ld a, MOLTRES
-	ld [wcf91], a
-	jp DisplayMonFrontSpriteInBox
+	tx_pre Route18UpstairsBinocularsText_Photo
+	ret
 
-Route18UpstairsBinocularsText:
-	TX_FAR _Route18UpstairsBinocularsMoltresText
+Route18UpstairsBinocularsText_Photo:
+	TX_ASM
+	ld hl, .binocularsText
+	call PrintText
+	SetEvent EVENT_PHOTO_ALBUM_0 + PHOTO_MOLTRES
+	ld d, PHOTO_MOLTRES
+	callba DisplayPhoto
+	ld a, MOLTRES
+	call PlayCry
+	ld hl, .caption
+	call PrintText
+	callba RestoreAfterPhoto
+	jp TextScriptEnd
+.binocularsText
+	text "Vous regardez"
+	line "dans les jumelles"
+	cont "qui pointent vers"
+	cont "le Sud..."
+
+	para "Vous voyez le"
+	line "Volcan Cramoisi."
+	prompt
+	db "@"
+.caption
+	text "Wouah, on dira"
+	line "qu'un oiseau"
+	cont "plonge dans la"
+	cont "lave!"
+	prompt
 	db "@"
 
 AerodactylFossil:

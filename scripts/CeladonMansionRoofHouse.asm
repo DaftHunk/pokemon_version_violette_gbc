@@ -4,6 +4,7 @@ CeladonMansionRoofHouseScript:
 CeladonMansionRoofHouseTextPointers:
 	dw CeladonMansionRoofHouseText1
 	dw CeladonMansionRoofHouseText2
+	dw CeladonMansionRoofHouseSign_Photo
 
 CeladonMansionRoofHouseText1:
 	TX_FAR _CeladonMansionRoofHouseText1
@@ -19,3 +20,18 @@ CeladonMansionRoofHouseText2:
 	predef HideObject
 .asm_24365
 	jp TextScriptEnd
+
+CeladonMansionRoofHouseSign_Photo:
+	TX_ASM
+	SetEvent EVENT_PHOTO_ALBUM_0 + PHOTO_EEVEE
+	ld d, PHOTO_EEVEE
+	callba DisplayPhoto
+	ld hl, .caption
+	call PrintText
+	callba RestoreAfterPhoto
+	jp TextScriptEnd
+.caption
+	text "Evoli et sa"
+	line "Mimi-Queue"
+	prompt
+	db "@"

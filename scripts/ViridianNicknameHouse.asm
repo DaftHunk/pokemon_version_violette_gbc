@@ -6,6 +6,7 @@ ViridianNicknameHouseTextPointers:
 	dw ViridianNicknameHouseText2
 	dw ViridianNicknameHouseText3
 	dw ViridianNicknameHouseText4
+	dw ViridianNicknameHouseSign_Photo
 
 ViridianNicknameHouseText1:
 	TX_FAR _ViridianNicknameHouseText1
@@ -31,6 +32,17 @@ ViridianNicknameHouseText4:
 	TX_FAR _ViridianNicknameHouseText4
 	db "@"
 
-ViridianHouseText4:
-	TX_FAR _ViridianHouseText4
+ViridianNicknameHouseSign_Photo:
+	TX_ASM
+	SetEvent EVENT_PHOTO_ALBUM_0 + PHOTO_SPEAROW
+	ld d, PHOTO_SPEAROW
+	callba DisplayPhoto
+	ld hl, .caption
+	call PrintText
+	callba RestoreAfterPhoto
+	jp TextScriptEnd
+.caption
+	text "Piafabec fondant"
+	line "sur sa proie"
+	prompt
 	db "@"

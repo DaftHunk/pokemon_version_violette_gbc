@@ -25,6 +25,7 @@ LavenderFujisHouseTextPointers:
 	dw LavenderFujisHouseText4
 	dw LavenderFujisHouseText5
 	dw LavenderFujisHouseText6
+	dw LavenderFujisHouseSign_Photo
 
 LavenderFujisHouseText1:
 	TX_ASM
@@ -195,3 +196,17 @@ ReceivedMGENEText:
 	TX_SFX_ITEM_1
 	db "@"
 
+LavenderFujisHouseSign_Photo:
+	TX_ASM
+	SetEvent EVENT_PHOTO_ALBUM_0 + PHOTO_MR_FUJI
+	ld d, PHOTO_MR_FUJI
+	callba DisplayPhoto
+	ld hl, .caption
+	call PrintText
+	callba RestoreAfterPhoto
+	jp TextScriptEnd
+.caption
+	text "Photo de famille"
+	line "de M. Fuji"
+	prompt
+	db "@"

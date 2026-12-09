@@ -5,6 +5,7 @@ PewterNidoranHouseTextPointers:
 	dw PewterNidoranHouseText1
 	dw PewterNidoranHouseText2
 	dw PewterNidoranHouseText3
+	dw PewterNidoranHouseSign_Photo
 
 PewterNidoranHouseText1:
 	TX_FAR _PewterNidoranHouseText1
@@ -21,6 +22,17 @@ PewterNidoranHouseText3:
 	TX_FAR _PewterNidoranHouseText3
 	db "@"
 
-PewterHouse1Text3:
-	TX_FAR _PewterHouse1Text3
+PewterNidoranHouseSign_Photo:
+	TX_ASM
+	SetEvent EVENT_PHOTO_ALBUM_0 + PHOTO_NIDORANF
+	ld d, PHOTO_NIDORANF
+	callba DisplayPhoto
+	ld hl, .caption
+	call PrintText
+	callba RestoreAfterPhoto
+	jp TextScriptEnd
+.caption
+	text "Nidoran♀ enterrant"
+	line "une #ball"
+	prompt
 	db "@"

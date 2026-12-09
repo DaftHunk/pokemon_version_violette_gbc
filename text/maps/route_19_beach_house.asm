@@ -27,12 +27,6 @@ _Route19BeachHouseSign_Poster1::
 	cont "avec la vague!"
 	done
 
-_Route19BeachHouseSign_Poster2::
-	text "Record à battre:"
-	line "Dave le Surfer"
-	cont "7511 points!"
-	done
-
 _Route19BeachHouseSign_Shelves::
 	text "Hot Dogs et"
 	line "Burgers à gogo!"

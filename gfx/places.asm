@@ -50,3 +50,9 @@ PlaceAttrMap_Viridianforest:: INCBIN "gfx/places/viridianforest.attrmap"
 PlacePal_Viridianforest:: INCBIN "gfx/places/viridianforest.gbcpal"
 	ASSERT PlaceAttrMap_Viridianforest - PlaceGFX_Viridianforest == 16 * 12 * 16
 	ASSERT PlacePal_Viridianforest - PlaceAttrMap_Viridianforest == 16 * 12
+SECTION "Place Saffroncity", ROMX
+PlaceGFX_Saffroncity:: INCBIN "gfx/places/saffroncity.2bpp"
+PlaceAttrMap_Saffroncity:: INCBIN "gfx/places/saffroncity.attrmap"
+PlacePal_Saffroncity:: INCBIN "gfx/places/saffroncity.gbcpal"
+	ASSERT PlaceAttrMap_Saffroncity - PlaceGFX_Saffroncity == 16 * 12 * 16
+	ASSERT PlacePal_Saffroncity - PlaceAttrMap_Saffroncity == 16 * 12

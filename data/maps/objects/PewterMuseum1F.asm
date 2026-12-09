@@ -8,7 +8,8 @@ Museum1FObject:
 	warp 17,  5, 1, -1
 	warp  7,  9, 0, PEWTER_MUSEUM_2F
 
-	db 0 ; signs
+	db 1 ; signs
+	sign 12,  0, 6 ; Museum1FSign_Photo
 
 	db 5 ; objects
 	object SPRITE_OAK_AIDE,  12,  5, STAY, LEFT, 1 ; Museum1FText1

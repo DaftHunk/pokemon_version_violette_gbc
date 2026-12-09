@@ -4,10 +4,7 @@ CeruleanPrinterScript:
 CeruleanPrinterTextPointers:
 	dw CeruleanPrinterText
 	dw CeruleanPrinterText_Printer
-	dw CeruleanPrinterSign_Poster
-	dw CeruleanPrinterSign_TCG
-	dw CeruleanPrinterSign_TCG2
-	dw CeruleanPrinterSign_TCG3
+	dw CeruleanPrinterSign_Photo
 	dw CeruleanPrinterSign_Sheves
 
 CeruleanPrinterText:
@@ -40,63 +37,21 @@ CeruleanPrinterText_Printer:
 	prompt
 	db "@"
 
-CeruleanPrinterSign_Poster:
-	TX_FAR _CeruleanPrinterSign_Poster
+CeruleanPrinterSign_Photo:
+	TX_ASM
+	SetEvent EVENT_PHOTO_ALBUM_0 + PHOTO_ABRA
+	ld d, PHOTO_ABRA
+	callba DisplayPhoto
+	ld hl, .caption
+	call PrintText
+	callba RestoreAfterPhoto
+	jp TextScriptEnd
+.caption
+	text "Abra se reposant"
+	line "face à Azuria"
+	prompt
 	db "@"
 
 CeruleanPrinterSign_Sheves:
 	TX_FAR _CeruleanPrinterSign_Sheves
-	db "@"
-
-CeruleanPrinterSign_TCG:
-	TX_ASM
-	SetEvent EVENT_PHOTO_ALBUM_0 + TCG_CARD_SURFING_PIKACHU_LV13
-	ld d, TCG_CARD_SURFING_PIKACHU_LV13
-	callba DisplayTCGCard
-	ld hl, .caption
-	call PrintText
-	callba RestoreAfterTCGCard
-	jp TextScriptEnd
-.caption
-	text "Pikachu Surf!"
-	line "Carte TCG no 1"
-	prompt
-	db "@"
-
-CeruleanPrinterSign_TCG2:
-	TX_ASM
-	SetEvent EVENT_PHOTO_ALBUM_0 + TCG_CARD_HITMONLEE_LV30
-	ld d, TCG_CARD_HITMONLEE_LV30
-	callba DisplayTCGCard
-	ld hl, .caption
-	call PrintText
-	callba RestoreAfterTCGCard
-	jp TextScriptEnd
-.caption
-	text "Pikachu Surf!"
-	line "Carte TCG no 1"
-
-	para "Test1"
-	line "Test2"
-	cont "Test3"
-	prompt
-	db "@"
-
-CeruleanPrinterSign_TCG3:
-	TX_ASM
-	SetEvent EVENT_PHOTO_ALBUM_0 + TCG_CARD_ARTICUNO_LV34
-	ld d, TCG_CARD_ARTICUNO_LV34
-	callba DisplayTCGCard
-	ld hl, .caption
-	call PrintText
-	callba RestoreAfterTCGCard
-	jp TextScriptEnd
-.caption
-	text "Pikachu Surf!"
-	line "Carte TCG no 1"
-
-	para "Test1"
-	line "Test2"
-	cont "Test3"
-	prompt
 	db "@"

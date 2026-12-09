@@ -847,11 +847,11 @@ FightingDojoHiddenObjects:
 	db BANK(PrintFightingDojoText)
 	dw PrintFightingDojoText
 	db $00,$04,$04
-	db BANK(PrintFightingDojoText2)
-	dw PrintFightingDojoText2
+	db BANK(PrintFightingDojoText_Photo1)
+	dw PrintFightingDojoText_Photo1
 	db $00,$05,$04
-	db BANK(PrintFightingDojoText3)
-	dw PrintFightingDojoText3
+	db BANK(PrintFightingDojoText_Photo2)
+	dw PrintFightingDojoText_Photo2
 	db $FF
 IndigoPlateauLobbyHiddenObjects:
 	db $07,$0f,$04
@@ -996,7 +996,7 @@ Route20HiddenObjects:
 	dbw BANK(HiddenItems),HiddenItems
 	db $FF
 MtMoonSquareHiddenObjects:
-	db $08,$08,MOON_STONE
+	db $08,$07,MOON_STONE
 	dbw BANK(HiddenItems),HiddenItems
 	db $FF
 Route16HiddenObjects:

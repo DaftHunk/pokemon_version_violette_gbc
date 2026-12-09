@@ -47,3 +47,8 @@ PlaceTable:
 	dw PlaceAttrMap_Viridianforest
 	dw PlacePal_Viridianforest
 	db 1 ; npal
+	db BANK(PlaceGFX_Saffroncity) ; 8
+	dw PlaceGFX_Saffroncity
+	dw PlaceAttrMap_Saffroncity
+	dw PlacePal_Saffroncity
+	db 1 ; npal

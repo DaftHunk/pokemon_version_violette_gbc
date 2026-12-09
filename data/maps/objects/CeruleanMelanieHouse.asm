@@ -5,7 +5,8 @@ CeruleanMelanieHouseObject:
 	warp 2, 7, 11, -1
 	warp 3, 7, 11, -1
 
-	db 0 ; signs
+	db 1 ; signs
+	sign 6,  0, 5 ; CeruleanMelanieHouseSign_Photo
 
 	db 4 ; objects
 	object SPRITE_OLD_MEDIUM_WOMAN, 3, 1, STAY, DOWN, 1 ; CeruleanMelanieHouseText_Melanie
