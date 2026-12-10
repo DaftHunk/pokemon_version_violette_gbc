@@ -470,7 +470,7 @@ GameCornerHiddenObjects:
 	dbw BANK(StartSlotMachine), StartSlotMachine
 	db $08,$00,COIN+10
 	dbw BANK(HiddenCoins),HiddenCoins
-	db $10,$01,COIN+10
+	db $10,$00,COIN+10
 	dbw BANK(HiddenCoins),HiddenCoins
 	db $0b,$03,COIN+20
 	dbw BANK(HiddenCoins),HiddenCoins
@@ -486,7 +486,7 @@ GameCornerHiddenObjects:
 	dbw BANK(HiddenCoins),HiddenCoins
 	db $10,$0a,COIN+10
 	dbw BANK(HiddenCoins),HiddenCoins
-	db $07,$0b,COIN+40
+	db $07,$08,COIN+40
 	dbw BANK(HiddenCoins),HiddenCoins
 	db $08,$0f,COIN+100
 	dbw BANK(HiddenCoins),HiddenCoins

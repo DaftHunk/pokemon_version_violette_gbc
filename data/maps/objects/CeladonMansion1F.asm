@@ -6,7 +6,7 @@ CeladonMansion1Object:
 	warp 5, 11, 2, -1
 	warp 4, 0, 4, -1
 	warp 7, 1, 1, CELADON_MANSION_2F
-	warp 2, 1, 2, CELADON_MANSION_2F
+	warp  0,  1, 2, CELADON_MANSION_2F
 
 	db 1 ; signs
 	sign 4, 9, 5 ; CeladonMansion1Text5
@@ -22,4 +22,4 @@ CeladonMansion1Object:
 	warp_to 5, 11, CELADON_MANSION_1F_WIDTH
 	warp_to 4, 0, CELADON_MANSION_1F_WIDTH
 	warp_to 7, 1, CELADON_MANSION_1F_WIDTH ; CELADON_MANSION_2F
-	warp_to 2, 1, CELADON_MANSION_1F_WIDTH ; CELADON_MANSION_2F
+	warp_to  0,  1, CELADON_MANSION_1F_WIDTH ; CELADON_MANSION_2F

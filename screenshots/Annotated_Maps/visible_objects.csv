@@ -39,7 +39,7 @@ CeladonGameCorner;CELADON_GAME_CORNER;SPRITE_GAMBLER;9;gambler.png;;11;15;STAY;R
 CeladonGameCorner;CELADON_GAME_CORNER;SPRITE_MART_GUY;36;mart_guy.png;;14;11;STAY;LEFT;9;personnage;;;
 CeladonGameCorner;CELADON_GAME_CORNER;SPRITE_GENTLEMAN;14;gentleman.png;;17;13;STAY;RIGHT;10;personnage;;;
 CeladonGameCorner;CELADON_GAME_CORNER;SPRITE_ROCKET;22;rocket.png;1;9;5;STAY;UP;11;dresseur;OPP_ROCKET 7;;
-CeladonGameCorner;CELADON_GAME_CORNER;;;;2;11;7;;;;cache_piece;COIN+40;oui;
+CeladonGameCorner;CELADON_GAME_CORNER;;;;2;8;7;;;;cache_piece;COIN+40;oui;
 CeladonGameCorner;CELADON_GAME_CORNER;;;;3;0;8;;;;cache_piece;COIN+10;oui;
 CeladonGameCorner;CELADON_GAME_CORNER;;;;4;15;8;;;;cache_piece;COIN+100;oui;
 CeladonGameCorner;CELADON_GAME_CORNER;;;;5;3;11;;;;cache_piece;COIN+20;oui;
@@ -48,7 +48,7 @@ CeladonGameCorner;CELADON_GAME_CORNER;;;;7;9;12;;;;cache_piece;COIN+20;oui;
 CeladonGameCorner;CELADON_GAME_CORNER;;;;8;3;14;;;;cache_piece;COIN+10;oui;
 CeladonGameCorner;CELADON_GAME_CORNER;;;;9;16;14;;;;cache_piece;COIN+10;oui;
 CeladonGameCorner;CELADON_GAME_CORNER;;;;10;9;15;;;;cache_piece;COIN+10;oui;
-CeladonGameCorner;CELADON_GAME_CORNER;;;;11;1;16;;;;cache_piece;COIN+10;oui;
+CeladonGameCorner;CELADON_GAME_CORNER;;;;11;0;16;;;;cache_piece;COIN+10;oui;
 CeladonGameCorner;CELADON_GAME_CORNER;;;;12;10;16;;;;cache_piece;COIN+10;oui;
 CeladonGameCorner;CELADON_GAME_CORNER;;;;13;12;16;;;;cache_piece;COIN+10;oui;
 CeladonGameCornerPrizeRoom;CELADON_GAME_CORNER_PRIZE_ROOM;SPRITE_BALDING_GUY;50;balding_guy.png;;1;4;STAY;NONE;1;personnage;;;

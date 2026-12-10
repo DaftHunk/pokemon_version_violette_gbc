@@ -1,6 +1,6 @@
 HiddenCoinCoords:
 	db CELADON_GAME_CORNER,$08,$00
-	db CELADON_GAME_CORNER,$10,$01
+	db CELADON_GAME_CORNER,$10,$00
 	db CELADON_GAME_CORNER,$0b,$03
 	db CELADON_GAME_CORNER,$0e,$03
 	db CELADON_GAME_CORNER,$0c,$04
@@ -8,7 +8,7 @@ HiddenCoinCoords:
 	db CELADON_GAME_CORNER,$0f,$09
 	db CELADON_GAME_CORNER,$0e,$10
 	db CELADON_GAME_CORNER,$10,$0a
-	db CELADON_GAME_CORNER,$07,$0b
+	db CELADON_GAME_CORNER,$07,$08
 	db CELADON_GAME_CORNER,$08,$0f
 	db CELADON_GAME_CORNER,$10,$0c	;joenote - originally at $0f,$0c which cannot be accessed
 	db $ff

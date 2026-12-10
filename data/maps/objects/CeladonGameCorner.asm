@@ -2,8 +2,8 @@ CeladonGameCornerObject:
 	db $f ; border block
 
 	db 3 ; warps
-	warp 15, 17, 7, -1
-	warp 16, 17, 7, -1
+	warp  9, 17, 7, -1
+	warp 10, 17, 7, -1
 	warp 17, 4, 1, ROCKET_HIDEOUT_B1F
 
 	db 1 ; signs
@@ -23,6 +23,6 @@ CeladonGameCornerObject:
 	object SPRITE_ROCKET, 9, 5, STAY, UP, 11, OPP_ROCKET, 7
 
 	; warp-to
-	warp_to 15, 17, CELADON_GAME_CORNER_WIDTH
-	warp_to 16, 17, CELADON_GAME_CORNER_WIDTH
+	warp_to  9, 17, CELADON_GAME_CORNER_WIDTH
+	warp_to 10, 17, CELADON_GAME_CORNER_WIDTH
 	warp_to 17, 4, CELADON_GAME_CORNER_WIDTH ; ROCKET_HIDEOUT_B1F
