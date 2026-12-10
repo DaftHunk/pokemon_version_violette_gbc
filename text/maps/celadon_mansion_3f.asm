@@ -67,7 +67,7 @@ _CeladonMansion3FText5::
 	cont "Daft: trop tard!"
 	done
 
-_CeladonMansion3FText6::
+_CeladonCinnabarMansionText_Switch::
 	text "Quelqu'un joue au"
 	line "lieu de bosser!"
 	done

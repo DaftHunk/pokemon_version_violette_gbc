@@ -16,7 +16,7 @@ HiddenItemCoords:
 	db LAVENDER_POKEMON_TOWER_5F,$0c,$04
 	db ROUTE_13,$0e,$01
 	db ROUTE_13,$0d,$10
-	db CINNABAR_MANSION_B1F,$09,$01
+	db CINNABAR_MANSION_B1F,$0a,$0a
 	db SAFARI_ZONE_NORTH,$0d,$13
 	db SAFARI_ZONE_GATE,$05,$05	;joenote - moved this back into the map
 	db SAFARI_ZONE_WEST,$05,$06

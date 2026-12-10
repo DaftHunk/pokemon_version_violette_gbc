@@ -217,7 +217,7 @@ MapHeaderBanks:
 	db BANK(SilphCo8_h)
 	db BANK(Mansion2F_h)
 	db BANK(Mansion3F_h)
-	db BANK(MansionB1F_h)
+	db BANK(CinnabarMansionB1F_h)
 	db BANK(SafariZoneEast_h)
 	db BANK(SafariZoneNorth_h)
 	db BANK(SafariZoneWest_h)

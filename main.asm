@@ -1079,7 +1079,7 @@ Mansion3FBlocks: INCBIN "maps/CinnabarMansion3F.blk"
 INCLUDE "data/maps/headers/CinnabarMansionB1F.asm"
 INCLUDE "scripts/CinnabarMansionB1F.asm"
 INCLUDE "data/maps/objects/CinnabarMansionB1F.asm"
-MansionB1FBlocks: INCBIN "maps/CinnabarMansionB1F.blk"
+CinnabarMansionB1FBlocks: INCBIN "maps/CinnabarMansionB1F.blk"
 
 INCLUDE "engine/battle/init_battle_variables.asm"
 INCLUDE "engine/battle/moveEffects/paralyze_effect.asm"

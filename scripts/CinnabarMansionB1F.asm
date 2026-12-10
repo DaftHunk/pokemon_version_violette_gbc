@@ -1,14 +1,14 @@
-MansionB1FScript:
-	call MansionB1FScript_523cf
+CinnabarMansionB1FScript:
+	call CinnabarMansionB1FScript_523cf
 	call EnableAutoTextBoxDrawing
-	ld hl, MansionB1FTrainerHeader0
-	ld de, MansionB1FScriptPointers
-	ld a, [wMansionB1FCurScript]
+	ld hl, CinnabarMansionB1FTrainerHeader0
+	ld de, CinnabarMansionB1FScriptPointers
+	ld a, [wCinnabarMansionB1FCurScript]
 	call ExecuteCurMapScriptInTable
-	ld [wMansionB1FCurScript], a
+	ld [wCinnabarMansionB1FCurScript], a
 	ret
 
-MansionB1FScript_523cf:
+CinnabarMansionB1FScript_523cf:
 	ld hl, wCurrentMapScriptFlags
 	bit BIT_CUR_MAP_LOADED_1, [hl]
 	res BIT_CUR_MAP_LOADED_1, [hl]
@@ -43,88 +43,104 @@ MansionB1FScript_523cf:
 	call Mansion2FScript_5202f
 	ret
 
-MansionB1FScript_Switches:
+CinnabarMansionB1FScript_Switches:
 	ld a, [wSpriteStateData1 + 9]
 	cp SPRITE_FACING_UP
 	ret nz
 	xor a
 	ld [hJoyHeld], a
-	ld a, $9
+	ld a, $d
 	ld [hSpriteIndexOrTextID], a
 	jp DisplayTextID
 
-MansionB1FScriptPointers:
+CinnabarMansionB1FScriptPointers:
 	dw CheckFightingMapTrainers
 	dw DisplayEnemyTrainerTextAndStartBattle
 	dw EndTrainerBattle
 
-MansionB1FTextPointers:
-	dw MansionB1FText1
-	dw MansionB1FText2
+CinnabarMansionB1FTextPointers:
+	dw CinnabarMansionB1FText1
+	dw CinnabarMansionB1FText2
 	dw PickUpItemText
 	dw PickUpItemText
 	dw PickUpItemText
 	dw PickUpItemText
-	dw MansionB1FText7
+	dw CinnabarMansionB1FText_Diary1
 	dw PickUpItemText
-	dw Mansion3FText6
+	dw PickUpItemText
+	dw CinnabarMansionB1FText_Diary2
+	dw CinnabarMansionB1FText_Diary3
+	dw CinnabarMansionB1FSign_PC
+	dw CinnabarMansionText_Switch
 
-MansionB1FTrainerHeader0:
+CinnabarMansionB1FTrainerHeader0:
 	dbEventFlagBit EVENT_BEAT_CINNABAR_MANSION_B1F_TRAINER_0
 	db ($0 << 4) ; trainer's view range
 	dwEventFlagAddress EVENT_BEAT_CINNABAR_MANSION_B1F_TRAINER_0
-	dw MansionB1FBattleText1 ; TextBeforeBattle
-	dw MansionB1FAfterBattleText1 ; TextAfterBattle
-	dw MansionB1FEndBattleText1 ; TextEndBattle
-	dw MansionB1FEndBattleText1 ; TextEndBattle
+	dw CinnabarMansionB1FBattleText1 ; TextBeforeBattle
+	dw CinnabarMansionB1FAfterBattleText1 ; TextAfterBattle
+	dw CinnabarMansionB1FEndBattleText1 ; TextEndBattle
+	dw CinnabarMansionB1FEndBattleText1 ; TextEndBattle
 
-MansionB1FTrainerHeader1:
+CinnabarMansionB1FTrainerHeader1:
 	dbEventFlagBit EVENT_BEAT_CINNABAR_MANSION_B1F_TRAINER_1
 	db ($3 << 4) ; trainer's view range
 	dwEventFlagAddress EVENT_BEAT_CINNABAR_MANSION_B1F_TRAINER_1
-	dw MansionB1FBattleText2 ; TextBeforeBattle
-	dw MansionB1FAfterBattleText2 ; TextAfterBattle
-	dw MansionB1FEndBattleText2 ; TextEndBattle
-	dw MansionB1FEndBattleText2 ; TextEndBattle
+	dw CinnabarMansionB1FBattleText2 ; TextBeforeBattle
+	dw CinnabarMansionB1FAfterBattleText2 ; TextAfterBattle
+	dw CinnabarMansionB1FEndBattleText2 ; TextEndBattle
+	dw CinnabarMansionB1FEndBattleText2 ; TextEndBattle
 
 	db $ff
 
-MansionB1FText1:
+CinnabarMansionB1FText1:
 	TX_ASM
-	ld hl, MansionB1FTrainerHeader0
+	ld hl, CinnabarMansionB1FTrainerHeader0
 	call TalkToTrainer
 	jp TextScriptEnd
 
-MansionB1FText2:
+CinnabarMansionB1FText2:
 	TX_ASM
-	ld hl, MansionB1FTrainerHeader1
+	ld hl, CinnabarMansionB1FTrainerHeader1
 	call TalkToTrainer
 	jp TextScriptEnd
 
-MansionB1FBattleText1:
-	TX_FAR _MansionB1FBattleText1
+CinnabarMansionB1FBattleText1:
+	TX_FAR _CinnabarMansionB1FBattleText1
 	db "@"
 
-MansionB1FEndBattleText1:
-	TX_FAR _MansionB1FEndBattleText1
+CinnabarMansionB1FEndBattleText1:
+	TX_FAR _CinnabarMansionB1FEndBattleText1
 	db "@"
 
-MansionB1FAfterBattleText1:
-	TX_FAR _MansionB1FAfterBattleText1
+CinnabarMansionB1FAfterBattleText1:
+	TX_FAR _CinnabarMansionB1FAfterBattleText1
 	db "@"
 
-MansionB1FBattleText2:
-	TX_FAR _MansionB1FBattleText2
+CinnabarMansionB1FBattleText2:
+	TX_FAR _CinnabarMansionB1FBattleText2
 	db "@"
 
-MansionB1FEndBattleText2:
-	TX_FAR _MansionB1FEndBattleText2
+CinnabarMansionB1FEndBattleText2:
+	TX_FAR _CinnabarMansionB1FEndBattleText2
 	db "@"
 
-MansionB1FAfterBattleText2:
-	TX_FAR _MansionB1FAfterBattleText2
+CinnabarMansionB1FAfterBattleText2:
+	TX_FAR _CinnabarMansionB1FAfterBattleText2
 	db "@"
 
-MansionB1FText7:
-	TX_FAR _MansionB1FText7
+CinnabarMansionB1FText_Diary1:
+	TX_FAR _CinnabarMansionB1FText_Diary1
+	db "@"
+
+CinnabarMansionB1FText_Diary2:
+	TX_FAR _CinnabarMansionB1FText_Diary2
+	db "@"
+
+CinnabarMansionB1FText_Diary3:
+	TX_FAR _CinnabarMansionB1FText_Diary3
+	db "@"
+
+CinnabarMansionB1FSign_PC:
+	TX_FAR _CinnabarMansionB1FSign_PC
 	db "@"

@@ -9,7 +9,7 @@ CeladonMansion3FObject:
 
 	db 4 ; signs
 	sign 1, 3, 5 ; CeladonMansion3FText5
-	sign 4, 3, 6 ; CeladonMansion3FText6
+	sign 4, 3, 6 ; CeladonCinnabarMansionText_Switch
 	sign 1, 6, 7 ; CeladonMansion3FText7
 	sign 4, 9, 8 ; CeladonMansion3FText8
 

@@ -191,7 +191,7 @@ HiddenObjectPointers:
 	dw Route11HiddenObjects
 	dw Route12HiddenObjects
 	dw Mansion2FHiddenObjects
-	dw MansionB1FHiddenObjects
+	dw CinnabarMansionB1FHiddenObjects
 	dw SilphCo11FHiddenObjects
 	dw Route17HiddenObjects
 	dw UndergroundPathNsHiddenObjects
@@ -732,15 +732,15 @@ Mansion3FHiddenObjects:
 	db BANK(Mansion3FScript_Switches)
 	dw Mansion3FScript_Switches
 	db $FF
-MansionB1FHiddenObjects:
-	db $09,$01,RARE_CANDY
+CinnabarMansionB1FHiddenObjects:
+	db $0a,$0a,RARE_CANDY
 	dbw BANK(HiddenItems),HiddenItems
 	db $03,$14,$04
-	db BANK(MansionB1FScript_Switches)
-	dw MansionB1FScript_Switches
+	db BANK(CinnabarMansionB1FScript_Switches)
+	dw CinnabarMansionB1FScript_Switches
 	db $19,$12,$04
-	db BANK(MansionB1FScript_Switches)
-	dw MansionB1FScript_Switches
+	db BANK(CinnabarMansionB1FScript_Switches)
+	dw CinnabarMansionB1FScript_Switches
 	db $FF
 Route23HiddenObjects:
 	db $20,$00,TM26_EARTHQUAKE

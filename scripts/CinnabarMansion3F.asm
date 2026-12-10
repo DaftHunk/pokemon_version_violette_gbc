@@ -88,7 +88,7 @@ Mansion3FTextPointers:
 	dw PickUpItemText
 	dw PickUpItemText
 	dw Mansion3FText5
-	dw Mansion3FText6
+	dw CinnabarMansionText_Switch
 
 Mansion3FTrainerHeader0:
 	dbEventFlagBit EVENT_BEAT_CINNABAR_MANSION_3F_TRAINER_0

@@ -113,7 +113,7 @@ Mansion2FText_Photo:
 	prompt
 	db "@"
 
-Mansion3FText6:
+CinnabarMansionText_Switch:
 Mansion2FText5:
 	TX_ASM
 	ld hl, Mansion2FText_520c2

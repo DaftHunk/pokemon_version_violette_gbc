@@ -3204,7 +3204,7 @@ wMansion2FCurScript:: ; d64a
 	ds 1
 wMansion3FCurScript:: ; d64b
 	ds 1
-wMansionB1FCurScript:: ; d64c
+wCinnabarMansionB1FCurScript:: ; d64c
 	ds 1
 wVictoryRoad2CurScript:: ; d64d
 	ds 1

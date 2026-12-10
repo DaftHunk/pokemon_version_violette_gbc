@@ -165,7 +165,7 @@ GameFreakPCText1:
 	db "@"
 
 GameFreakPCText2:
-	TX_FAR _CeladonMansion3FText6
+	TX_FAR _CeladonCinnabarMansionText_Switch
 	db "@"
 
 GameFreakPCText3:

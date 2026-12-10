@@ -217,7 +217,7 @@ MapHeaderPointers::
 	dw SilphCo8_h
 	dw Mansion2F_h
 	dw Mansion3F_h
-	dw MansionB1F_h
+	dw CinnabarMansionB1F_h
 	dw SafariZoneEast_h
 	dw SafariZoneNorth_h
 	dw SafariZoneWest_h
