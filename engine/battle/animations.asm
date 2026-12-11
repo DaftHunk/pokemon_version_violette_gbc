@@ -2195,30 +2195,30 @@ AnimationSubstitute:
 	ld a, [H_WHOSETURN]
 	and a
 	jr z, .playerTurn
-	ld hl, SlowbroSprite ; facing down sprite
+	ld hl, SlowbroFollowerSheet ; facing down sprite
 	ld de, wTempPic + $120
 	call CopySlowbroSpriteData
-	ld hl, SlowbroSprite + $10
+	ld hl, SlowbroFollowerSheet + $10
 	ld de, wTempPic + $120 + $70
 	call CopySlowbroSpriteData
-	ld hl, SlowbroSprite + $20
+	ld hl, SlowbroFollowerSheet + $20
 	ld de, wTempPic + $120 + $10
 	call CopySlowbroSpriteData
-	ld hl, SlowbroSprite + $30
+	ld hl, SlowbroFollowerSheet + $30
 	ld de, wTempPic + $120 + $10 + $70
 	call CopySlowbroSpriteData
 	jr .next
 .playerTurn
-	ld hl, SlowbroSprite + $40 ; facing up sprite
+	ld hl, SlowbroFollowerSheet + $40 ; facing up sprite
 	ld de, wTempPic + $120 + $70
 	call CopySlowbroSpriteData
-	ld hl, SlowbroSprite + $50
+	ld hl, SlowbroFollowerSheet + $50
 	ld de, wTempPic + $120 + $e0
 	call CopySlowbroSpriteData
-	ld hl, SlowbroSprite + $60
+	ld hl, SlowbroFollowerSheet + $60
 	ld de, wTempPic + $120 + $80
 	call CopySlowbroSpriteData
-	ld hl, SlowbroSprite + $70
+	ld hl, SlowbroFollowerSheet + $70
 	ld de, wTempPic + $120 + $f0
 	call CopySlowbroSpriteData
 .next
@@ -2227,7 +2227,7 @@ AnimationSubstitute:
 
 CopySlowbroSpriteData:
 	ld bc, $0010
-	ld a, BANK(SlowbroSprite)
+	ld a, BANK(SlowbroFollowerSheet)
 	jp FarCopyData2
 
 HideSubstituteShowMonAnim:

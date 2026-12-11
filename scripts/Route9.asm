@@ -25,6 +25,7 @@ Route9TextPointers:
 	dw Route9Text9
 	dw PickUpItemText
 	dw Route9PathBlockNPC
+	dw Route9Text_Sandshrew
 	dw Route9Text11
 
 Route9TrainerHeader0:
@@ -304,3 +305,10 @@ _Route9PathBlockNPC_Pass:
 	line "comme neuve."
 	done
 	db "@"
+
+Route9Text_Sandshrew:
+	TX_FAR _Route9Text_Sandshrew
+	TX_ASM
+	ld a, SANDSHREW
+	call DisplayPokedex
+	jp TextScriptEnd

@@ -66,3 +66,8 @@ _CeladonDiner_Aide::
 	para "Leur sauce est"
 	line "MAGI-STRALE!"
 	done
+
+_CeladonDinerSign_Growlithe::
+	text "Caninos vous"
+	line "ignore..."
+	prompt

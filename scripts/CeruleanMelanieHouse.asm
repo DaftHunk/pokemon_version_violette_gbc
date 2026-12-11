@@ -5,7 +5,7 @@ CeruleanMelanieHouseTextPointers:
 	dw CeruleanMelanieHouseText_Melanie
 	dw CeruleanMelanieHouseText_Bulbasaur
 	dw CeruleanMelanieHouseText_Oddish
-	dw CeruleanMelanieHouseText_Sandshrew
+	dw CeruleanMelanieHouseText_Paras
 	dw CeruleanMelanieHouseSign_Photo
 
 CeruleanMelanieHouseText_Melanie:
@@ -26,10 +26,10 @@ CeruleanMelanieHouseText_Oddish:
 	call DisplayPokedex
 	jp TextScriptEnd
 
-CeruleanMelanieHouseText_Sandshrew:
-	TX_FAR _CeruleanMelanieHouseText_Sandhrew
+CeruleanMelanieHouseText_Paras:
+	TX_FAR _CeruleanMelanieHouseText_Paras
 	TX_ASM
-	ld a, SANDSHREW
+	ld a, PARAS
 	call DisplayPokedex
 	jp TextScriptEnd
 

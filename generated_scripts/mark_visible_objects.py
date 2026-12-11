@@ -56,9 +56,10 @@ Sources analysées dans le dépôt :
         l'ordre correspond aux identifiants (dw NomSprite...)
   - gfx/sprites/*.png          : sprites overworld en niveaux de gris
         2 bits sans transparence ; le crop 16x16 en haut à gauche donne
-        la frame statique ; repli dans gfx/sprites/pokemons/ pour les
-        Pokémon, puis gfx/sprites/static_objects/ pour les objets
-        statiques (balle, rocher, tasse, carte...)
+        la frame statique ; les Pokémon (labels XxxFollowerSheet depuis le
+        repoint de SpriteSheetPointerTable) viennent de
+        gfx/pokemon/follower/, puis gfx/sprites/static_objects/ pour les
+        objets statiques (balle, rocher, tasse, carte...)
   - gfx/pokemon/icons/*.png     : icônes du jeu, une par espèce (ex.
         mr_mime.png, nidoran_f.png) ; le crop 16x16 du haut donne la
         frame utilisée dans la légende des échanges (repli : sprite
@@ -472,28 +473,23 @@ FICHIER_HIDDEN_ITEMS = "data/items/hidden_item_coords.asm"
 FICHIER_HIDDEN_COINS = "data/items/hidden_coins.asm"
 DOSSIER_SCRIPTS = "scripts"
 DOSSIER_SPRITES = "gfx/sprites"
-SOUS_DOSSIER_PKMN = "pokemons"
 SOUS_DOSSIER_STATIQUES = "static_objects"
+DOSSIER_FOLLOWERS = "gfx/pokemon/follower"   # sheets followers (SpriteSheetPointerTable repointée)
 DOSSIER_ICONES = "gfx/pokemon/icons"       # icônes des espèces (jeu)
 DOSSIER_ICONES_ITEMS = "gfx/items"          # icônes des objets (24x24)
 ICONE_TM_HM = "tm_hm.png"                  # icône unique des CT/CS
 FICHIER_POKEDOLLAR = "pokedollar.png"      # icône des Pokédollars (annexe)
 
 # Sprites dont le PNG ne suit pas la dérivation snake_case automatique
-# (fichiers vérifiés dans gfx/sprites/ ; LaprassSprite = typo du dépôt).
-# NidoranF/Seel2 sont les overworlds d'espèces de gfx/sprites/pokemons/
-# (SeelSprite est listé dans la SpriteSheetPointerTable entre Pikachu et
-# Zapdos, i.e. bloc des Pokémon — Fisher2/KimonoWoman sans séparateur ;
-# MapSprite -> map_ow.png.
+# (fichiers vérifiés dans gfx/sprites/ — les Pokémon, désormais des labels
+# XxxFollowerSheet dans la table, passent par gfx/pokemon/follower/ ;
+# MapSprite -> map_ow.png).
 EXCEPTIONS_PNG = {
     "BlackHairBoy1Sprite": "black_hair_boy_1.png",
     "BlackHairBoy2Sprite": "black_hair_boy_2.png",
     "FireFighterSprite": "firefighter.png",
-    "LaprassSprite": "pokemons/lapras.png",
     "Fisher2Sprite": "fisher2.png",
     "KimonoWomanSprite": "kimonowoman.png",
-    "NidoranFSprite": "pokemons/nidoranF.png",
-    "NidoranMSprite": "pokemons/nidoranM.png",
 }
 
 # Palette des PNJ (recoloration avant collage) :
@@ -2395,17 +2391,24 @@ def main():
             return cache_chemin[nom_dw]
         p = None
         if nom_dw:
-            rel = EXCEPTIONS_PNG.get(nom_dw)
-            if rel:
-                p = repo / DOSSIER_SPRITES / rel
+            if nom_dw.endswith("FollowerSheet"):
+                # entrée Pokémon repointée : sheet follower dans
+                # gfx/pokemon/follower/ (ex. SandshrewFollowerSheet ->
+                # sandshrew.png ; NidoranFFollowerSheet -> nidoran_f.png) ;
+                # même layout de frames que les sheets NPC, le crop 16x16
+                # du haut reste la frame statique de face
+                nom = snake(nom_dw[:-13]) + ".png"
+                p = repo / DOSSIER_FOLLOWERS / nom
             else:
-                nom = snake(nom_dw) + ".png"
-                if (repo / DOSSIER_SPRITES / nom).is_file():
-                    p = repo / DOSSIER_SPRITES / nom
-                elif (repo / DOSSIER_SPRITES / SOUS_DOSSIER_PKMN / nom).is_file():
-                    p = repo / DOSSIER_SPRITES / SOUS_DOSSIER_PKMN / nom
-                elif (repo / DOSSIER_SPRITES / SOUS_DOSSIER_STATIQUES / nom).is_file():
-                    p = repo / DOSSIER_SPRITES / SOUS_DOSSIER_STATIQUES / nom
+                rel = EXCEPTIONS_PNG.get(nom_dw)
+                if rel:
+                    p = repo / DOSSIER_SPRITES / rel
+                else:
+                    nom = snake(nom_dw) + ".png"
+                    if (repo / DOSSIER_SPRITES / nom).is_file():
+                        p = repo / DOSSIER_SPRITES / nom
+                    elif (repo / DOSSIER_SPRITES / SOUS_DOSSIER_STATIQUES / nom).is_file():
+                        p = repo / DOSSIER_SPRITES / SOUS_DOSSIER_STATIQUES / nom
         cache_chemin[nom_dw] = p if (p and p.is_file()) else None
         return cache_chemin[nom_dw]
 
@@ -2436,7 +2439,7 @@ def main():
     index_especes = {}
     for d_ico in (repo / DOSSIER_ICONES,
                   repo / DOSSIER_SPRITES,
-                  repo / DOSSIER_SPRITES / SOUS_DOSSIER_PKMN):
+                  repo / DOSSIER_FOLLOWERS):
         if d_ico.is_dir():
             for p_ico in d_ico.glob("*.png"):
                 cle_ico = p_ico.stem.lower().replace("_", "")

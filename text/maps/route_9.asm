@@ -160,6 +160,10 @@ _Route9AfterBattleText9::
 	cont "T'es infect!"
 	done
 
+_Route9Text_Sandshrew::
+	text "Sabelette: Belêt!"
+	prompt
+
 _Route9Text11::
 	text "Route 9"
 	line "Azuria-"

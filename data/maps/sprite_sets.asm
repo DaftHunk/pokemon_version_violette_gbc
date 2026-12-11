@@ -67,6 +67,7 @@ SplitMapSpriteSets:
 
 SpriteSets:
 ; 11 entry max, static takes the 2 last
+; Duplicated entries need to always be last
 ; $01 SPRITESET_PALLET_VIRIDIAN
 	db SPRITE_FOLLOWER
 	db SPRITE_BLUE
@@ -87,9 +88,9 @@ SpriteSets:
 	db SPRITE_BLACK_HAIR_BOY_2
 	db SPRITE_BUG_CATCHER
 	db SPRITE_HIKER
+	db SPRITE_SANDSHREW
 	db SPRITE_LASS ; Free
 	db SPRITE_BLACK_HAIR_BOY_1 ; Free
-	db SPRITE_BUG_CATCHER ; Free
 	db SPRITE_BALL
 	db SPRITE_BALL ; Free
 
@@ -639,9 +640,9 @@ SpriteSheetPointerTable:
 ; Pokemons Sprites
 
 	; SPRITE_SLOWBRO
-	dw SlowbroSprite
+	dw SlowbroFollowerSheet
 	db $c0 ; byte count
-	db BANK(SlowbroSprite)
+	db BANK(SlowbroFollowerSheet)
 
 	; SPRITE_BIRD
 	dw BirdSprite
@@ -649,89 +650,89 @@ SpriteSheetPointerTable:
 	db BANK(BirdSprite)
 	
 	; SPRITE_CLEFAIRY
-	dw ClefairySprite
+	dw ClefairyFollowerSheet
 	db $c0 ; byte count
-	db BANK(ClefairySprite)
+	db BANK(ClefairyFollowerSheet)
 
 	; SPRITE_ARTICUNO
-	dw ArticunoSprite
+	dw ArticunoFollowerSheet
 	db $c0 ; byte count
-	db BANK(ArticunoSprite)
+	db BANK(ArticunoFollowerSheet)
 
 	; SPRITE_CHANSEY
-	dw ChanseySprite
+	dw ChanseyFollowerSheet
 	db $c0 ; byte count
-	db BANK(ChanseySprite)
+	db BANK(ChanseyFollowerSheet)
 
 	; SPRITE_CUBONE
-	dw CuboneSprite
+	dw CuboneFollowerSheet
 	db $c0 ; byte count
-	db BANK(CuboneSprite)
+	db BANK(CuboneFollowerSheet)
 
 	; SPRITE_KANGASKHAN
-	dw KangaskhanSprite
+	dw KangaskhanFollowerSheet
 	db $c0 ; byte count
-	db BANK(KangaskhanSprite)
+	db BANK(KangaskhanFollowerSheet)
 
 	; SPRITE_LAPRAS
-	dw LaprassSprite
+	dw LaprasSprite
 	db $c0 ; byte count
-	db BANK(LaprassSprite)
+	db BANK(LaprasSprite)
 
 	; SPRITE_MEOWTH
-	dw MeowthSprite
+	dw MeowthFollowerSheet
 	db $c0 ; byte count
-	db BANK(MeowthSprite)
+	db BANK(MeowthFollowerSheet)
 
 	; SPRITE_MEWTWO
-	dw MewtwoSprite
+	dw MewtwoFollowerSheet
 	db $c0 ; byte count
-	db BANK(MewtwoSprite)
+	db BANK(MewtwoFollowerSheet)
 
 	; SPRITE_MOLTRES
-	dw MoltresSprite
+	dw MoltresFollowerSheet
 	db $c0 ; byte count
-	db BANK(MoltresSprite)
+	db BANK(MoltresFollowerSheet)
 
 	; SPRITE_NIDORINO
-	dw NidorinoSprite
+	dw NidorinoFollowerSheet
 	db $c0 ; byte count
-	db BANK(NidorinoSprite)
+	db BANK(NidorinoFollowerSheet)
 
 	; SPRITE_PIDGEOT
-	dw PidgeotSprite
+	dw PidgeotFollowerSheet
 	db $c0 ; byte count
-	db BANK(PidgeotSprite)
+	db BANK(PidgeotFollowerSheet)
 
 	; SPRITE_POLYWRATH
-	dw PolywrathSprite
+	dw PoliwrathFollowerSheet
 	db $c0 ; byte count
-	db BANK(PolywrathSprite)
+	db BANK(PoliwrathFollowerSheet)
 
 	; SPRITE_PSYDUCK
-	dw PsyduckSprite
+	dw PsyduckFollowerSheet
 	db $c0 ; byte count
-	db BANK(PsyduckSprite)
+	db BANK(PsyduckFollowerSheet)
 
 	; SPRITE_SLOWPOKE
-	dw SlowpokeSprite
+	dw SlowpokeFollowerSheet
 	db $c0 ; byte count
-	db BANK(SlowpokeSprite)
+	db BANK(SlowpokeFollowerSheet)
 
 	; SPRITE_SPEAROW
-	dw SpearowSprite
+	dw SpearowFollowerSheet
 	db $c0 ; byte count
-	db BANK(SpearowSprite)
+	db BANK(SpearowFollowerSheet)
 
 	; SPRITE_WIGGLYTUFF
-	dw WigglytuffSprite
+	dw WigglytuffFollowerSheet
 	db $c0 ; byte count
-	db BANK(WigglytuffSprite)
+	db BANK(WigglytuffFollowerSheet)
 
 	; SPRITE_MEW
-	dw MewSprite
+	dw MewFollowerSheet
 	db $c0 ; byte count
-	db BANK(MewSprite)
+	db BANK(MewFollowerSheet)
 
 	; SPRITE_HOOH
 	dw HoohSprite
@@ -739,74 +740,84 @@ SpriteSheetPointerTable:
 	db BANK(HoohSprite)
 
 	; SPRITE_BULBASAUR
-	dw BulbasaurSprite
+	dw BulbasaurFollowerSheet
 	db $c0 ; byte count
-	db BANK(BulbasaurSprite)
+	db BANK(BulbasaurFollowerSheet)
 
 	; SPRITE_ODDISH
-	dw OddishSprite
+	dw OddishFollowerSheet
 	db $c0 ; byte count
-	db BANK(OddishSprite)
+	db BANK(OddishFollowerSheet)
 
 	; SPRITE_SANDSHREW
-	dw SandshrewSprite
+	dw SandshrewFollowerSheet
 	db $c0 ; byte count
-	db BANK(SandshrewSprite)
+	db BANK(SandshrewFollowerSheet)
 
 	; SPRITE_DODUO
-	dw DoduoSprite
+	dw DoduoFollowerSheet
 	db $c0 ; byte count
-	db BANK(DoduoSprite)
+	db BANK(DoduoFollowerSheet)
 
 	; SPRITE_FEAROW
-	dw FearowSprite
+	dw FearowFollowerSheet
 	db $c0 ; byte count
-	db BANK(FearowSprite)
+	db BANK(FearowFollowerSheet)
 
 	; SPRITE_JIGGLYPUFF
-	dw JigglypuffSprite
+	dw JigglypuffFollowerSheet
 	db $c0 ; byte count
-	db BANK(JigglypuffSprite)
+	db BANK(JigglypuffFollowerSheet)
 
 	; SPRITE_MACHOKE
-	dw MachokeSprite
+	dw MachokeFollowerSheet
 	db $c0 ; byte count
-	db BANK(MachokeSprite)
+	db BANK(MachokeFollowerSheet)
 
 	; SPRITE_MACHOP
-	dw MachopSprite
+	dw MachopFollowerSheet
 	db $c0 ; byte count
-	db BANK(MachopSprite)
+	db BANK(MachopFollowerSheet)
 
 	; SPRITE_NIDORANF
-	dw NidoranFSprite
+	dw NidoranFFollowerSheet
 	db $c0 ; byte count
-	db BANK(NidoranFSprite)
+	db BANK(NidoranFFollowerSheet)
 
 	; SPRITE_NIDORANM
-	dw NidoranMSprite
+	dw NidoranMFollowerSheet
 	db $c0 ; byte count
-	db BANK(NidoranMSprite)
+	db BANK(NidoranMFollowerSheet)
 
 	; SPRITE_PIDGEY
-	dw PidgeySprite
+	dw PidgeyFollowerSheet
 	db $c0 ; byte count
-	db BANK(PidgeySprite)
+	db BANK(PidgeyFollowerSheet)
 
 	; SPRITE_PIKACHU
-	dw PikachuSprite
+	dw PikachuFollowerSheet
 	db $c0 ; byte count
-	db BANK(PikachuSprite)
+	db BANK(PikachuFollowerSheet)
 
 	; SPRITE_SEEL
-	dw SeelSprite
+	dw SeelFollowerSheet
 	db $c0 ; byte count
-	db BANK(SeelSprite)
+	db BANK(SeelFollowerSheet)
 
 	; SPRITE_ZAPDOS
-	dw ZapdosSprite
+	dw ZapdosFollowerSheet
 	db $c0 ; byte count
-	db BANK(ZapdosSprite)
+	db BANK(ZapdosFollowerSheet)
+
+	; SPRITE_PARAS
+	dw ParasFollowerSheet
+	db $c0 ; byte count
+	db BANK(ParasFollowerSheet)
+
+	; SPRITE_GROWLITH
+	dw GrowlitheFollowerSheet
+	db $c0 ; byte count
+	db BANK(GrowlitheFollowerSheet)
 
 ; Static Sprites (cp SPRITE_BALL)
 	; SPRITE_DOME (fake static to avoid static sprite limitation in MtMoon)
