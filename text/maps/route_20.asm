@@ -26,7 +26,7 @@ _Route20EndBattleText2::
 _Route20AfterBattleText2::
 	text "Il y a une grande"
 	line "caverne sous"
-	cont "cette île."
+	cont "ces îles."
 	done
 
 _Route20BattleText3::

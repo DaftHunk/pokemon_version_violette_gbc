@@ -284,3 +284,15 @@ _CinnabarGymText_GuideVictory::
 	text "<PLAYER>! Tu as"
 	line "battu Auguste!"
 	done
+
+_CinnabarGymSign_PC::
+	text "C'est le PC"
+	line "d'Auguste."
+
+	para "Le fond d'écran"
+	line "est une photo de"
+	cont "lui et M.Fuji."
+
+	para "Ils sont côte à"
+	line "côte en souriant."
+	done

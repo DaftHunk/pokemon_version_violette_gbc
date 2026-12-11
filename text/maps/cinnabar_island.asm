@@ -24,7 +24,8 @@ _CinnabarIslandText2::
 	line "auraient réussi à"
 	cont "faire évoluer un"
 	cont "Gravalanch avec"
-	cont "le Feu du volcan."
+	cont "une Pierre très"
+	cont "rare!"
 	done
 
 _CinnabarIslandText3::

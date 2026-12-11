@@ -113,6 +113,7 @@ _SSAnne10AfterBattleText6::
 	cont "assistant!"
 	done
 
+;joenote - added text to hint at evolving
 _SSAnne10Text7::
 	text "Mon #mon,"
 	line "Machopeur, est"
@@ -123,9 +124,7 @@ _SSAnne10Text7::
 	cont "les rochers!"
 
 	para "J'ai un ami qui"
-	line "a vu le sien"
-	cont "évoluer lors d'un"
-	cont "entrainement"
-	cont "intensif dans la"
-	cont "jungle!"
+	line "a fait évoluer"
+	cont "le sien avec"
+	cont "une Pierre rare!"
 	done

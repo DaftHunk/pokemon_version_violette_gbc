@@ -185,6 +185,7 @@ CinnabarGymTextPointers:
 	dw ReceivedTM38Text
 	dw TM38NoRoomText
 	dw CinnabarGymText_LevelCap
+	dw CinnabarGymSign_PC
 
 CinnabarGymScript_758b7:
 	ld a, [hSpriteIndexOrTextID]
@@ -673,4 +674,8 @@ CharizardTutor:
 	line "maintenant"
 	cont "Feu/Dragon!"
 	done
+	db "@"
+
+CinnabarGymSign_PC:
+	TX_FAR _CinnabarGymSign_PC
 	db "@"

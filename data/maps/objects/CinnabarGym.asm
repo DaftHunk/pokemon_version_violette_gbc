@@ -5,7 +5,9 @@ CinnabarGymObject:
 	warp 16, 17, 1, -1
 	warp 17, 17, 1, -1
 
-	db 0 ; signs
+	db 2 ; signs
+	sign  4, 1, 14 ; CinnabarGymSign_PC
+	sign  5, 1, 14 ; CinnabarGymSign_PC
 
 	db 9 ; objects
 	object SPRITE_BLAINE,            3,  3, STAY, DOWN, 1, OPP_BLAINE, 1

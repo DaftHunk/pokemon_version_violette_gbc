@@ -9,7 +9,9 @@ CeladonDinerTextPointers:
 	dw CeladonDinerText4
 	dw CeladonDinerText5
 	dw CeladonDinerText6
+	dw CeladonDinerSign_Growlithe
 	dw CeladonDinerSign_Photo
+	dw CeladonDinerSign_Growlithe
 
 CeladonDinerText1:
 	TX_FAR _CeladonDinerText1
@@ -85,3 +87,10 @@ CeladonDinerSign_Photo:
 	line "mal léché"
 	prompt
 	db "@"
+
+CeladonDinerSign_Growlithe:
+	TX_FAR _CeladonDinerSign_Growlithe
+	TX_ASM
+	ld a, GROWLITHE
+	call DisplayPokedex
+	jp TextScriptEnd

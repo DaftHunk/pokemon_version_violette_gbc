@@ -97,8 +97,9 @@ _Route19AfterBattleText6::
 	line "qu'Hypocéan"
 	cont "atteindra sa"
 	cont "transcendance"
-	cont "lors d'une nuit"
-	cont "de pleine lune!"
+	cont "lors de sa"
+	cont "rencontre avec"
+	cont "une Pierre rare!"
 
 	para "Bon, on attend"
 	line "toujours..."

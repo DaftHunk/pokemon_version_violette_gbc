@@ -10,10 +10,9 @@ _LavenderTownText_44141::
 ;joenote - added text to hint at evolving haunter
 	para "Tu es de ceux qui"
 	line "croient au fait"
-	cont "que Spectrum évo-"
-	cont "lue durant les"
-	cont "terribles tempêtes"
-	cont "de Foudre?"
+	cont "que les Spectrum"
+	cont "évoluent avec une"
+	cont "Pierre rare?"
 	done
 
 _LavenderTownText_44146::

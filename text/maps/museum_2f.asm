@@ -6,10 +6,9 @@ _Museum2FText1::
 	para "J'ai entendu dire"
 	line "qu'un maître"
 	cont "d'arène a fait"
-	cont "évoluer son Kada-"
-	cont "bra en méditant"
-	cont "sous la lumière"
-	cont "de la Lune."
+	cont "évoluer son"
+	cont "Kadabra avec une"
+	cont "Pierre rare!"
 	done
 
 _Museum2FText2::
