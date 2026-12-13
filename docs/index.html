@@ -522,7 +522,8 @@ const MAP_BIKESHOP_B64 = "https://raw.githubusercontent.com/DaftHunk/pokemon_ver
 const MAP_CERUMART_B64 = "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/screenshots/Maps/CeruleanMart.png";
 const MAP_BADGE_B64 = "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/screenshots/Maps/CeruleanBadgeHouse.png";
 const MAP_PRINTER_B64 = "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/screenshots/Maps/CeruleanPrinter.png";
-const MAP_MELANIE_B64 = "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/screenshots/Maps/CeruleanMelanieHouse.png";
+const MAP_HVMELANIE_B64 = "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/screenshots/Maps/HiddenVillageMelanieHouse.png";
+const MAP_HIDDENVILLAGE_B64 = "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/screenshots/Maps/HiddenVillage.png";
 const MAP_ROUTE24_B64 = "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/screenshots/Maps/Route24.png";
 const MAP_ROUTE25_B64 = "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/screenshots/Maps/Route25.png";
 const MAP_BILLSHOUSE_B64 = "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/screenshots/Maps/BillsHouse.png";
@@ -644,6 +645,9 @@ soul_stone: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette
   bulbasaur: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/pokemon/follower/bulbasaur.png",
   oddish: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/pokemon/follower/oddish.png",
   sandshrew: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/pokemon/follower/sandshrew.png",
+  paras: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/pokemon/follower/paras.png",
+  staryu: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/pokemon/follower/staryu.png",
+  growlithe: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/pokemon/follower/growlithe.png",
   bicycle: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/bicycle.png",
   sacha: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/sprites/sacha.png",
   hooh: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/sprites/hooh.png",
@@ -1149,7 +1153,7 @@ const INDEXED_FIX = {
   tentacruel: { "90,165,255": 0, "214,16,16": 1 },    // PAL_REDBLUEMON
 };
 const ICONS = {};
-const PNJ_SPRITES = ["bug_catcher", "oak", "girl", "fisher2", "gambler", "lying_old_man", "blue", "guard", "gym_helper", "ball", "pokeball", "oak_aide", "black_hair_boy_1", "black_hair_boy_2", "foulard_woman", "burglar", "blackbelt", "juggler", "tamer", "soldier", "lass", "rocker", "nurse", "mart_guy", "cable_club_woman", "chansey", "spearow", "boulder", "cup", "nerd", "gentleman", "giovanni", "brunette_girl", "young_boy", "balding_guy", "little_girl", "clipboard", "book_map_dex", "mom", "daisy", "lorelei", "bruno", "agatha", "lance", "brock", "fisher", "gameboy_kid", "hiker", "old_person", "jigglypuff", "nidoranm", "old_amber", "pokedex", "map", "rocket", "jessie", "james", "clefairy", "dome", "omanyte", "fat_bald_guy", "misty", "swimmer", "bike_shop_guy", "mom_geisha", "old_medium_woman", "slowbro", "rhyhorn", "bulbasaur", "oddish", "sandshrew", "sacha", "hooh", "pikachu", "medium", "mr_fuji", "mr_masterball", "psyduck", "nidorino", "cubone", "zapdos", "snorlax", "lapras_giver", "kimonowoman", "pidgeot", "koichi", "sabrina", "doduo", "bird", "pidgey", "waiter", "jenny", "sailor", "surge", "machop", "mew", "seel", "cook", "ss_captain", "machoke", "wigglytuff", "paper_sheet", "erika", "polywrath", "meowth", "nidoranf", "white_player", "koga", "warden", "biker", "fearow", "kangaskhan", "slowpoke", "lapras", "blaine", "firefighter", "keeper", "moltres_ow", "articuno_ow", "mewtwo_ow"];
+const PNJ_SPRITES = ["bug_catcher", "oak", "girl", "fisher2", "gambler", "lying_old_man", "blue", "guard", "gym_helper", "ball", "pokeball", "oak_aide", "black_hair_boy_1", "black_hair_boy_2", "foulard_woman", "burglar", "blackbelt", "juggler", "tamer", "soldier", "lass", "rocker", "nurse", "mart_guy", "cable_club_woman", "chansey", "spearow", "boulder", "cup", "nerd", "gentleman", "giovanni", "brunette_girl", "young_boy", "balding_guy", "little_girl", "clipboard", "book_map_dex", "mom", "daisy", "lorelei", "bruno", "agatha", "lance", "brock", "fisher", "gameboy_kid", "hiker", "old_person", "jigglypuff", "nidoranm", "old_amber", "pokedex", "map", "rocket", "jessie", "james", "clefairy", "dome", "omanyte", "fat_bald_guy", "misty", "swimmer", "bike_shop_guy", "mom_geisha", "old_medium_woman", "slowbro", "rhyhorn", "bulbasaur", "oddish", "sandshrew", "sacha", "hooh", "pikachu", "medium", "mr_fuji", "mr_masterball", "psyduck", "nidorino", "cubone", "zapdos", "snorlax", "lapras_giver", "kimonowoman", "pidgeot", "koichi", "sabrina", "doduo", "bird", "pidgey", "waiter", "jenny", "sailor", "surge", "machop", "mew", "seel", "cook", "ss_captain", "machoke", "wigglytuff", "paper_sheet", "erika", "polywrath", "meowth", "nidoranf", "white_player", "koga", "warden", "biker", "fearow", "kangaskhan", "slowpoke", "lapras", "blaine", "firefighter", "keeper", "moltres_ow", "articuno_ow", "mewtwo_ow", "paras", "staryu", "growlithe"];
 async function buildIcons() {
   for (const k of PNJ_SPRITES)
     ICONS[k] = await recolor(ICONS_B64[k], PNJ_SPRITE_PAL[k] || PNJ, true);
@@ -1371,7 +1375,7 @@ const MARKERS_VNICKHOUSE = [
   { cat: "pnj", spr: true, icon: "balding_guy", x: 5, y: 3, name: "Homme" },
   { cat: "pnj", spr: true, icon: "little_girl", x: 1, y: 4, name: "Gamine" },
   { cat: "pnj", spr: true, icon: "spearow", x: 5, y: 5, name: "Piafabec" },
-  { cat: "pnj", spr: true, icon: "clipboard", x: 4, y: 0, name: "Presse-papiers" },
+  { cat: "pnj", spr: true, icon: "clipboard", x: 4, y: 3, name: "Presse-papiers" },
   { cat: "warp", x: 2, y: 7, name: "Jadielle", dx: 21, dy: 9, badge: "Sortie" }
 ];
 const MARKERS_VGYM = [
@@ -1510,8 +1514,8 @@ const MARKERS_ARG = [
   { cat: "pnj", spr: true, icon: "black_hair_boy_2", x: 27, y: 17, name: "Homme" },
   { cat: "pnj", spr: true, icon: "black_hair_boy_2", x: 26, y: 25, name: "Homme" },
   { cat: "pnj", spr: true, icon: "bug_catcher", x: 35, y: 16, name: "Gamin" },
-  { cat: "hidden", tipIcon: "repel", x: 6, y: 3, name: "Repousse" },
-  { cat: "hidden", tipIcon: "repel", x: 24, y: 2, name: "Repousse" },
+  { cat: "hidden", tipIcon: "repel", x: 6, y: 5, name: "Repousse" },
+  { cat: "hidden", tipIcon: "repel", x: 28, y: 2, name: "Repousse" },
   { cat: "warp", x: 14, y: 7, name: "Musée (Argenta)", dx: 10, dy: 9, badge: "Musée" },
   { cat: "warp", x: 20, y: 5, name: "Musée (Argenta)", dx: 16, dy: 5, badge: "Musée" },
   { cat: "warp", x: 16, y: 17, name: "Arène (Argenta)", dx: 4, dy: 13, badge: "Arène" },
@@ -1519,6 +1523,18 @@ const MARKERS_ARG = [
   { cat: "warp", x: 23, y: 17, name: "Magasin (Argenta)", dx: 3, dy: 7, badge: "Magasin" },
   { cat: "warp", x: 7, y: 29, name: "Maison (Argenta)", dx: 2, dy: 7, badge: "Maison" },
   { cat: "warp", x: 13, y: 25, name: "Centre Pokémon (Argenta)", dx: 3, dy: 7, badge: "Pokécentre" }
+];
+/* Village caché (HiddenVillage.asm) : village secret relié au nord d'Argenta
+   (connection nord d'Argenta, bord sud du village collé au bord nord de la
+   ville) ; Bulbizarre apprivoisé, Super Bonbon et Pierre Ame au sol, porte de
+   la Maison de Mélanie. Rencontres sauvages (taux $19 = 25 %) ; pêche : Canne
+   et Super Canne du groupe de la Route 23, Méga Canne FishingGroup3 (idem
+   Routes 24/25, super_rod.asm). */
+const MARKERS_HIDDENVILLAGE = [
+  { cat: "pnj", spr: true, icon: "bulbasaur", x: 44, y: 8, dir: "left", name: "Bulbizarre" },
+  { cat: "item", spr: true, icon: "ball", tipIcon: "rare_candy", ballMini: true, x: 39, y: 6, name: "Super Bonbon" },
+  { cat: "item", spr: true, icon: "ball", tipIcon: "soul_stone", ballMini: true, x: 35, y: 14, name: "Pierre Ame" },
+  { cat: "warp", x: 51, y: 4, name: "Maison Mélanie", dx: 2, dy: 7, badge: "Maison" }
 ];
 /* Porte de la Route 2 (Route2Gate.asm) : l'aide du Prof. Chen donne
    CS05 Flash à 10 captures (scripts/Route2Gate.asm). */
@@ -1633,7 +1649,7 @@ const MARKERS_FOREST = [
    Forêt de Jade (atterrissage (1,0)). */
 const MARKERS_FNGATE = [
   { cat: "pnj", spr: true, icon: "black_hair_boy_2", x: 3, y: 2, name: "Homme" },
-  { cat: "pnj", spr: true, icon: "old_person", x: 2, y: 5, name: "Personne âgée" },
+  { cat: "pnj", spr: true, icon: "old_person", x: 6, y: 5, name: "Personne âgée" },
   { cat: "warp", x: 5, y: 0, name: "Route 2", dx: 7, dy: 11, badge: "Sortie" },
   { cat: "warp", x: 4, y: 7, name: "Forêt de Jade", dx: 1, dy: 0, badge: "Forêt Jade" }
 ];
@@ -1642,7 +1658,7 @@ const MARKERS_FNGATE = [
    ViridianForestSouthGate.asm) ; les 2 warps nord retournent dans la Forêt
    de Jade, les 2 sud mènent à la Route 2 (atterrissage (7,43)). */
 const MARKERS_FSGATE = [
-  { cat: "pnj", spr: true, icon: "girl", x: 8, y: 4, dir: "left", name: "Fillette" },
+  { cat: "pnj", spr: true, icon: "girl", x: 8, y: 5, dir: "left", name: "Fillette" },
   { cat: "pnj", spr: true, icon: "little_girl", x: 2, y: 4, name: "Gamine", give: ["poke_ball", "Poké Ball ×5 (Rattata en tête)"] },
   { cat: "warp", x: 5, y: 0, name: "Forêt de Jade", dx: 16, dy: 47, badge: "Forêt Jade" },
   { cat: "warp", x: 4, y: 7, name: "Route 2", dx: 7, dy: 43, badge: "Sortie" }
@@ -1760,10 +1776,10 @@ const MARKERS_MOONB2F = [
    une Pierre Ame au sol (typo exacte du jeu), une Pierre Lune cachée ; sortie
    est vers la Route 4 (38,3). */
 const MARKERS_MOONSQ = [
-  { cat: "pnj", spr: true, icon: "clefairy", x: 7, y: 8, name: "Mélofée" },
-  { cat: "pnj", spr: true, icon: "clefairy", x: 9, y: 8, name: "Mélofée" },
+  { cat: "pnj", spr: true, icon: "clefairy", x: 6, y: 8, name: "Mélofée" },
+  { cat: "pnj", spr: true, icon: "clefairy", x: 8, y: 8, name: "Mélofée" },
   { cat: "item", spr: true, icon: "ball", tipIcon: "soul_stone", ballMini: true, x: 24, y: 5, name: "Pierre Ame" },
-  { cat: "hidden", tipIcon: "moon_stone", x: 8, y: 8, name: "Pierre Lune" },
+  { cat: "hidden", tipIcon: "moon_stone", x: 7, y: 8, name: "Pierre Lune" },
   { cat: "warp", x: 16, y: 5, name: "Route 4", dx: 38, dy: 3, badge: "Sortie" }
 ];
 /* Centre Pokémon du Mont Sélénite (MtMoonPokecenter.asm) : infirmière,
@@ -1786,7 +1802,7 @@ const MARKERS_MOONPC = [
    COMBATS_SCRIPTES -> OPP_RIVAL1), le Rocket qui garde la maison cambriolée et
    donne CT28 Tunnel après sa défaite, 2 gardes du Magasin de vélos, marchand
    ambulant et son Rhinocorne, Flagadoss ; 2 objets cachés (hidden_objects.asm,
-   format y,x : Super Bonbon 15,8, Rappel Max 6,31) et 12 portes dont la porte
+   format y,x : Super Bonbon 15,8, Rappel Max 6,31) et 11 portes dont la porte
    arrière de la maison cambriolée et les deux entrées de la Maison des Badges ;
    Caverne Azurée : entrée du gouffre (arrivée au 1F en
    (24,17)). */
@@ -1816,8 +1832,7 @@ const MARKERS_AZURIA = [
   { cat: "warp", x: 27, y: 9, name: "Maison cambriolée (Azuria)", dx: 3, dy: 0, badge: "Cambriolage" },
   { cat: "warp", x: 9, y: 11, name: "Maison des Badges (Azuria)", dx: 2, dy: 7, badge: "Badges" },
   { cat: "warp", x: 9, y: 9, name: "Maison des Badges (Azuria)", dx: 2, dy: 0, badge: "Badges" },
-  { cat: "warp", x: 19, y: 25, name: "Imprimante (Azuria)", dx: 2, dy: 7, badge: "Imprimante" },
-  { cat: "warp", x: 29, y: 25, name: "Maison Mélanie (Azuria)", dx: 2, dy: 7, badge: "Maison" }
+  { cat: "warp", x: 19, y: 25, name: "Imprimante (Azuria)", dx: 2, dy: 7, badge: "Imprimante" }
 ];
 /* Maison cambriolée d'Azuria (CeruleanTrashedHouse.asm) : visitée par le Rocket
    de la ville ; porte arrière (warp 3,0) vers la ruelle nord. */
@@ -1894,14 +1909,15 @@ const MARKERS_PRINTER = [
   { cat: "pnj", spr: true, icon: "nerd", x: 2, y: 3, dir: "right", name: "Imprimeur" },
   { cat: "warp", x: 2, y: 7, name: "Azuria", dx: 19, dy: 25, badge: "Sortie" }
 ];
-/* Maison de Mélanie (CeruleanMelanieHouse.asm) : Mélanie présente ses
-   pensionnaires Pokémon (pas de don). */
+/* Maison de Mélanie (HiddenVillageMelanieHouse.asm) : la maison a déménagé
+   d'Azuria au Village caché (352f009c) ; Mélanie présente ses pensionnaires
+   Pokémon (pas de don) : Stari et Paras ont remplacé Bulbizarre et Sabelette. */
 const MARKERS_MELANIE = [
-  { cat: "pnj", spr: true, icon: "old_medium_woman", x: 3, y: 1, name: "Vieille femme" },
-  { cat: "pnj", spr: true, icon: "bulbasaur", x: 4, y: 1, name: "Bulbizarre" },
+  { cat: "pnj", spr: true, icon: "mom_geisha", x: 3, y: 1, name: "Mélanie" },
+  { cat: "pnj", spr: true, icon: "staryu", x: 4, y: 1, name: "Stari" },
   { cat: "pnj", spr: true, icon: "oddish", x: 1, y: 4, name: "Mystherbe" },
-  { cat: "pnj", spr: true, icon: "sandshrew", x: 5, y: 3, dir: "left", name: "Sabelette" },
-  { cat: "warp", x: 2, y: 7, name: "Azuria", dx: 29, dy: 25, badge: "Sortie" }
+  { cat: "pnj", spr: true, icon: "paras", x: 5, y: 3, name: "Paras" },
+  { cat: "warp", x: 2, y: 7, name: "Village caché", dx: 51, dy: 4, badge: "Sortie" }
 ];
 /* Route 24 (data/maps/objects/Route24.asm) : le Pont Pépite, 5 TopDresseurs
    alignés sur le pont + celui caché dans l'herbe, puis le Rocket du bout de
@@ -1979,17 +1995,20 @@ const MARKERS_BILLSGARDEN = [
    (TM30_TELEPORT), l'ouvrier de chantier non-dresseur remplace le buisson
    Coupe bloquant du jeu d'origine (commentaire joenote du dépôt) ; « Albert »
    est nommé dans trainer_parties.asm (Dresseur jr♂ n°5 de la classe, équipe
-   28,SANDSHREW). 0 warp, 1 panneau ignoré, aucune entrée hide_show (NoHS),
+   28,SANDSHREW). Albert et le Scout n°1 ont échangé leurs postes, la
+   Sabelette d'Albert les sépare (929d49c1). 0 warp, 1 panneau ignoré,
+   aucune entrée hide_show (NoHS),
    1 objet caché (Huile, y=7 x=14), pas d'eau (pêche impossible). Rencontres : Rattata
    103/256 (n. 14 à 17), Piafabec 89 (n. 13 à 17), Sabelette 64 (n. 11 à 17). */
 const MARKERS_ROUTE9 = [
   { cat: "trainer", spr: true, icon: "lass", x: 13, y: 10, dir: "left", name: "Dresseur jr♀ n°1", team: [["oddish", "Mystherbe", 21], ["bellsprout", "Chétiflor", 21], ["tangela", "Saquedeneu", 21], ["pidgeotto", "Roucoups", 21]] },
-  { cat: "trainer", spr: true, icon: "black_hair_boy_1", x: 24, y: 7, dir: "left", name: "Dresseur jr♂ n°1 (Albert)", team: [["sandshrew", "Sabelette", 28]] },
+  { cat: "trainer", spr: true, icon: "black_hair_boy_1", x: 22, y: 2, dir: "down", name: "Dresseur jr♂ n°1 (Albert)", team: [["sandshrew", "Sabelette", 28]] },
   { cat: "trainer", spr: true, icon: "black_hair_boy_1", x: 31, y: 7, dir: "right", name: "Dresseur jr♂ n°2", team: [["raticate", "Rattatac", 21], ["diglett", "Taupiqueur", 21], ["bellsprout", "Chétiflor", 21], ["sandshrew", "Sabelette", 21]] },
   { cat: "trainer", spr: true, icon: "lass", x: 48, y: 8, dir: "right", name: "Dresseur jr♀ n°2", team: [["meowth", "Miaouss", 24]] },
   { cat: "trainer", spr: true, icon: "hiker", x: 16, y: 15, dir: "left", name: "Montagnard n°1", team: [["geodude", "Racaillou", 24], ["onix", "Onix", 24]] },
   { cat: "trainer", spr: true, icon: "hiker", x: 43, y: 3, dir: "left", name: "Montagnard n°2", team: [["geodude", "Racaillou", 22], ["machop", "Machoc", 22], ["geodude", "Racaillou", 22]] },
-  { cat: "trainer", spr: true, icon: "bug_catcher", x: 22, y: 2, dir: "down", name: "Scout n°1", team: [["butterfree", "Papilusion", 21], ["beedrill", "Dardargnan", 21], ["scyther", "Insécateur", 21]] },
+  { cat: "trainer", spr: true, icon: "bug_catcher", x: 24, y: 7, dir: "left", name: "Scout n°1", team: [["butterfree", "Papilusion", 21], ["beedrill", "Dardargnan", 21], ["scyther", "Insécateur", 21]] },
+  { cat: "pnj", spr: true, icon: "sandshrew", x: 23, y: 2, dir: "down", name: "Sabelette d'Albert" },
   { cat: "trainer", spr: true, icon: "hiker", x: 45, y: 15, dir: "right", name: "Montagnard n°3", team: [["machop", "Machoc", 23], ["onix", "Onix", 23]] },
   { cat: "trainer", spr: true, icon: "bug_catcher", x: 40, y: 8, dir: "right", name: "Scout n°2", team: [["venonat", "Mimitoss", 23], ["pinsir", "Scarabrute", 23]] },
   { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 10, y: 15, name: "CT30 Télépor" },
@@ -3654,7 +3673,7 @@ const MAPS = [
     fish: [] },
   { id: "CeruleanPrinter", label: "Imprimante (Azuria)", w: 128, h: 128, b64: MAP_PRINTER_B64, wild: null,
     fish: [] },
-  { id: "CeruleanMelanieHouse", label: "Maison Mélanie (Azuria)", w: 128, h: 128, b64: MAP_MELANIE_B64, wild: null,
+  { id: "HiddenVillageMelanieHouse", label: "Maison Mélanie", spoil: true, w: 128, h: 128, b64: MAP_HVMELANIE_B64, wild: null,
     fish: [] },
   { id: "Route24", label: "Route 24", w: 320, h: 576, b64: MAP_ROUTE24_B64, rate: "25",
     wild: [["pidgey", "Roucool", "n. 12 à 13", "20,3 %"], ["caterpie", "Chenipan", "n. 7", "19,9 %"], ["metapod", "Chrysacier", "n. 8", "19,9 %"], ["bellsprout", "Chétiflor", "n. 13 à 14", "19,5 %"], ["abra", "Abra", "n. 8 à 12", "16,0 %"], ["oddish", "Mystherbe", "n. 12", "4,3 %"]],
@@ -3689,8 +3708,11 @@ const MAPS = [
       ["Super Canne", [["poliwag", "Ptitard", "n. 5", "18,75 %"], ["goldeen", "Poissirène", "n. 9", "18,75 %"], ["krabby", "Krabby", "n. 12", "18,75 %"], ["psyduck", "Psykokwak", "n. 12", "18,75 %"]]],
       ["Méga Canne", [["poliwhirl", "Têtarte", "n. 23", "23,1 %"], ["slowpoke", "Ramoloss", "n. 15", "23,1 %"], ["psyduck", "Psykokwak", "n. 15", "23,1 %"]]]
     ] },
-  { id: "Route10South", label: "Route 10 Sud", w: 384, h: 384, b64: MAP_ROUTE10SOUTH_B64, wild: null,
-    fish: [] },
+  { id: "Route10South", label: "Route 10 South", w: 384, h: 384, b64: MAP_ROUTE10SOUTH_B64, wild: null,
+    fish: [
+      ["Canne", [["magikarp", "Magicarpe", "n. 4", "50 %"], ["goldeen", "Poissirène", "n. 9", "50 %"]]],
+      ["Super Canne", [["goldeen", "Poissirène", "n. 9 à 12", "37,5 %"], ["psyduck", "Psykokwak", "n. 12", "18,75 %"], ["shellder", "Kokiyas", "n. 12", "18,75 %"]]]
+    ] },
   { id: "LavenderTown", label: "Lavanville", w: 352, h: 288, b64: MAP_LAVENDER_B64, wild: null,
     fish: [] },
   { id: "Route8", label: "Route 8", w: 960, h: 288, b64: MAP_ROUTE8_B64, rate: "15",
@@ -3958,10 +3980,12 @@ const MAPS = [
   { id: "RocketHideoutB4F", label: "Planque Rocket SS4", w: 480, h: 384, b64: MAP_RHOB4F_B64, wild: null,
     fish: [] },
   { id: "RocketHideoutElevator", label: "Ascenseur de la Planque", w: 96, h: 128, b64: MAP_RHOELEV_B64, wild: null,
-    fish: [] },  
-  { id: "Route16", label: "Route 16", w: 640, h: 320, b64: MAP_R16_B64, rate: "25",
+    fish: [] },  { id: "Route16", label: "Route 16", w: 640, h: 320, b64: MAP_R16_B64, rate: "25",
     wild: [["spearow", "Piafabec", "n. 20 à 22", "39,8 %"], ["rattata", "Rattata", "n. 18 à 22", "30,1 %"], ["doduo", "Doduo", "n. 18 à 22", "24,6 %"], ["raticate", "Rattatac", "n. 23 à 25", "5,5 %"]],
-    fish: [] },
+    fish: [
+      ["Canne", [["magikarp", "Magicarpe", "n. 4", "50 %"], ["poliwag", "Ptitard", "n. 4", "50 %"]]],
+      ["Super Canne", [["poliwag", "Ptitard", "n. 4 à 5", "37,5 %"], ["psyduck", "Psykokwak", "n. 12", "18,75 %"], ["krabby", "Krabby", "n. 12", "18,75 %"]]]
+    ] },
   { id: "Route16West", label: "Clairière", spoil: true, w: 640, h: 672, b64: MAP_R16W_B64, rate: "25",
     wild: [["meowth", "Miaouss", "n. 20 à 22", "39,8 %"], ["ekans", "Abo", "n. 18 à 20", "25,0 %"], ["nidoranf", "Nidoran♀", "n. 20 à 22", "14,8 %"], ["nidoranm", "Nidoran♂", "n. 18 à 22", "14,8 %"], ["persian", "Persian", "n. 23", "4,3 %"], ["arbok", "Arbok", "n. 25", "1,2 %"]],
     fish: [
@@ -3971,10 +3995,18 @@ const MAPS = [
     ] },
   { id: "Route17", label: "Piste Cyclable (Route 17)", w: 320, h: 2304, b64: MAP_R17_B64, rate: "25",
     wild: [["spearow", "Piafabec", "n. 20 à 22", "39,8 %"], ["raticate", "Rattatac", "n. 25 à 27", "25,0 %"], ["doduo", "Doduo", "n. 24 à 28", "24,6 %"], ["dodrio", "Dodrio", "n. 29", "5,1 %"], ["fearow", "Rapasdepic", "n. 25 à 27", "5,5 %"]],
-    fish: [] },
+    fish: [
+      ["Canne", [["magikarp", "Magicarpe", "n. 4", "50 %"], ["goldeen", "Poissirène", "n. 12", "50 %"]]],
+      ["Super Canne", [["goldeen", "Poissirène", "n. 12", "18,75 %"], ["psyduck", "Psykokwak", "n. 12", "18,75 %"], ["shellder", "Kokiyas", "n. 12", "18,75 %"], ["tentacool", "Tentacool", "n. 5", "18,75 %"]]],
+      ["Méga Canne", [["tentacool", "Tentacool", "n. 5", "18,75 %"], ["krabby", "Krabby", "n. 15", "18,75 %"], ["goldeen", "Poissirène", "n. 15", "18,75 %"], ["magikarp", "Magicarpe", "n. 15", "18,75 %"]]]
+    ] },
   { id: "Route18", label: "Route 18", w: 800, h: 288, b64: MAP_R18_B64, rate: "25",
     wild: [["spearow", "Piafabec", "n. 20 à 22", "39,8 %"], ["raticate", "Rattatac", "n. 25 à 29", "20,3 %"], ["doduo", "Doduo", "n. 24 à 28", "24,6 %"], ["fearow", "Rapasdepic", "n. 25 à 29", "15,2 %"]],
-    fish: [] },
+    fish: [
+      ["Canne", [["magikarp", "Magicarpe", "n. 4", "50 %"], ["poliwag", "Ptitard", "n. 4", "50 %"]]],
+      ["Super Canne", [["poliwag", "Ptitard", "n. 4 à 5", "37,5 %"], ["psyduck", "Psykokwak", "n. 12", "18,75 %"], ["krabby", "Krabby", "n. 12", "18,75 %"]]],
+      ["Méga Canne", [["tentacool", "Tentacool", "n. 5", "18,75 %"], ["krabby", "Krabby", "n. 15", "18,75 %"], ["goldeen", "Poissirène", "n. 15", "18,75 %"], ["magikarp", "Magicarpe", "n. 15", "18,75 %"]]]
+    ] },
   { id: "FuchsiaCity", label: "Parmanie", w: 640, h: 576, b64: MAP_FUCHSIA_B64, wild: null,
     fish: [
       ["Canne", [["magikarp", "Magicarpe", "n. 4", "50 %"], ["poliwag", "Ptitard", "n. 4", "50 %"]]],
@@ -4145,7 +4177,10 @@ const MAPS = [
     ] },
   { id: "Route14", label: "Route 14", w: 320, h: 864, b64: MAP_R14_B64, rate: "15",
     wild: [["bellsprout", "Chétiflor", "n. 24 à 26", "25,0 %"], ["ponyta", "Ponyta", "n. 22 à 23", "25,0 %"], ["pidgey", "Roucool", "n. 26", "19,9 %"], ["venonat", "Mimitoss", "n. 24 à 26", "19,5 %"], ["pidgeotto", "Roucoups", "n. 28 à 30", "5,5 %"], ["weepinbell", "Boustiflor", "n. 30", "5,1 %"]],
-    fish: [] },
+    fish: [
+      ["Canne", [["magikarp", "Magicarpe", "n. 4", "50 %"], ["goldeen", "Poissirène", "n. 9", "50 %"]]],
+      ["Super Canne", [["goldeen", "Poissirène", "n. 9 à 12", "37,5 %"], ["psyduck", "Psykokwak", "n. 12", "18,75 %"], ["shellder", "Kokiyas", "n. 12", "18,75 %"]]]
+    ] },
   { id: "Route15", label: "Route 15", w: 960, h: 288, b64: MAP_R15_B64, rate: "15",
     wild: [["ponyta", "Ponyta", "n. 22 à 26", "29,7 %"], ["bellsprout", "Chétiflor", "n. 24 à 26", "25,0 %"], ["venonat", "Mimitoss", "n. 26 à 28", "19,5 %"], ["pidgey", "Roucool", "n. 23", "15,2 %"], ["pidgeotto", "Roucoups", "n. 28 à 30", "5,5 %"], ["weepinbell", "Boustiflor", "n. 30", "5,1 %"]],
     fish: [] },
@@ -4175,6 +4210,15 @@ const MAPS = [
       ["Canne", [["magikarp", "Magicarpe", "n. 4", "50 %"], ["goldeen", "Poissirène", "n. 12", "50 %"]]],
       ["Super Canne", [["goldeen", "Poissirène", "n. 12", "18,75 %"], ["psyduck", "Psykokwak", "n. 12", "18,75 %"], ["shellder", "Kokiyas", "n. 12", "18,75 %"], ["tentacool", "Tentacool", "n. 5", "18,75 %"]]]
     ] },
+  /* Village caché : carte spoil au nord d'Argenta (352f009c) ; pêche du
+     groupe Route 23 (Canne/Super Canne) et Méga Canne FishingGroup3. */
+  { id: "HiddenVillage", label: "Village caché", spoil: true, w: 960, h: 320, b64: MAP_HIDDENVILLAGE_B64, rate: "25",
+    wild: [["rattata", "Rattata", "n. 5 à 6", "39,8 %"], ["oddish", "Mystherbe", "n. 5 à 6", "25,0 %"], ["paras", "Paras", "n. 7", "14,8 %"], ["geodude", "Racaillou", "n. 7", "9,8 %"], ["sandshrew", "Sabelette", "n. 7", "5,1 %"], ["slowpoke", "Ramoloss", "n. 4 à 6", "5,5 %"]],
+    fish: [
+      ["Canne", [["magikarp", "Magicarpe", "n. 4", "50 %"], ["poliwag", "Ptitard", "n. 5", "50 %"]]],
+      ["Super Canne", [["poliwag", "Ptitard", "n. 5", "18,75 %"], ["goldeen", "Poissirène", "n. 9", "18,75 %"], ["psyduck", "Psykokwak", "n. 12", "18,75 %"], ["krabby", "Krabby", "n. 12", "18,75 %"]]],
+      ["Méga Canne", [["psyduck", "Psykokwak", "n. 15", "23,1 %"], ["goldeen", "Poissirène", "n. 15", "23,1 %"], ["staryu", "Stari", "n. 15", "23,1 %"]]]
+    ] },
 ];
 /* Pages du menu du haut : Monde = surface ; Intérieurs et Donjons = une page
    par groupe de lieu (tous les étages / intérieurs ensemble). */
@@ -4194,6 +4238,7 @@ const ZONES = {
   IndigoAgathasRoom: ["interieur", "Ligue"], IndigoLancesRoom: ["interieur", "Ligue"],
   IndigoChampionsRoom: ["interieur", "Ligue"], IndigoHallOfFame: ["interieur", "Ligue"],
   Route2: ["monde", null], PewterCity: ["monde", null],
+  HiddenVillage: ["monde", null],
   Route2Gate: ["interieur", "Route 2"], Route2TradeHouse: ["interieur", "Route 2"], DiglettsCaveRoute2: ["donjon", "Cave Taupiqueur"],
   PewterPokecenter: ["interieur", "Argenta"], PewterMart: ["interieur", "Argenta"], PewterGym: ["interieur", "Argenta"],
   PewterMuseum1F: ["interieur", "Argenta"], PewterMuseum2F: ["interieur", "Argenta"],
@@ -4211,7 +4256,7 @@ const ZONES = {
   CeruleanMart: ["interieur", "Azuria"],
   CeruleanBadgeHouse: ["interieur", "Azuria"],
   CeruleanPrinter: ["interieur", "Azuria"],
-  CeruleanMelanieHouse: ["interieur", "Azuria"],
+  HiddenVillageMelanieHouse: ["interieur", "Village caché"],
   Route24: ["monde", null],
   Route25: ["monde", null],
   BillsHouse: ["interieur", "Villa Léo"],
@@ -4443,8 +4488,8 @@ const MARKERS_ROUTE11 = [
   { cat: "trainer", spr: true, icon: "bug_catcher", x: 43, y: 5, dir: "right", name: "Gamin n°1", team: [["sandshrew", "Sabelette", 19], ["ekans", "Abo", 19]] },
   { cat: "trainer", spr: true, icon: "black_hair_boy_2", x: 45, y: 16, dir: "left", name: "Mécano n°4", team: [["magnemite", "Magnéti", 18], ["machop", "Machoc", 18], ["magnemite", "Magnéti", 18]] },
   { cat: "trainer", spr: true, icon: "bug_catcher", x: 22, y: 12, dir: "up", name: "Gamin n°2", team: [["nidoranm", "Nidoran♂", 18], ["nidorino", "Nidorino", 18]] },
-  { cat: "hidden", tipIcon: "escape_rope", x: 48, y: 15, name: "Corde Sortie" },
-  { cat: "hidden", tipIcon: "max_revive", x: 55, y: 0, name: "Rappel Max" },
+  { cat: "hidden", tipIcon: "escape_rope", x: 48, y: 5, name: "Corde Sortie" },
+  { cat: "hidden", tipIcon: "max_revive", x: 55, y: 17, name: "Rappel Max" },
   { cat: "warp", x: 51, y: 8, name: "Porte Route 11", dx: 0, dy: 4, badge: "Porte" },
   { cat: "warp", x: 58, y: 8, name: "Porte Route 11", dx: 7, dy: 4, badge: "Porte" },
   { cat: "warp", x: 4, y: 5, name: "Entrée Route 11 Cave Taupiqueur", dx: 2, dy: 7, badge: "Entrée" }
@@ -4694,7 +4739,7 @@ const MARKERS_CCITY = [
   { cat: "warp", x: 24, y: 3, name: "Manoir Céladon", dx: 4, dy: 0, badge: "Manoir" },
   { cat: "warp", x: 41, y: 9, name: "Centre Pokémon (Céladopole)", dx: 3, dy: 7, badge: "Pokécentre" },
   { cat: "warp", x: 12, y: 27, name: "Arène de Céladopole", dx: 4, dy: 17, badge: "Arène" },
-  { cat: "warp", x: 28, y: 19, name: "Casino Rocket", dx: 15, dy: 17, badge: "Casino" },
+  { cat: "warp", x: 28, y: 19, name: "Casino Rocket", dx: 9, dy: 17, badge: "Casino" },
   { cat: "warp", x: 33, y: 19, name: "Salle des prix (Casino)", dx: 4, dy: 7, badge: "Prix" },
   { cat: "warp", x: 29, y: 27, name: "Restaurant Au Caninos mal léché", dx: 3, dy: 7, badge: "Resto" },
   { cat: "warp", x: 33, y: 27, name: "Maison du Patron", dx: 2, dy: 7, badge: "Patron" },
@@ -4746,7 +4791,7 @@ const MARKERS_CGC = [
   { cat: "pnj", spr: true, icon: "gentleman", x: 17, y: 13, dir: "right", name: "Gentleman" },
   { cat: "trainer", spr: true, icon: "rocket", x: 9, y: 5, dir: "up", name: "Rocket n°7", scripted: true, team: [["raticate", "Rattatac", 23], ["golbat", "Nosferalto", 23]] },
   { cat: "hidden", tipIcon: "coin_case", x: 0, y: 8, name: "Jetons (10)" },
-  { cat: "hidden", tipIcon: "coin_case", x: 1, y: 16, name: "Jetons (10)" },
+  { cat: "hidden", tipIcon: "coin_case", x: 0, y: 16, name: "Jetons (10)" },
   { cat: "hidden", tipIcon: "coin_case", x: 3, y: 11, name: "Jetons (20)" },
   { cat: "hidden", tipIcon: "coin_case", x: 3, y: 14, name: "Jetons (10)" },
   { cat: "hidden", tipIcon: "coin_case", x: 4, y: 12, name: "Jetons (10)" },
@@ -4754,10 +4799,10 @@ const MARKERS_CGC = [
   { cat: "hidden", tipIcon: "coin_case", x: 9, y: 15, name: "Jetons (10)" },
   { cat: "hidden", tipIcon: "coin_case", x: 16, y: 14, name: "Jetons (10)" },
   { cat: "hidden", tipIcon: "coin_case", x: 10, y: 16, name: "Jetons (10)" },
-  { cat: "hidden", tipIcon: "coin_case", x: 11, y: 7, name: "Jetons (40)" },
+  { cat: "hidden", tipIcon: "coin_case", x: 8, y: 7, name: "Jetons (40)" },
   { cat: "hidden", tipIcon: "coin_case", x: 15, y: 8, name: "Jetons (100)" },
   { cat: "hidden", tipIcon: "coin_case", x: 12, y: 16, name: "Jetons (10)" },
-  { cat: "warp", x: 15, y: 17, name: "Céladopole", dx: 28, dy: 19, badge: "Sortie" },
+  { cat: "warp", x: 9, y: 17, name: "Céladopole", dx: 28, dy: 19, badge: "Sortie" },
   { cat: "warp", x: 17, y: 4, name: "Planque Rocket SS1", dx: 21, dy: 2, badge: "Planque" }
 ];
 /* Salle des prix (PrizeRoom) : 3 comptoirs (Abra/Pikachu/Evoli, Embrylex/Minidraco/
@@ -4774,7 +4819,8 @@ const MARKERS_CPRIZE = [
   { cat: "warp", x: 4, y: 7, name: "Céladopole", dx: 33, dy: 19, badge: "Sortie" }
 ];
 /* Restaurant « Au Caninos mal léché » : le serveur donne la Boîte Jeton, un client
-   chuchote qu'il y a quelque chose sous le Casino. */
+   chuchote qu'il y a quelque chose sous le Casino ; le Caninos du
+   comptoir montre sa fiche Pokédex (panneau). */
 const MARKERS_CDINER = [
   { cat: "pnj", spr: true, icon: "gym_helper", x: 0, y: 1, dir: "down", name: "Guide", scripted: true, give: ["coin_case", "Boîte Jeton"] },
   { cat: "pnj", spr: true, icon: "cook", x: 8, y: 5, name: "Cuisinier" },
@@ -4782,6 +4828,7 @@ const MARKERS_CDINER = [
   { cat: "pnj", spr: true, icon: "fat_bald_guy", x: 1, y: 4, name: "Homme" },
   { cat: "pnj", spr: true, icon: "fisher2", x: 5, y: 3, dir: "right", name: "Bonhomme" },
   { cat: "pnj", spr: true, icon: "oak_aide", x: 5, y: 5, name: "Assistant Prof. Chen" },
+  { cat: "pnj", spr: true, icon: "growlithe", x: 6, y: 1, dir: "up", name: "Caninos" },
   { cat: "warp", x: 3, y: 7, name: "Céladopole", dx: 29, dy: 27, badge: "Sortie" }
 ];
 /* Maison du Patron : le Patron du Casino rachète le Pokémon de tête (offre
@@ -4890,12 +4937,12 @@ const MARKERS_CMAS1F = [
   { cat: "warp", x: 4, y: 11, name: "Céladopole", dx: 24, dy: 9, badge: "Sortie" },
   { cat: "warp", x: 4, y: 0, name: "Céladopole", dx: 24, dy: 3, badge: "Sortie" },
   { cat: "warp", x: 7, y: 1, name: "Manoir Céladon E1", dx: 7, dy: 1, badge: "E1" },
-  { cat: "warp", x: 2, y: 1, name: "Manoir Céladon E1", dx: 2, dy: 1, badge: "E1" }
+  { cat: "warp", x: 0, y: 1, name: "Manoir Céladon E1", dx: 0, dy: 1, badge: "E1" }
 ];
 const MARKERS_CMAS2F = [
   { cat: "warp", x: 6, y: 1, name: "Manoir Céladon E2", dx: 6, dy: 1, badge: "E2" },
   { cat: "warp", x: 7, y: 1, name: "Manoir Céladon", dx: 7, dy: 1, badge: "RDC" },
-  { cat: "warp", x: 2, y: 1, name: "Manoir Céladon", dx: 2, dy: 1, badge: "RDC" },
+  { cat: "warp", x: 0, y: 1, name: "Manoir Céladon", dx: 0, dy: 1, badge: "RDC" },
   { cat: "warp", x: 4, y: 1, name: "Manoir Céladon E2", dx: 4, dy: 1, badge: "E2" }
 ];
 const MARKERS_CMAS3F = [
@@ -4905,13 +4952,13 @@ const MARKERS_CMAS3F = [
   { cat: "pnj", spr: true, icon: "lapras_giver", x: 2, y: 3, name: "Homme", scripted: true },
   { cat: "warp", x: 6, y: 1, name: "Manoir Céladon E1", dx: 6, dy: 1, badge: "E1" },
   { cat: "warp", x: 7, y: 1, name: "Manoir Céladon (toit)", dx: 7, dy: 1, badge: "Toit" },
-  { cat: "warp", x: 2, y: 1, name: "Manoir Céladon (toit)", dx: 1, dy: 1, badge: "Toit" },
+  { cat: "warp", x: 0, y: 1, name: "Manoir Céladon (toit)", dx: 1, dy: 1, badge: "Toit" },
   { cat: "warp", x: 4, y: 1, name: "Manoir Céladon E1", dx: 4, dy: 1, badge: "E1" }
 ];
 const MARKERS_CMASROOF = [
   { cat: "hidden", tipIcon: "rare_candy", x: 0, y: 10, name: "Super Bonbon" },
   { cat: "warp", x: 6, y: 1, name: "Manoir Céladon E2", dx: 7, dy: 1, badge: "E2" },
-  { cat: "warp", x: 1, y: 1, name: "Manoir Céladon E2", dx: 2, dy: 1, badge: "E2" },
+  { cat: "warp", x: 1, y: 1, name: "Manoir Céladon E2", dx: 0, dy: 1, badge: "E2" },
   { cat: "warp", x: 2, y: 7, name: "Maison du toit du Manoir", dx: 2, dy: 7, badge: "Maison" }
 ];
 const MARKERS_CMASRHOUSE = [
@@ -4973,7 +5020,7 @@ const MARKERS_RHOB4F = [
   { cat: "warp", x: 24, y: 15, name: "Ascenseur de la Planque", dx: 2, dy: 2, badge: "ASC" }
 ];
 const MARKERS_RHOELEV = [
-  { cat: "warp", x: 2, y: 1, name: "Planque Rocket SS1", dx: 24, dy: 19, badge: "SS1" },
+  { cat: "warp", x: 1, y: 1, name: "Planque Rocket SS1", dx: 24, dy: 19, badge: "SS1" },
   { cat: "warp", x: 0, y: 3, name: "Planque Rocket SS1", badge: "SS1" },
   { cat: "warp", x: 1, y: 3, name: "Planque Rocket SS2", badge: "SS2" },
   { cat: "warp", x: 2, y: 3, name: "Planque Rocket SS4", badge: "SS4" }
@@ -5200,9 +5247,9 @@ const MARKERS_FWARDENS = [
   { cat: "warp", x: 4, y: 7, name: "Parmanie", dx: 27, dy: 27, badge: "Sortie" }
 ];
 const MARKERS_FMEETING = [
-  { cat: "pnj", spr: true, icon: "white_player", x: 4, y: 1, dir: "down", name: "Guichetier" },
-  { cat: "pnj", spr: true, icon: "white_player", x: 0, y: 2, dir: "up", name: "Guichetier" },
-  { cat: "pnj", spr: true, icon: "white_player", x: 10, y: 1, dir: "down", name: "Guichetier" },
+  { cat: "pnj", spr: true, icon: "white_player", x: 6, y: 2, name: "Guichetier" },
+  { cat: "pnj", spr: true, icon: "white_player", x: 0, y: 3, dir: "down", name: "Guichetier" },
+  { cat: "pnj", spr: true, icon: "white_player", x: 11, y: 4, name: "Guichetier" },
   { cat: "warp", x: 4, y: 7, name: "Parmanie", dx: 22, dy: 13, badge: "Sortie" }
 ];
 /* Maison du Pêcheur : le frère du Maître pêcheur donne la Méga Canne
@@ -5454,7 +5501,7 @@ const MARKERS_CNMART = [
 /* Labo Pokémon de Cramois'Île : un pêcheur « apporte » des Pokémon rares ; les trois
    salles de l'étage (réunion, R&D, test). */
 const MARKERS_CNLAB = [
-  { cat: "pnj", spr: true, icon: "fisher", x: 1, y: 3, name: "Pêcheur" },
+  { cat: "pnj", spr: true, icon: "fisher", x: 1, y: 4, name: "Pêcheur" },
   { cat: "warp", x: 2, y: 7, name: "Cramois'Ile", dx: 6, dy: 9, badge: "Sortie" },
   { cat: "warp", x: 8, y: 4, name: "Salle des échanges", dx: 2, dy: 7, badge: "Echanges" },
   { cat: "warp", x: 12, y: 4, name: "Salle d'expérimentation", dx: 2, dy: 7, badge: "R&D" },
@@ -5527,17 +5574,21 @@ const MARKERS_MANSION3F = [
 ];
 /* Manoir Pokémon SS1 : le Pillard n°3 réapparaît (doublon des datas du moteur,
    conservé tel quel) et le Scientifique n°12 ; Clé Secrète de l'Arène
-   d'Auguste, deux CT, Guérison, Super Bonbon visible et caché ; Rapport. */
+   d'Auguste, deux CT, Guérison, PV Plus, Super Bonbon visible et caché ;
+   trois Rapports du laboratoire (f8ab88f8). */
 const MARKERS_MANSIONB1F = [
   { cat: "trainer", spr: true, icon: "burglar", x: 16, y: 23, name: "Pillard n°3", team: [["machoke", "Machopeur", 44], ["rapidash", "Galopa", 44]] },
   { cat: "trainer", spr: true, icon: "oak_aide", x: 27, y: 11, name: "Scientifique n°12", team: [["porygon", "Porygon", 46], ["electrode", "Electrode", 46]] },
   { cat: "item", spr: true, icon: "ball", tipIcon: "rare_candy", ballMini: true, x: 10, y: 2, name: "Super Bonbon" },
-  { cat: "item", spr: true, icon: "ball", tipIcon: "full_restore", ballMini: true, x: 1, y: 22, name: "Guérison" },
+  { cat: "item", spr: true, icon: "ball", tipIcon: "full_restore", ballMini: true, x: 1, y: 26, name: "Guérison" },
+  { cat: "item", spr: true, icon: "ball", tipIcon: "hp_up", ballMini: true, x: 27, y: 22, name: "PV Plus" },
   { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 19, y: 25, name: "CT50 Clonage" },
   { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 5, y: 4, name: "CT22 Lance-Soleil" },
   { cat: "item", spr: true, icon: "ball", tipIcon: "secret_key", ballMini: true, x: 5, y: 13, name: "Clé Secrète" },
   { cat: "pnj", spr: true, icon: "book_map_dex", x: 16, y: 20, name: "Livre" },
-  { cat: "hidden", tipIcon: "rare_candy", x: 1, y: 9, name: "Super Bonbon" },
+  { cat: "pnj", spr: true, icon: "book_map_dex", x: 23, y: 11, name: "Livre" },
+  { cat: "pnj", spr: true, icon: "book_map_dex", x: 4, y: 18, name: "Livre" },
+  { cat: "hidden", tipIcon: "rare_candy", x: 10, y: 10, name: "Super Bonbon" },
   { cat: "warp", x: 23, y: 22, name: "Manoir Pokémon", dx: 21, dy: 23, badge: "RDC" }
 ];
 /* Volcan Cramoisi : Pompiers n°1-2 et Soldat n°3 (donjon du hack) ;
@@ -5806,6 +5857,7 @@ MAPS[233].markers = MARKERS_CERU1F;
 MAPS[234].markers = MARKERS_CERU2F;
 MAPS[235].markers = MARKERS_CERUB1F;
 MAPS[236].markers = MARKERS_FGTOWN;
+MAPS[237].markers = MARKERS_HIDDENVILLAGE;
 const MARKERS = MARKERS_VIRIDIAN.concat(
 MARKERS_ROUTE1, MARKERS_PALLET, MARKERS_ROUTE22, MARKERS_ROUTE23, MARKERS_INDIGO, MARKERS_GATE1F, MARKERS_GATE2F, MARKERS_VR1F, MARKERS_VR2F, MARKERS_VR3F, MARKERS_LOBBY, MARKERS_VPOKECENTER, MARKERS_VMART, MARKERS_VSCHOOL, MARKERS_VNICKHOUSE, MARKERS_VGYM, MARKERS_REDS1F, MARKERS_REDS2F, MARKERS_BLUEHOUSE, MARKERS_OAKSLAB, MARKERS_LORELEI, MARKERS_BRUNO, MARKERS_AGATHA, MARKERS_LANCE, MARKERS_CHAMPION, MARKERS_HOF, MARKERS_R2, MARKERS_ARG, MARKERS_R2GATE, MARKERS_R2TRADE, MARKERS_R2CAVE, MARKERS_ARGCENTER, MARKERS_ARGMART, MARKERS_ARGGYM, MARKERS_ARGMUS1F, MARKERS_ARGMUS2F, MARKERS_ARGNIDORAN, MARKERS_ARGSPEECH, MARKERS_FOREST, MARKERS_FNGATE, MARKERS_FSGATE, MARKERS_DCAVE, MARKERS_R11CAVE, MARKERS_ROUTE3, MARKERS_MOONSQ, MARKERS_MOON1F, MARKERS_MOONB1F, MARKERS_MOONB2F, MARKERS_MOONPC, MARKERS_ROUTE4, MARKERS_AZURIA, MARKERS_TRASHED, MARKERS_TRADEHOUSE, MARKERS_AZURPC, MARKERS_AZURGYM, MARKERS_BIKESHOP, MARKERS_AZURMART, MARKERS_BADGEHOUSE, MARKERS_PRINTER, MARKERS_MELANIE, MARKERS_ROUTE24, MARKERS_ROUTE25, MARKERS_BILLSHOUSE, MARKERS_BILLSGARDEN, MARKERS_ROUTE9, MARKERS_ROUTE10, MARKERS_ROUTE10SOUTH, MARKERS_LAVENDER, MARKERS_RTCENTER, MARKERS_RT1F, MARKERS_RTB1F, MARKERS_PP1F, MARKERS_PP2F, MARKERS_LPCCR, MARKERS_LMART, MARKERS_LFUJI, MARKERS_LCUBONE, MARKERS_LJUDGE, MARKERS_LT1F, MARKERS_LT2F, MARKERS_LT3F, MARKERS_LT4F, MARKERS_LT5F, MARKERS_LT6F, MARKERS_LT7F, MARKERS_ROUTE8, MARKERS_ROUTE12, MARKERS_SAFFRON, MARKERS_ROUTE5, MARKERS_R5GATE, MARKERS_R8GATE, MARKERS_UPR8, MARKERS_UPWE, MARKERS_R12GATE1F, MARKERS_R12GATE2F, MARKERS_R12HOUSE, MARKERS_CC1F, MARKERS_CC2F, MARKERS_DOJO, MARKERS_SGYM, MARKERS_SMART, MARKERS_MPSY, MARKERS_SPIDG, MARKERS_SPOKEC, MARKERS_SYLPH1F, MARKERS_UPR5, MARKERS_UPR7, MARKERS_PENSION, MARKERS_SYLPH2F, MARKERS_SYLPH3F, MARKERS_SYLPH4F, MARKERS_SYLPH5F, MARKERS_SYLPH6F, MARKERS_SYLPH7F, MARKERS_SYLPH8F, MARKERS_SYLPH9F, MARKERS_SYLPH10F, MARKERS_SYLPH11F, MARKERS_SGELEV, MARKERS_ROUTE6, MARKERS_ROUTE7, MARKERS_R6GATE, MARKERS_R7GATE, MARKERS_UPNS, MARKERS_UPR6, MARKERS_VMCITY, MARKERS_VMPC, MARKERS_VMFAN, MARKERS_VMMART, MARKERS_VMGYM, MARKERS_VMPH, MARKERS_VMFH, MARKERS_VMTH, MARKERS_VDOCK, MARKERS_ROUTE11, MARKERS_R11GATE1F, MARKERS_R11GATE2F,
   MARKERS_SSA1F, MARKERS_SSA1FR, MARKERS_SSA2F, MARKERS_SSA2FR, MARKERS_SSA3F,
@@ -5826,7 +5878,8 @@ MARKERS_ROUTE1, MARKERS_PALLET, MARKERS_ROUTE22, MARKERS_ROUTE23, MARKERS_INDIGO
   MARKERS_VOLC1F, MARKERS_VOLCB1F, MARKERS_VOLCB2F,
   MARKERS_ECUM1F, MARKERS_ECUMB1F, MARKERS_ECUMB2F, MARKERS_ECUMB3F, MARKERS_ECUMB4F,
   MARKERS_R13, MARKERS_R14, MARKERS_R15, MARKERS_R15GATE1F, MARKERS_R15GATE2F,
-  MARKERS_CERU1F, MARKERS_CERU2F, MARKERS_CERUB1F, MARKERS_FGTOWN);
+  MARKERS_CERU1F, MARKERS_CERU2F, MARKERS_CERUB1F, MARKERS_FGTOWN,
+  MARKERS_HIDDENVILLAGE);
 
 /* ---------- cartes collées : positions issues des map connections des headers
    (data/maps/headers/*.asm), alignements vérifiés par pixels sur les captures :
@@ -5880,7 +5933,11 @@ MARKERS_ROUTE1, MARKERS_PALLET, MARKERS_ROUTE22, MARKERS_ROUTE23, MARKERS_INDIGO
    bords ouest alignés (Argenta, Jadielle, Route 22). ---------- */
 /* Positions de la page Monde uniquement (collage des connexions ci-dessus) ;
    chaque intérieur / donjon a sa page, seule sur le stage en (0, 0). */
-const WORLD_OFFSETS = { IndigoPlateau: [0, 2], Route23: [0, 20], Route22: [0, 162], ViridianCity: [40, 154], Route1: [50, 190], PalletTown: [50, 226], Route2: [46, 82], PewterCity: [40, 46], Route3: [80, 54], Route4: [130, 36],
+const WORLD_OFFSETS = { IndigoPlateau: [0, 2], Route23: [0, 20], Route22: [0, 162], ViridianCity: [40, 154], Route1: [50, 190], PalletTown: [50, 226], Route2: [46, 82], PewterCity: [40, 46],
+  /* Village caché au nord d'Argenta : NORTH_MAP_CONNECTION PEWTER_CITY,
+     HIDDEN_VILLAGE, 0, -12 -> village.x = 40 + (0-(-12))x2 = 64 ; bord sud
+     collé au bord nord d'Argenta : y = 46 - 20 tuiles (10 blocs). */
+  HiddenVillage: [64, 26], Route3: [80, 54], Route4: [130, 36],
   /* Aire de repos à sa place dans le monde, collée au-dessus de la
      Route 4 (quasi centrée sur son haut) ; sa colonne d'eau (tuiles locales
      22-23 au bord sud) coïncide avec la cascade de la Route 4 (tuiles locales
@@ -5913,7 +5970,8 @@ const GROUP_OFFSETS = {
   "donjon|Forêt de Jade": { ViridianForestNorthGate: [12, 0], ViridianForest: [0, 12], ViridianForestSouthGate: [12, 64] },
   "donjon|Cave Taupiqueur": { DiglettsCaveRoute2: [0, 28], DiglettsCave: [12, 0], DiglettsCaveRoute11: [56, 28] },
   "donjon|Mont Sélénite": { MtMoonPokecenter: [0, 28], MtMoon1F: [18, 0], MtMoonB1F: [24, 40], MtMoonB2F: [18, 72] },
-  "interieur|Azuria": { CeruleanBikeShop: [0, 16], CeruleanPrinter: [12, 16], CeruleanMart: [24, 16], CeruleanMelanieHouse: [36, 16], CeruleanTradeHouse: [48, 16], CeruleanPokecenter: [60, 16], CeruleanBadgeHouse: [78, 16], CeruleanTrashedHouse: [90, 16], CeruleanGym: [102, 10] },
+  "interieur|Azuria": { CeruleanBikeShop: [0, 16], CeruleanPrinter: [12, 16], CeruleanMart: [24, 16], CeruleanTradeHouse: [36, 16], CeruleanPokecenter: [48, 16], CeruleanBadgeHouse: [66, 16], CeruleanTrashedHouse: [78, 16], CeruleanGym: [90, 10] },
+  "interieur|Village caché": { HiddenVillageMelanieHouse: [0, 0] },
   "interieur|Villa Léo": { BillsHouse: [0, 0] },
   "donjon|Grotte Sombre": { RockTunnelB1F: [18, 40], RockTunnel1F: [18, 0], RockTunnelPokecenter: [62, 28] },
   "donjon|Centrale": { PowerPlant2F: [0, 0], PowerPlant1F: [0, 20] },
@@ -5994,6 +6052,7 @@ const GROUP_LABELS = {
   "donjon|Cave Taupiqueur": "Cave Taupiqueur",
   "donjon|Mont Sélénite": "Mont Sélénite",
   "interieur|Azuria": "Azuria",
+  "interieur|Village caché": "Village caché",
   "interieur|Villa Léo": "Villa Léo",
   "donjon|Grotte Sombre": "Grotte Sombre",
   "donjon|Centrale": "Centrale",
