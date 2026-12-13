@@ -14,7 +14,7 @@ _ViridianNicknameHouseText2::
 	done
 
 _ViridianNicknameHouseText_1d5b1::
-	text "Piaffy: Tetweet!"
+	text "Piaffy: Piapia!"
 	prompt
 
 _ViridianNicknameHouseText4::

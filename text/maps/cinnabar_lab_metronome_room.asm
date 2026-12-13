@@ -35,7 +35,7 @@ _TM35NoRoomText::
 
 _CinnabarLabMetronomeRoomText2::
 	text "Evoli évolue en"
-	line "4 #mon de"
+	line "5 #mon de"
 	cont "type différent."
 	done
 

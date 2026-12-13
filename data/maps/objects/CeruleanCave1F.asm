@@ -15,7 +15,7 @@ UnknownDungeon1Object:
 	db 0 ; signs
 
 	db 3 ; objects
-	object SPRITE_BALL, 7, 13, STAY, NONE, 1, FULL_RESTORE
+	object SPRITE_BALL, 7, 13, STAY, NONE, 1, RARE_CANDY
 	object SPRITE_BALL, 19, 3, STAY, NONE, 2, MAX_ELIXER
 	object SPRITE_BALL, 5, 0, STAY, NONE, 3, NUGGET
 

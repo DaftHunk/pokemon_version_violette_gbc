@@ -30,7 +30,7 @@ _SilphCo5AfterBattleText5::
 	done
 
 _SilphCo5Text9::
-	text "C'est un RAPPORT"
+	text "C'est un Rapport"
 	line "sur les #mon!"
 
 	para "Porygon:"
@@ -43,7 +43,7 @@ _SilphCo5Text10::
 	text "C'est un Rapport"
 	line "sur les #mon!"
 
-	para "Il existe 160"
+	para "Il existe 177"
 	line "attaques pour"
 	cont "les #mon!"
 	done

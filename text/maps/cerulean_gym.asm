@@ -1,22 +1,25 @@
 _CeruleanGymText_LeaderPreBattle::
-	text "Salut! T'es un"
-	line "nouveau!"
-
-	para "Si tu veux être"
-	line "un vrai dresseur,"
-	cont "il te faut une"
-	cont "stratégie pour"
-	cont "tes #mon!"
+	text "Hé! T'es nouveau,"
+	line "toi!"
 
 	para "C'est quoi ta"
-	line "tactique pour"
-	cont "capturer les"
-	cont "#mon sauvages?"
+	line "stratégie à toi?"
+	cont "C'est quoi ta"
+	cont "technique?"
 
-	para "Moi je leur fonce"
-	line "dans le tas avec"
-	cont "mes #mon"
+	para "Moi, je suis pour"
+	line "l'attaque à fond"
+	cont "avec des #mon"
 	cont "aquatiques!"
+
+	para "Ondine, mon p'tit"
+	line "chéri, est la"
+	cont "plus belle et la"
+	cont "plus forte de"
+	cont "toute la région!"
+
+	para "Alors t'es prêt,"
+	line "petit bouchon?"
 	done
 
 _CeruleanGymText_RematchPreBattle::

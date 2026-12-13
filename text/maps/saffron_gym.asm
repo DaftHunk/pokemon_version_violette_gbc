@@ -176,10 +176,11 @@ _SaffronGymText_Trainer1EndBattle::
 	prompt
 
 _SaffronGymText_Trainer1AfterBattle::
-	text "Les #mon psy"
+	text "Les #mon Psy"
 	line "craignent les"
-	cont "insectes et les"
-	cont "fantômes!"
+	cont "Insectes, les"
+	cont "Spectres et les"
+	cont "Ténèbres!"
 	done
 
 _SaffronGymText_Trainer2PreBattle::

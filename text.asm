@@ -2197,11 +2197,11 @@ INCLUDE "text/maps/route_22.asm"
 INCLUDE "text/maps/route_22_gate_upstairs.asm"
 INCLUDE "text/maps/route_23.asm"
 INCLUDE "text/maps/route_24_1.asm"
+INCLUDE "text/maps/route_24_2.asm"
 
 
 SECTION "Text 6", ROMX, BANK[TEXT_6]
 
-INCLUDE "text/maps/route_24_2.asm"
 INCLUDE "text/maps/route_25.asm"
 INCLUDE "text/maps/bills_garden.asm"
 INCLUDE "text/maps/volcano_1f.asm"

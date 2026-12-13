@@ -2,15 +2,20 @@ _OaksLabRivalText1::
 	text "<RIVAL>: Yo!"
 	line "<PLAYER>! Pépé"
 	cont "n'est pas là!"
+
+	para "J'suis venu"
+	line "passqu'il va me"
+	cont "filer un #MON."
 	done
 
 _OaksLabText40::
-	text "<RIVAL>: Je ne"
-	line "suis pas avide"
-	cont "comme toi!"
-
-	para "Allez, choisis,"
-	line "<PLAYER>!"
+	text "<RIVAL>: Pfff!"
+	line "Mon #MON sera"
+	cont "super plus fort"
+	cont "keul'tien! Tu"
+	cont "sais pourquoi?"
+	cont "Passque t'es un"
+	cont "minable!"
 	done
 
 _OaksLabText41::
@@ -20,9 +25,10 @@ _OaksLabText41::
 	done
 
 _OaksLabText39::
-	text "Ces # Ball"
-	line "contiennent des"
-	cont "#mon!"
+	text "C'est une #"
+	line "ball. Il y a un"
+	cont "#mon à"
+	cont "l'intérieur!"
 	done
 
 _OaksLabCharmanderText::
@@ -433,6 +439,13 @@ _OaksLabText26::
 	line "veux que vous"
 	cont "terminiez mon"
 	cont "travail!"
+
+	para "Allez, roulez"
+	line "jeunesse!"
+
+	para "Que la grande"
+	line "quête des #mon"
+	cont "commence!"
 	done
 
 _OaksLabText27::

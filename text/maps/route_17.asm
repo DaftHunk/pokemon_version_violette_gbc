@@ -43,7 +43,7 @@ _Route17EndBattleText3::
 
 _Route17AfterBattleText3::
 	text "J'aime pédaler"
-	line "comme un dingue! "
+	line "comme un dingue!"
 	cont "Un giga-dingue!"
 	done
 

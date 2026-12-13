@@ -5,9 +5,8 @@ _Route18GateText_49928::
 	done
 
 _Route18GateText_4992d::
-	text "La descente de"
-	line "la Piste Cyclable"
-	cont "commence ici."
+	text "La Piste Cyclable"
+	line "commence ici."
 	done
 
 _Route18GateText_49932::

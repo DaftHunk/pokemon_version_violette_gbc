@@ -1,5 +1,5 @@
 _ArticunoBattleText::
-	text "Yahoo!@"
+	text "Yahou!@"
 	text_end
 
 _SeafoamIslands5Text4::

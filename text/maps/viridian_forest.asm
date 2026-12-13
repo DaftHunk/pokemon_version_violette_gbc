@@ -112,7 +112,7 @@ _ViridianForestText9::
 	text "Astuce"
 
 	para "Pour éviter les"
-	line "combats, ne "
+	line "combats, ne"
 	cont "marchez pas dans"
 	cont "les hautes herbes!"
 	done

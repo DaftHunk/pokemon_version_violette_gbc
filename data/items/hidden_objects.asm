@@ -688,11 +688,11 @@ CopycatsHouse2FHiddenObjects:
 	dbw BANK(HiddenItems),HiddenItems
 	db $FF
 UnknownDungeon1HiddenObjects:
-	db $0a,$0d,RARE_CANDY
+	db $0a,$0d,PP_UP
 	dbw BANK(HiddenItems),HiddenItems
 	db $FF
 UnknownDungeon3HiddenObjects:
-	db $0b,$01,CALCIUM
+	db $0b,$01,PP_UP
 	dbw BANK(HiddenItems),HiddenItems
 	db $11,$1d,M_GENE
 	dbw BANK(HiddenItems),HiddenItems

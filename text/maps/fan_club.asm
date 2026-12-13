@@ -8,7 +8,7 @@ PikachuFanBetterText::
 	text "Hmm! Mon Pikachu"
 	line "est deux fois"
 	cont "plus mignon que"
-	cont "celui-ci!"
+	cont "ce truc!"
 	done
 
 SeelFanText::

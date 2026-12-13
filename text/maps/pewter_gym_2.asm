@@ -1,17 +1,23 @@
 _PewterGymText_LeaderAfterBattle::
-	text "Il y a plusieurs"
-	line "types de"
-	cont "dresseurs dans le"
-	cont "monde!"
+	text "Il existe une"
+	line "multitude de"
+	cont "dresseurs!"
 
-	para "Tu sembles être"
-	line "un dresseur"
-	cont "d'exception!"
+	para "Certains élèvent"
+	line "les #mon pour"
+	cont "combattre et"
+	cont "d'autres en tant"
+	cont "qu'animaux domes-"
+	cont "tiques."
 
-	para "Va à l'Arène"
-	line "d'Azuria pour"
-	cont "tester tes"
-	cont "capacités."
+	para "Moi, j'veux être"
+	line "un éleveur de"
+	cont "#mon."
+
+	para "Si tu es un bon"
+	line "entraîneur, va"
+	cont "faire un tour à"
+	cont "l'arène d'Azuria!"
 	done
 
 _PewterGymText_RematchPreBattle::

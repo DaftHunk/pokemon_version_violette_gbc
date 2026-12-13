@@ -186,7 +186,7 @@ _ViridianGymText_Trainer5PreBattle::
 	done
 
 _ViridianGymText_Trainer5EndBattle::
-	text "Yaah!"
+	text "Ahh!"
 	prompt
 
 _ViridianGymText_Trainer5AfterBattle::
@@ -230,9 +230,8 @@ _ViridianGymText_Trainer7AfterBattle::
 	text "Tu ne pourras"
 	line "accéder à la"
 	cont "Ligue #mon"
-	cont "seulement en"
-	cont "battant notre"
-	cont "Champion!"
+	cont "qu'en battant"
+	cont "notre Champion!"
 	done
 
 _ViridianGymText_GuideTip::

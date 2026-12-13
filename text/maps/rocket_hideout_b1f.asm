@@ -34,12 +34,12 @@ _RocketHideout1AfterBattleTxt3::
 	done
 
 _RocketHideout1BattleText4::
-	text "Intrus! "
+	text "Intrus!"
 	line "ALERTE! ALERTE!"
 	done
 
 _RocketHideout1EndBattleText4::
-	text "J'ai... "
+	text "J'ai..."
 	line "Echoué!!!"
 	prompt
 

@@ -182,9 +182,7 @@ _CeladonGymText_Trainer2AfterBattle::
 	done
 
 _CeladonGymText_Trainer3PreBattle::
-	text "#mon!"
-
-	para "Mes jolis petits"
+	text "Mes jolis petits"
 	line "#mon!"
 
 	para "Ceux des plantes"

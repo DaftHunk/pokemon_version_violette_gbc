@@ -5,7 +5,7 @@ _Route16HouseText3::
 	para "Prends ceci."
 	line "En échange ne"
 	cont "dis à personne"
-	cont "que tu m'as vu!"
+	cont "que tu m'as vue!"
 	prompt
 
 _ReceivedHM02Text::

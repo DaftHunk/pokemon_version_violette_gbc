@@ -11,7 +11,7 @@ _Route21EndBattleText1::
 _Route21AfterBattleText1::
 	text "Y'a comme une"
 	line "absence violente"
-	cont "de poisson!"
+	cont "de poissons!"
 	done
 
 _Route21BattleText2::

@@ -9,7 +9,7 @@ _Route16EndBattleText1::
 
 _Route16AfterBattleText1::
 	text "Nous? On est"
-	line "plantés ici..."
+	line "planté ici..."
 	cont "Et toi?"
 	done
 

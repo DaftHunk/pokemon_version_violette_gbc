@@ -1,7 +1,7 @@
 _VoltorbBattleText::
-	text "Bzzzt!"
+	text "Bzzz!"
 	done
 
 _ZapdosBattleText::
-	text "Yahoo!@"
+	text "Yahou!@"
 	text_end

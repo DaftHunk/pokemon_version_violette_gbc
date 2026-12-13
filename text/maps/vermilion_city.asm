@@ -150,7 +150,7 @@ _VermilionCityText_Gym::
 	done
 
 _VermilionCityText_Docks::
-	text "Port de Carmin"
+	text "Port Carmin"
 	done
 
 _VermilionCityText_Squirtle::

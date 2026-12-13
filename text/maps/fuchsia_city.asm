@@ -93,9 +93,8 @@ FuchsiaCityText_ZooVoltorb::
 _FuchsiaCityText_ZooKangaskhan::
 	text "Nom: Kangourex"
 
-	para "Ce #mon élève"
-	line "son petit dans sa"
-	cont "poche ventrale."
+	para "Il porte son bébé"
+	line "dans sa poche."
 	prompt
 
 _FuchsiaCityText_ZooSlowpoke::
