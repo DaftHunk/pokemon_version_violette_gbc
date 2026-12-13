@@ -60,7 +60,7 @@ _CeladonGymText_Badge::
 	cont "d'utiliser Force."
 
 	para "Il augmente aussi"
-	line "la Défence de"
+	line "la Défense de"
 	cont "tes #mon."
 
 	para "Prends également"

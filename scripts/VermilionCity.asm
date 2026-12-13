@@ -36,20 +36,6 @@ VermilionCityScriptPointers:
 	dw VermilionCityScript4
 
 VermilionCityScript0:
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;joenote - remove the pkmn blocking the gym if HM01 has been obtained
-	CheckEvent EVENT_GOT_HM01
-	jr z, .end 	;skip out if not
-	;else remove the blocking sprite
-	ld a, HS_VERMILION_PKMN
-	ld [wMissableObjectIndex], a
-	callba IsObjectHidden2
-	ld a, [$ffe5]
-	and a
-	jr nz, .end
-	predef HideObject
-.end
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	ld a, [wSpriteStateData1 + 9]
 	and a ; cp SPRITE_FACING_DOWN
 	ret nz
@@ -135,7 +121,7 @@ VermilionCityTextPointers:
 	dw VermilionCityText_NPCMachoc
 	dw VermilionCityText_MachocCry
 	dw VermilionCityText_NPCSSAnne
-	dw VermilionCityText_PokemonBlock
+	dw VermilionCityText_Squirtle
 	dw VermilionCityText_PoliceAlert
 	dw MartSignText
 	dw PokeCenterSignText
@@ -320,6 +306,9 @@ VermilionCityText_Docks:
 	TX_FAR _VermilionCityText_Docks
 	db "@"
 
-VermilionCityText_PokemonBlock:
-	TX_FAR _VermilionCityText_PokemonBlock
-	db "@"
+VermilionCityText_Squirtle:
+	TX_FAR _VermilionCityText_Squirtle
+	TX_ASM
+	ld a, SQUIRTLE
+	call DisplayPokedex
+	jp TextScriptEnd

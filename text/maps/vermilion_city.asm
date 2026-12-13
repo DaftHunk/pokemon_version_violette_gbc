@@ -153,14 +153,12 @@ _VermilionCityText_Docks::
 	text "Port de Carmin"
 	done
 
-_VermilionCityText_PokemonBlock::
-	text "Un #mon se"
-	line "prélasse au"
-	cont "soleil."
-	
-	para "Son regard se"
-	line "perd vers un"
-	cont "bateau mouillant"
-	cont "au port."
-	done
+_VermilionCityText_Squirtle::
+	text "Carapuce: CARAAA!"
+
+	para "Ah tiens, ce"
+	line "Carapuce porte"
+	cont "des lunettes"
+	cont "de soleil!"
+	prompt
 	

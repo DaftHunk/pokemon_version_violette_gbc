@@ -198,7 +198,7 @@ _GenericAddDef2Text::
 
 _GenericAddDef1Text::
 	bage "Augmente la"
-	next "Défence du "
+	next "Défense du "
 	next "lanceur (+50%)"
 	dex
 

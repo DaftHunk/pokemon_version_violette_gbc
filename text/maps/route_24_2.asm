@@ -107,3 +107,18 @@ _Route24AfterBattleText6::
 	line "mieux. Si si!"
 	cont "C'est vrai!"
 	done
+
+_Route24Text_Damien::
+	text "Je sais pas"
+	line "entraîner mes"
+	cont "Pokémons."
+
+	para "Je devrais peut-"
+	line "être relâcher mon"
+	cont "Salamèche..."
+	done
+
+_Route24Text_DamienCharmander::
+	text "Salamèche: Salaaa!"
+	line "Mèèèche!"
+	prompt

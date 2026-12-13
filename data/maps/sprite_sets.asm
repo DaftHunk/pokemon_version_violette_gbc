@@ -89,8 +89,8 @@ SpriteSets:
 	db SPRITE_BUG_CATCHER
 	db SPRITE_HIKER
 	db SPRITE_SANDSHREW
+	db SPRITE_CHARMANDER
 	db SPRITE_BULBASAUR
-	db SPRITE_BLACK_HAIR_BOY_1 ; Free
 	db SPRITE_BALL
 	db SPRITE_BALL ; Free
 
@@ -102,7 +102,7 @@ SpriteSets:
 	db SPRITE_GAMBLER
 	db SPRITE_LASS
 	db SPRITE_HIKER
-	db SPRITE_LASS ; Free
+	db SPRITE_CHARMANDER ; For the $fd split
 	db SPRITE_BLACK_HAIR_BOY_2 ; Free
 	db SPRITE_BALL
 	db SPRITE_BALL ; Free
@@ -230,7 +230,7 @@ SpriteSets:
 	db SPRITE_JENNY
 	db SPRITE_MACHOP
 	db SPRITE_SAILOR
-	db SPRITE_SLOWBRO
+	db SPRITE_SQUIRTLE
 	db SPRITE_GAMBLER ; Free
 	db SPRITE_JENNY ; Free
 	db SPRITE_MACHOP ; Free
@@ -823,6 +823,16 @@ SpriteSheetPointerTable:
 	dw StaryuFollowerSheet
 	db $c0 ; byte count
 	db BANK(StaryuFollowerSheet)
+
+	; SPRITE_CHARMANDER
+	dw CharmanderFollowerSheet
+	db $c0 ; byte count
+	db BANK(CharmanderFollowerSheet)
+
+	; SPRITE_SQUIRTLE
+	dw SquirtleFollowerSheet
+	db $c0 ; byte count
+	db BANK(SquirtleFollowerSheet)
 
 ; Static Sprites (cp SPRITE_BALL)
 	; SPRITE_DOME (fake static to avoid static sprite limitation in MtMoon)

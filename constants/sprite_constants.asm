@@ -307,6 +307,8 @@ const_value = 1
 	const SPRITE_PARAS              ; $6F
 	const SPRITE_GROWLITH           ; $70
 	const SPRITE_STARYU             ; $71
+	const SPRITE_CHARMANDER         ; $72
+	const SPRITE_SQUIRTLE           ; $73
 
 ; Static Sprites (cp SPRITE_BALL)
 	; SPRITE_DOME (fake static to avoid static sprite limitation in MtMoon)
