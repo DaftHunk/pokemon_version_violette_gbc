@@ -19,6 +19,7 @@
     --warp: #4c9af5;
     --npc: #45c7b8;
     --vendor: #ffd700;
+    --photo: #8b5cf6;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; }
@@ -89,6 +90,7 @@
     background: #ffffff; border-radius: 999px; padding: 2px; box-sizing: content-box;
     border: 1px solid rgba(0,0,0,0.75); box-shadow: 0 1px 4px rgba(0,0,0,0.6); }
   #dd-objets .ddmenu { max-height: 75vh; overflow-y: auto; }
+  #dd-photos .ddmenu { max-height: 75vh; overflow-y: auto; }
   body.nospoil #dd-succes { display: none; }
   #layout { display: flex; flex: 1; min-height: 0; }
   #viewport {
@@ -105,7 +107,7 @@
   .maplayer img { image-rendering: pixelated; display: block; user-select: none; width: 100%; height: 100%; }
   .maplayer.sel { box-shadow: 0 0 0 2px var(--accent); }
   /* Les calques de type ne captent pas les clics : sans ça, les types
-     créés plus tard dans l'ordre de la légende (item, hidden, warp)
+     créés plus tard dans l'ordre de la légende (item, hidden, photo, warp)
      couvriraient les marqueurs des types créés avant (pnj, vendeur,
      trainer) et bloqueraient leur sélection. */
   .mtype { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
@@ -201,6 +203,10 @@
   .badge.hidden  { background: var(--hidden); color: #3a2c05; border-style: dashed; }
   .badge.warp    { background: var(--warp); font-size: 9px; }
   .badge.pnj     { background: var(--npc); font-size: 9px; }
+  /* Photo d'album : pastille « Photo » sur le mur, comme les portes,
+     en violet var(--photo) ; l'image elle-même n'apparaît que dans
+     l'infobulle. */
+  .badge.photo   { background: var(--photo); font-size: 9px; }
   #zoombar {
     position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; z-index: 10;
   }
@@ -246,13 +252,19 @@
     font-size: 13px; display: none;
   }
   #poi-tip h3 { display: flex; align-items: center; gap: 8px; margin: 4px 0 2px; font-size: 15px; }
-  #poi-tip img.itic { width: 32px; height: 32px; image-rendering: pixelated; background: #efe6f2; border-radius: 6px; padding: 2px; flex: none; }
+  #poi-tip img.itic { width: 48px; height: 48px; image-rendering: pixelated; background: #efe6f2; border-radius: 6px; padding: 2px; flex: none; }
   #poi-tip .chip {
     display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.5px;
     text-transform: uppercase; color: #fff; border-radius: 8px; padding: 2px 8px;
   }
   #poi-tip .coords { color: var(--muted); font-size: 11px; margin: 2px 0 4px; }
   #poi-tip .don { display: flex; align-items: center; gap: 6px; font-size: 13px; color: white; margin: 4px 0 0; }
+  /* Photo d'album dans l'infobulle : la carte du jeu fait 16x12 tuiles
+     (128x96 px, ratio 4:3) ; bord 3px inclus dans 222x168 (border-box). */
+  #poi-tip .photobox { margin: 6px 0 0; text-align: center; }
+  #poi-tip img.photoimg { width: 222px; height: 168px; image-rendering: pixelated;
+    border: 3px solid #fff; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.45); }
+  #poi-tip .photocap { font-style: italic; margin: 4px 0 0; }
   #poi-tip .team { font-size: 12px; color: #cfe6ff; margin: 4px 0 0; }
   #poi-tip .tlabel { font-size: 11px; font-weight: 700; color: white; text-transform: uppercase; letter-spacing: 0.5px; margin: 8px 0 0; }
   #poi-tip h3.shop { margin: 12px 0 2px; }
@@ -339,6 +351,10 @@
       <button type="button">Succès <span class="car">▼</span></button>
       <div class="ddmenu"></div>
     </div>
+    <div class="dd" id="dd-photos">
+      <button type="button">Photos <span class="car">▼</span></button>
+      <div class="ddmenu"></div>
+    </div>
     <button type="button" id="paneltoggle" title="Replier le menu de droite"><span class="car">»</span></button>
   </nav>
   
@@ -354,7 +370,7 @@
          #stage > div.page (une par page : Monde, puis chaque groupe
          Intérieurs/Donjons) > div.maplayer (une par carte, avec sa capture
          img) > div.mtype (un par type de contenu : pnj, vendeur, trainer,
-         item, hidden, warp) > div.marker (le contenu lui-même).
+         item, hidden, photo, warp) > div.marker (le contenu lui-même).
          Les pages, cartes et types sont créés par le JS (buildPages,
          buildLayers, buildMarkers). -->
     <div id="stage"></div>
@@ -380,6 +396,9 @@ var B85A="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!#$%&()*
 var B85D=null;
 const FALLBACK_PNG = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABBAMAAADtO9m6AAAAA1BMVEWIiIhYZW6zAAAACklEQVR42mNgAAAAAgAB5Sfe/AAAAABJRU5ErkJggg==";
 function SRC(v){ if (typeof v === "string" && v.slice(0, 4) === "http") return v; return "data:image/png;base64," + v; }
+/* En jeu, le glyphe # préfixe le logo : « #ball » = Pokéball,
+   « #mon » = Pokémon ; affichage en toutes lettres sur la carte. */
+function TXT(s){ return s ? s.split("#ball").join("Pokéball").split("#mon").join("Pokémon") : s; }
 const LOADER = { el: null, num: null, den: null, bar: null, text: null, total: 0, n: 0, fail: 0, t0: Date.now() };
 (function () {
   const d = document.createElement("div");
@@ -543,7 +562,7 @@ girl: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/d
 fisher2: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/sprites/fisher2.png",
 gambler: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/sprites/gambler.png",
 lying_old_man: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/sprites/static_objects/lying_old_man.png",
-potion: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/super_potion.png",
+potion: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/potion.png",
 tm_hm: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/tm_hm.png",
 blue: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/sprites/blue.png",
 guard: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/sprites/guard.png",
@@ -586,13 +605,13 @@ max_ether: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_
 ultra_ball: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/ultra_ball.png",
 oaks_parcel: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/oaks_parcel.png",
 poke_ball: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/poke_ball.png",
-antidote: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/parlyz_heal.png",
+antidote: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/antidote.png",
 old_rod: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/old_rod.png",
 parlyz_heal: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/parlyz_heal.png",
-burn_heal: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/parlyz_heal.png",
+burn_heal: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/burn_heal.png",
 max_potion: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/max_potion.png",
-full_heal: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/full_restore.png",
-max_elixer: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/max_ether.png",
+full_heal: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/full_heal.png",
+max_elixer: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/max_elixer.png",
 mom: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/sprites/mom.png",
 daisy: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/sprites/daisy.png",
 lorelei: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/sprites/lorelei.png",
@@ -618,15 +637,15 @@ nidoranm: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_g
 old_amber: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/sprites/static_objects/old_amber.png",
 moon_stone: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/moon_stone.png",
 hp_up: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/hp_up.png",
-repel: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/super_repel.png",
+repel: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/repel.png",
 escape_rope: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/escape_rope.png",
-awakening: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/parlyz_heal.png",
-ether: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/max_ether.png"
+awakening: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/awakening.png",
+ether: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/ether.png"
 ,
 nugget: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/nugget.png",
 soul_stone: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/soul_stone.png",
   water_stone: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/water_stone.png",
-  calcium: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/protein.png",
+  calcium: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/calcium.png",
   rocket: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/sprites/rocket.png",
   jessie: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/sprites/jessie.png",
   james: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/sprites/james.png",
@@ -652,16 +671,16 @@ soul_stone: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette
   sacha: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/sprites/sacha.png",
   hooh: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/sprites/hooh.png",
   pikachu: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/pokemon/follower/pikachu.png",
-  berserk_adn: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/m_gene.png",
+  berserk_adn: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/berserk_adn.png",
   s_s_ticket: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/s_s_ticket.png",
-  elixer: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/max_ether.png",
+  elixer: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/elixer.png",
   super_potion: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/super_potion.png",
   super_repel: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/super_repel.png",
-  ice_heal: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/parlyz_heal.png",
+  ice_heal: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/ice_heal.png",
   pp_up: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/pp_up.png",
   exp_all: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/exp_all.png",
-  carbos: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/protein.png",
-  x_accuracy: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/x_speed.png",
+  carbos: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/carbos.png",
+  x_accuracy: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/x_accuracy.png",
   poke_flute: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/poke_flute.png",
   medium: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/sprites/medium.png",
   mr_fuji: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/sprites/mr_fuji.png",
@@ -671,8 +690,8 @@ soul_stone: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette
   cubone: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/pokemon/follower/cubone.png",
   zapdos: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/pokemon/follower/zapdos.png",
   snorlax: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/sprites/static_objects/snorlax.png",
-  hyper_potion: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/max_potion.png",
-  iron: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/protein.png",
+  hyper_potion: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/hyper_potion.png",
+  iron: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/iron.png",
   lapras_giver: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/sprites/lapras_giver.png",
   kimonowoman: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/sprites/kimonowoman.png",
   pidgeot: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/pokemon/follower/pidgeot.png",
@@ -682,11 +701,11 @@ soul_stone: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette
   doduo: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/pokemon/follower/doduo.png",
   bird: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/sprites/bird.png",
   pidgey: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/pokemon/follower/pidgey.png",
-  max_repel: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/super_repel.png",
+  max_repel: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/max_repel.png",
   protein: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/protein.png",
 itemfinder: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/itemfinder.png",
   card_key: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/card_key.png",
-  x_special: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/x_speed.png",
+  x_special: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/x_special.png",
   master_ball: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/master_ball.png",
   poke_doll: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/items/poke_doll.png",
   waiter: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/sprites/waiter.png",
@@ -1188,6 +1207,7 @@ const CATS = {
   trainer:  { label: "Dresseurs", color: "var(--trainer)", chip: "Dresseur" },
   item:    { label: "Objets", color: "var(--item)", chip: "Objet" },
   hidden:  { label: "Objets cachés", color: "var(--hidden)", chip: "Objet caché" },
+  photo:   { label: "Photos", color: "var(--photo)", chip: "Photo" },
   warp:    { label: "Portes", color: "var(--warp)", chip: "Porte" }
 };
 
@@ -2506,10 +2526,10 @@ const MARKERS_R12GATE1F = [
 
 /* Porte Route 12, 2F (data/maps/objects/Route12Gate2F.asm) : une
    jumelle (3,4) offre la CT39 Météore (« Les cendres de mes Pokémon sont dans
-   la Tour Pokémon ») ; le panneau (6,2) et les jumelles interactives
-   (hidden_objects.asm (1,2)) regardent la Tour Pokémon : ils montrent la
-   Centrale et un « magnifique oiseau » doré (Electhor) : décor sans
-   marqueur. NoHS, aucune rencontre. */
+   la Tour Pokémon ») ; les jumelles interactives (hidden_objects.asm (1,2))
+   regardent vers le Nord : elles montrent la Centrale puis la photo d'album
+   Electhor (marqueur photo (1,2), cf MARKERS_PHOTOS) ; le panneau (6,2)
+   reste une « place » (Lavania) sans marqueur. NoHS, aucune rencontre. */
 const MARKERS_R12GATE2F = [
   { cat: "pnj", spr: true, icon: "brunette_girl", x: 3, y: 4, name: "Fille", give: ["tm_hm", "CT39 Météore"], scripted: true },
   { cat: "warp", x: 7, y: 7, name: "Porte Route 12", dx: 8, dy: 6, badge: "RDC" }
@@ -2955,7 +2975,6 @@ const MARKERS_SYLPH11F = [
   { cat: "warp", x: 9, y: 0, name: "Sylphe SARL E9", dx: 10, dy: 0, badge: "E9" },
   { cat: "warp", x: 13, y: 0, name: "Ascenseur Sylphe", dx: 1, dy: 3, badge: "ASC" },
   { cat: "warp", x: 3, y: 2, name: "Sylphe SARL E6", dx: 5, dy: 7, badge: "E6" },
-  { cat: "warp", x: 5, y: 5, name: "Sylphe SARL E6", dx: 5, dy: 3, badge: "Carte", scripted: true },
 ];
 
 /* Ascenseur Sylphe (data/maps/objects/SaffronSilphCoElevator.asm) :
@@ -3035,14 +3054,15 @@ const MARKERS_R7GATE = [
    : relie les Passages Souterrains Route 5 (nord, (6,1)) et Route 6
    (sud, (2,37)) ; Cilque (4,20) propose un Duel Miroir après la Ligue
    (OPP_GENTLEMAN : équipe = copie du joueur, script bloqué jusqu'à
-   EVENT_ELITE_4_BEATEN) ; Total Soin (5,8) et Spécial + (4,34) cachés
-   (hidden_objects.asm). NoHS, aucune rencontre. */
+   EVENT_ELITE_4_BEATEN) ; Total Soin (5,8) et Atq.Spé + (4,34) cachés
+   (hidden_objects.asm) ; NoHS, aucune
+   rencontre. */
 const MARKERS_UPNS = [
   { cat: "trainer", spr: true, icon: "waiter", x: 4, y: 20, dir: "right", name: "Cilque", scripted: true, spoil2: true, t2label: "Mec louche" },
   { cat: "warp", x: 6, y: 1, name: "Passage Souterrain Route 5", dx: 4, dy: 4, badge: "Sortie" },
   { cat: "warp", x: 2, y: 37, name: "Passage Souterrain Route 6", dx: 4, dy: 4, badge: "Sortie" },
   { cat: "hidden", tipIcon: "full_restore", x: 5, y: 8, name: "Total Soin" },
-  { cat: "hidden", tipIcon: "x_special", x: 4, y: 34, name: "Spécial +" },
+  { cat: "hidden", tipIcon: "x_special", x: 4, y: 34, name: "Atq.Spé +" },
 ];
 
 /* Passage Souterrain Route 6 (data/maps/objects/UndergroundPathRoute6.asm)
@@ -3131,8 +3151,10 @@ const MARKERS_VMGYM = [
   { cat: "warp", x: 4, y: 17, name: "Carmin sur Mer", dx: 12, dy: 19, badge: "Sortie" }
 ];
 /* Maison au Roucool (Carmin sur Mer) (data/maps/objects/VermilionPidgeyHouse.asm)
-   : le Roucool porte une lettre pour Julio à Safrania (Team Rocket y sévit).
-   NoHS ; aucune rencontre. */
+   : le Roucool porte une lettre pour Julio à Safrania (Team Rocket y sévit) ;
+   le panneau (6,0) est la photo d'album Roucool (VermilionPidgeyHouseSign_Photo,
+   scripts/VermilionPidgeyHouse.asm, cf MARKERS_PHOTOS). NoHS ; aucune
+   rencontre. */
 const MARKERS_VMPH = [
   { cat: "pnj", spr: true, icon: "bug_catcher", x: 5, y: 3, dir: "left", name: "Gamin" },
   { cat: "pnj", spr: true, icon: "pidgey", x: 3, y: 5, name: "Roucool" },
@@ -4512,8 +4534,8 @@ const MARKERS_R11GATE1F = [
    Cherch'Objet après 30 Pokémon capturés (10 en mode Nuzlocke). Les jumelles
    (1,2), sign PrintIfFacingUp, regardent vers le Nord (seul chemin
    Azuria-Lavanville : la Grotte Sombre) ; celles de l'Est (6,2,
-   hidden_objects.asm) montrent Ronflex endormi sur la route : décor sans
-   marqueur, comme au poste Route 12. NoHS, aucune rencontre. Capture
+   hidden_objects.asm) montrent Ronflex endormi sur la route : décor
+   sans marqueur. NoHS, aucune rencontre. Capture
    identique au 2F du poste Route 12 (const aliasée). */
 const MARKERS_R11GATE2F = [
   { cat: "pnj", spr: true, icon: "bug_catcher", x: 4, y: 2, name: "Gamin", trade: ["heracross", "Scarhino", "mankey", "Férosinge"] },
@@ -4901,11 +4923,17 @@ const MARKERS_CMART4F = [
   { cat: "warp", x: 16, y: 1, name: "Centre commercial E4", dx: 16, dy: 1, badge: "E4" },
   { cat: "warp", x: 1, y: 1, name: "Ascenseur du centre commercial", dx: 2, dy: 2, badge: "ASC" }
 ];
+/* 5F du centre commercial (data/items/mart_inventories.asm) : les X de
+   combat, dont les nouveaux Atq.Spé + / Déf.Spé + (en jeu tous les X
+   partagent l'icône x_attack : le canvas montre l'icône dédiée
+   x_special pour Atq.Spé + et x_attack pour Déf.Spé +), et les
+   vitamines, dont le nouveau Zinc (en jeu elles partagent toutes
+   l'icône protein). */
 const MARKERS_CMART5F = [
   { cat: "pnj", spr: true, icon: "gentleman", x: 14, y: 5, name: "Gentleman" },
   { cat: "pnj", spr: true, icon: "sailor", x: 2, y: 6, name: "Marin" },
-  { cat: "pnj", spr: true, icon: "mart_guy", x: 5, y: 3, dir: "down", name: "Vendeur", scripted: true, shop: [["x_accuracy", "Précision +", 950], ["guard_spec", "Défense Spéc", 700], ["dire_hit", "Muscle +", 650], ["x_attack", "Attaque +", 500], ["x_defend", "Défense +", 550], ["x_speed", "Vitesse +", 350]] },
-  { cat: "pnj", spr: true, icon: "mart_guy", x: 6, y: 3, dir: "down", name: "Vendeur", scripted: true, shop: [["hp_up", "PV Plus", 9800], ["pp_up", "PP Plus", 9800], ["protein", "Protéine", 9800], ["iron", "Fer", 9800], ["carbos", "Carbone", 9800], ["calcium", "Calcium", 9800]] },
+  { cat: "pnj", spr: true, icon: "mart_guy", x: 5, y: 3, dir: "down", name: "Vendeur", scripted: true, shop: [["x_accuracy", "Précision +", 950], ["guard_spec", "Défense Spéc", 700], ["dire_hit", "Muscle +", 650], ["x_attack", "Attaque +", 500], ["x_defend", "Défense +", 550], ["x_speed", "Vitesse +", 350], ["x_special", "Atq.Spé +", 350], ["x_attack", "Déf.Spé +", 350]] },
+  { cat: "pnj", spr: true, icon: "mart_guy", x: 6, y: 3, dir: "down", name: "Vendeur", scripted: true, shop: [["hp_up", "PV Plus", 9800], ["pp_up", "PP Plus", 9800], ["protein", "Protéine", 9800], ["iron", "Fer", 9800], ["carbos", "Carbone", 9800], ["calcium", "Calcium", 9800], ["protein", "Zinc", 9800]] },
   { cat: "warp", x: 12, y: 1, name: "Centre commercial (toit)", dx: 15, dy: 2, badge: "Toit" },
   { cat: "warp", x: 16, y: 1, name: "Centre commercial E3", dx: 16, dy: 1, badge: "E3" },
   { cat: "warp", x: 1, y: 1, name: "Ascenseur du centre commercial", dx: 2, dy: 2, badge: "ASC" }
@@ -5164,7 +5192,11 @@ const MARKERS_R18GATE1F = [
   { cat: "warp", x: 6, y: 8, name: "Porte Route 18 E1", dx: 7, dy: 7, badge: "E1" }
 ];
 /* Porte Route 18, 2F : le garçon échange un Noeunoeuf contre son
-   Excelangue « Glavioteur » (in_game_trades wWhichTrade 5). */
+   Excelangue « Glavioteur » (in_game_trades wWhichTrade 5) ; les
+   jumelles interactives (hidden_objects.asm (6,2)) regardent vers le
+   Sud : elles montrent le Volcan Cramoisi puis la photo d'album
+   Sulfura (marqueur photo (6,2), cf MARKERS_PHOTOS) ; le panneau
+   (1,2) reste une « place » (Bourg Palette) sans marqueur. */
 const MARKERS_R18GATE2F = [
   { cat: "pnj", spr: true, icon: "bug_catcher", x: 4, y: 2, name: "Gamin", trade: ["lickitung", "Excelangue", "exeggcute", "Noeunoeuf"] },
   { cat: "warp", x: 7, y: 7, name: "Porte Route 18", dx: 6, dy: 8, badge: "RDC" }
@@ -5553,7 +5585,6 @@ const MARKERS_MANSION2F = [
   { cat: "trainer", spr: true, icon: "burglar", x: 3, y: 17, dir: "left", name: "Pillard n°1", team: [["primeape", "Colossinge", 44], ["magmar", "Magmar", 44]] },
   { cat: "item", spr: true, icon: "ball", tipIcon: "calcium", ballMini: true, x: 28, y: 7, name: "Calcium" },
   { cat: "pnj", spr: true, icon: "book_map_dex", x: 18, y: 2, name: "Livre" },
-  { cat: "pnj", spr: true, icon: "book_map_dex", x: 3, y: 22, name: "Livre" },
   { cat: "warp", x: 5, y: 10, name: "Manoir Pokémon", dx: 5, dy: 10, badge: "RDC" },
   { cat: "warp", x: 7, y: 10, name: "Manoir Pokémon E2", dx: 7, dy: 10, badge: "E2" },
   { cat: "warp", x: 25, y: 14, name: "Manoir Pokémon E2", dx: 25, dy: 14, badge: "E2" },
@@ -5758,7 +5789,11 @@ const MARKERS_R15 = [
    vitré entre les deux moitiés de la Route 15 (les 4 warps -1 retombent sur
    la route, positions warp_to), garde au 1F ; à l'étage l'Aide du Prof.
    Chen donne le Multi Exp pour 50 Pokémon vus au Pokédex
-   (scripts/Route15Gate2F.asm, EVENT_GOT_EXP_ALL) ; panneau ignoré. */
+   (scripts/Route15Gate2F.asm, EVENT_GOT_EXP_ALL) ; les jumelles
+   interactives (hidden_objects.asm (1,2)) regardent vers le Sud-Ouest :
+   elles montrent les deux petites îles puis la photo d'album Artikodin
+   (marqueur photo (1,2), cf MARKERS_PHOTOS) ; le panneau (6,2) reste
+   une « place » (Îles Écume) sans marqueur. */
 const MARKERS_R15GATE1F = [
   { cat: "pnj", spr: true, icon: "guard", x: 4, y: 1, name: "Garde" },
   { cat: "warp", x: 0, y: 4, name: "Route 15", dx: 7, dy: 8, badge: "Sortie" },
@@ -5858,6 +5893,91 @@ MAPS[234].markers = MARKERS_CERU2F;
 MAPS[235].markers = MARKERS_CERUB1F;
 MAPS[236].markers = MARKERS_FGTOWN;
 MAPS[237].markers = MARKERS_HIDDENVILLAGE;
+/* ---------- Photos d'album (constants/photo.asm, data/photo.asm) ----------
+   Chaque cadre affiche sa photo via DisplayPhoto (PHOTO_*, débloque
+   EVENT_PHOTO_ALBUM_0 + index) puis imprime sa légende ; l'image est
+   gfx/photo/<nom>.png (la .png du dépôt, PAS la .q.png). 23 photos
+   posées, 24 marqueurs : Galopa a deux cadres au Fan Club (deux
+   légendes différentes). Les non posées n'ont pas encore de lieu
+   en jeu : Rattata (TODO Porte Forêt Bruyante), Magneton (TODO base
+   du Souterrain), Carapuce (TODO Académie Pokémon), Pikachu obèse
+   (TODO Ville Oubliée), Mewtwo (TODO Labo Oublié), et Kicklee et
+   Tygnon (constants/photo.asm les annonce au Dojo, mais le script du
+   Dojo donne toujours les Pokémon). Roucool : le panneau photo de la
+   Maison au Roucool de Carmin (VermilionPidgeyHouseSign_Photo). Les
+   3 oiseaux sont bien des photos : objets cachés des jumelles
+   interactives des étages des portes Route 12 (Electhor), 18
+   (Sulfura) et 15 (Artikodin), engine/hidden_object_functions17.asm
+   (photo + cri du Pokémon) ; le panneau de ces étages reste une
+   « place » DisplayPhotoLocation sans marqueur. Ordre et noms =
+   PhotoAlbumNames (engine/menu/photo_album.asm) : chaque marqueur
+   porte le nom préfixé du numéro de l'album (« 1.Piafabec »,
+   « 20.Pika Surf », espace insécable pour les numéros à 1 chiffre
+   comme en jeu), dans l'ordre de l'album (les non posées sautent
+   leur numéro). Captions verbatim des scripts, affichées avec
+   « #ball » -> Pokéball et « #mon » -> Pokémon (TXT).
+   Sources des positions : data/maps/objects/<carte>.asm (sign X, Y =
+   macro db Y, X) et scripts/<carte>.asm (captions) ; jumelles :
+   data/items/hidden_objects.asm (db Y, X). Le livre du Manoir 2F
+   (3,22) était un marqueur « Livre » générique : c'est le
+   déclencheur de la photo Mew, il est remplacé. */
+const PHOTOS_B64 = {
+  spearow: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/photo/spearow.png",
+  nidoranf: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/photo/nidoranf.png",
+  abra: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/photo/abra.png",
+  bulbasaur: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/photo/bulbasaur.png",
+  rapidash: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/photo/rapidash.png",
+  pidgey: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/photo/pidgey.png",
+  pikachu: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/photo/pikachu.png",
+  fossil: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/photo/fossil.png",
+  cubone: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/photo/cubone.png",
+  mr_fuji: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/photo/mr_fuji.png",
+  eevee: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/photo/eevee.png",
+  growlithe: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/photo/growlithe.png",
+  porygon: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/photo/porygon.png",
+  tauros: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/photo/tauros.png",
+  pikachu_surfer: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/photo/pikachu_surfer.png",
+  dratini: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/photo/dratini.png",
+  moon_stone: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/photo/moon_stone.png",
+  charmander: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/photo/charmander.png",
+  grimer: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/photo/grimer.png",
+  zapdos: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/photo/zapdos.png",
+  moltres: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/photo/moltres.png",
+  articuno: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/photo/articuno.png",
+  mew: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/photo/mew.png"
+};
+const MARKERS_PHOTOS = [
+  { cat: "photo", map: "ViridianNicknameHouse", x: 6, y: 0, photo: "spearow", name: "\u00A01.Piafabec", cap: "Piafabec fondant sur sa proie" },
+  { cat: "photo", map: "PewterNidoranHouse", x: 6, y: 0, photo: "nidoranf", name: "\u00A02.Nidoran♀", cap: "Nidoran♀ enterrant une #ball" },
+  { cat: "photo", map: "CeruleanPrinter", x: 6, y: 0, photo: "abra", name: "\u00A03.Abra", cap: "Abra se reposant face à Azuria" },
+  { cat: "photo", map: "HiddenVillageMelanieHouse", x: 6, y: 0, photo: "bulbasaur", name: "\u00A04.Bulbizarre", cap: "Le bon Bulbi à sa mémère!" },
+  { cat: "photo", map: "VermilionFanClub", x: 1, y: 0, photo: "rapidash", name: "\u00A05.Galopa", cap: "Ecoutons l'avis des autres!" },
+  { cat: "photo", map: "VermilionFanClub", x: 6, y: 0, photo: "rapidash", name: "\u00A05.Galopa", cap: "Si on te nargue, nargue en retour!" },
+  { cat: "photo", map: "VermilionPidgeyHouse", x: 6, y: 0, photo: "pidgey", name: "\u00A06.Roucool", cap: "Roucoul délivrant une lettre" },
+  { cat: "photo", map: "Route2Gate", x: 2, y: 0, photo: "pikachu", name: "\u00A08.Pikachu", cap: "Pikachu sauvage, Forêt de Jade" },
+  { cat: "photo", map: "PewterMuseum1F", x: 12, y: 0, photo: "fossil", name: "\u00A09.Fossiles", cap: "Site de fouilles, Mont Sélénite" },
+  { cat: "photo", map: "LavenderCuboneHouse", x: 6, y: 0, photo: "cubone", name: "10.Osselait", cap: "Osselait mélancolique?" },
+  { cat: "photo", map: "LavenderFujisHouse", x: 6, y: 0, photo: "mr_fuji", name: "11.Mr.Fuji", cap: "Photo de famille de M. Fuji" },
+  { cat: "photo", map: "CeladonMansionRoofHouse", x: 6, y: 0, photo: "eevee", name: "12.Evoli", cap: "Evoli et sa Mimi-Queue" },
+  { cat: "photo", map: "CeladonDiner", x: 3, y: 0, photo: "growlithe", name: "13.Caninos", cap: "Au Caninos mal léché" },
+  { cat: "photo", map: "SaffronSilphCo10F", x: 9, y: 5, photo: "porygon", name: "17.Porygon", cap: "Un Porygon fait plein de lumière sur le moniteur!" },
+  { cat: "photo", map: "FuchsiaMeetingRoom", x: 7, y: 0, photo: "tauros", name: "19.Tauros", cap: "Le grand Tauros fierté du Safari" },
+  { cat: "photo", map: "Route19BeachHouse", x: 12, y: 0, photo: "pikachu_surfer", name: "20.Pika Surf", cap: "Record à battre: Dave le Surfer 7511 points!" },
+  { cat: "photo", map: "Lighthouse", x: 5, y: 1, photo: "dratini", name: "21.Minidraco", cap: "Dernier Minidraco du Parc Safari" },
+  { cat: "photo", map: "MtMoonSquare", x: 9, y: 11, photo: "moon_stone", name: "22.Pierre Lune", cap: "Météorite provenant de la Lune" },
+  { cat: "photo", map: "Route16WestHouse", x: 6, y: 0, photo: "charmander", name: "23.Salamèche", cap: "Salamèche, mon premier Pokémon" },
+  { cat: "photo", map: "CinnabarLabTradeRoom", x: 3, y: 0, photo: "grimer", name: "24.Tadmorv", cap: "Tadmorv, créé par la pollution" },
+  { cat: "photo", map: "Route12Gate2F", x: 1, y: 2, photo: "zapdos", name: "25.Electhor", cap: "Oh! Un magnifique oiseau vole au dessus!" },
+  { cat: "photo", map: "Route18Gate2F", x: 6, y: 2, photo: "moltres", name: "26.Sulfura", cap: "Wouah, on dirait qu'un oiseau plonge dans la lave!" },
+  { cat: "photo", map: "Route15Gate2F", x: 1, y: 2, photo: "articuno", name: "27.Artikodin", cap: "Un grand et bel oiseau vole vers la mer." },
+  { cat: "photo", map: "CinnabarMansion2F", x: 3, y: 22, photo: "mew", name: "28.Mew", cap: "Rapport: 10 Juillet. Le #mon fut baptisé Mew." }
+];
+/* Chaque photo vit dans la carte de son cadre : mêmes règles que les
+   autres marqueurs (légende, filtre, infobulle, spoil de la carte). */
+MARKERS_PHOTOS.forEach(p => {
+  const mp = MAPS.find(m => m.id === p.map);
+  if (mp) (mp.markers = mp.markers || []).push(p);
+});
 const MARKERS = MARKERS_VIRIDIAN.concat(
 MARKERS_ROUTE1, MARKERS_PALLET, MARKERS_ROUTE22, MARKERS_ROUTE23, MARKERS_INDIGO, MARKERS_GATE1F, MARKERS_GATE2F, MARKERS_VR1F, MARKERS_VR2F, MARKERS_VR3F, MARKERS_LOBBY, MARKERS_VPOKECENTER, MARKERS_VMART, MARKERS_VSCHOOL, MARKERS_VNICKHOUSE, MARKERS_VGYM, MARKERS_REDS1F, MARKERS_REDS2F, MARKERS_BLUEHOUSE, MARKERS_OAKSLAB, MARKERS_LORELEI, MARKERS_BRUNO, MARKERS_AGATHA, MARKERS_LANCE, MARKERS_CHAMPION, MARKERS_HOF, MARKERS_R2, MARKERS_ARG, MARKERS_R2GATE, MARKERS_R2TRADE, MARKERS_R2CAVE, MARKERS_ARGCENTER, MARKERS_ARGMART, MARKERS_ARGGYM, MARKERS_ARGMUS1F, MARKERS_ARGMUS2F, MARKERS_ARGNIDORAN, MARKERS_ARGSPEECH, MARKERS_FOREST, MARKERS_FNGATE, MARKERS_FSGATE, MARKERS_DCAVE, MARKERS_R11CAVE, MARKERS_ROUTE3, MARKERS_MOONSQ, MARKERS_MOON1F, MARKERS_MOONB1F, MARKERS_MOONB2F, MARKERS_MOONPC, MARKERS_ROUTE4, MARKERS_AZURIA, MARKERS_TRASHED, MARKERS_TRADEHOUSE, MARKERS_AZURPC, MARKERS_AZURGYM, MARKERS_BIKESHOP, MARKERS_AZURMART, MARKERS_BADGEHOUSE, MARKERS_PRINTER, MARKERS_MELANIE, MARKERS_ROUTE24, MARKERS_ROUTE25, MARKERS_BILLSHOUSE, MARKERS_BILLSGARDEN, MARKERS_ROUTE9, MARKERS_ROUTE10, MARKERS_ROUTE10SOUTH, MARKERS_LAVENDER, MARKERS_RTCENTER, MARKERS_RT1F, MARKERS_RTB1F, MARKERS_PP1F, MARKERS_PP2F, MARKERS_LPCCR, MARKERS_LMART, MARKERS_LFUJI, MARKERS_LCUBONE, MARKERS_LJUDGE, MARKERS_LT1F, MARKERS_LT2F, MARKERS_LT3F, MARKERS_LT4F, MARKERS_LT5F, MARKERS_LT6F, MARKERS_LT7F, MARKERS_ROUTE8, MARKERS_ROUTE12, MARKERS_SAFFRON, MARKERS_ROUTE5, MARKERS_R5GATE, MARKERS_R8GATE, MARKERS_UPR8, MARKERS_UPWE, MARKERS_R12GATE1F, MARKERS_R12GATE2F, MARKERS_R12HOUSE, MARKERS_CC1F, MARKERS_CC2F, MARKERS_DOJO, MARKERS_SGYM, MARKERS_SMART, MARKERS_MPSY, MARKERS_SPIDG, MARKERS_SPOKEC, MARKERS_SYLPH1F, MARKERS_UPR5, MARKERS_UPR7, MARKERS_PENSION, MARKERS_SYLPH2F, MARKERS_SYLPH3F, MARKERS_SYLPH4F, MARKERS_SYLPH5F, MARKERS_SYLPH6F, MARKERS_SYLPH7F, MARKERS_SYLPH8F, MARKERS_SYLPH9F, MARKERS_SYLPH10F, MARKERS_SYLPH11F, MARKERS_SGELEV, MARKERS_ROUTE6, MARKERS_ROUTE7, MARKERS_R6GATE, MARKERS_R7GATE, MARKERS_UPNS, MARKERS_UPR6, MARKERS_VMCITY, MARKERS_VMPC, MARKERS_VMFAN, MARKERS_VMMART, MARKERS_VMGYM, MARKERS_VMPH, MARKERS_VMFH, MARKERS_VMTH, MARKERS_VDOCK, MARKERS_ROUTE11, MARKERS_R11GATE1F, MARKERS_R11GATE2F,
   MARKERS_SSA1F, MARKERS_SSA1FR, MARKERS_SSA2F, MARKERS_SSA2FR, MARKERS_SSA3F,
@@ -6306,6 +6426,30 @@ function buildSucces() {
   });
 }
 
+/* Menu « Photos » : même principe qu'« Objets clés » (gotoMap vers le
+   lieu du cadre), mais SANS icônes dans les entrées ; une entrée par
+   photo (Galopa : le 1er cadre), le title natif porte la légende du
+   jeu. gotoMap s'occupe de la page, de la sélection, de l'animation
+   et du déverrouillage du spoil (Bulbizarre -> Maison Mélanie). */
+function buildPhotos() {
+  const dd = document.getElementById("dd-photos");
+  if (!dd) return;
+  const menu = dd.querySelector(".ddmenu");
+  const seen = new Set();
+  MARKERS_PHOTOS.forEach(p => {
+    if (seen.has(p.photo)) return; // 2 cadres Galopa -> 1 entrée
+    seen.add(p.photo);
+    const m = MAPS.find(k => k.id === p.map);
+    if (!m) return;
+    const bh = document.createElement("button");
+    bh.type = "button";
+    bh.className = "kitem";
+    bh.title = TXT(p.cap);
+    bh.onclick = e => { e.stopPropagation(); dd.classList.remove("open"); gotoMap(m, { dx: p.x, dy: p.y }); };
+    bh.appendChild(document.createTextNode(p.name));
+    menu.appendChild(bh);
+  });
+}
 document.querySelectorAll(".dd > button").forEach(btn => {
   btn.onclick = e => {
     e.stopPropagation();
@@ -6418,13 +6562,13 @@ window.addEventListener("resize", fit);
 fit();
 
 /* ---------- marqueurs ---------- */
-const visible = { pnj: true, vendeur: true, trainer: true, item: true, hidden: true, warp: true };
+const visible = { pnj: true, vendeur: true, trainer: true, item: true, hidden: true, photo: true, warp: true };
 const HS_VISIBLES = ["Rival", "Ho-Oh"]; // RÈGLE HS : toute entrée Hide de data/maps/hide_show_data.asm (= invisible au début du jeu, drapeau armé à l'init) → marqueur hs:"cache" ; seules les exceptions TOUJOURS_VISIBLIBLES de mark_visible_objects.py (rivaux, Mew du quai de Vermillon, Ho-Oh du jardin... : ce tableau, par name) restent affichées. Hide non listé = caché ; Show = visible au départ puis retiré par script → pas de tag.
 const hsVisible = m => !m.hs || HS_VISIBLES.includes(m.name);
 
 function buildMarkers() {
   /* Un div.mtype par type de contenu de la carte, dans l'ordre de la
-     légende (pnj, vendeur, trainer, item, hidden, warp) ; chaque marqueur
+     légende (pnj, vendeur, trainer, item, hidden, photo, warp) ; chaque marqueur
      vit dans le type de contenu de sa carte : la carte > le type > le
      contenu. Conteneurs créés seulement pour les types réellement présents
      (et visibles au départ, règle HS). */
@@ -6471,6 +6615,13 @@ function buildMarkers() {
         bm.innerHTML = '<img src="' + ICONS[m.tipIcon] + '" alt="">';
         el.appendChild(bm);
       }
+    } else if (m.cat === "photo") {
+      /* photo d'album : pastille « Photo » sur le mur, comme les
+         portes ; l'image reste dans l'infobulle (openTip) */
+      const b = document.createElement("span");
+      b.className = "badge photo";
+      b.textContent = "Photo";
+      el.appendChild(b);
     } else if (m.shop) {
       /* comptoir de vente sans sprite : logo P$ + rond transparent cliquable */
       const h = document.createElement("span");
@@ -6501,7 +6652,8 @@ function buildMarkers() {
       el.appendChild(si);
     }
     el.title = m.name + (m.shop ? "\nMagasin : " + m.shop.map(s => s[1] + " " + s[2] + " " + (s[3] || "P$")).join(", ") : "")
-      + (m.trade ? "\nÉchange : " + m.trade[1] + " contre " + m.trade[3] : "");
+      + (m.trade ? "\nÉchange : " + m.trade[1] + " contre " + m.trade[3] : "")
+      + (m.cap ? "\n" + TXT(m.cap) : "");
     m.el = el;
     (mp.types[m.shop ? "vendeur" : m.cat] || mp.el).appendChild(el);
   }));
@@ -6540,6 +6692,10 @@ function openTip(m, el) {
   const nm = m.cat === "warp" && m.dx !== undefined ? m.name + " (" + m.dx + ", " + m.dy + ")" : m.name;
   html += "<h3>" + (m.tipIcon ? '<img class="itic" src="' + ICONS[m.tipIcon] + '" alt="">' : "") + nm + (dest ? '<span class="arrow">→</span>' : "") + "</h3>";
   html += '<p class="coords">Case (' + m.x + ", " + m.y + ")</p>";
+  if (m.photo) {
+    html += '<div class="photobox"><img class="photoimg" src="' + SRC(PHOTOS_B64[m.photo]) + '" alt="">' +
+      '<p class="photocap">' + TXT(m.cap) + "</p></div>";
+  }
   if (m.give) {
     html += '<h3 class="don"><img class="itic" src="' + ICONS[m.give[0]] + '">Donne : ' + m.give[1] + "</h3>";
   }
@@ -6611,13 +6767,13 @@ function placeTip() {
    puis révélation de l'application une fois recoloration et mise en page terminées. */
 function preloadAll() {
   const urls = new Set();
-  for (const d of [ICONS_B64, FRONT_B64])
+  for (const d of [ICONS_B64, FRONT_B64, PHOTOS_B64])
     for (const k in d) { const v = d[k]; if (typeof v === "string" && v.slice(0, 4) === "http") urls.add(v); }
   MAPS.forEach(m => { const v = SRC(m.b64); if (v.slice(0, 4) === "http") urls.add(v); });
   return Promise.allSettled(Array.from(urls).map(loadURL));
 }
 const loadReady = preloadAll();
-const appReady = buildIcons().then(() => { buildMarkers(); buildObjets(); buildSucces(); showPage("monde"); selectMap(RT1); });
+const appReady = buildIcons().then(() => { buildMarkers(); buildObjets(); buildSucces(); buildPhotos(); showPage("monde"); selectMap(RT1); });
 Promise.all([appReady, loadReady]).then(() => LOADER.hide());
 
 /* ---------- rencontres (carte sélectionnée par clic) ---------- */

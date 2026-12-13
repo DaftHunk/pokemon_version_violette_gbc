@@ -8,7 +8,7 @@
 	const PHOTO_ABRA           ; CeruleanPrinterSign_Photo
 	const PHOTO_BULBASAUR      ; HiddenVillageMelanieHouseSign_Photo
 	const PHOTO_RAPIDASH       ; FanClubText_Sign1_Photo, FanClubText_Sign2_Photo
-	const PHOTO_PIDGEY         ; SaffronPidgeyHouseSign_Photo
+	const PHOTO_PIDGEY         ; VermilionPidgeyHouseSign_Photo
 	const PHOTO_RATTATA        ; TODO Noisy Forest Gate
 	const PHOTO_PIKACHU        ; Route2GateSign_Photo
 	const PHOTO_FOSSIL         ; Museum1FSign_Photo
