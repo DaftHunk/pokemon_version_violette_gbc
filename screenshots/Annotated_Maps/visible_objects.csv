@@ -151,8 +151,8 @@ CeruleanCity;CERULEAN_CITY;SPRITE_BLACK_HAIR_BOY_1;6;black_hair_boy_1.png;;31;20
 CeruleanCity;CERULEAN_CITY;SPRITE_BLACK_HAIR_BOY_2;10;black_hair_boy_2.png;;15;18;WALK;1;4;personnage;;;
 CeruleanCity;CERULEAN_CITY;SPRITE_BLACK_HAIR_BOY_2;10;black_hair_boy_2.png;;9;21;WALK;2;5;personnage;;;
 CeruleanCity;CERULEAN_CITY;SPRITE_GUARD;47;guard.png;;28;12;STAY;DOWN;6;personnage;;oui;invisible au début du jeu (hide_show_data)
-CeruleanCity;CERULEAN_CITY;SPRITE_LASS;5;lass.png;;29;27;STAY;LEFT;7;personnage;;;
-CeruleanCity;CERULEAN_CITY;SPRITE_SLOWBRO;77;slowbro.png;;28;27;STAY;DOWN;8;personnage;;;
+CeruleanCity;CERULEAN_CITY;SPRITE_LASS;5;lass.png;;29;26;STAY;LEFT;7;personnage;;;
+CeruleanCity;CERULEAN_CITY;SPRITE_SLOWBRO;77;slowbro.png;;28;26;STAY;DOWN;8;personnage;;;
 CeruleanCity;CERULEAN_CITY;SPRITE_LASS;5;lass.png;;9;27;WALK;2;9;personnage;;;
 CeruleanCity;CERULEAN_CITY;SPRITE_BLACK_HAIR_BOY_2;10;black_hair_boy_2.png;;4;12;STAY;DOWN;10;personnage;;;
 CeruleanCity;CERULEAN_CITY;SPRITE_GUARD;47;guard.png;;27;12;STAY;DOWN;11;personnage;;;
