@@ -27,3 +27,10 @@ _PewterJigglypuffText::
 	text "Rondoudou: Dou!"
 	line "Doudouuuu!"
 	done
+
+_PewterJigglypuffSleepText::
+	text "La berceuse de"
+	line "Rondoudou était"
+	cont "à deux doigts de"
+	cont "vous endormir..."
+	prompt

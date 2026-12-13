@@ -69,19 +69,34 @@ PewterJigglypuffText:
 	call IsSongPlaying
 	pop hl
 	jr c, .loop
-;	ld a, [wChannelSoundIDs]
-;	ld b, a
-;	ld a, [wChannelSoundIDs + Ch1]
-;	or b
-;	jr nz, .loop
 
 	ld c, 48
 	call DelayFrames
 	call PlayDefaultMusic
+	; the song lulls the whole party to sleep
+	ld hl, wPartyMon1Status
+	ld de, wPartyMon2 - wPartyMon1
+	ld c, 6
+.sleepLoop
+	ld a, [hl]
+	and a ; has a status condition already?
+	jr nz, .skip ; keep it
+	ld a, SLP ; sleep for 7 turns
+	ld [hl], a
+.skip
+	add hl, de
+	dec c
+	jr nz, .sleepLoop
+	ld hl, .sleepText
+	call PrintText
 	jp TextScriptEnd
 
 .Text
 	TX_FAR _PewterJigglypuffText
+	db "@"
+
+.sleepText
+	TX_FAR _PewterJigglypuffSleepText
 	db "@"
 
 JigglypuffFacingDirections:

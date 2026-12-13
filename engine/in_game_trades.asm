@@ -201,7 +201,7 @@ InGameTrade_PrepareTradeData:
 	ld de, wTradedPlayerMonOT
 	ld bc, NAME_LENGTH
 	call InGameTrade_CopyData
-	ld hl, InGameTrade_TrainerString
+	call GetInGameTradeTrainerName ; hl = unique OT name of this trade's NPC
 	ld de, wTradedEnemyMonOT
 	call InGameTrade_CopyData
 	ld de, wLinkEnemyTrainerName
@@ -236,8 +236,7 @@ InGameTrade_CopyDataToReceivedMon:
 	ld hl, wPartyMonOT
 	ld bc, NAME_LENGTH
 	call InGameTrade_GetReceivedMonPointer
-	ld hl, InGameTrade_TrainerString
-	ld bc, NAME_LENGTH
+	call GetInGameTradeTrainerName ; ROM table entry, wWhichTrade survives the trade animation
 	call CopyData
 	ld hl, wPartyMon1OTID
 	ld bc, wPartyMon2 - wPartyMon1
@@ -256,10 +255,46 @@ InGameTrade_GetReceivedMonPointer:
 	ld d, h
 	ret
 
-InGameTrade_TrainerString:
-	;  "TRAINER@@@@@@@@@@"
-	db "Claude@@@@@@@@@@"
-;	db $5d, "@@@@@@@@@@"
+; Adapted from PureRGB
+; each in-game trade NPC gives its own OT name (table in data/pokemons/trades.asm)
+; wWhichTrade is unusable here: it aliases wTradedPlayerMonSpecies ($cd3d),
+; which InGameTrade_PrepareTradeData overwrites, so find the trade by species
+GetInGameTradeTrainerName:
+	ld hl, TradeMons
+	ld a, [wInGameTradeReceiveMonSpecies]
+	ld b, a
+	ld c, 0
+.loop
+	inc hl
+	ld a, [hli]
+	cp b
+	jr z, .found
+	inc c
+	ld a, c
+	cp 11 ; number of entries in TradeMons
+	jr z, .notFound
+	ld a, l
+	add 12 ; entries are 14 bytes, 2 already skipped
+	ld l, a
+	jr nc, .loop
+	inc h
+	jr .loop
+.notFound
+	ld hl, InGameTrade_TrainerStrings
+	ld bc, NAME_LENGTH
+	ret
+.found
+	ld hl, InGameTrade_TrainerStrings
+	ld a, c
+	ld bc, NAME_LENGTH
+	and a
+	ret z
+	ld bc, NAME_LENGTH
+.add
+	add hl, bc
+	dec a
+	jr nz, .add
+	ret
 
 InGameTradeTextPointers:
 	dw TradeTextPointers1

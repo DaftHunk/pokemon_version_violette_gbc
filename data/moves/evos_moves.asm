@@ -2162,7 +2162,7 @@ SnorlaxEvosMoves:
 	db 15, DEFENSE_CURL
 	db 16, BITE
 	db 29, HEADBUTT
-	db 36, REST
+	db 35, REST
 	db 39, SCREECH
 	db 40, CRUNCH
 	db 41, HARDEN

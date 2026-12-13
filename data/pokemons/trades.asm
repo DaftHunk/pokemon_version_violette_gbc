@@ -15,11 +15,24 @@ TradeMons:
 	db MANKEY,    HERACROSS, 0,"Bibiche@@@@" ; Route11Gate2F
 	db ABRA,      MR_MIME,   0,"Marcel@@@@@" ; Route2TradeHouse
 	db KAKUNA,    TANGELA,   2,"Bigoudi@@@@" ; Route22Gate1F
-	db PONYTA,    JYNX,      1,"Nini@@@@@@@" ; CinnabarLabFossilRoom
+	db SEEL,      ELECTABUZZ,1,"Kourjus@@@@" ; CinnabarLabFossilRoom
 	db SPEAROW,   FARFETCHD, 2,"Julio@@@@@@" ; VermilionTradeHouse
 	db EXEGGCUTE, LICKITUNG, 0,"Glavioteur@" ; Route18Gate2F
 	db POLIWAG,   MARILL,    1,"Pikablu@@@@" ; CeruleanTradeHouse
-	db SEEL,      ELECTABUZZ,1,"Kourjus@@@@" ; CinnabarLabTradeRoom
 	db VENONAT,   SCYTHER,   2,"Gratouille@" ; CinnabarLabTradeRoom
+	db PONYTA,    JYNX,      1,"Nini@@@@@@@" ; CinnabarLabTradeRoom
 	db NIDORAN_F, HOUNDOUR,  2,"Fabi@@@@@@@" ; UndergroundPathRoute5
-    db SEAKING,   SNEASEL,   0,"Bibi@@@@@@@" ; Lighthouse
+	db SEAKING,   SNEASEL,   0,"Bibi@@@@@@@" ; Lighthouse
+
+InGameTrade_TrainerStrings:
+	db "Florian@@@@" ; Route11Gate2F
+	db "Antonin@@@@" ; Route2TradeHouse
+	db "Nicolas@@@@" ; Route22Gate1F
+	db "Florent@@@@" ; CinnabarLabFossilRoom
+	db "Marie@@@@@@" ; VermilionTradeHouse
+	db "Claude@@@@@" ; Route18Gate2F
+	db "Francis@@@@" ; CeruleanTradeHouse
+	db "Cédric@@@@@" ; CinnabarLabTradeRoom
+	db "Edwina@@@@@" ; CinnabarLabTradeRoom
+	db "Elodie@@@@@" ; UndergroundPathRoute5
+	db "Daniel@@@@@" ; Lighthouse

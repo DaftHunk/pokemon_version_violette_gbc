@@ -2025,6 +2025,20 @@ ItemUsePokeflute:
 	SetEvent EVENT_FIGHT_ROUTE16_SNORLAX
 	ret
 .noSnorlaxToWakeUp
+; no snorlax nearby: wake up sleeping party pokemon instead
+	xor a
+	ld [wWereAnyMonsAsleep], a
+	ld b, ~SLP & $ff
+	ld hl, wPartyMon1Status
+	call WakeUpEntireParty
+	ld a, [wWereAnyMonsAsleep]
+	and a ; was anything asleep?
+	jr z, .noEffect
+	ld hl, PlayedFluteHadEffectText
+	call PrintText
+	ld hl, FluteWokeUpText
+	jp PrintText
+.noEffect
 	ld hl, PlayedFluteNoEffectText
 	jp PrintText
 .inBattle
@@ -2082,11 +2096,6 @@ ItemUsePokeflute:
 	ld a, SFX_POKEFLUTE_IN_BATTLE
 	call PlaySound
 	call WaitForSoundToFinish
-;	farcall Music_PokeFluteInBattle ; play in-battle pokeflute music
-;.musicWaitLoop ; wait for music to finish playing
-;	ld a, [wChannelSoundIDs + CHAN7]
-;	and a ; music off?
-;	jr nz, .musicWaitLoop
 
 .skipMusic
 	ld hl, FluteWokeUpText
@@ -2100,7 +2109,7 @@ ItemUsePokeflute:
 ; OUTPUT:
 ; [wWereAnyMonsAsleep]: set to 1 if any pokemon were asleep
 WakeUpEntireParty:
-	ld de, 44
+	ld de, wPartyMon2 - wPartyMon1 ; party struct is $30 bytes here, not $2C
 	ld c, 6
 .loop
 	ld a, [hl]
