@@ -385,6 +385,15 @@ PartyMenuInit::
 ; otherwise, it is 0
 .storeMaxMenuItemID
 	ld [hli], a ; max menu item ID
+	ld a, [wIsInBattle]
+	and a
+	jr nz, .chooseMonKeys
+	ld a, [wPartyMenuTypeOrMessageID]
+	and a ; NORMAL_PARTY_MENU
+	jr z, .selectKeys
+	cp SWAP_MONS_PARTY_MENU
+	jr z, .selectKeys
+.chooseMonKeys
 	ld a, [wForcePlayerToChooseMon]
 	and a
 	ld a, A_BUTTON | B_BUTTON
@@ -392,6 +401,9 @@ PartyMenuInit::
 	xor a
 	ld [wForcePlayerToChooseMon], a
 	inc a ; a = A_BUTTON
+	jr .next
+.selectKeys
+	ld a, A_BUTTON | B_BUTTON | SELECT ; PureRGBnote: SELECT swaps party mons
 .next
 	ld [hli], a ; menu watched keys
 	pop af
@@ -410,6 +422,25 @@ HandlePartyMenuInput::
 	ld [wPartyMenuAnimMonEnabled], a
 	ld a, [wCurrentMenuItem]
 	ld [wPartyAndBillsPCSavedMenuItem], a
+	bit BIT_SELECT, b
+	jr z, .notSelect
+; PureRGBnote: ADDED: SELECT marks the pointed mon / swaps it with the marked one
+	push af
+	ld a, SFX_PRESS_AB
+	call PlaySound
+	ld a, [wMenuItemToSwap]
+	and a
+	jr nz, .selectPressedWhileSwapping
+	pop af
+	inc a ; [wMenuItemToSwap] counts from 1
+	ld [wMenuItemToSwap], a
+	ld a, SWAP_MONS_PARTY_MENU
+	ld [wPartyMenuTypeOrMessageID], a
+	call RedrawPartyMenu ; draw the swap cursor next to the marked mon
+	jr HandlePartyMenuInput
+.selectPressedWhileSwapping
+	pop af
+.notSelect
 	ld hl, wStatusFlags5
 	res 6, [hl] ; turn on letter printing delay
 	ld a, [wMenuItemToSwap]
@@ -447,12 +478,12 @@ HandlePartyMenuInput::
 	ld [wMenuItemToSwap], a
 	ld [wPartyMenuTypeOrMessageID], a
 	call RedrawPartyMenu
-	jr HandlePartyMenuInput
+	jp HandlePartyMenuInput
 .handleSwap
 	ld a, [wCurrentMenuItem]
 	ld [wWhichPokemon], a
 	callba SwitchPartyMon
-	jr HandlePartyMenuInput
+	jp HandlePartyMenuInput
 
 DrawPartyMenu::
 	ld hl, DrawPartyMenu_

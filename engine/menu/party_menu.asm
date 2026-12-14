@@ -27,9 +27,6 @@ RedrawPartyMenu__::
 	callba LoadMonPartySpriteGfxWithLCDDisabled ; load pokemon icon graphics
 
 RedrawPartyMenu_:
-	ld a, [wPartyMenuTypeOrMessageID]
-	cp SWAP_MONS_PARTY_MENU
-	jp z, .printMessage
 	call ErasePartyMenuCursors
 	callba InitPartyMenuBlkPacket
 	coord hl, 3, 0
@@ -69,6 +66,8 @@ RedrawPartyMenu_:
 	cp b ; is the player swapping the current pokemon in the list?
 	jr nz, .skipUnfilledRightArrow
 ; the player is swapping the current pokemon in the list
+	ld bc, SCREEN_WIDTH
+	add hl, bc ; draw the marker on the same line as the menu arrow
 	dec hl
 	dec hl
 	dec hl
@@ -76,6 +75,8 @@ RedrawPartyMenu_:
 	ld [hli], a ; place the cursor
 	inc hl
 	inc hl
+	ld bc, -SCREEN_WIDTH
+	add hl, bc ; back to the name row
 .skipUnfilledRightArrow
 	ld a, [wPartyMenuTypeOrMessageID] ; menu type
 	cp TMHM_PARTY_MENU
