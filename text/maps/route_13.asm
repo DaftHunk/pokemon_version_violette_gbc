@@ -177,22 +177,9 @@ _Route13Text11::
 _Route13Text12::
 	text "Astuce"
 
-	para "Utilisez SELECT"
-	line "pour organiser"
-	cont "votre inventaire"
-	cont "et maintenez"
-	cont "SELECT et START"
-	cont "pour trier les"
-	cont "objets!"
-
-	para "Vous pouvez"
-	line "transférer un"
-	cont "objet d'un"
-	cont "compartiment à"
-	cont "l'autre en"
-	cont "appuyant sur"
-	cont "START tout en"
-	cont "maintenant GAUCHE"
+	para "Appuyer sur B"
+	line "pendant une évo-"
+	cont "lution l'annule."
 	done
 
 _Route13Text13::

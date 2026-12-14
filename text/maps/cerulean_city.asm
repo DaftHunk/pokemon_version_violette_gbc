@@ -233,9 +233,22 @@ _CeruleanCityText12::
 _CeruleanCityText13::
 	text "Astuce"
 
-	para "Appuyer sur B"
-	line "pendant une évo-"
-	cont "lution l'annule."
+	para "Utilisez SELECT"
+	line "pour organiser"
+	cont "votre inventaire"
+	cont "et maintenez"
+	cont "SELECT et START"
+	cont "pour trier les"
+	cont "objets!"
+
+	para "Vous pouvez"
+	line "transférer un"
+	cont "objet d'un"
+	cont "compartiment à"
+	cont "l'autre en"
+	cont "appuyant sur"
+	cont "START tout en"
+	cont "maintenant GAUCHE"
 	done
 
 _CeruleanCityText16::

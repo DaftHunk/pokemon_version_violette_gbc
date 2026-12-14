@@ -1424,6 +1424,10 @@ TrySpawnFollower::
 ; spawning struct 15 here gets it VRAM slot 2 (SPRITE_FOLLOWER is entry 0
 ; of every outside sprite set). LoadMapHeader zeroes the structs on every
 ; map load, so this re-spawns the follower on each map transition.
+	; don't release the follower until the first rival battle is over
+	CheckEventHL EVENT_BATTLED_RIVAL_IN_PALLET_OAKS_LAB
+	ret z
+
 	ld hl, wFollowerStateFlags
 	bit 1, [hl] ; fly in progress: stay hidden until the destination map loads
 	ret nz
