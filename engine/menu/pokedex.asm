@@ -75,16 +75,25 @@ ShowPokedexMenu:
 	jr z, .doPokemonListMenu ; if pokemon not seen or player pressed B button
 	jp .setUpGraphics ; if pokemon data or area was shown
 .selectPressed
-	pop af
-	ld [wListScrollOffset], a
 	ld a, SFX_SWITCH
 	call PlaySound
 	callfar DisplayTownMap
-	jr .exitPokedex2
+	jr .redrawAfterSubScreen
 .startPressed
+	ld a, [wCurrentMenuItem]
+	push af ; keep the list cursor across the movedex visit
+	call ShowMovedexMenu
 	pop af
-	ld [wListScrollOffset], a
-	jp ShowMovedexMenu
+	ld [wCurrentMenuItem], a
+	ld [wLastMenuItem], a
+.redrawAfterSubScreen
+	; return to the pokedex list instead of exiting to the start menu
+	call GBPalWhiteOut
+	call ClearScreen
+	call UpdateSprites
+	ld a, $01
+	ldh [hJoy7], a ; restore held-button repeat for the list menu
+	jp .setUpGraphics
 
 ; handles the menu on the lower right in the pokedex screen
 ; OUTPUT:

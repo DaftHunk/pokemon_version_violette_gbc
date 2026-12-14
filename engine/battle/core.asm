@@ -2845,7 +2845,7 @@ MoveSelectionMenu:
 	jr z, .matchedkeyspicked
 	ld a, [wStatusFlags7]
 	bit BIT_TEST_BATTLE, a
-	ld b, D_UP | D_DOWN | A_BUTTON | B_BUTTON | SELECT
+	ld b, D_UP | D_DOWN | A_BUTTON | B_BUTTON | SELECT | START
 	jr z, .matchedkeyspicked
 	ld b, $ff
 .matchedkeyspicked
@@ -2904,6 +2904,8 @@ SelectMenuItem:
 	jp nz, SelectMenuItem_CursorDown ; down
 	bit 2, a
 	jp nz, SwapMovesInMenu ; select
+	bit 3, a
+	jp nz, ViewBattleMoveData ; start: open the movedex data page
 	bit 1, a ; B, but was it reset above?
 	;;;;;;;;;;;;;;;;;;;;;;;
 	jr z, .Bnotpressed
@@ -3058,6 +3060,29 @@ AnyMoveToSelect:
 NoMovesLeftText:
 	TX_FAR _NoMovesLeftText
 	db "@"
+
+; opens the movedex data page for the move the cursor points at
+; START is only watched in the regular battle move menu
+ViewBattleMoveData::
+	ld a, [wCurrentMenuItem]
+	dec a ; wCurrentMenuItem is 1-based until SelectMenuItem's dec
+	ld c, a
+	ld b, $0
+	ld hl, wBattleMonMoves
+	add hl, bc
+	ld a, [hl]
+	ld [wMovedexMoveID], a ; pass the ID via WRAM, callba clobbers a
+	; the movedex overwrites the back pic's last two tiles
+	ld hl, wBattleFunctionalFlags
+	set 2, [hl] ; same request bit as the learn-move menu
+	; save to buffer2: the battle restores the screen from buffer1
+	; after this menu, so buffer1 must stay untouched
+	call SaveScreenTilesToBuffer2
+	call ClearScreen ; hide the menu while the movedex loads its tiles
+	callba ShowMoveDataFromID
+	callba RestoreBarTiles ; battle HUD + back pic tiles
+	call LoadScreenTilesFromBuffer2
+	jp MoveSelectionMenu
 
 SwapMovesInMenu:
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

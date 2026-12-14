@@ -68,7 +68,7 @@ ShowMovedexMenu:
 	call GBPalWhiteOutWithDelay3
 	call RunDefaultPaletteCommand
 .exitMovedex2
-	jp ReloadMapData
+	ret ; the caller (the pokedex) redraws its list
 .goToMoveData
 	call ShowMoveData
 	jr z, .stayOnMenu ; if move not seen or player pressed B button
@@ -79,9 +79,7 @@ ShowMovedexMenu:
 	callfar DisplayTownMap
 	jr .exitMovedex2
 .startPressed
-	pop af
-	ld [wListScrollOffset], a
-	jp ShowPokedexMenu
+	jp .exitMovedex ; return to the pokedex list like B does
 
 ; handles the list of moves on the left of the pokedex screen
 ; sets carry flag if player presses A, unsets carry flag if player presses B

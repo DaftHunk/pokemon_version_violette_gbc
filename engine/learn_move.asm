@@ -297,7 +297,7 @@ TryingToLearn:
 	ld a, [wMoveNum]
 .gotMoveToView
 	ld [wMovedexMoveID], a ; pass the ID via WRAM, callba clobbers a
-	; remember the back pic needs a reload (bit 3)
+	; remember the back pic needs a reload (bit 2)
 	ld hl, wBattleFunctionalFlags
 	set 2, [hl]
 	callba ShowMoveDataFromID
