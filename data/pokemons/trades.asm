@@ -23,6 +23,7 @@ TradeMons:
 	db PONYTA,    JYNX,      1,"Nini@@@@@@@" ; CinnabarLabTradeRoom
 	db NIDORAN_F, HOUNDOUR,  2,"Fabi@@@@@@@" ; UndergroundPathRoute5
 	db SEAKING,   SNEASEL,   0,"Bibi@@@@@@@" ; Lighthouse
+TradeMonsEnd:
 
 InGameTrade_TrainerStrings:
 	db "Florian@@@@" ; Route11Gate2F
@@ -36,3 +37,8 @@ InGameTrade_TrainerStrings:
 	db "Edwina@@@@@" ; CinnabarLabTradeRoom
 	db "Elodie@@@@@" ; UndergroundPathRoute5
 	db "Daniel@@@@@" ; Lighthouse
+InGameTrade_TrainerStringsEnd:
+
+; fail the build if the tables drift away from what the engine code expects
+	assert TradeMonsEnd - TradeMons == NUM_IN_GAME_TRADES * TRADE_ENTRY_SIZE
+	assert InGameTrade_TrainerStringsEnd - InGameTrade_TrainerStrings == NUM_IN_GAME_TRADES * NAME_LENGTH

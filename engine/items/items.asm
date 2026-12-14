@@ -1545,8 +1545,8 @@ ItemUseMedicine:
 	add hl, bc
 	ld d, h
 	ld e, l ; de now points to stats
-	ld bc, (wPartyMon1Exp + 2) - wPartyMon1Stats
-	add hl, bc ; hl now points to LSB of experience
+	ld bc, (wPartyMon1HPExp - 1) - wPartyMon1Stats
+	add hl, bc ; hl = CalcStats base ptr, must be wPartyMon1HPExp - 1
 	ld b, 1
 	call CalcStats ; recalculate stats
 

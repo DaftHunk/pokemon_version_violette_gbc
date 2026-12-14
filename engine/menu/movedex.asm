@@ -628,7 +628,7 @@ LoadMoveDexMoveData:
 	ld a, [wMovedexMoveID]
 	dec a
 	ld hl, Moves
-	ld bc, 6
+	ld bc, MoveEnd - Moves
 	call AddNTimes
 	ld a, BANK(Moves)
 	jp FarCopyData ; copy the move's stats

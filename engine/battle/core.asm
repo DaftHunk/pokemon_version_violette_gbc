@@ -3212,7 +3212,7 @@ PrintMenuItem::
 	ld a, [wPlayerSelectedMove]
 	dec a
 	ld hl, Moves
-	ld bc, 6
+	ld bc, MoveEnd - Moves
 	call AddNTimes
 	ld a, BANK(Moves)
 	call FarCopyData

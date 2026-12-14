@@ -1,15 +1,15 @@
+; In-game trade data (see data/pokemons/trades.asm, included below)
+; entry layout: give species, get species, text index, 11-byte nickname
+TRADE_ENTRY_SIZE EQU 14
+NUM_IN_GAME_TRADES EQU 11
+
 DoInGameTradeDialogue:
 ; trigger the trade offer/action specified by wWhichTrade
 	call SaveScreenTilesToBuffer2
 	ld hl, TradeMons
 	ld a, [wWhichTrade]
-	ld b, a
-	swap a
-	sub b
-	sub b
-	ld c, a
-	ld b, 0
-	add hl, bc
+	ld bc, TRADE_ENTRY_SIZE
+	call AddNTimes
 	ld a, [hli]
 	ld [wInGameTradeGiveMonSpecies], a
 	ld a, [hli]
@@ -271,10 +271,10 @@ GetInGameTradeTrainerName:
 	jr z, .found
 	inc c
 	ld a, c
-	cp 11 ; number of entries in TradeMons
+	cp NUM_IN_GAME_TRADES
 	jr z, .notFound
 	ld a, l
-	add 12 ; entries are 14 bytes, 2 already skipped
+	add TRADE_ENTRY_SIZE - 2
 	ld l, a
 	jr nc, .loop
 	inc h
