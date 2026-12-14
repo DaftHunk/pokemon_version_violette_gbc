@@ -2788,20 +2788,7 @@ _TryingToLearnText::
 	cont "@"
 	text_ram wStringBuffer
 	text "!"
-
-	para "Mais @"
-	text_ram wLearnMoveMonName
-	text_start
-	line "ne peut plus rien"
-	cont "apprendre!"
-
-	para "Oublier une"
-	line "attaque pour"
-	cont "apprendre"
-	cont "@"
-	text_ram wStringBuffer
-	text "?"
-	done
+	prompt
 
 _OneTwoAndText::
 	text "1, 2 et...@"

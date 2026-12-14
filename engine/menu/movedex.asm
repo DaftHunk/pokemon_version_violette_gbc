@@ -320,6 +320,34 @@ IsMoveBitSet:
 	and a
 	ret
 
+; opens the movedex data page for a specific move ID
+; used to check move data while learning a new move
+; INPUT: [wMovedexMoveID] = move ID (callba clobbers a)
+ShowMoveDataFromID:
+	ld a, [wMovedexMoveID]
+	ld [wStoredMovedexListIndex], a
+	CheckEvent EVENT_MOVEDEX_SORTING_MODE
+	jr z, .gotListIndex
+	; alphabetical sorting: convert the move ID into its list index
+	ld hl, MovedexOrder
+	ld b, 0
+	ld c, a
+.findIndexLoop
+	inc b
+	ld a, [hli]
+	cp c
+	jr nz, .findIndexLoop
+	ld a, b
+	ld [wStoredMovedexListIndex], a
+.gotListIndex
+	; update the seek bounds for the data page
+	call GetLowestSeenMove
+	call GetHighestSeenMove
+	; the data page border draws with the pokedex tiles,
+	; which the normal menu entry loads but this one skips
+	callfar LoadPokedexTilePatterns
+	jp ShowMoveDataExternal
+
 ; displays data about the move, first we have to load up a bunch of data to display this screen
 ShowMoveData:
 	ld a, [wCurrentMenuItem]
@@ -336,6 +364,7 @@ ShowMoveData:
 	ld hl, wMovedexSeen
 	call IsMoveBitSet
 	ret z
+ShowMoveDataExternal:
 	ld hl, wStatusFlags2
 	set 1, [hl]
 	ld a, $33 ; 3/7 volume

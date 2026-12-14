@@ -3319,7 +3319,8 @@ wUpdateGBCPal_Index::
 ;;; PureRGBnote: ADDED: new properties in this previously empty space
 ; bit 0 = set to 1 when we should mark a move as seen in the movedex flags on showing its animation, 0 otherwise
 ; bit 1 = set if we ran from battle
-; bit 2-7 = unused
+; bit 2 = the learn-move menu visited the movedex: the player back pic needs a reload
+; bit 3-7 = unused
 wBattleFunctionalFlags:: db
 
 ;;;;; PureRGBnote: CHANGED: this property is also used in the pokedex for some flags.
