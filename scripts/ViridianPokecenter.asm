@@ -1,6 +1,7 @@
 ViridianPokeCenterScript:
 	call Serial_TryEstablishingExternallyClockedConnection
-	jp EnableAutoTextBoxDrawing
+	callba NurseTextLoopBlockerCheckStandard ; PureRGB port
+	ret
 
 ViridianPokecenterTextPointers:
 	dw ViridianHealNurseText

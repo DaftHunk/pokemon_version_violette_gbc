@@ -1,6 +1,7 @@
 PewterPokecenterScript:
 	call Serial_TryEstablishingExternallyClockedConnection
-	jp EnableAutoTextBoxDrawing
+	callba NurseTextLoopBlockerCheckStandard ; PureRGB port
+	ret
 
 PewterPokecenterTextPointers:
 	dw PewterHealNurseText

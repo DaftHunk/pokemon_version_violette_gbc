@@ -1,6 +1,7 @@
 VermilionPokecenterScript:
 	call Serial_TryEstablishingExternallyClockedConnection
-	jp EnableAutoTextBoxDrawing
+	callba NurseTextLoopBlockerCheckStandard ; PureRGB port
+	ret
 
 VermilionPokecenterTextPointers:
 	dw VermilionHealNurseText

@@ -1,6 +1,6 @@
 IndigoPlateauLobbyScript:
 	call Serial_TryEstablishingExternallyClockedConnection
-	call EnableAutoTextBoxDrawing
+	callba NurseTextLoopBlockerCheckPlateau ; PureRGB port
 	ld hl, wCurrentMapScriptFlags
 	bit BIT_CUR_MAP_LOADED_2, [hl]
 	res BIT_CUR_MAP_LOADED_2, [hl]

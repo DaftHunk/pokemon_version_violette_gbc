@@ -1292,6 +1292,11 @@ DisplayPokemonCenterDialogue::
 	pop af
 	ld [H_LOADEDROMBANK], a
 	ld [MBC1RomBank], a
+	ld a, [wDoNotWaitForButtonPressAfterDisplayingText]
+	and a
+	jr z, .waitForButton
+	jp CloseTextDisplay ; bow-only path: close right away, no button wait
+.waitForButton
 	jp AfterDisplayingTextID
 
 DisplaySafariGameOverText::

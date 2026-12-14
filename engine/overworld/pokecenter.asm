@@ -1,4 +1,12 @@
 DisplayPokemonCenterDialogue_:
+	CheckEvent EVENT_NURSE_TEXT_LOOP_BLOCKER
+	jr z, .normalText
+	ld c, 14 ; number of frames for the nurse to bow (faster than usual)
+	call .nurseBows
+	ld a, 1
+	ld [wDoNotWaitForButtonPressAfterDisplayingText], a
+	jp UpdateSprites
+.normalText
 	call SaveScreenTilesToBuffer1 ; save screen
 	ld hl, PokemonCenterWelcomeText
 	call PrintText
@@ -24,6 +32,7 @@ DisplayPokemonCenterDialogue_:
 	call Delay3
 	predef HealParty
 	callba AnimateHealingMachine ; do the healing machine animation
+	SetEvent EVENT_NURSE_TEXT_LOOP_BLOCKER
 	xor a
 	ld [wMusicFade], a
 ;	ld a, [wAudioSavedROMBank]
@@ -34,10 +43,8 @@ DisplayPokemonCenterDialogue_:
 	call PlayMusic
 	ld hl, PokemonFightingFitText
 	call PrintText
-	ld a, $14
-	ld [wSpriteStateData1 + $12], a ; make the nurse bow
-	ld c, a
-	call DelayFrames
+	ld c, $14 ; length of nurse bowing in frames
+	call .nurseBows
 	jr .done
 .declinedHealing
 	call LoadScreenTilesFromBuffer1 ; restore screen
@@ -45,6 +52,11 @@ DisplayPokemonCenterDialogue_:
 	ld hl, PokemonCenterFarewellText
 	call PrintText
 	jp UpdateSprites
+.nurseBows
+	ld a, $14
+	ld [wSpriteStateData1 + $12], a ; make the nurse bow
+	call DelayFrames
+	ret
 
 PokemonCenterWelcomeText:
 	TX_FAR _PokemonCenterWelcomeText
@@ -67,3 +79,27 @@ PokemonCenterFarewellText:
 	TX_DELAY
 	TX_FAR _PokemonCenterFarewellText
 	db "@"
+
+; PureRGB port: re-talking to the nurse right after healing only makes her
+; bow. Walking off her tile re-enables the normal dialogue.
+NurseTextLoopBlockerCheckStandard::
+	ld hl, NurseTextLoopBlockerStandardCoords
+	jr NurseTextLoopBlockerCheck
+NurseTextLoopBlockerCheckPlateau::
+	ld hl, NurseTextLoopBlockerPlateauCoords
+NurseTextLoopBlockerCheck:
+	call ArePlayerCoordsInArray
+	jr c, .atNurse
+	ResetEvent EVENT_NURSE_TEXT_LOOP_BLOCKER
+	jp EnableAutoTextBoxDrawing
+.atNurse
+	CheckEvent EVENT_NURSE_TEXT_LOOP_BLOCKER
+	call nz, DisableAutoTextBoxDrawing
+	ret
+
+NurseTextLoopBlockerStandardCoords:
+	db 3, 3 ; tile in front of the nurse, same layout in every pokecenter
+	db $ff
+NurseTextLoopBlockerPlateauCoords:
+	db 7, 7 ; tile in front of the Indigo Plateau Lobby nurse
+	db $ff

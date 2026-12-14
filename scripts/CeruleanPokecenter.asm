@@ -1,6 +1,7 @@
 CeruleanPokecenterScript:
 	call Serial_TryEstablishingExternallyClockedConnection
-	jp EnableAutoTextBoxDrawing
+	callba NurseTextLoopBlockerCheckStandard ; PureRGB port
+	ret
 
 CeruleanPokecenterTextPointers:
 	dw CeruleanHealNurseText

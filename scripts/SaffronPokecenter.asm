@@ -1,6 +1,7 @@
 SaffronPokecenterScript:
 	call Serial_TryEstablishingExternallyClockedConnection
-	jp EnableAutoTextBoxDrawing
+	callba NurseTextLoopBlockerCheckStandard ; PureRGB port
+	ret
 
 SaffronPokecenterTextPointers:
 	dw SaffronHealNurseText

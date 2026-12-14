@@ -1,7 +1,8 @@
 RockTunnelPokecenterScript:
 	call .markAsVisited
 	call Serial_TryEstablishingExternallyClockedConnection
-	jp EnableAutoTextBoxDrawing
+	callba NurseTextLoopBlockerCheckStandard ; PureRGB port
+	ret
 
 .markAsVisited
 	ld hl, wCurrentMapScriptFlags

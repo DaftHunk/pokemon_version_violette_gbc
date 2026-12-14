@@ -1,6 +1,7 @@
 CeladonPokecenterScript:
 	call Serial_TryEstablishingExternallyClockedConnection
-	jp EnableAutoTextBoxDrawing
+	callba NurseTextLoopBlockerCheckStandard ; PureRGB port
+	ret
 
 CeladonPokecenterTextPointers:
 	dw CeladonHealNurseText

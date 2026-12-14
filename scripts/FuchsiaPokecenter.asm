@@ -1,14 +1,7 @@
 FuchsiaPokecenterScript:
 	call Serial_TryEstablishingExternallyClockedConnection
-	jp EnableAutoTextBoxDrawing
-	ld de, FuchsiaPokecenterScriptPointers
-	ld a, [wFuchsiaPokecenterCurScript]
-	call ExecuteCurMapScriptInTable
-	ld [wFuchsiaPokecenterCurScript], a
+	callba NurseTextLoopBlockerCheckStandard ; PureRGB port
 	ret
-
-FuchsiaPokecenterScriptPointers:
-	dw FuchsiaPokecenterScript0
 
 FuchsiaPokecenterTextPointers:
 	dw FuchsiaPokecenterNurseText
@@ -17,12 +10,14 @@ FuchsiaPokecenterTextPointers:
 	dw FuchsiaTradeNurseText
 	dw FuchsiaChanseyText
 
-FuchsiaPokecenterScript0:
-	ret
-
 FuchsiaPokecenterNurseText:
 	TX_ASM
 	callab DisplayPokemonCenterDialogue_
+
+	ld a, [wDoNotWaitForButtonPressAfterDisplayingText]
+	and a
+	jr nz, .done ; bow-only re-talk: skip the Nurse Joy duel sequence
+
 	CheckEvent EVENT_ELITE_4_BEATEN	;has elite 4 been beaten?
 	jr z, .done
 
