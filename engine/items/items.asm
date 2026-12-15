@@ -3241,7 +3241,7 @@ SendNewMonToBox:
 	ld [wEnemyMonBoxLevel], a
 	ld hl, wEnemyMon
 	ld de, wBoxMon1
-	ld bc, wEnemyMonDVs - wEnemyMon
+	ld bc, wEnemyMonStatExpPad - wEnemyMon ; copy species through moves only
 	call CopyData
 	ld hl, wPlayerID
 	ld a, [hli]

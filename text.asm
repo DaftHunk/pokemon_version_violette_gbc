@@ -2468,7 +2468,7 @@ _CoinsScatteredText::
 
 _GettingPumpedText::
 	text "<USER>"
-	line "accroît sa force!"
+	line "se concentre!"
 	prompt
 
 _WasSeededText::

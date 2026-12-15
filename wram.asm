@@ -907,6 +907,9 @@ wTestBattlePlayerSelectedMove:: ; ccd9
 ; InitBattleVariables sets it to the move Pound.
 	ds 1
 
+wAILastMoveEffect:: ; ccda
+; Effect of the last move the enemy actually used (0 = none yet).
+; Backs the AI anti-spam for heal/sleep moves.
 	ds 1
 
 wMoveMenuType:: ; ccdb

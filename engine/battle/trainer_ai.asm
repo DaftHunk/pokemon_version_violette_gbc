@@ -14,7 +14,7 @@ AIEnemyTrainerChooseMoves:
 	ld a, [wGameplayOptions]
 	bit BIT_GAMEPLAY_HARDMODE, a ;check for hard mode
 	ret z ;wild AI as normal in outside of hard mode
-	ld a, [wEnemyMon]	
+	ld a, [wEnemyMon]
 	cp MEWTWO
 	ret nz
 	;load the Sailor class since it only uses AI routines 1 and 3
@@ -69,13 +69,13 @@ AIEnemyTrainerChooseMoves:
 .readTrainerClassData
 	ld a, [hl]
 	and a
-	jp z, .useOriginalMoveSet
+	jp z, .universalAIFilter
 	push hl
 .nextMoveChoiceModification
 	pop hl
 	ld a, [hli]
 	and a
-	jr z, .loopFindMinimumEntries_bakupfirst
+	jr z, .universalAIFilter
 	push hl
 	ld hl, AIMoveChoiceModificationFunctionPointers
 	dec a
@@ -89,6 +89,74 @@ AIEnemyTrainerChooseMoves:
 	ld de, .nextMoveChoiceModification  ; set return address
 	push de
 	jp hl         ; execute modification function
+
+; universal pass, runs for every trainer class after scoring.
+; 1) discourage a heal or sleep move right after using one
+; 2) discourage moves the player's mon is immune to by typing
+.universalAIFilter
+	ld a, [wBattleAISettingFlags]
+	res 3, a		; evaluate enemy move type vs player types
+	ld [wBattleAISettingFlags], a
+	ld hl, wBuffer		; score array
+	ld de, wEnemyMonMoves	; move slots
+	ld b, NUM_MOVES
+.univNextMove
+	ld a, [de]
+	and a
+	jr z, .univAdvance	; empty slot
+	push hl
+	push de
+	push bc
+	call ReadMove
+	ld a, [wEnemyMoveEffect]
+	cp HEAL_EFFECT
+	jr z, .univMaybeRepeat
+	cp SLEEP_EFFECT
+	jr nz, .univNotRepeat
+.univMaybeRepeat
+	ld hl, wAILastMoveEffect
+	cp [hl]			; same heal/sleep effect as last turn?
+	jr z, .univDiscourage
+.univNotRepeat
+	ld a, [wEnemyMovePower]
+	and a
+	jr z, .univCheckZeroBP	; 0 BP: only special 0 BP moves can be blocked
+.univTypeCheck
+	callab AIGetTypeEffectiveness
+	ld a, [wTypeEffectiveness]
+	and a
+	jr z, .univDiscourage	; immune target: heavily discourage
+	jr .univKeep
+.univCheckZeroBP
+	ld a, [wEnemyMoveNum]
+	push hl
+	push de
+	push bc
+	ld hl, SpecialZeroBPMoves
+	ld de, $0001
+	call IsInArray
+	pop bc
+	pop de
+	pop hl
+	jr c, .univTypeCheck
+	jr .univKeep		; not special: no typing check
+.univDiscourage
+	pop bc
+	pop de
+	pop hl
+	ld a, [hl]
+	add $5			; heavily discourage (same convention as Mod 1/3)
+	ld [hl], a
+	jr .univAdvance
+.univKeep
+	pop bc
+	pop de
+	pop hl
+.univAdvance
+	inc hl
+	inc de
+	dec b
+	jr nz, .univNextMove
 .loopFindMinimumEntries_bakupfirst	;joenote - make a backup of the scores
 	ld hl, wBuffer  ; temp move selection array
 	ld de, wBuffer + NUM_MOVES  ;backup buffer
@@ -140,9 +208,6 @@ AIEnemyTrainerChooseMoves:
 	dec c
 	jr nz, .filterMinimalEntries
 	ld hl, wBuffer    ; use created temporary array as move set
-	ret
-.useOriginalMoveSet
-	ld hl, wEnemyMonMoves    ; use original move set
 	ret
 
 AIMoveChoiceModificationFunctionPointers:

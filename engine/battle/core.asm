@@ -1444,6 +1444,9 @@ SlideTrainerPicOffScreen:
 ;joedebug - try not to reset party flags on trainer switch
 ;			do this instead during ReplaceFaintedEnemyMon
 EnemySendOut:
+; forget the previous enemy mon's last move effect (heal/sleep anti-spam)
+	xor a
+	ld [wAILastMoveEffect], a
 	ld hl, wPartyGainExpFlags
 	;xor a
 	;ld [hl], a
@@ -3894,6 +3897,10 @@ CheckPlayerStatusConditions:
 .WakeUp
 	ld hl, WokeUpText
 	call PrintText
+; refresh the HUD so the stale SLP label is gone before the mon attacks
+	push af
+	call DrawPlayerHUDAndHPBar
+	pop af
 	jr z, .FrozenCheck	;joedebug - sleep won't waste turn
 .sleepDone
 	xor a
@@ -5184,7 +5191,10 @@ CriticalHitTest:
 ; in this case only about 2/3 of the 10s are critical hits
 ; doing this we get exactly 1/24 chance for stage 0
 ; which is exactly how it works in gen7+
+	ld c, a                             ; save the rng value
+	ld a, b
 	cp 11                               ; check if this is stage 0
+	ld a, c                             ; restore the rng value without touching flags
 	jr nz, .criticalHit                 ; if not stage 0 skip and apply crit
 	cp 10                               ; check if rng is 10
 	jr nz, .criticalHit                 ; if rng is not 10 we skip all the code below and apply crit
@@ -6403,6 +6413,9 @@ ExecuteEnemyMove:
 	bit CHARGING_UP, [hl] ; is the enemy charging up for attack?
 	jr nz, EnemyCanExecuteChargingMove ; if so, jump
 	call GetCurrentMove
+; remember the effect of the move actually being used
+	ld a, [wEnemyMoveEffect]
+	ld [wAILastMoveEffect], a
 
 CheckIfEnemyNeedsToChargeUp:
 	ld a, [wEnemyMoveEffect]
@@ -6659,6 +6672,10 @@ CheckEnemyStatusConditions:
 .wokeUp
 	ld hl, WokeUpText
 	call PrintText
+; refresh the HUD so the stale SLP label is gone before the mon attacks
+	push af
+	call DrawEnemyHUDAndHPBar
+	pop af
 	jr z, .checkIfFrozen	;joedebug - sleep won't waste turn
 .sleepDone
 	xor a
@@ -7733,6 +7750,7 @@ InitBattle:
 	ld [wBattleAISettingFlags], a	;joenote - clear custom ai bits and battle flags at battle start
 	ld [wTempExpFlags], a	;joenote - clear backup location for how many pkmn recieve exp
 	ld [wTempAIBattleFlags], a ;joenote - clear ai switch tracker bits
+	ld [wAILastMoveEffect], a ; clear heal/sleep anti-spam memory
 	ld [wMiscsFlags2], a ;joenote - clear this for use as a backup location
 	;clear AI_Trainer switching bits
 	ld a, [wFontLoaded]
