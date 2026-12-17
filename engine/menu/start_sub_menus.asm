@@ -898,57 +898,64 @@ SwitchPartyMon_InitVarOrSwapData:
 	ld a, [wCurrentMenuItem]
 	call AddNTimes
 	push hl
-	ld de, wSwitchPartyMonTempBuffer
-	ld bc, wPartyMon2 - wPartyMon1
-	call CopyData
 	ld hl, wPartyMons
 	ld bc, wPartyMon2 - wPartyMon1
 	ld a, [wMenuItemToSwap]
 	call AddNTimes
 	pop de
-	push hl
-	ld bc, wPartyMon2 - wPartyMon1
-	call CopyData
-	pop de
-	ld hl, wSwitchPartyMonTempBuffer
-	ld bc, wPartyMon2 - wPartyMon1
-	call CopyData
+	ld c, wPartyMon2 - wPartyMon1
+; swap both mon structs in place, no temp buffer
+.swapMonStructLoop
+	ld a, [de]
+	ld b, a
+	ld a, [hl]
+	ld [de], a
+	ld a, b
+	ld [hl], a
+	inc hl
+	inc de
+	dec c
+	jr nz, .swapMonStructLoop
 	ld hl, wPartyMonOT
 	ld a, [wCurrentMenuItem]
 	call SkipFixedLengthTextEntries
 	push hl
-	ld de, wSwitchPartyMonTempBuffer
-	ld bc, NAME_LENGTH
-	call CopyData
 	ld hl, wPartyMonOT
 	ld a, [wMenuItemToSwap]
 	call SkipFixedLengthTextEntries
 	pop de
-	push hl
-	ld bc, NAME_LENGTH
-	call CopyData
-	pop de
-	ld hl, wSwitchPartyMonTempBuffer
-	ld bc, NAME_LENGTH
-	call CopyData
+	ld c, NAME_LENGTH
+.swapOTLoop
+	ld a, [de]
+	ld b, a
+	ld a, [hl]
+	ld [de], a
+	ld a, b
+	ld [hl], a
+	inc hl
+	inc de
+	dec c
+	jr nz, .swapOTLoop
 	ld hl, wPartyMonNicks
 	ld a, [wCurrentMenuItem]
 	call SkipFixedLengthTextEntries
 	push hl
-	ld de, wSwitchPartyMonTempBuffer
-	ld bc, NAME_LENGTH
-	call CopyData
 	ld hl, wPartyMonNicks
 	ld a, [wMenuItemToSwap]
 	call SkipFixedLengthTextEntries
 	pop de
-	push hl
-	ld bc, NAME_LENGTH
-	call CopyData
-	pop de
-	ld hl, wSwitchPartyMonTempBuffer
-	ld bc, NAME_LENGTH
-	call CopyData
+	ld c, NAME_LENGTH
+.swapNickLoop
+	ld a, [de]
+	ld b, a
+	ld a, [hl]
+	ld [de], a
+	ld a, b
+	ld [hl], a
+	inc hl
+	inc de
+	dec c
+	jr nz, .swapNickLoop
 	ld a, [wMenuItemToSwap]
 	ld [wSwappedMenuItem], a
 	xor a

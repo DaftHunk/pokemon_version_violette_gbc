@@ -852,9 +852,6 @@ wAnimPalette:: ; cc79
 	ds 29
 
 wNPCMovementDirections2:: ; cc97
-
-wSwitchPartyMonTempBuffer:: ; cc97
-; temporary buffer when swapping party mon data
 	ds 10
 
 ;joenote - Use the fat block at cca1 as a buffer for  moves
