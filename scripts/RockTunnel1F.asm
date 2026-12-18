@@ -1,10 +1,27 @@
 RockTunnel1Script:
+	call CheckUsedFlash
 	call EnableAutoTextBoxDrawing
 	ld hl, RockTunnel1TrainerHeader0
 	ld de, RockTunnel1ScriptPointers
 	ld a, [wRockTunnel1CurScript]
 	call ExecuteCurMapScriptInTable
 	ld [wRockTunnel1CurScript], a
+	ret
+
+; Adapted from PureRGB
+; plays the flash light-up animation if FLASH was used from the party menu or SELECT
+CheckUsedFlash:
+	ld hl, wStatusFlags2
+	bit 7, [hl]
+	ret z
+	res 7, [hl]
+	ld a, SFX_NOT_VERY_EFFECTIVE
+	call PlaySound
+	call GBPalWhiteOutWithDelay3
+	call WaitForSoundToFinish
+	xor a
+	ld [wMapPalOffset], a
+	call GBFadeInFromWhite
 	ret
 
 RockTunnel1ScriptPointers:

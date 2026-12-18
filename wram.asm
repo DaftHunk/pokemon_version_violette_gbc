@@ -3502,6 +3502,7 @@ wBeatGymLeadersRematch:: ; d736
 wStatusFlags2:: ; d737
 ; bit 0: if not set, the 3 minimum steps between random battles have passed
 ; bit 1: prevent audio fade out
+; bit 7: set when FLASH is used from the party menu or SELECT, consumed by the map script light-up animation
 	ds 1
 
 wStatusFlags3:: ; d738

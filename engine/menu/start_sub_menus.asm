@@ -192,8 +192,16 @@ StartMenu_Pokemon:
 .flash
 	bit 0, a ; does the player have the Boulder Badge?
 	jp z, .newBadgeRequired
+	ld a, [wMapPalOffset]
+	cp 6 ; is the screen dark?
+	jr nz, .notDark
+	ld hl, wStatusFlags2
+	set 7, [hl] ; the map script plays the light-up animation
+	jr .flashText
+.notDark
 	xor a
 	ld [wMapPalOffset], a
+.flashText
 	ld hl, .flashLightsAreaText
 	call PrintText
 	call GBPalWhiteOutWithDelay3

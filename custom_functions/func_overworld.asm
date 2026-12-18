@@ -126,15 +126,89 @@ IsSpinArrow:
 	ld[wMiscsFlags2], a
 	ret
 
-	
-
 ;joenote - allows for using HMs on the overworld with just a button press
+;SELECT: rod if facing water, flash if the map is dark, otherwise bike
 CheckForSmartHMuse:
-	;see if A button is being held to use the bike or rod
-	ld a, [hJoyHeld]
-	bit 0, a ; A button
-	jp nz, CheckForRodBike
-	
+	callba GetTileAndCoordsInFrontOfPlayer
+	callba IsNextTileShoreOrWater	;unsets carry if player is facing water or shore
+	jr c, .nofishing
+	ld hl, TilePairCollisionsWater
+	call CheckForTilePairCollisions
+	jr c, .nofishing
+	;are rods in the bag?
+	ld b, SUPER_ROD
+	push bc
+	call IsItemInBag
+	pop bc
+	jr nz, .start
+	ld b, GOOD_ROD
+	push bc
+	call IsItemInBag
+	pop bc
+	jr nz, .start
+	ld b, OLD_ROD
+	push bc
+	call IsItemInBag
+	pop bc
+	jr nz, .start
+.nofishing
+	;flash if the map is dark: flag the map script so it plays the light-up animation
+	ld a, [wObtainedBadges]
+	bit BIT_BOULDERBADGE, a ; does the player have the Boulder Badge?
+	jr z, .noflash
+	ld a, [wMapPalOffset]
+	and a
+	jr z, .noflash
+	ld c, FLASH
+	call PartyMoveTest
+	jr z, .noflash
+	;print the flash message like the party menu does
+	ld a, 1
+	ld [wAutoTextBoxDrawingControl], a
+	callba DisplayTextIDInit
+	ld hl, FlashFieldMoveText
+	call PrintText
+	;close the text box
+	ld a, $FF
+	ld [hSpriteIndexOrTextID], a
+	call DisplayTextID
+	ld hl, wStatusFlags2
+	set 7, [hl] ; the map script plays the light-up animation
+	jp .return
+.noflash
+	;do nothing if forced to ride bike
+	ld a, [wStatusFlags6]
+	bit 5, a
+	jp nz, .return
+	;else check if bike is in bag
+	ld b, BICYCLE
+	push bc
+	call IsItemInBag
+	pop bc
+	jr z, .return
+.start
+	push bc
+	;initialize a text box without drawing anything special
+	ld a, 1
+	ld [wAutoTextBoxDrawingControl], a
+	callba DisplayTextIDInit
+	pop bc
+	;determine item to use
+	ld a, b
+	ld [wcf91], a	;load item to be used
+	ld [wPokedexNum], a	;load item so its name can be grabbed
+	call GetItemName	;get the item name into de register
+	call CopyStringToCF4B ; copy name from de to wcf4b so it shows up in text
+	call UseItem	;use the item
+	;use $ff value loaded into hSpriteIndexOrTextID to make DisplayTextID display nothing and close any text
+	ld a, $FF
+	ld [hSpriteIndexOrTextID], a
+	call DisplayTextID
+.return
+	ret
+
+;A button field moves: cut if facing a tree, surf if facing water, truck strength
+TryAFieldMoveOverworld:
 	callba GetTileAndCoordsInFrontOfPlayer
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;check for cut
@@ -145,10 +219,11 @@ CheckForSmartHMuse:
 	ld c, CUT
 	call PartyMoveTest
 	jr z, .nocut
+	;only cut when facing a cuttable tile
 	callba CheckCutTile
 	jr nz, .nocut
-	jr .canCut
-.canCut
+	;run the overworld-safe cut pieces (the UsedCut predef assumes the
+	;party menu context and whites out the screen from here)
 	ld a, $ff
 	ld [wUpdateSpritesEnabled], a
 	callba InitCutAnimOAM
@@ -159,7 +234,7 @@ CheckForSmartHMuse:
 	callba RedrawMapView
 	jp .return
 .nocut
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;check for surfing
 	ld a, [wObtainedBadges]
 	bit BIT_SOULBADGE, a ; does the player have the Soul Badge?
@@ -167,13 +242,13 @@ CheckForSmartHMuse:
 	ld a, [wWalkBikeSurfState]
 	ld [wWalkBikeSurfStateCopy], a
 	cp 2 ; is the player already surfing?
-	jp z, .nosurf	
+	jp z, .nosurf
 	;surfing not allowed if forced to ride bike
 	ld a, [wStatusFlags6]
 	bit 5, a
-	jr nz, .nosurf
+	jp nz, .nosurf
 	;load a 1 into wActionResultOrTookBattleTurn as a marker that we are checking surf from this function
-	ld a, $01  
+	ld a, $01
 	ld [wActionResultOrTookBattleTurn], a
 	callba IsSurfingAllowed
 	xor a
@@ -232,95 +307,80 @@ CheckForSmartHMuse:
 	jp .return
 .nosurf
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;check for flash
-	ld a, [wObtainedBadges]
-	bit BIT_BOULDERBADGE, a ; does the player have the Boulder Badge?
-	jr z, .noflash
-	;check if the map pal offset is not zero
-	ld a, [wMapPalOffset]
-	and a 
-	jr z, .noflash
-	;check if a party member has strength
-	ld c, FLASH
-	call PartyMoveTest
-	jr z, .noflash
-	;restore the map pal offset to brighten it up
-	xor a
-	ld [wMapPalOffset], a
-	call GBPalWhiteOutWithDelay3
-	jp .return
-.noflash
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;else check for strength and enable it
-	ld a, [wStatusFlags1]
-	bit 0, a ;check the usingStrength bit
-	jr nz, .nostrength	;do nothing if already active
-
-	ld a, [wObtainedBadges]
-	bit BIT_RAINBOWBADGE, a ; does the player have the Rainbow Badge?
-	jr z, .nostrength
-
-	;must be facing a boulder to use strength
-	push hl
-	push bc
-	push de
-	xor a
-	ld [hSpriteIndexOrTextID], a
-	call IsSpriteInFrontOfPlayer
-	pop de
-	pop bc
-	pop hl
-	ld a, [hSpriteIndexOrTextID]
+;check for the truck on Vermilion dock (it is not a sprite, so A on it reaches here)
+	ld a, [wCurMap]
+	cp VERMILION_DOCK
+	jp nz, .return
+	;the truck can only be moved before Mew is found
+	CheckEventHL EVENT_FOUND_MEW
+	jp nz, .return
+	;the player stands at 22,0 facing left to push the truck
+	ld hl, wYCoord
+	ld a, [hli]
 	and a
-	jr z, .nostrength
-	push hl
-	push bc
-	push de
-	ld hl, wSpriteStateData1 + 1
-	ld d, $0
-	ld a, [hSpriteIndexOrTextID]
-	swap a
-	ld e, a
-	add hl, de
-	res 7, [hl]
-	call GetSpriteMovementByte2Pointer
+	jp nz, .return
 	ld a, [hl]
-	cp BOULDER_MOVEMENT_BYTE_2
-	pop de
-	pop bc
-	pop hl
-	jr nz, .nostrength
-
-	;check if a party member has strength
-	ld c, STRENGTH
-	call PartyMoveTest
-	jr z, .nostrength
-	
-	;Play cry of the 'mon that has strength to signify its activation as well as a visual cue
-	push hl
-	push bc
-	push af
-	predef ChangeBGPalColor0_4Frames
-	pop af
-	ld bc, wPartyMon2 - wPartyMon1
-	ld hl, wPartyMon1Species
-	call AddNTimes
-	ld a, [hl]
-	call PlayCry
-	call WaitForSoundToFinish
-	pop bc
-	pop hl
-	
-	;set the usingStrength bit
-	ld a, [wStatusFlags1]
-	set 0, a
-	ld [wStatusFlags1], a
-	jp .return
-.nostrength
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	cp 22
+	jp nz, .return
+	ld a, [wSpriteStateData1 + 2] ; player's sprite facing direction
+	cp SPRITE_FACING_LEFT
+	jp nz, .return
+	;open a text box so the strength text can print, then check strength
+	ld a, 1
+	ld [wAutoTextBoxDrawingControl], a
+	callba DisplayTextIDInit
+	call CheckBoulderStrength
+	;use $ff value loaded into hSpriteIndexOrTextID to make DisplayTextID display nothing and close any text
+	ld a, $FF
+	ld [hSpriteIndexOrTextID], a
+	call DisplayTextID
 .return
 	ret
-	
+
+
+;A on a boulder (BoulderText) or on the truck: activate strength
+CheckBoulderStrength:
+	ld a, [wStatusFlags1]
+	bit 0, a ; is Strength already active?
+	jr nz, .boulderActive
+	ld a, [wObtainedBadges]
+	bit BIT_RAINBOWBADGE, a ; does the player have the Rainbow Badge?
+	jr z, .noStrength
+	ld c, STRENGTH
+	call PartyMoveTest
+	jr z, .noStrength
+	;a = party position: get the species for the cry and the nickname for the text
+	push af
+	ld hl, wPartyMon1Species
+	ld bc, wPartyMon2 - wPartyMon1
+	call AddNTimes
+	ld a, [hl]
+	ld [wcf91], a
+	pop af
+	ld [wWhichPokemon], a
+	ld hl, wPartyMonNicks
+	call GetPartyMonName ; copies the nickname to wcd6d
+	predef PrintStrengthTxt
+	ret
+.noStrength
+	ld hl, BoulderNoStrengthText
+	jp PrintText
+.boulderActive
+	ld hl, BoulderActiveText
+	jp PrintText
+
+BoulderNoStrengthText:
+	TX_FAR _BoulderText
+	db "@"
+
+BoulderActiveText:
+	TX_FAR _CanMoveBouldersText
+	db "@"
+
+;text printed by the SELECT flash path (same bank requirement as above)
+FlashFieldMoveText:
+	TX_FAR _FlashLightsAreaText
+	db "@"
 
 ;Check if any pokemon in the party has a certain move
 ;move ID should be in 'c'
@@ -422,73 +482,11 @@ LoadRedCyclingSpriteToDE:
 	ld [wGraphicOptions], a
 	ret
 
-
-;this function handles quick-use of fishing and biking by piggy-backing off the CheckForSmartHMuse function
-CheckForRodBike:
-	callba IsNextTileShoreOrWater	;unsets carry if player is facing water or shore
-	jr c, .nofishing
-	ld hl, TilePairCollisionsWater
-	call CheckForTilePairCollisions
-	jr c, .nofishing
-	;are rods in the bag?
-	ld b, SUPER_ROD
-	push bc
-	call IsItemInBag
-	pop bc
-	jr nz, .start
-	ld b, GOOD_ROD
-	push bc
-	call IsItemInBag
-	pop bc
-	jr nz, .start
-	ld b, OLD_ROD
-	push bc
-	call IsItemInBag
-	pop bc
-	jr nz, .start
-
-.nofishing
-	;do nothing if forced to ride bike
-	ld a, [wStatusFlags6]
-	bit 5, a
-	ret nz
-	;else check if bike is in bag
-	ld b, BICYCLE
-	push bc
-	call IsItemInBag
-	pop bc
-	jr z, .return
-
-.start
-	push bc
-	;initialize a text box without drawing anything special
-	ld a, 1
-	ld [wAutoTextBoxDrawingControl], a
-	callba DisplayTextIDInit
-	pop bc
-
-	;determine item to use
-	ld a, b
-	ld [wcf91], a	;load item to be used
-	ld [wPokedexNum], a	;load item so its name can be grabbed
-	call GetItemName	;get the item name into de register
-	call CopyStringToCF4B ; copy name from de to wcf4b so it shows up in text
-	call UseItem	;use the item
-
-	;use $ff value loaded into hSpriteIndexOrTextID to make DisplayTextID display nothing and close any text
-	ld a, $FF
-	ld [hSpriteIndexOrTextID], a
-	call DisplayTextID
-.return
-	ret
-	
-
 ;***************************************************************************************************
 ;these functions have been moved here from overworld.asm 
 ;and they have been modified to work with a bank call.
 ;This is to free up space in rom bank 0
-
-Determine180degreeMove:	
+Determine180degreeMove:
 	ld a, [wStatusFlags5]
 	bit 7, a ; are we simulating button presses?
 	jr nz, .noDirectionChange ; ignore direction changes if we are
@@ -795,3 +793,96 @@ IsOffScreenSpriteInFrontOfPlayer:
 	ld [hSpriteIndexOrTextID], a
 	ret
 
+;make the defeated Snorlax walk off screen with its follower walking sheet
+;input: wEmotionBubbleSpriteIndex = sprite index of the Snorlax
+;NB: callba clobbers a/bc/hl at entry, so args must go through WRAM
+SnorlaxFledAnimation:
+	;LCD-safe VRAM copies: rSTAT-polling copy loop (same idiom as the follower refresh)
+	ldh a, [hFlagsFFFA]
+	push af
+	set 3, a
+	ldh [hFlagsFFFA], a
+	;hl = dest: the Snorlax's 4-tile VRAM slot ($780 first, $7c0 second)
+	ld a, [wEmotionBubbleSpriteIndex]
+	swap a
+	ld c, a
+	ld b, 0
+	ld hl, wSpriteStateData2 + $0e
+	add hl, bc
+	ld a, [hl] ; VRAM slot: 11 or 12 for 4-tile sprites
+	cp 12
+	ld hl, vSprites + $7c0
+	jr z, .gotDest
+	ld hl, vSprites + $780
+.gotDest
+	push hl
+	;up to 24 steps of 8 px: enough to cross the whole screen
+	ld a, 24
+	ld [wWhichEmotionBubble], a ; step counter, parity picks stand/walk
+.frameCopy
+	;de = source frame: follower sheet + facing (down $00, up $40) + walk ($c0)
+	ld a, [wSpriteStateData1 + 2] ; player facing, fixed during the script
+	and $0c
+	ld de, SnorlaxFollowerSheet + $40
+	jr nz, .gotSrc
+	ld de, SnorlaxFollowerSheet
+.gotSrc
+	ld a, [wWhichEmotionBubble]
+	bit 0, a
+	jr z, .gotFrame
+	ld a, e
+	add $c0
+	ld e, a
+	jr nc, .gotFrame
+	inc d
+.gotFrame
+	ld h, d
+	ld l, e ; hl = source
+	pop de ; de = dest
+	push de
+	ld bc, $40 ; 4 tiles
+	ld a, BANK(SnorlaxFollowerSheet)
+	call FarCopyData2
+	ld hl, wWhichEmotionBubble
+	dec [hl]
+	jr z, .done
+;slide the sprite 8 px away from the player (1 px per frame)
+	ld hl, wSpriteStateData1 + 4
+	ld a, [wEmotionBubbleSpriteIndex]
+	swap a
+	ld c, a
+	ld b, 0
+	add hl, bc ; hl = sprite Y pixel position
+	ld a, [wSpriteStateData1 + 2]
+	and $0c
+	jr z, .down
+	ld c, 8
+.upLoop
+	dec [hl]
+	call DelayFrame
+	dec c
+	jr nz, .upLoop
+	ld a, [hl]
+	cp $90 ; sprite still on-screen
+	jr c, .frameCopy
+	cp $f1 ; still sliding out through the top edge
+	jr nc, .frameCopy
+	jr .done ; fully off-screen: stop here
+	jr .frameCopy
+.down
+	ld c, 8
+.downLoop
+	inc [hl]
+	call DelayFrame
+	dec c
+	jr nz, .downLoop
+	ld a, [hl]
+	cp $90 ; sprite top still above the bottom edge
+	jr c, .frameCopy
+	jr .done ; fully off-screen: stop here
+	jr .frameCopy
+.done
+	pop de
+	pop af
+	ldh [hFlagsFFFA], a
+	ret

@@ -9,7 +9,12 @@ HiddenItems:
 	predef FlagActionPredef
 	ld a, c
 	and a
-	ret nz
+	jr z, .giveItem
+	;already obtained: signal it so the A path can continue (e.g. cut)
+	ld a, $ff
+	ld [$ffee], a
+	ret
+.giveItem
 	call EnableAutoTextBoxDrawing
 	ld a, 1
 	ld [wDoNotWaitForButtonPressAfterDisplayingText], a

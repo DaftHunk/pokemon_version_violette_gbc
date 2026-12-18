@@ -53,8 +53,36 @@ BoulderOnButton:
 	ld a, SFX_TELEPORT_ENTER_2
 	call PlaySound
 	call WaitForSoundToFinish
+	ld hl, wSpriteStateData1 + 4
+	ld a, [wBoulderSpriteIndex]
+	swap a
+	ld c, a
+	ld b, 0
+	add hl, bc ; hl = boulder Y pixel position
+	; bounce the boulder so it looks like it pressed the switch
+	dec [hl]
+	call Delay3
+	inc [hl]
+	ld c, 20
+	call DelayFrames
+	; shake the screen while the switch SFX plays
+	ldh a, [hSCX]
+	ld h, a ; base scroll value
+	ld l, $ff ; toggles between -1 and +1
+	ld b, 20
+.shakeLoop
+	ld a, l
+	xor $fe
+	ld l, a
+	ldh [hSCX], a
 	ld a, SFX_GO_INSIDE
 	call PlaySound
+	ld c, 2
+	call DelayFrames
+	dec b
+	jr nz, .shakeLoop
+	ld a, h
+	ldh [hSCX], a
 	ret
 ;;;;;;;;;;
 

@@ -26,6 +26,8 @@ Route16Script0:
 	CheckEventReuseHL EVENT_FIGHT_ROUTE16_SNORLAX
 	ResetEventReuseHL EVENT_FIGHT_ROUTE16_SNORLAX
 	jp z, CheckFightingMapTrainers
+	ld a, $7
+	call SnorlaxWakeUpAnimation
 	ld a, $a
 	ld [hSpriteIndexOrTextID], a
 	call DisplayTextID
@@ -33,9 +35,6 @@ Route16Script0:
 	ld [wCurOpponent], a
 	ld a, 35
 	ld [wCurEnemyLVL], a
-	ld a, HS_ROUTE_16_SNORLAX
-	ld [wMissableObjectIndex], a
-	predef HideObject
 	call UpdateSprites
 	ld a, $3
 	ld [wRoute16CurScript], a
@@ -47,14 +46,23 @@ Route16Script3:
 	cp $ff
 	jp z, Route16Script_59946
 	call UpdateSprites
+	ld a, [wBattleFunctionalFlags]
+	bit 1, a ; set only when the player flees the battle
+	jp nz, Route16Script_59946 ; fled: the Snorlax stays where it is
 	ld a, [wBattleResult]
 	cp $2
 	jr z, .asm_599a8
 	ld a, $b
 	ld [hSpriteIndexOrTextID], a
 	call DisplayTextID
+	ld a, $7
+	ld [wEmotionBubbleSpriteIndex], a
+	callba SnorlaxFledAnimation
 .asm_599a8
 	SetEvent EVENT_BEAT_ROUTE16_SNORLAX
+	ld a, HS_ROUTE_16_SNORLAX
+	ld [wMissableObjectIndex], a
+	predef HideObject
 	call Delay3
 	ld a, $0
 	ld [wRoute16CurScript], a

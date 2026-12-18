@@ -1038,8 +1038,9 @@ GroundRoseText::
 	db "@"
 
 BoulderText::
-	TX_FAR _BoulderText
-	db "@"
+	TX_ASM
+	callba CheckBoulderStrength
+	jp TextScriptEnd
 
 MartSignText::
 	TX_FAR _MartSignText
@@ -4644,7 +4645,8 @@ CheckForHiddenObjectOrBookshelfOrCardKeyDoor::
 	push de
 	jp hl
 .returnAddress
-	xor a
+	;[$ffee] = $00 if the object function did something, $ff if it did not
+	ld a, [$ffee]
 	jr .done
 .hiddenObjectNotFound
 	callba PrintBookshelfText

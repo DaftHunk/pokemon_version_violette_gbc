@@ -26,6 +26,8 @@ Route12Script0:
 	CheckEventReuseHL EVENT_FIGHT_ROUTE12_SNORLAX
 	ResetEventReuseHL EVENT_FIGHT_ROUTE12_SNORLAX
 	jp z, CheckFightingMapTrainers
+	ld a, $1
+	call SnorlaxWakeUpAnimation
 	ld a, $d
 	ld [hSpriteIndexOrTextID], a
 	call DisplayTextID
@@ -33,27 +35,63 @@ Route12Script0:
 	ld [wCurOpponent], a
 	ld a, 35
 	ld [wCurEnemyLVL], a
-	ld a, HS_ROUTE_12_SNORLAX
-	ld [wMissableObjectIndex], a
-	predef HideObject
 	ld a, $3
 	ld [wRoute12CurScript], a
 	ld [wCurMapScript], a
 	ret
 
+; Adapted from PureRGB
+; play the wake-up animation: exclamation bubble, SFX, cry, then shiver
+SnorlaxWakeUpAnimation:
+	ld [wEmotionBubbleSpriteIndex], a
+	xor a
+	ld [wWhichEmotionBubble], a ; EXCLAMATION_BUBBLE
+	ld a, SFX_SILPH_SCOPE
+	call PlaySound
+	predef EmotionBubble
+	ld a, SNORLAX
+	call PlayCry
+	; shiver: nudge the sprite's Y position up and down
+	ld hl, wSpriteStateData1 + 4
+	ld a, [wEmotionBubbleSpriteIndex]
+	swap a
+	ld c, a
+	ld b, 0
+	add hl, bc ; hl = sprite Y pixel position
+	ld b, 12
+.shiverLoop
+	dec [hl]
+	ld c, 2
+	call DelayFrames
+	inc [hl]
+	ld c, 2
+	call DelayFrames
+	dec b
+	jr nz, .shiverLoop
+	ret
+
 Route12Script3:
 	ld a, [wIsInBattle]
 	cp $ff
-	jr z, Route12Script_59606
+	jp z, Route12Script_59606
 	call UpdateSprites
+	ld a, [wBattleFunctionalFlags]
+	bit 1, a ; set only when the player flees the battle
+	jp nz, Route12Script_59606 ; fled: the Snorlax stays where it is
 	ld a, [wBattleResult]
 	cp $2
 	jr z, .asm_59664
 	ld a, $e
 	ld [hSpriteIndexOrTextID], a
 	call DisplayTextID
+	ld a, $1
+	ld [wEmotionBubbleSpriteIndex], a
+	callba SnorlaxFledAnimation
 .asm_59664
 	SetEvent EVENT_BEAT_ROUTE12_SNORLAX
+	ld a, HS_ROUTE_12_SNORLAX
+	ld [wMissableObjectIndex], a
+	predef HideObject
 	call Delay3
 	ld a, $0
 	ld [wRoute12CurScript], a

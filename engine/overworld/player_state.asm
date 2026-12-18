@@ -602,6 +602,14 @@ GetTileTwoStepsInFrontOfPlayer:
 
 CheckForCollisionWhenPushingBoulder:
 	call GetTileTwoStepsInFrontOfPlayer
+	;don't let boulders be pushed onto impassable tiles (walls, water, ...)
+	push bc
+	push de
+	ld d, c
+	callba _CheckTilePassable ; carry = impassable, a = $ff
+	pop de
+	pop bc
+	jr c, .done ; if the tile two steps ahead is not passable
 	ld hl, TilePairCollisionsLand
 	call CheckForTilePairCollisions2
 	ld a, $ff

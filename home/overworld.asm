@@ -124,11 +124,15 @@ OverworldLoopLessDelay::
 	call CheckForHiddenObjectOrBookshelfOrCardKeyDoor
 	ld a, [$ffeb]
 	and a
-	jp z, OverworldLoop ; jump if a hidden object or bookshelf was found, but not if a card key door was found
+	jp z, OverworldLoop ; a hidden object or bookshelf was found and already handled
 	call IsSpriteOrSignInFrontOfPlayer
 	ld a, [hSpriteIndexOrTextID]
 	and a
-	jp z, OverworldLoop
+	jr nz, .displayDialogue
+.tryAFieldMove
+	; A was pressed with nothing interactable in front: try a field move
+	callba TryAFieldMoveOverworld
+	jp OverworldLoop
 .displayDialogue
 	predef GetTileAndCoordsInFrontOfPlayer
 	call UpdateSprites
@@ -1159,6 +1163,16 @@ IsSpriteInFrontOfPlayer2::
 	ld l, a ; hl = $c1x1
 	set 7, [hl] ; set flag to make the sprite face the player
 	ld a, e
+	ld [hSpriteIndexOrTextID], a
+;a lower-index stale struct can shadow the Snorlax's front tile:
+;force index 7 when the player is facing the Snorlax
+	ld a, [wSpriteStateData1 + 7 * $10 + 4] ; struct 7 Y
+	cp b
+	ret nz
+	ld a, [wSpriteStateData1 + 7 * $10 + 6] ; struct 7 X
+	cp c
+	ret nz
+	ld a, $7
 	ld [hSpriteIndexOrTextID], a
 	ret
 

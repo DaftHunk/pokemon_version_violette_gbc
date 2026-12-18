@@ -1,4 +1,5 @@
 RockTunnel2Script:
+	call CheckUsedFlash
 	call EnableAutoTextBoxDrawing
 	ld hl, RockTunnel2TrainerHeader0
 	ld de, RockTunnel2ScriptPointers
