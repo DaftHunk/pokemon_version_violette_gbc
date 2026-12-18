@@ -163,20 +163,15 @@ LoadMapSpriteTilePatterns:
 ; is copied with the LCD on (map connection crossings).
 	cp SPRITE_FOLLOWER
 	jp z, .nextSpriteSlot
-	dec a
-	add a
-	add a
 	push bc
 	push hl
-	ld hl, SpriteSheetPointerTable
-	jr nc, .noCarry
-	inc h
-.noCarry
-	add l
+	dec a ; a = sprite index
 	ld l, a
-	jr nc, .noCarry2
-	inc h
-.noCarry2
+	ld h, 0
+	add hl, hl
+	add hl, hl ; hl = sprite index * 4
+	ld de, SpriteSheetPointerTable
+	add hl, de ; hl = sheet entry (old carry chain broke above index $7f)
 	push hl
 	call ReadSpriteSheetData
 	push af
