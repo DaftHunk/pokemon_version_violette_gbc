@@ -525,8 +525,12 @@ INCLUDE "scripts/BillsGarden.asm"
 INCLUDE "data/maps/objects/BillsGarden.asm"
 BillsGardenBlocks: INCBIN "maps/BillsGarden.blk"
 
+INCLUDE "data/maps/headers/HiddenVillage.asm"
+INCLUDE "scripts/HiddenVillage.asm"
+INCLUDE "data/maps/objects/HiddenVillage.asm"
+HiddenVillageBlocks: INCBIN "maps/HiddenVillage.blk"
+
 INCLUDE "data/maps/headers/ForgottenPassage.asm"
-INCLUDE "data/maps/headers/RuggedRoad.asm"
 INCLUDE "data/maps/headers/UndergroundPathWestEastCasino.asm"
 INCLUDE "data/maps/headers/ForgottenTownHouses.asm"
 INCLUDE "data/maps/headers/SaffronUniversity.asm"
@@ -788,10 +792,10 @@ INCLUDE "scripts/CeruleanPrinter.asm"
 INCLUDE "data/maps/objects/CeruleanPrinter.asm"
 CeruleanPrinterBlocks: INCBIN "maps/CeruleanPrinter.blk"
 
-INCLUDE "data/maps/headers/CeruleanMelanieHouse.asm"
-INCLUDE "scripts/CeruleanMelanieHouse.asm"
-INCLUDE "data/maps/objects/CeruleanMelanieHouse.asm"
-CeruleanMelanieHouseBlocks: INCBIN "maps/CeruleanMelanieHouse.blk"
+INCLUDE "data/maps/headers/HiddenVillageMelanieHouse.asm"
+INCLUDE "scripts/HiddenVillageMelanieHouse.asm"
+INCLUDE "data/maps/objects/HiddenVillageMelanieHouse.asm"
+HiddenVillageMelanieHouseBlocks: INCBIN "maps/HiddenVillageMelanieHouse.blk"
 
 CeladonPokecenterBlocks:
 RockTunnelPokecenterBlocks:

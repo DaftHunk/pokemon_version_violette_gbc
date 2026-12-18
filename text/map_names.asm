@@ -77,6 +77,8 @@ Route25Name:
 	db "Route 25@"
 ViridianForestName:
 	db "Forêt de Jade@"
+HiddenVillageName:
+	db "Village caché@"
 MountMoonName:
 	db "Mont Sélénite@"
 RockTunnelName:
@@ -115,3 +117,5 @@ BillsGardenName:
 	db "Jardin de Léo@"
 Route16WestName:
 	db "Clairière@"
+ForgottenPassageName:
+	db "Passage oublié@"

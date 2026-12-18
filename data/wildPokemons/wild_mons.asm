@@ -40,7 +40,7 @@ WildDataPointers:
 	dw Route24Mons              ; ROUTE_24
 	dw BillsGardenMons          ; BILLS_GARDEN
 	dw MtMoonSquareMons         ; MT_MOON_SQUARE
-	dw NoMons                   ; RUGGED_ROAD
+	dw HiddenVillageMons        ; HIDDEN_VILLAGE
 	dw Route25Mons              ; ROUTE_25
 	dw NoMons                   ; PALLET_REDS_HOUSE_1F
 	dw NoMons                   ; PALLET_REDS_HOUSE_2F
@@ -237,7 +237,7 @@ WildDataPointers:
 	dw NoMons                   ; SAFFRON_SILPH_CO_10F
 	dw NoMons                   ; SAFFRON_SILPH_CO_11F
 	dw NoMons                   ; SAFFRON_SILPH_CO_ELEVATOR
-	dw NoMons                   ; CERULEAN_MELANIE_HOUSE
+	dw NoMons                   ; HIDDEN_VILLAGE_MELANIE_HOUSE
 	dw NoMons                   ; TRADE_CENTER
 	dw NoMons                   ; COLOSSEUM
 	dw NoMons                   ; FORGOTTEN_DUNGEON_1F
@@ -323,6 +323,7 @@ INCLUDE "data/wildPokemons/maps/Volcano1F.asm"
 INCLUDE "data/wildPokemons/maps/VolcanoB1F.asm"
 INCLUDE "data/wildPokemons/maps/VolcanoB2F.asm"
 INCLUDE "data/wildPokemons/maps/Route16West.asm"
+INCLUDE "data/wildPokemons/maps/HiddenVillage.asm"
 INCLUDE "data/wildPokemons/nomons.asm"
 INCLUDE "data/wildPokemons/waterpokemon.asm"
 WildDataLabelEnd::

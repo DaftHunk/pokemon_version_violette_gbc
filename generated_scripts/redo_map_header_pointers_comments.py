@@ -4,7 +4,7 @@
 MapHeaderPointers is indexed by map ID: the engine loads the Nth dw to get
 the map header of map ID N, so the 0-based position of each dw IS its map
 ID. The ;id=NN / ;NNN comments mark those positions, but they rot every
-time maps are reorganized (the FORGOTTEN_PASSAGE / RUGGED_ROAD moves made
+time maps are reorganized (the FORGOTTEN_PASSAGE / HIDDEN_VILLAGE moves made
 17 of them wrong). This script recomputes each commented position from the
 actual 0-based index of its dw line and rewrites ONLY the existing numeric
 comments -- no comment is ever added or removed.

@@ -50,7 +50,7 @@ DEF NUM_CITY_MAPS EQU const_value
 	mapconst ROUTE_24,                        18, 10 ; $26
 	mapconst BILLS_GARDEN,                     7, 11 ; $27
 	mapconst MT_MOON_SQUARE,                   9, 15 ; $28
-	mapconst RUGGED_ROAD,                      0,  0 ; $29
+	mapconst HIDDEN_VILLAGE,                  10, 30 ; $29
 	mapconst ROUTE_25,                        10, 30 ; $2A
 
 ; Interior maps
@@ -249,7 +249,7 @@ DEF NUM_CITY_MAPS EQU const_value
 	mapconst SAFFRON_SILPH_CO_10F,             9,  8 ; $EB
 	mapconst SAFFRON_SILPH_CO_11F,             9,  9 ; $EC
 	mapconst SAFFRON_SILPH_CO_ELEVATOR,        2,  2 ; $ED
-	mapconst CERULEAN_MELANIE_HOUSE,           4,  4 ; $EE
+	mapconst HIDDEN_VILLAGE_MELANIE_HOUSE,     4,  4 ; $EE
 	mapconst TRADE_CENTER,                     4,  5 ; $EF
 	mapconst COLOSSEUM,                        4,  5 ; $F0
 	mapconst FORGOTTEN_DUNGEON_1F,             0,  0 ; $F1

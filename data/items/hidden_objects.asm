@@ -779,9 +779,9 @@ ViridianCityHiddenObjects:
 	dbw BANK(HiddenItems),HiddenItems
 	db $FF
 PewterCityHiddenObjects:	;joenote - added hidden items
-	db 3,6,REPEL
+	db 5,6,REPEL
 	dbw BANK(HiddenItems),HiddenItems
-	db 2,24,REPEL	
+	db 2,28,REPEL
 	dbw BANK(HiddenItems),HiddenItems
 	db $FF
 SafariZoneRestHouse2HiddenObjects:

@@ -2,7 +2,7 @@ CeruleanCityObject:
 ;	db $f ; border block
 	db $a ; change to field to prevent graphical inconsistency with route 5
 
-	db 12 ; warps
+	db 11 ; warps
 	warp 27, 11, 0, CERULEAN_TRASHED_HOUSE
 	warp 13, 15, 0, CERULEAN_TRADE_HOUSE
 	warp 19, 17, 0, CERULEAN_POKECENTER
@@ -14,7 +14,6 @@ CeruleanCityObject:
 	warp  9, 11, 1, CERULEAN_BADGE_HOUSE
 	warp  9,  9, 0, CERULEAN_BADGE_HOUSE
 	warp 19, 25, 0, CERULEAN_PRINTER
-	warp 29, 25, 0, CERULEAN_MELANIE_HOUSE
 
 	db 11 ; signs
 	sign  5, 20, 14 ; CeruleanCityText12
@@ -55,5 +54,4 @@ CeruleanCityObject:
 	warp_to 27,  9, CERULEAN_CITY_WIDTH ; CERULEAN_TRASHED_HOUSE
 	warp_to  9, 11, CERULEAN_CITY_WIDTH ; CERULEAN_BADGE_HOUSE
 	warp_to  9,  9, CERULEAN_CITY_WIDTH ; CERULEAN_BADGE_HOUSE
-	warp_to 19, 25, CERULEAN_CITY_WIDTH ; CERULEAN_PRINTER
-	warp_to 29, 25, CERULEAN_CITY_WIDTH ; CERULEAN_MELANIE_HOUSE
+	warp_to 19, 25, CERULEAN_CITY_WIDTH ; CERULEAN_PRINTER	

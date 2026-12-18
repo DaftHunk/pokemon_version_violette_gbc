@@ -118,3 +118,19 @@ const_value = 0
 	const HS_SEAFOAM_ISLANDS_B3F_ITEM_1        ; 6D
 	const HS_MT_MOON_SQUARE_ITEM_1             ; 6E
 	const HS_CINNABAR_MANSION_B1F_ITEM_6       ; 6F
+	const HS_HIDDEN_VILLAGE_ITEM_1             ; 70
+	const HS_HIDDEN_VILLAGE_ITEM_2             ; 71
+	                                           ; 72
+	                                           ; 73
+	                                           ; 74
+	                                           ; 75
+	                                           ; 76
+	                                           ; 77
+	                                           ; 78
+	                                           ; 79
+	                                           ; 7A
+	                                           ; 7B
+	                                           ; 7C
+	                                           ; 7D
+	                                           ; 7E
+	                                           ; 7F

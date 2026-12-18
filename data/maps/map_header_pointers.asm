@@ -41,7 +41,7 @@ MapHeaderPointers::
 	dw Route24_h
 	dw BillsGarden_h
 	dw MtMoonSquare_h
-	dw RuggedRoad_h
+	dw HiddenVillage_h
 	dw Route25_h
 	dw RedsHouse1F_h
 	dw RedsHouse2F_h
@@ -238,7 +238,7 @@ MapHeaderPointers::
 	dw SilphCo10_h
 	dw SilphCo11_h
 	dw SilphCoElevator_h
-	dw CeruleanMelanieHouse_h
+	dw HiddenVillageMelanieHouse_h
 	dw TradeCenter_h
 	dw Colosseum_h
 	dw ForgottenDungeon1F_h

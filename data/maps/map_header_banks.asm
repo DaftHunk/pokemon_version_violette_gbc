@@ -41,7 +41,7 @@ MapHeaderBanks:
 	db BANK(Route24_h) ; ROUTE_24
 	db BANK(BillsGarden_h)
 	db BANK(MtMoonSquare_h)
-	db BANK(RuggedRoad_h)
+	db BANK(HiddenVillage_h)
 	db BANK(Route25_h) ; ROUTE_25
 	db BANK(RedsHouse1F_h)
 	db BANK(RedsHouse2F_h)
@@ -238,7 +238,7 @@ MapHeaderBanks:
 	db BANK(SilphCo10_h)
 	db BANK(SilphCo11_h)
 	db BANK(SilphCoElevator_h)
-	db BANK(CeruleanMelanieHouse_h)
+	db BANK(HiddenVillageMelanieHouse_h)
 	db BANK(TradeCenter_h)
 	db BANK(Colosseum_h)
 	db BANK(ForgottenDungeon1F_h)

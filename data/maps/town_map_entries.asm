@@ -29,6 +29,7 @@ ExternalMapEntries:
 	EMAP $A,$D,Route15Name
 	EMAP $5,$5,Route16Name
 	EMAP $3,$5,Route16WestName
+	EMAP $3,$B,ForgottenPassageName
 	EMAP $4,$8,Route17Name
 	EMAP $6,$D,Route18Name
 	EMAP $6,$F,Route19Name
@@ -39,6 +40,7 @@ ExternalMapEntries:
 	EMAP $A,$1,Route24Name
 	EMAP $C,$0,BillsGardenName
 	EMAP $6,$2,MountMoonName
+	EMAP $2,$2,HiddenVillageName
 	EMAP $B,$0,Route25Name
 
 InternalMapEntries:
@@ -109,5 +111,6 @@ InternalMapEntries:
 	IMAP CERULEAN_BADGE_HOUSE,          $A,$2,CeruleanCityName
 	IMAP ROCK_TUNNEL_B1F,               $E,$3,RockTunnelName
 	IMAP SAFFRON_SILPH_CO_ELEVATOR,     $A,$5,SilphCoName
+	IMAP HIDDEN_VILLAGE_MELANIE_HOUSE,  $2,$2,HiddenVillageName
 	IMAP INDIGO_AGATHAS_ROOM,           $0,$2,PokemonLeagueName
 	db $FF

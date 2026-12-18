@@ -40,7 +40,7 @@ MapSpriteSets:
 	db $02 ; ROUTE_24
 	db $0b ; BILLS_GARDEN
 	db $0b ; MT_MOON_SQUARE
-	db $01 ; RUGGED_ROAD
+	db $02 ; HIDDEN_VILLAGE
 	db $fd ; ROUTE_25
 
 ; Format:
@@ -89,7 +89,7 @@ SpriteSets:
 	db SPRITE_BUG_CATCHER
 	db SPRITE_HIKER
 	db SPRITE_SANDSHREW
-	db SPRITE_LASS ; Free
+	db SPRITE_BULBASAUR
 	db SPRITE_BLACK_HAIR_BOY_1 ; Free
 	db SPRITE_BALL
 	db SPRITE_BALL ; Free
@@ -818,6 +818,11 @@ SpriteSheetPointerTable:
 	dw GrowlitheFollowerSheet
 	db $c0 ; byte count
 	db BANK(GrowlitheFollowerSheet)
+
+	; SPRITE_STARYU
+	dw StaryuFollowerSheet
+	db $c0 ; byte count
+	db BANK(StaryuFollowerSheet)
 
 ; Static Sprites (cp SPRITE_BALL)
 	; SPRITE_DOME (fake static to avoid static sprite limitation in MtMoon)
