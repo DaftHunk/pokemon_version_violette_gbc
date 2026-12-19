@@ -261,7 +261,7 @@ TryAFieldMoveOverworld:
 	callba IsNextTileShoreOrWater	;unsets carry if player is facing water or shore
 	jr c, .nosurf
 	ld hl, TilePairCollisionsWater
-	call CheckForTilePairCollisions
+	call CheckForTilePairCollisions2 ; refresh wTilePlayerStandingOn first (it can be stale)
 	jr c, .nosurf
 	xor a
 	ld [hSpriteIndexOrTextID], a

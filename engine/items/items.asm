@@ -809,7 +809,7 @@ ItemUseSurfboard:
 	call IsNextTileShoreOrWater
 	jp c, SurfingAttemptFailed
 	ld hl, TilePairCollisionsWater
-	call CheckForTilePairCollisions
+	call CheckForTilePairCollisions2 ; refresh wTilePlayerStandingOn first (it can be stale)
 	jp c, SurfingAttemptFailed
 	call .checkSpriteCollision	;joenote - now checks for sprites hidden by menus
 	jp nz, SurfingAttemptFailed

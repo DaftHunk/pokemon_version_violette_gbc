@@ -74,6 +74,7 @@ BoulderOnButton:
 	ld a, l
 	xor $fe
 	ld l, a
+	add h ; base + (-1 or +1), absolute values broke scrolled maps
 	ldh [hSCX], a
 	ld a, SFX_GO_INSIDE
 	call PlaySound

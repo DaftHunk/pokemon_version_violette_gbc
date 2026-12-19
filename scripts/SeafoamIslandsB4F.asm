@@ -160,14 +160,14 @@ SeafoamIslands5Script2:
 	db $FF
 
 RLEMovementData_46852:
-	db D_UP,$03
-	db D_RIGHT,$02
+	db D_UP,$02
+	db D_RIGHT,$03
 	db D_UP,$01
 	db $FF
 
 RLEMovementData_46859:
-	db D_UP,$03
-	db D_RIGHT,$03
+	db D_UP,$02
+	db D_RIGHT,$02
 	db D_UP,$01
 	db $FF
 
