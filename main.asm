@@ -2308,3 +2308,7 @@ INCLUDE "engine/menu/photo_album.asm"
 
 INCLUDE "gfx/photo.asm"
 INCLUDE "gfx/places.asm"
+
+SECTION "Picross", ROMX, BANK[$3F]
+
+INCLUDE "engine/picross.asm"

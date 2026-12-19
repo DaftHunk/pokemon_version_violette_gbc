@@ -191,23 +191,59 @@ OakWalksUpText:
 
 PalletTownText_Girl: ; girl
 	TX_ASM
-	CheckEvent EVENT_ELITE_4_BEATEN
-	jr nz, .afterElite4
-	; else
-	ld hl, .beforeElite4Text
-	jp .done
-.beforeElite4Text
-	TX_FAR _PalletTownText_Girl
-	db "@"
-.afterElite4
-	ld hl, .afterElite4Text
-	jp .done
-.afterElite4Text
-	TX_FAR _PalletTownText_GirlAfterElite4
-	db "@"
-.done
+	ld hl, .introText
+	call PrintText
+	call YesNoChoice
+	ld a, [wCurrentMenuItem]
+	and a
+	jr z, .startPicross
+	ld hl, .noText
 	call PrintText
 	jp TextScriptEnd
+
+.startPicross
+	ld a, 1
+	ld [wDoNotWaitForButtonPressAfterDisplayingText], a
+	callba PicrossMinigame
+	callba DisplayTextIDInit
+	xor a
+	ld [wDoNotWaitForButtonPressAfterDisplayingText], a
+	ld hl, .byeText
+	call PrintText
+	jp TextScriptEnd
+
+.introText
+	text "Veux-tu jouer au"
+	line "PICROSS?"
+	prompt
+	db "@"
+.noText
+	text "Tant pis!"
+	done
+	db "@"
+.byeText
+	text "A bientot!"
+	done
+	db "@"
+
+;	TX_ASM
+;	CheckEvent EVENT_ELITE_4_BEATEN
+;	jr nz, .afterElite4
+;	; else
+;	ld hl, .beforeElite4Text
+;	jp .done
+;.beforeElite4Text
+;	TX_FAR _PalletTownText_Girl
+;	db "@"
+;.afterElite4
+;	ld hl, .afterElite4Text
+;	jp .done
+;.afterElite4Text
+;	TX_FAR _PalletTownText_GirlAfterElite4
+;	db "@"
+;.done
+;	call PrintText
+;	jp TextScriptEnd
 
 PalletTownText_Man: ; fat man
 	TX_ASM

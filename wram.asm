@@ -498,6 +498,43 @@ wSurfingMinigameIntroAnimationFinished:: db
 wSurfingMinigameMusicTempoEnabled:: db
 wSurfingMinigameCloudScrollFraction:: db
 wSurfingMinigameDataEnd::
+NEXTU
+; picross minigame data
+wPicrossCursorCellX:: db       ; cursor cell X (0-15)
+wPicrossCursorCellY:: db       ; cursor cell Y (0-15)
+wPicrossMoveDelay:: db         ; cursor auto-repeat delay
+wPicrossSolved:: db            ; nonzero once the puzzle matches the solution
+wPicrossBlinkTimer:: db       ; cursor blink frame counter, wraps at 16
+wPicrossCursorVisible:: db    ; 0 = cursor frame hidden (blink off phase)
+wPicrossDustTimer:: db        ; frames left in the dust poof, 0 = none
+wPicrossDustCellX:: db        ; cell the dust poof is drawn over
+wPicrossDustCellY:: db
+wPicrossCurrentCellType:: db ; last cell type set by A/B: 0 empty, 1 colored, 2 marked
+wPicrossEraseFlags:: db      ; cursor move: bit 0 erase grid above, bit 1 grid to the left
+wPicrossOldGrid:: db         ; cursor move: grid the cursor just left
+wPicrossGBC:: db             ; nonzero on GBC hardware: border frame lines enabled
+wPicrossBorderTopSlot:: db   ; bank 1 tile slot pair of the top border line, $ff = none
+wPicrossBorderLeftSlot:: db  ; bank 1 tile slot pair of the left border line, $ff = none
+wPicrossPatternPtr:: dw        ; 10-byte 5x5 pattern used by Picross_DrawPattern
+wPicrossScratchX0:: db         ; pattern origin inside the tile block
+wPicrossScratchY0:: db
+wPicrossScratchW:: db          ; block width in tiles
+wPicrossScratchX:: db          ; current pixel
+wPicrossScratchY:: db
+wPicrossScratchBase:: dw       ; block base address
+wPicrossScratchBase2:: dw      ; generic scratch pointer
+wPicrossScratchP0:: db         ; current pattern row, plane 0
+wPicrossScratchP1:: db         ; plane 1
+wPicrossScratchMask:: db       ; pattern bit mask stash across helper calls
+wPicrossScratchGrid:: db       ; current grid number
+wPicrossScratchCursorCell:: db ; local cell under the cursor, $ff if outside
+wPicrossSolution:: ds 32       ; one bit per cell, byte = 2y + x/8, MSB = leftmost
+wPicrossColored:: ds 32        ; cells colored with A
+wPicrossMarked:: ds 32         ; cells marked with B
+wPicrossColDigits:: ds 80      ; 5 run lengths per column, 0 = no run
+wPicrossRowDigits:: ds 96      ; 6 run lengths per row, 0 = no run
+wPicrossGridBuffer:: ds 144    ; 9-tile image of the grid being redrawn
+wPicrossDataEnd::
 ENDU
 
 wTempPic::
