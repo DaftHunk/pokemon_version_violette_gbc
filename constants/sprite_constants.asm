@@ -312,21 +312,21 @@ const_value = 1
 
 ; Static Sprites (cp SPRITE_BALL)
 	; SPRITE_DOME (fake static to avoid static sprite limitation in MtMoon)
-	const SPRITE_DOME               ; $72
-	const SPRITE_BALL               ; $73
-	const SPRITE_OMANYTE            ; $74
-	const SPRITE_BOULDER            ; $75
-	const SPRITE_PAPER_SHEET        ; $76
-	const SPRITE_BOOK               ; $77
-	const SPRITE_POKEDEX            ; $78
-	const SPRITE_POKEBALL           ; $79
-	const SPRITE_MAP                ; $7A
-	const SPRITE_CUP                ; $7B
-	const SPRITE_CLIPBOARD          ; $7C
-	const SPRITE_SNORLAX            ; $7D
-	const SPRITE_OLD_AMBER          ; $7E
-	const SPRITE_LYING_OLD_MAN      ; $7F
-	const SPRITE_RHYHORN            ; $80
+	const SPRITE_DOME               ; $74
+	const SPRITE_BALL               ; $75
+	const SPRITE_OMANYTE            ; $76
+	const SPRITE_BOULDER            ; $77
+	const SPRITE_PAPER_SHEET        ; $78
+	const SPRITE_BOOK               ; $79
+	const SPRITE_POKEDEX            ; $7A
+	const SPRITE_POKEBALL           ; $7B
+	const SPRITE_MAP                ; $7C
+	const SPRITE_CUP                ; $7D
+	const SPRITE_CLIPBOARD          ; $7E
+	const SPRITE_SNORLAX            ; $7F
+	const SPRITE_OLD_AMBER          ; $80
+	const SPRITE_LYING_OLD_MAN      ; $81
+	const SPRITE_RHYHORN            ; $82
 
 ; Follower overworld placeholder: always entry 0 of every sprite set (VRAM slot 2).
 ; Valid on its own today (loads a real sheet, used by no NPC); once the follower

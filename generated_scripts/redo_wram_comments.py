@@ -400,6 +400,9 @@ def parse_wram(lines, env):
         if code.upper().startswith("INCLUDE"):
             # constants.asm: resolved beforehand; sram.asm: SRAM, out of scope
             continue
+        if code.upper().split()[0] in ("EXPORT", "GLOBAL", "PURGE"):
+            # symbol-visibility directives: no memory effect
+            continue
 
         m = RE_EQU.match(code)
         if m:
@@ -614,4 +617,4 @@ if __name__ == "__main__":
     try:
         sys.exit(main())
     except AsmError as exc:
-        sys.exit("fix_wram_comments.py: error: %s" % exc)
+        sys.exit("redo_wram_comments.py: error: %s" % exc)
