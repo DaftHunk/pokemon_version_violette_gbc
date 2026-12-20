@@ -53,6 +53,7 @@ BAGSCREEN_MODE_ACHAT  EQU 1 ; mart shop stock
 BAGSCREEN_MODE_VENTE  EQU 2 ; mart sell: the bag, prices at selection
 BAGSCREEN_MODE_PC     EQU 3 ; player PC: the box, withdraw/toss popup
 BAGSCREEN_MODE_STOCK  EQU 4 ; player PC: the bag, A deposits the item
+BAGSCREEN_MODE_COMBAT EQU 5 ; battle: Objet and Important pockets, A uses the item
 
 HOF_MON           EQU $10
 HOF_TEAM          EQU PARTY_LENGTH * HOF_MON

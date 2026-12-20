@@ -2394,7 +2394,7 @@ DisplayBattleMenu:
 .throwSafariBallWasSelected
 	ld a, SAFARI_BALL
 	ld [wcf91], a
-	jr UseBagItem
+	jp UseBagItem
 
 .upperLeftMenuItemWasNotSelected ; a menu item other than the upper left item was selected
 	cp $2
@@ -2446,12 +2446,22 @@ OldManItemList:
 	db -1
 
 DisplayPlayerBag:
-	; get the pointer to player's bag when in a normal battle
-	ld hl, wNumBagItems
-	ld a, l
-	ld [wListPointer], a
-	ld a, h
-	ld [wListPointer + 1], a
+	; the battle bag is the full screen bag: A uses the item right away,
+	; B returns to the battle menu. Only the Objet and Important pockets
+	; are reachable; the icon engine stays off in battle (the EXP bar
+	; owns tiles $C0-$C8)
+	ld a, BAGSCREEN_MODE_COMBAT
+	ld [wBagScreenMode], a
+	callba BagScreen
+	jr c, .itemNotChosen
+	xor a
+	ld [wMenuWatchMovingOutOfBounds], a
+	ld [wMenuItemToSwap], a
+	jp UseBagItem
+.itemNotChosen
+	; the bag screen only wrote the tile map: the battle background is
+	; restored from the buffer inside DisplayBattleMenu
+	jp DisplayBattleMenu
 
 DisplayBagMenu:
 	xor a

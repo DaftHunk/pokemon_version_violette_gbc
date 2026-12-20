@@ -34,6 +34,12 @@ SortItems:
 ;	jr .done
 	jp .beginSorting
 .finishedSwapping
+	; fold stacks of the same item the sort just placed next to each
+	; other: a 100th pickup leaves a second stack behind that nothing
+	; else could recombine
+	call .ldHLbagorbox
+	dec hl ; .ldHLbagorbox returns the first pair, merge wants the count byte
+	call .mergeStacks
 	ld a, [hSwapTemp] ; If not 0, then a swap of items did occur
 	and a
 	jr z, .nothingSorted
@@ -173,6 +179,96 @@ SortItems:
 	ld hl, UtilityItemsOrder
 .ldHLsorttable_next
 	pop af
+	ret
+
+; Folds stacks of the same item that sorting placed next to each
+; other. A 100th pickup lands in its own slot; once the total fits
+; in one slot again, sorting recombines them.
+; hl = list head ([count][id qty]*[$ff])
+.mergeStacks
+	ld a, [hl]
+	and a
+	ret z ; empty list
+	push hl
+	inc hl ; hl = first pair
+.mScan
+	ld a, [hl]
+	cp -1
+	jr z, .mCompact
+	ld b, a ; b = ID of the current stack
+	inc hl ; hl = quantity of the current stack
+	ld a, [hl]
+	cp 99
+	jr z, .mAdvance ; a full stack absorbs nothing
+	inc hl ; hl = ID of the next pair
+	ld a, [hl]
+	cp b
+	jr nz, .mScan ; different item: the next stack becomes current
+	dec hl ; hl = quantity of the current stack
+	ld a, [hl]
+	inc hl
+	inc hl ; hl = quantity of the next pair
+	add [hl] ; a = current + next quantity
+	cp 100
+	jr c, .mAbsorb
+	sub 99
+	ld [hl], a ; next stack keeps the remainder
+	dec hl
+	dec hl ; hl = quantity of the current stack
+	ld a, 99
+	ld [hl], a ; current stack is capped
+	inc hl ; hl = ID of the next pair
+	jr .mScan
+.mAbsorb
+	dec hl
+	dec hl ; hl = quantity of the current stack
+	ld [hl], a ; merged total
+	inc hl
+	inc hl ; hl = quantity of the next pair
+	xor a
+	ld [hl], a ; emptied: dropped in the compaction pass
+	dec hl ; hl = ID of the next pair
+	jr .mScan
+.mAdvance
+	inc hl ; hl = ID of the next pair
+	jr .mScan
+
+; drop the emptied slots and fix the count
+.mCompact
+	pop hl
+	push hl
+	ld c, l
+	ld b, h ; bc = count address
+	inc hl
+	ld e, l
+	ld d, h ; de = read cursor
+.mLoop2
+	ld a, [de]
+	inc de
+	cp -1
+	jr z, .mEnd
+	ld a, [de]
+	inc de
+	and a
+	jr z, .mDrop
+	dec de
+	dec de
+	ld a, [de]
+	inc de
+	ld [hli], a ; copy the item ID
+	ld a, [de]
+	inc de
+	ld [hli], a ; copy the quantity
+	jr .mLoop2
+.mDrop
+	ld a, [bc]
+	dec a
+	ld [bc], a
+	jr .mLoop2
+.mEnd
+	ld a, -1
+	ld [hl], a ; terminator at the new end
+	pop hl
 	ret
 
 

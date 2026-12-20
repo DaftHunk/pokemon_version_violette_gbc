@@ -283,23 +283,12 @@ RemoveBagItemByID:
 	; list compartments: Objet first, then Utilitaire
 	ld e, a ; keep the ID in e: the first scan clobbers a with $ff
 	ld hl, wBagItems
-	call .searchList
-	jr c, .foundInObjet
+	call .removeFromList
+	jr c, .removed
 	ld hl, wBagUtilityItems
-	call .searchList
+	call .removeFromList
 	jr nc, .notFound
-	ld a, c
-	ld [wWhichPokemon], a
-	ld hl, wBagUtilityNum
-	jr .removeSlot
-.foundInObjet
-	ld a, c
-	ld [wWhichPokemon], a
-	ld hl, wNumBagItems
-.removeSlot
-	ld a, 1
-	ld [wItemQuantity], a
-	call RemoveItemFromInventory
+.removed
 	scf
 	ret
 .notFound
@@ -352,6 +341,48 @@ RemoveBagItemByID:
 	ret
 .found
 	scf
+	ret
+
+; Removes one of item e from the list whose pairs start at hl.
+; If the stack selected in the bag screen ([wWhichPokemon]) is in
+; range and holds the item, that exact stack is consumed; otherwise
+; the first stack found is removed (by-ID behavior). Needed because
+; a 100th pickup leaves the same item in several stacks.
+; Sets carry if removed, clears it if the list has none.
+.removeFromList
+	push hl
+	dec hl ; hl = list head (count byte)
+	ld a, [hl]
+	and a
+	jr z, .listSearch ; empty list
+	ld a, [wWhichPokemon]
+	cp [hl]
+	jr nc, .listSearch ; selected index out of range
+	inc hl
+	ld b, 0
+	ld c, a
+	add hl, bc
+	add hl, bc ; hl = selected pair
+	ld a, [hl]
+	cp e
+	jr nz, .listSearch ; selected slot holds another item
+	pop hl
+	dec hl ; hl = list head
+	jr .listRemove
+.listSearch
+	pop hl
+	call .searchList
+	jr nc, .listNotFound
+	ld a, c
+	ld [wWhichPokemon], a
+.listRemove
+	ld a, 1
+	ld [wItemQuantity], a
+	call RemoveItemFromInventory
+	scf
+	ret
+.listNotFound
+	and a ; carry clear
 	ret
 
 ; Gets how many of an item are owned across all bag compartments.

@@ -76,21 +76,14 @@ AddItemToInventory_:
 	cp 100
 	jp c, .storeNewQuantity ; if the new quantity is less than 100, store it
 ; if the new quantity is greater than or equal to 100,
-; try to max out the current slot and add the rest in a new slot
+; max out the current slot and keep scanning with the leftover:
+; another stack of the same item may have room even when the
+; compartment is full; a new slot is only appended at list end
 	sub 99
-	ld [wItemQuantity], a ; a = amount left over (to put in the new slot)
-	ld a, d
-	and a ; is there room for a new item slot?
-	jr z, .increaseItemQuantityFailed
-; if so, store 99 in the current slot and store the rest in a new slot
+	ld [wItemQuantity], a ; a = amount left over (for another stack or a new slot)
 	ld a, 99
 	ld [hli], a
-;	jp .loop
-	jp .checkIfEndOfInventory	;joenote - prevents the 99-stack glitch by verifying the end of inventory first
-.increaseItemQuantityFailed
-	pop hl
-	and a
-	jr .done
+	jp .checkIfEndOfInventory	;joenote - also verifies the end of inventory before reading the next ID
 .storeNewQuantity
 	ld [hl], a
 	pop hl

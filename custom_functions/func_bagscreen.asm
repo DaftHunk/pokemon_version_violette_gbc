@@ -1,11 +1,12 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Full screen bag
 ; Replaces DisplayListMenuID in the START menu item flow.
-; Also the mart screens and the player PC: wBagScreenMode picks the
-; bag (SAC), the shop stock (ACHAT), the bag in sell mode (VENTE,
-; Important/HMs refused), the PC box (PC, single list, no arrows)
-; or the bag in deposit mode (STOCK: A hands the item to the caller
-; which stores it in the PC box).
+; Also the mart screens, the player PC and the battle bag:
+; wBagScreenMode picks the bag (SAC), the shop stock (ACHAT), the bag
+; in sell mode (VENTE, Important/HMs refused), the PC box (PC, single
+; list, no arrows), the bag in deposit mode (STOCK: A hands the item
+; to the caller which stores it in the PC box) or the battle bag
+; (COMBAT: Objet and Important pockets only, A uses the item).
 ; Layout (20x18), based on the mart buy list (LIST_MENU_BOX geometry):
 ;   rows 0-2   banner: ◄ $D3 (0,1), compartment name (2,1),
 ;              count/capacity (14-18,1), ► $D4 (19,1)
@@ -40,7 +41,17 @@ BagScreen:
 	; clamp the persisted compartment
 	ld a, [wBagScreenCompartment]
 	cp BAGCOMPARTMENT_COUNT
-	jr c, .compartmentOk
+	jr c, .compartmentMaybeCombat
+	xor a
+	ld [wBagScreenCompartment], a
+.compartmentMaybeCombat
+	ld a, [wBagScreenMode]
+	cp BAGSCREEN_MODE_COMBAT
+	jr nz, .compartmentOk
+	; the battle bag shows Objet and Important only
+	ld a, [wBagScreenCompartment]
+	cp BAGCOMPARTMENT_IMPORTANT
+	jr z, .compartmentOk
 	xor a
 	ld [wBagScreenCompartment], a
 .compartmentOk
@@ -163,6 +174,8 @@ BagScreen:
 	jp z, .poll ; the shop stock is a single list
 	cp BAGSCREEN_MODE_PC
 	jp z, .poll ; the PC box is a single list
+	cp BAGSCREEN_MODE_COMBAT
+	jr z, .battleToggle
 	ld a, [wBagScreenCompartment]
 	and a
 	jr z, .wrapLeft
@@ -178,6 +191,11 @@ BagScreen:
 	ld [wBagScreenSwapIndex], a ; the grab belongs to the old compartment
 	call BagScreenRefresh
 	jp .mainLoop
+.battleToggle
+	; battle bag: only Objet and Important, both keys wrap between them
+	ld a, [wBagScreenCompartment]
+	xor BAGCOMPARTMENT_IMPORTANT
+	jr .setCompartment
 
 .rightPressed
 	ld a, [wBagScreenMode]
@@ -185,6 +203,8 @@ BagScreen:
 	jp z, .poll ; the shop stock is a single list
 	cp BAGSCREEN_MODE_PC
 	jp z, .poll ; the PC box is a single list
+	cp BAGSCREEN_MODE_COMBAT
+	jr z, .battleToggle
 	ld a, [wBagScreenCompartment]
 	inc a
 	cp BAGCOMPARTMENT_COUNT
@@ -276,9 +296,15 @@ BagScreen:
 .normalB
 	call BagScreenPressSound
 	callba EndItemIconSession ; reset state, borrowed palette and sprite flag
+	; in battle the OAM belongs to the battle and the overworld sprite
+	; data is stale: re-enabling sprite updates there draws garbage
+	ld a, [wBagScreenMode]
+	cp BAGSCREEN_MODE_COMBAT
+	jr z, .noSpriteRestore
 	ld a, 1
 	ld [wUpdateSpritesEnabled], a ; bring the overworld sprites back
 	call UpdateSprites
+.noSpriteRestore
 	xor a
 	ld [hJoy7], a
 	ld hl, wStatusFlags5
@@ -330,27 +356,60 @@ BagScreenUpdateSelection:
 
 ; Draw the static parts: banner, left panel, icon box and description box.
 BagScreenDrawFrame:
-	; load the key button tiles (START logo $CC-$CE) at vChars1 + $490,
-	; right past the item icon tiles ($C0-$C8) loaded by BagScreenDrawIcon
+	; load the key button tiles at vChars1 + $490: START logo $CC-$CE,
+	; list arrows ◄ $D3 ► $D4 ▲ $D5 ▼ $D6. Safe in battle too: $C0-$D6
+	; is the charmap's reserved dynamic-character space (French accents
+	; live at $BA-$BF and $D7-$DF), and the battle EXP bar only uses
+	; $C0-$C8, below this block. The vanilla battle item menu loads the
+	; same block without a guard (PrintListMenuEntries).
 	ld de, KeysLogoGraphics
 	ld hl, vChars1 + $490
 	lb bc, BANK(KeysLogoGraphics), (KeysLogoGraphicsEnd - KeysLogoGraphics) / $10
 	call CopyVideoData
-	; clear the whole screen
+	; clear the screen; battle keeps cols 0-4 untouched so the player
+	; mon back pic stays visible, like the vanilla battle list
+	ld a, [wBagScreenMode]
+	cp BAGSCREEN_MODE_COMBAT
+	jr z, .battleClear
 	coord hl, 0, 0
 	lb bc, 18, SCREEN_WIDTH
 	call ClearScreenArea
+	jr .cleared
+.battleClear
+	coord hl, 5, 0
+	lb bc, 12, 15
+	call ClearScreenArea
+	coord hl, 0, 12
+	lb bc, 6, SCREEN_WIDTH
+	call ClearScreenArea
+.cleared
 	; banner (rows 0-2), compartment switch arrows on its side walls
+	ld a, [wBagScreenMode]
+	cp BAGSCREEN_MODE_COMBAT
+	jr z, .battleBanner ; battle: the banner sits right of the back pic
 	coord hl, 0, 0
 	lb bc, 1, 18
 	call TextBoxBorder
+	jr .bannerDone
+.battleBanner
+	coord hl, 5, 0
+	lb bc, 1, 13
+	call TextBoxBorder
+.bannerDone
 	ld a, [wBagScreenMode]
 	cp BAGSCREEN_MODE_ACHAT
 	jr z, .noArrows ; the shop stock is a single list
 	cp BAGSCREEN_MODE_PC
 	jr z, .noArrows ; the PC box is a single list
+	cp BAGSCREEN_MODE_COMBAT
+	jr z, .battleArrows
 	ld a, $D3 ; ◄
 	Coorda 0, 1
+	jr .rightArrow
+.battleArrows
+	ld a, $D3 ; ◄
+	Coorda 5, 1
+.rightArrow
 	ld a, $D4 ; ►
 	Coorda 19, 1
 .noArrows
@@ -360,9 +419,18 @@ BagScreenDrawFrame:
 	call TextBoxBorder
 	; item icon frame (rows 8-12, cols 0-4); drawn after the
 	; description box so its bottom border merges into it
+	ld a, [wBagScreenMode]
+	cp BAGSCREEN_MODE_COMBAT
+	jr z, .noIconFrame ; battle: no icon, the left zone stays empty
 	coord hl, 0, 8
 	lb bc, 3, 3
 	call TextBoxBorder
+.noIconFrame
+	; list side walls; battle draws both in one pass and keeps the
+	; zone left of col 5 empty for the back pic
+	ld a, [wBagScreenMode]
+	cp BAGSCREEN_MODE_COMBAT
+	jr z, .battleWalls
 	; left panel walls (rows 3-7)
 	ld b, 5
 	coord hl, 0, 3
@@ -386,6 +454,21 @@ BagScreenDrawFrame:
 	add hl, de
 	dec b
 	jr nz, .rightWallLoop
+	jr .wallsDone
+.battleWalls
+	ld b, 9
+	coord hl, 5, 3
+	ld a, "│"
+.battleWallLoop
+	ld [hl], a
+	ld de, 14
+	add hl, de
+	ld [hl], a
+	ld de, SCREEN_WIDTH - 14
+	add hl, de
+	dec b
+	jr nz, .battleWallLoop
+.wallsDone
 	; compartment name (bag screens) or shop title (buy mode)
 	ld a, [wBagScreenMode]
 	cp BAGSCREEN_MODE_ACHAT
@@ -402,7 +485,14 @@ BagScreenDrawFrame:
 	ld e, a
 	ld a, [hl]
 	ld d, a
+	ld a, [wBagScreenMode]
+	cp BAGSCREEN_MODE_COMBAT
+	jr z, .battleNameCoord
 	coord hl, 1, 1
+	jr .placeCompartmentName
+.battleNameCoord
+	coord hl, 6, 1
+.placeCompartmentName
 	call PlaceString
 	jr .bannerNumbers
 .buyTitle
@@ -421,6 +511,8 @@ BagScreenDrawFrame:
 	jr z, .bagNumbers
 	cp BAGSCREEN_MODE_STOCK
 	jr z, .bagNumbers ; deposit screens keep the bag banner
+	cp BAGSCREEN_MODE_COMBAT
+	jr z, .bagNumbers ; the battle bag has no money display
 	cp BAGSCREEN_MODE_PC
 	jr z, .pcNumbers
 	call BagScreenDrawMoney
@@ -436,6 +528,12 @@ BagScreenDrawFrame:
 	call .drawNumber2
 	jr .sortHint
 .bagNumbers
+	; the Important compartment shows no count in any mode: the
+	; capacity would spoil how many key items the game hides
+	; (and in battle the narrow banner could not fit it anyway)
+	ld a, [wBagScreenCompartment]
+	cp BAGCOMPARTMENT_IMPORTANT
+	ret z
 	ld a, [wBagScreenEntryCount]
 	coord hl, 14, 1
 	call .drawNumber2
@@ -458,6 +556,8 @@ BagScreenDrawFrame:
 	jr z, .drawBagLabel ; buy mode: "Sac" label above the owned count
 	cp BAGSCREEN_MODE_PC
 	ret z ; no sort hint on the PC box
+	cp BAGSCREEN_MODE_COMBAT
+	ret z ; battle: no START panel, the left zone stays empty for the back pic
 	ld a, [wBagScreenCompartment]
 	cp BAGCOMPARTMENT_OBJET
 	jr z, .drawSortHint
@@ -508,9 +608,35 @@ BagScreenDrawFrame:
 BagScreenDrawList:
 	; blank the whole list band first: a shorter name or a missing ×N
 	; must not leave the previous entry's tail printed behind
+	ld a, [wBagScreenMode]
+	cp BAGSCREEN_MODE_COMBAT
+	jr z, .battleBand
 	coord hl, 5, 4
 	lb bc, 8, 14
 	call ClearScreenArea
+	jr .drawRows
+.battleBand
+	; battle: keep the wall at col 5 intact, rows shift right by one
+	coord hl, 6, 4
+	lb bc, 8, 13
+	call ClearScreenArea
+	ld a, [wBagScreenScroll]
+	coord hl, 7, 4
+	call .drawRow
+	ld a, [wBagScreenScroll]
+	inc a
+	coord hl, 7, 6
+	call .drawRow
+	ld a, [wBagScreenScroll]
+	add 2
+	coord hl, 7, 8
+	call .drawRow
+	ld a, [wBagScreenScroll]
+	add 3
+	coord hl, 7, 10
+	call .drawRow
+	jr .scrollArrows
+.drawRows
 	ld a, [wBagScreenScroll]
 	coord hl, 6, 4
 	call .drawRow
@@ -526,6 +652,7 @@ BagScreenDrawList:
 	add 3
 	coord hl, 6, 10
 	call .drawRow
+.scrollArrows
 	; scroll arrows inside the right wall: $D6 above (18,3) when items
 	; sit above the window, $D5 below (18,11) when items sit below
 	ld a, " "
@@ -565,7 +692,7 @@ BagScreenDrawList:
 	pop hl
 	ld a, [wBagScreenMode]
 	cp BAGSCREEN_MODE_ACHAT
-	jr z, .qtyDone ; the shop stock has no quantity column
+	jr z, .priceShow ; buy rows show the price like the vanilla mart list
 	cp BAGSCREEN_MODE_PC
 	jr z, .qtyById ; the box is a plain list: decide by id alone
 	ld a, [wBagScreenCompartment]
@@ -591,6 +718,21 @@ BagScreenDrawList:
 	call BagScreenDrawQty
 	ret
 .qtyDone
+	pop af ; discard the unused quantity
+	ret
+.priceShow
+	; vanilla mart list idiom (PrintListMenuEntries): the price goes one
+	; row below the name, right-aligned with the currency symbol; the
+	; buy flow's InitList set wItemPrices before the screen was opened
+	push hl
+	ld a, [wPokedexNum]
+	ld [wcf91], a
+	call GetItemPrice ; hItemPrice = 3-byte BCD, de = hItemPrice
+	pop hl
+	ld bc, SCREEN_WIDTH + 5 ; one row down and 5 columns right
+	add hl, bc
+	ld c, $a3 ; no leading zeroes, right-aligned, currency symbol, 3 bytes
+	call PrintBCDNumber
 	pop af ; discard the unused quantity
 	ret
 
@@ -626,15 +768,26 @@ BagScreenDrawQty:
 
 ; Draw the ▶ cursor at the highlighted row and refresh wMenuCursorLocation.
 BagScreenDrawCursor:
+	ld a, [wBagScreenMode]
+	cp BAGSCREEN_MODE_COMBAT
+	jr z, .battleErase
 	ld a, " "
 	Coorda 5, 4
 	Coorda 5, 6
 	Coorda 5, 8
 	Coorda 5, 10
+	jr .placeCursor
+.battleErase
+	ld a, " "
+	Coorda 6, 4
+	Coorda 6, 6
+	Coorda 6, 8
+	Coorda 6, 10
+.placeCursor
 	ld a, [wBagScreenEntryCount]
 	and a
 	ret z
-	; hl = wTileMap + 85 + 40*(cursor - scroll)
+	; hl = wTileMap + cursor column (85, or 86 in battle) + 40*(cursor - scroll)
 	ld a, [wBagScreenScroll]
 	ld c, a
 	ld a, [wBagScreenCursor]
@@ -651,7 +804,7 @@ BagScreenDrawCursor:
 	add a
 	add a ; a = 32*row
 	add b ; a = 40*row
-	add 85
+	call .cursorCol
 	ld c, a
 	ld b, 0
 	ld hl, wTileMap
@@ -686,13 +839,26 @@ BagScreenDrawCursor:
 	add a
 	add a ; a = 32*row
 	add b ; a = 40*row
-	add 85
+	call .cursorCol
 	ld c, a
 	ld b, 0
 	ld hl, wTileMap
 	add hl, bc
 	ld a, "▷" ; unfilled right arrow: swap marker
 	ld [hl], a
+	ret
+
+; a = 40*row from the caller; returns a = row offset + cursor column:
+; 85 overworld, 86 in battle (the wall adds one column)
+.cursorCol
+	add 85
+	ld b, a
+	ld a, [wBagScreenMode]
+	cp BAGSCREEN_MODE_COMBAT
+	jr nz, .gotCursorCol
+	inc b
+.gotCursorCol
+	ld a, b
 	ret
 
 ; Keep wBagScreenScroll within one screenful of wBagScreenCursor, and
@@ -1001,6 +1167,8 @@ BagScreenDrawDescription:
 	cp BAGSCREEN_MODE_PC
 	jr z, .itemDescription
 	cp BAGSCREEN_MODE_STOCK
+	jr z, .itemDescription
+	cp BAGSCREEN_MODE_COMBAT
 	jr z, .itemDescription
 	ld a, [wBagScreenEntryCount]
 	and a
