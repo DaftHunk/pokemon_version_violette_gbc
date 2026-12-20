@@ -1932,6 +1932,10 @@ INCLUDE "engine/menu/change_box_menu.asm"
 INCLUDE "engine/items/tm_prices.asm"
 INCLUDE "data/maps/collision_tile_ids.asm"
 
+SECTION "Item icon engine",ROMX,BANK[$43]
+INCLUDE "custom_functions/func_itemicons.asm"
+
+SECTION "Custom tilesets GFX",ROMX,BANK[$43]
 Lab_GFX:           INCBIN "gfx/tilesets/lab.2bpp"
 Lab_Block:         INCBIN "gfx/blocksets/lab.bst"
 Club_GFX:          INCBIN "gfx/tilesets/club.2bpp"

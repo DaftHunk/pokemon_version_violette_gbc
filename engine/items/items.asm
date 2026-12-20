@@ -3054,6 +3054,9 @@ TossItem_:
 	ret z ; return if the player chose No
 ; if the player chose Yes
 	push hl
+	ld a, [wBagScreenMode]
+	cp BAGSCREEN_MODE_PC
+	jr z, .listRemoval ; PC box tosses are plain list removals: the bag TM table must not move
 	ld a, [wcf91]
 	cp TM50_SUBSTITUTE + 1
 	jr nc, .listRemoval ; not a TM

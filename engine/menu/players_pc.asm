@@ -21,10 +21,11 @@ PlayerPCMenu:
 	ld [wCurrentMenuItem], a
 	ld hl, wMiscFlags
 	set BIT_NO_MENU_BUTTON_SOUND, [hl]
-	res BIT_NO_SPRITE_UPDATES, [hl]	;joenote - assigned this bit to track if withdrawing items
+	res BIT_NO_SPRITE_UPDATES, [hl]
 	call LoadScreenTilesFromBuffer2
+	callba MakeAndTransferOverworldBGMapAttributes_OpenText ; the bag screen pointed the icon cells at the borrowed palette in the BG attributes: recompute them from the map like a text box opening does
 	coord hl, 0, 0
-	ld b, $8
+	ld b, $6 ; 3 entries: one row less than the vanilla 4-entry menu
 	ld c, $e
 	call TextBoxBorder
 	call UpdateSprites
@@ -38,7 +39,7 @@ PlayerPCMenu:
 	ld [hli], a ; wTopMenuItemX
 	inc hl
 	inc hl
-	ld a, 3
+	ld a, 2
 	ld [hli], a ; wMaxMenuItem
 	ld a, A_BUTTON | B_BUTTON
 	ld [hli], a ; wMenuWatchedKeys
@@ -60,8 +61,7 @@ PlayerPCMenu:
 	jp z, PlayerPCWithdraw
 	dec a
 	jp z, PlayerPCDeposit
-	dec a
-	jp z, PlayerPCToss
+	jp ExitPlayerPC
 
 ExitPlayerPC:
 	ld a, [wMiscFlags]
@@ -84,196 +84,178 @@ ExitPlayerPC:
 	ld [wDoNotWaitForButtonPressAfterDisplayingText], a
 	ret
 
-PlayerPCDeposit:
-	xor a
-	ld [wCurrentMenuItem], a
-	ld [wListScrollOffset], a
-	ld a, [wNumBagItems]
-	and a
-	jr nz, .loop
-	ld hl, NothingToDepositText
-	call PrintText
-	jp PlayerPCMenu
-.loop
-	ld hl, WhatToDepositText
-	call PrintText
-	ld hl, wNumBagItems
-	ld a, l
-	ld [wListPointer], a
-	ld a, h
-	ld [wListPointer + 1], a
-	xor a
-	ld [wPrintItemPrices], a
-	ld a, ITEMLISTMENU
-	ld [wListMenuID], a
-	call DisplayListMenuID
-	jp c, PlayerPCMenu
-	call RectifyKeyItems
-	jr nz, .next
-; if it's not a key item, there can be more than one of the item
-	ld hl, DepositHowManyText
-	call PrintText
-	call DisplayChooseQuantityMenu
-	cp $ff
-	jp z, .loop
-.next
-	ld hl, wNumBoxItems
-	call AddItemToInventory
-	jr c, .roomAvailable
-	ld hl, NoRoomToStoreText
-	call PrintText
-	jp .loop
-.roomAvailable
-	ld hl, wNumBagItems
-	call RemoveItemFromInventory
-	call WaitForSoundToFinish
-	ld a, SFX_WITHDRAW_DEPOSIT
-	call PlaySound
-	call WaitForSoundToFinish
-	ld hl, ItemWasStoredText
-	call PrintText
-	jp .loop
-
+; the full screen PC box. A opens the Retirer/Jeter popup, B returns
+; to the PC menu.
 PlayerPCWithdraw:
 	xor a
 	ld [wCurrentMenuItem], a
 	ld [wListScrollOffset], a
-	
-	ld hl, wMiscFlags
-	set BIT_NO_SPRITE_UPDATES, [hl]	;joenote - assigned this bit to track if withdrawing items
-	
-	ld a, [wNumBoxItems]
-	and a
-	jr nz, .loop
-	ld hl, NothingStoredText
-	call PrintText
-	jp PlayerPCMenu
-.loop
-	ld hl, WhatToWithdrawText
-	call PrintText
-	ld hl, wNumBoxItems
-	ld a, l
-	ld [wListPointer], a
-	ld a, h
-	ld [wListPointer + 1], a
-	xor a
-	ld [wPrintItemPrices], a
-	ld a, ITEMLISTMENU
-	ld [wListMenuID], a
-	call DisplayListMenuID
+	ld [wBagScreenCursor], a ; start the box list from the top
+	ld [wBagScreenScroll], a
+.withdrawLoop
+	ld a, BAGSCREEN_MODE_PC
+	ld [wBagScreenMode], a
+	farcall BagScreen ; the PC box: carry clear = item chosen
 	jp c, PlayerPCMenu
-	call RectifyKeyItems
-	jr nz, .next
-; if it's not a key item, there can be more than one of the item
-	ld hl, WithdrawHowManyText
+; contextual popup: Retirer or Jeter
+	ld a, " "
+	Coorda 5, 4
+	Coorda 5, 6
+	Coorda 5, 8
+	Coorda 5, 10
+	call PlaceUnfilledArrowMenuCursor
+	xor a
+	ld [wMenuItemToSwap], a
+	ld a, WITHDRAW_TOSS_MENU_TEMPLATE
+	ld [wTextBoxID], a
+	call DisplayTextBoxID
+	ld hl, wTopMenuItemY
+	ld a, 11
+	ld [hli], a ; top menu item Y
+	ld a, 11
+	ld [hli], a ; top menu item X (cursor col; text starts at col 12)
+	xor a
+	ld [hli], a ; current menu item ID
+	inc hl
+	inc a
+	ld [hli], a ; max menu item ID
+	ld a, A_BUTTON | B_BUTTON
+	ld [hli], a ; menu watched keys
+	xor a
+	ld [hl], a ; old menu item id
+	call HandleMenuInput
+	call PlaceUnfilledArrowMenuCursor
+	bit 1, a
+	jp nz, .withdrawLoop ; B: back to the screen
+	ld a, [wCurrentMenuItem] ; 0 = Retirer, 1 = Jeter
+	and a
+	jr z, .withdrawItem
+; toss the chosen box entry
+	callba PCIsImportantItem
+	jr nc, .tossEntry
+.tooImportant
+	ld hl, PCTooImportantText
 	call PrintText
-	call DisplayChooseQuantityMenu
-	cp $ff
-	jp z, .loop
-.next
+	jp .withdrawLoop
+.tossEntry
+	call PCChooseQuantity
+	jp c, .withdrawLoop
+	ld hl, wNumBoxItems
+	call TossItem ; home trampoline: TossItem_ reads the list in hl
+	jp .withdrawLoop
+.withdrawItem
+	call PCChooseQuantity
+	jp c, .withdrawLoop
 	ld hl, wNumBagItems
-	call AddItemToInventory
-	jr c, .roomAvailable
+	call AddItemToInventory ; routed to the item's compartment
+	jr c, .withdrew
+.cannotCarry
 	ld hl, CantCarryMoreText
 	call PrintText
-	jp .loop
-.roomAvailable
+	jp .withdrawLoop
+.withdrew
 	ld hl, wNumBoxItems
 	call RemoveItemFromInventory
 	call WaitForSoundToFinish
 	ld a, SFX_WITHDRAW_DEPOSIT
 	call PlaySound
 	call WaitForSoundToFinish
+	ld a, [wcf91]
+	ld [wPokedexNum], a
+	call GetItemName ; the stored/withdrew texts read the name at wcd6d
 	ld hl, WithdrewItemText
 	call PrintText
-	jp .loop
+	jp .withdrawLoop
 
-PlayerPCToss:
+; the full screen bag in deposit mode: A hands the chosen item to the
+; PC box, B returns to the PC menu. Every pocket is reachable, so
+; Important items can be stored (the item id and source compartment
+; travel in wcf91 / wBagScreenCompartment).
+PlayerPCDeposit:
 	xor a
 	ld [wCurrentMenuItem], a
 	ld [wListScrollOffset], a
-	;flag that the displayed list is the PC item box, not the bag
-	;(makes item sorting target the box and blocks bag shortcuts)
-	ld hl, wMiscFlags
-	set BIT_NO_SPRITE_UPDATES, [hl]
-	ld a, [wNumBoxItems]
-	and a
-	jr nz, .loop
-	ld hl, NothingStoredText
-	call PrintText
-	jp PlayerPCMenu
-.loop
-	ld hl, WhatToTossText
-	call PrintText
-	ld hl, wNumBoxItems
-	ld a, l
-	ld [wListPointer], a
-	ld a, h
-	ld [wListPointer + 1], a
-	xor a
-	ld [wPrintItemPrices], a
-	ld a, ITEMLISTMENU
-	ld [wListMenuID], a
-	push hl
-	call DisplayListMenuID
-	pop hl
+	ld [wBagScreenCursor], a ; start the bag lists from the top
+	ld [wBagScreenScroll], a
+.depositLoop
+	ld a, BAGSCREEN_MODE_STOCK
+	ld [wBagScreenMode], a
+	farcall BagScreen ; the bag in deposit mode: carry clear = item chosen
 	jp c, PlayerPCMenu
-	push hl
-	call IsKeyItem
-	pop hl
-	ld a, 1
-	ld [wItemQuantity], a
-	ld a, [wIsKeyItem]
-	and a
-	jr nz, .next
 	ld a, [wcf91]
-	call IsItemHM
-	jr c, .next
-; if it's not a key item, there can be more than one of the item
-	push hl
-	ld hl, TossHowManyText
+	cp HM01_CUT
+	jr c, .depositItem
+	cp TM01_MEGA_PUNCH
+	jr nc, .depositItem
+; HMs stay with the player
+	ld hl, PCTooImportantText
 	call PrintText
-	call DisplayChooseQuantityMenu
-	pop hl
-	cp $ff
-	jp z, .loop
-.next
-	call TossItem ; disallows tossing key items
-	jp .loop
-	
+	jp .depositLoop
+.depositItem
+	call PCChooseQuantity
+	jp c, .depositLoop
+	ld hl, wNumBoxItems
+	call AddItemToInventory ; plain box insert (capacity 20 types)
+	jr nc, .noRoom
+	ld a, [wBagScreenCompartment]
+	cp BAGCOMPARTMENT_IMPORTANT
+	jr z, .depositImportant
+	cp BAGCOMPARTMENT_CT
+	jr z, .depositTM
+	cp BAGCOMPARTMENT_UTILITAIRE
+	jr z, .depositUtility
+	ld hl, wNumBagItems
+	jr .depositRemove
+.depositUtility
+	ld hl, wBagUtilityNum
+.depositRemove
+	call RemoveItemFromInventory
+	jr .stored
+.depositImportant
+	callba PCDepositImportant ; clear the bitmask bit
+	jr .stored
+.depositTM
+	callba PCDepositTM ; subtract from the bag TM table
+.stored
+	call WaitForSoundToFinish
+	ld a, SFX_WITHDRAW_DEPOSIT
+	call PlaySound
+	call WaitForSoundToFinish
+	ld a, [wcf91]
+	ld [wPokedexNum], a
+	call GetItemName ; the stored/withdrew texts read the name at wcd6d
+	ld hl, ItemWasStoredText
+	call PrintText
+	jp .depositLoop
+.noRoom
+	ld hl, NoRoomToStoreText
+	call PrintText
+	jp .depositLoop
 
-;joenote - This function not only checks for key items, but resets any of their quantities to 1
-RectifyKeyItems:
-	call IsKeyItem
+; prompt for the quantity, bounded by wMaxItemQuantity (the screen
+; sets it to the chosen entry's quantity); single copies skip the
+; prompt. Carry set = cancelled with B. [wItemQuantity] = quantity.
+PCChooseQuantity:
+	ld a, [wMaxItemQuantity]
+	dec a
+	jr z, .single
+	call DisplayChooseQuantityMenu
+	inc a
+	jr z, .cancelled
+	and a
+	ret
+.single
 	ld a, 1
 	ld [wItemQuantity], a
-	ld a, [wIsKeyItem]
 	and a
-	ret z
-	push af
-	ld a, [wListPointer]
-	ld l, a
-	ld a, [wListPointer + 1]
-	ld h, a
-	inc hl
-	inc hl
-	ld a, [wWhichPokemon]
-	push bc
-	ld c, a
-	ld b, 0
-	add hl, bc
-	add hl, bc
-	pop bc
-	ld a, 1
-	ld [hl], a
-	pop af
 	ret
-
+.cancelled
+	scf
+	ret
 
 PlayersPCMenuEntries:
 	db   "Retirer objet"
 	next "Stocker objet"
-	next "Jeter objet"
 	next "Déconnexion@"
 
 TurnedOnPC2Text:
@@ -284,50 +266,22 @@ WhatDoYouWantText:
 	TX_FAR _WhatDoYouWantText
 	db "@"
 
-WhatToDepositText:
-	TX_FAR _WhatToDepositText
-	db "@"
-
-DepositHowManyText:
-	TX_FAR _DepositHowManyText
-	db "@"
-
 ItemWasStoredText:
 	TX_FAR _ItemWasStoredText
-	db "@"
-
-NothingToDepositText:
-	TX_FAR _NothingToDepositText
 	db "@"
 
 NoRoomToStoreText:
 	TX_FAR _NoRoomToStoreText
 	db "@"
 
-WhatToWithdrawText:
-	TX_FAR _WhatToWithdrawText
-	db "@"
-
-WithdrawHowManyText:
-	TX_FAR _WithdrawHowManyText
-	db "@"
-
 WithdrewItemText:
 	TX_FAR _WithdrewItemText
-	db "@"
-
-NothingStoredText:
-	TX_FAR _NothingStoredText
 	db "@"
 
 CantCarryMoreText:
 	TX_FAR _CantCarryMoreText
 	db "@"
 
-WhatToTossText:
-	TX_FAR _WhatToTossText
-	db "@"
-
-TossHowManyText:
-	TX_FAR _TossHowManyText
+PCTooImportantText:
+	TX_FAR _TooImportantToTossText
 	db "@"

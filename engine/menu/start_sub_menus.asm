@@ -349,6 +349,7 @@ StartMenu_Item:
 .notInCableClubRoom
 	xor a
 	ld [wPrintItemPrices], a
+	ld [wBagScreenMode], a ; the START menu always opens the bag screen
 	ld a, [wBagSavedMenuItem]
 	ld [wCurrentMenuItem], a
 	farcall BagScreen ; full screen bag: carry clear = item chosen

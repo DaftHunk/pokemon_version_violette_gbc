@@ -47,6 +47,13 @@ BAGCOMPARTMENT_IMPORTANT  EQU 2
 BAGCOMPARTMENT_CT         EQU 3 ; TMs followed by HMs in one pocket
 BAGCOMPARTMENT_COUNT      EQU 4
 
+; bag screen modes (wBagScreenMode)
+BAGSCREEN_MODE_SAC    EQU 0 ; START menu bag
+BAGSCREEN_MODE_ACHAT  EQU 1 ; mart shop stock
+BAGSCREEN_MODE_VENTE  EQU 2 ; mart sell: the bag, prices at selection
+BAGSCREEN_MODE_PC     EQU 3 ; player PC: the box, withdraw/toss popup
+BAGSCREEN_MODE_STOCK  EQU 4 ; player PC: the bag, A deposits the item
+
 HOF_MON           EQU $10
 HOF_TEAM          EQU PARTY_LENGTH * HOF_MON
 HOF_TEAM_CAPACITY EQU 50
@@ -110,6 +117,7 @@ TWO_OPTION_MENU                   EQU $14
 BUY_SELL_QUIT_MENU                EQU $15
 JP_POKEDEX_MENU_TEMPLATE          EQU $1a
 SAFARI_BATTLE_MENU_TEMPLATE       EQU $1b
+WITHDRAW_TOSS_MENU_TEMPLATE       EQU $1c
 
 ; two option menu constants
 YES_NO_MENU       EQU 0

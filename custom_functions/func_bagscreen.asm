@@ -1,6 +1,11 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Full screen bag
 ; Replaces DisplayListMenuID in the START menu item flow.
+; Also the mart screens and the player PC: wBagScreenMode picks the
+; bag (SAC), the shop stock (ACHAT), the bag in sell mode (VENTE,
+; Important/HMs refused), the PC box (PC, single list, no arrows)
+; or the bag in deposit mode (STOCK: A hands the item to the caller
+; which stores it in the PC box).
 ; Layout (20x18), based on the mart buy list (LIST_MENU_BOX geometry):
 ;   rows 0-2   banner: ◄ $D3 (0,1), compartment name (2,1),
 ;              count/capacity (14-18,1), ► $D4 (19,1)
@@ -8,7 +13,8 @@
 ;   rows 8-12  item icon frame (cols 0-4), 3x3 icon at (1,9)-(3,11)
 ;              drawn by BagScreenDrawIcon from the item icon gfx
 ;   rows 4-11  four entries: ▶ (5,Y), name (6,Y), ×N (14-16,Y+1), Y = 4,6,8,10
-;   rows 3-11  list right wall (19), ▼ at (18,11) when items sit below
+;   rows 3-11  list right wall (19), $D5 at (18,11) when items sit below,
+;              $D6 at (18,3) when items sit above the window
 ;   rows 12-17 description box: 2 lines at (1,14) and (1,16),
 ;              no scrolling, no button wait (BagScreenPrintItemDescription)
 ; Input: none. Output: carry clear = item chosen ([wcf91] = item id,
@@ -89,6 +95,11 @@ BagScreen:
 
 .selectPressed
 	; manual reorder (Objet/Utilitaire only, like the party menu swap)
+	ld a, [wBagScreenMode]
+	cp BAGSCREEN_MODE_ACHAT
+	jp z, .poll ; no reorder on the shop stock
+	cp BAGSCREEN_MODE_PC
+	jp z, .poll ; fixed box order on the PC screen
 	ld a, [wBagScreenCompartment]
 	cp BAGCOMPARTMENT_OBJET
 	jr z, .swapAllowed
@@ -147,6 +158,11 @@ BagScreen:
 	jp .poll
 
 .leftPressed
+	ld a, [wBagScreenMode]
+	cp BAGSCREEN_MODE_ACHAT
+	jp z, .poll ; the shop stock is a single list
+	cp BAGSCREEN_MODE_PC
+	jp z, .poll ; the PC box is a single list
 	ld a, [wBagScreenCompartment]
 	and a
 	jr z, .wrapLeft
@@ -164,6 +180,11 @@ BagScreen:
 	jp .mainLoop
 
 .rightPressed
+	ld a, [wBagScreenMode]
+	cp BAGSCREEN_MODE_ACHAT
+	jp z, .poll ; the shop stock is a single list
+	cp BAGSCREEN_MODE_PC
+	jp z, .poll ; the PC box is a single list
 	ld a, [wBagScreenCompartment]
 	inc a
 	cp BAGCOMPARTMENT_COUNT
@@ -174,6 +195,11 @@ BagScreen:
 .startPressed
 	xor a
 	ld [wBagScreenSwapIndex], a ; a sort reshuffles the list: drop any grab
+	ld a, [wBagScreenMode]
+	cp BAGSCREEN_MODE_ACHAT
+	jp z, .poll ; shop stock order is fixed
+	cp BAGSCREEN_MODE_PC
+	jp z, .poll ; the box order is fixed
 	ld a, [wBagScreenCompartment]
 	cp BAGCOMPARTMENT_OBJET
 	jr z, .sortList
@@ -192,14 +218,35 @@ BagScreen:
 	ld a, [wBagScreenEntryCount]
 	and a
 	jp z, .poll
+	ld a, [wBagScreenMode]
+	cp BAGSCREEN_MODE_VENTE
+	jr nz, .chooseItem
+	; selling: Important and HMs never leave the bag
+	ld a, [wBagScreenCompartment]
+	cp BAGCOMPARTMENT_IMPORTANT
+	jr z, .cannotSell
+	cp BAGCOMPARTMENT_CT
+	jr nz, .chooseItem
+	ld a, [wBagScreenCursor]
+	call BagScreenGetEntry
+	jp c, .poll
+	ld [wcf91], a
+	cp TM01_MEGA_PUNCH
+	jr nc, .chooseItem ; a TM is sellable
+.cannotSell
+	ld hl, BagScreenCannotSellText
+	call PrintText
+	call BagScreenRefresh
+	jp .mainLoop
+.chooseItem
 	ld a, [wBagScreenCursor]
 	call BagScreenGetEntry
 	jp c, .poll
 	ld [wcf91], a
 	call BagScreenPressSound
-	call HideItemIcon ; keep the frame/icon during the popup, repair after
-	ld a, b
-	ld [wMaxItemQuantity], a ; bound for the toss quantity prompt
+	ld a, b ; quantity: stash it before the callba clobbers b
+	ld [wMaxItemQuantity], a ; bound for the quantity prompt
+	callba HideItemIcon ; keep the frame/icon during the popup, repair after
 	ld a, [wBagScreenCursor]
 	ld [wWhichPokemon], a
 	ld a, [wBagScreenScroll]
@@ -228,7 +275,7 @@ BagScreen:
 	jp .poll
 .normalB
 	call BagScreenPressSound
-	call EndItemIconSession ; reset state, borrowed palette and sprite flag
+	callba EndItemIconSession ; reset state, borrowed palette and sprite flag
 	ld a, 1
 	ld [wUpdateSpritesEnabled], a ; bring the overworld sprites back
 	call UpdateSprites
@@ -297,10 +344,16 @@ BagScreenDrawFrame:
 	coord hl, 0, 0
 	lb bc, 1, 18
 	call TextBoxBorder
+	ld a, [wBagScreenMode]
+	cp BAGSCREEN_MODE_ACHAT
+	jr z, .noArrows ; the shop stock is a single list
+	cp BAGSCREEN_MODE_PC
+	jr z, .noArrows ; the PC box is a single list
 	ld a, $D3 ; ◄
 	Coorda 0, 1
 	ld a, $D4 ; ►
 	Coorda 19, 1
+.noArrows
 	; description box (rows 12-17), text lines at (1,14) and (1,16)
 	coord hl, 0, 12
 	lb bc, 4, 18
@@ -333,7 +386,12 @@ BagScreenDrawFrame:
 	add hl, de
 	dec b
 	jr nz, .rightWallLoop
-	; compartment name
+	; compartment name (bag screens) or shop title (buy mode)
+	ld a, [wBagScreenMode]
+	cp BAGSCREEN_MODE_ACHAT
+	jr z, .buyTitle
+	cp BAGSCREEN_MODE_PC
+	jr z, .pcTitle
 	ld a, [wBagScreenCompartment]
 	add a
 	ld e, a
@@ -346,7 +404,38 @@ BagScreenDrawFrame:
 	ld d, a
 	coord hl, 1, 1
 	call PlaceString
-	; entry count / capacity
+	jr .bannerNumbers
+.buyTitle
+	coord hl, 1, 1
+	ld de, BagScreenBuyTitle
+	call PlaceString
+	jr .bannerNumbers
+.pcTitle
+	coord hl, 1, 1
+	ld de, BagScreenPCTitleText
+	call PlaceString
+.bannerNumbers
+	; entry count / capacity (bag screens) or money (mart screens)
+	ld a, [wBagScreenMode]
+	and a
+	jr z, .bagNumbers
+	cp BAGSCREEN_MODE_STOCK
+	jr z, .bagNumbers ; deposit screens keep the bag banner
+	cp BAGSCREEN_MODE_PC
+	jr z, .pcNumbers
+	call BagScreenDrawMoney
+	jr .sortHint
+.pcNumbers
+	ld a, [wBagScreenEntryCount]
+	coord hl, 14, 1
+	call .drawNumber2
+	ld a, "/"
+	Coorda 16, 1
+	ld a, PC_ITEM_CAPACITY
+	coord hl, 17, 1
+	call .drawNumber2
+	jr .sortHint
+.bagNumbers
 	ld a, [wBagScreenEntryCount]
 	coord hl, 14, 1
 	call .drawNumber2
@@ -360,13 +449,25 @@ BagScreenDrawFrame:
 	ld a, [hl]
 	coord hl, 17, 1
 	call .drawNumber2
-	; START sort hint in the left panel, only where sorting works
+.sortHint
+	; left panel hint: START sort hint where sorting works, "Sac" label
+	; above the owned count in buy mode
 	; (DrawFrame clears the screen first, so skipping is enough to hide it)
+	ld a, [wBagScreenMode]
+	cp BAGSCREEN_MODE_ACHAT
+	jr z, .drawBagLabel ; buy mode: "Sac" label above the owned count
+	cp BAGSCREEN_MODE_PC
+	ret z ; no sort hint on the PC box
 	ld a, [wBagScreenCompartment]
 	cp BAGCOMPARTMENT_OBJET
 	jr z, .drawSortHint
 	cp BAGCOMPARTMENT_UTILITAIRE
 	jr z, .drawSortHint
+	ret
+.drawBagLabel
+	coord hl, 1, 4
+	ld de, BagScreenBagLabelText
+	call PlaceString
 	ret
 .drawSortHint
 	coord hl, 1, 4
@@ -425,9 +526,17 @@ BagScreenDrawList:
 	add 3
 	coord hl, 6, 10
 	call .drawRow
-	; ▼ inside the right wall when items sit below the window
+	; scroll arrows inside the right wall: $D6 above (18,3) when items
+	; sit above the window, $D5 below (18,11) when items sit below
 	ld a, " "
+	Coorda 18, 3
 	Coorda 18, 11
+	ld a, [wBagScreenScroll]
+	and a
+	jr z, .noUpArrow
+	ld a, $D6
+	Coorda 18, 3
+.noUpArrow
 	ld a, [wBagScreenScroll]
 	add 4
 	ld b, a
@@ -435,7 +544,7 @@ BagScreenDrawList:
 	cp b
 	jr c, .noDownArrow
 	jr z, .noDownArrow
-	ld a, "▼"
+	ld a, $D5
 	Coorda 18, 11
 .noDownArrow
 	ret
@@ -454,14 +563,27 @@ BagScreenDrawList:
 	call GetItemName ; de = wcd6d, preserves hl and bc
 	call PlaceString
 	pop hl
+	ld a, [wBagScreenMode]
+	cp BAGSCREEN_MODE_ACHAT
+	jr z, .qtyDone ; the shop stock has no quantity column
+	cp BAGSCREEN_MODE_PC
+	jr z, .qtyById ; the box is a plain list: decide by id alone
 	ld a, [wBagScreenCompartment]
 	cp BAGCOMPARTMENT_IMPORTANT
 	jr z, .qtyDone ; unique items show no quantity
+.qtyById
 	ld a, [wPokedexNum]
 	cp TM01_MEGA_PUNCH
 	jr nc, .qtyShow ; TMs are stackable: show their quantity
 	cp HM01_CUT
 	jr nc, .qtyDone ; HMs are unique
+	; box Important items are unique too: hide their ×1
+	push hl
+	ld a, [wPokedexNum]
+	ld [wcf91], a ; PCIsImportantItem reads wcf91
+	call PCIsImportantItem ; same bank
+	pop hl
+	jr c, .qtyDone ; DrawDescription rewrites wcf91 after DrawList
 .qtyShow
 	ld bc, SCREEN_WIDTH + 8 ; one row down, cols 14-16
 	add hl, bc
@@ -573,8 +695,22 @@ BagScreenDrawCursor:
 	ld [hl], a
 	ret
 
-; Keep wBagScreenScroll within one screenful of wBagScreenCursor.
+; Keep wBagScreenScroll within one screenful of wBagScreenCursor, and
+; fill the window: never scroll past the point where blank rows would
+; show below the last entry (short lists pin the window to the top).
 BagScreenAdjustScroll:
+	ld a, [wBagScreenEntryCount]
+	sub 4
+	jr nc, .gotMaxScroll
+	xor a
+.gotMaxScroll
+	ld b, a ; b = max scroll = entry count - 4
+	ld a, [wBagScreenScroll]
+	cp b
+	jr c, .cursorClamp
+	ld a, b
+	ld [wBagScreenScroll], a
+.cursorClamp
 	ld a, [wBagScreenScroll]
 	ld b, a
 	ld a, [wBagScreenCursor]
@@ -601,6 +737,42 @@ BagScreenAdjustScroll:
 ; carry clear: a = item id, b = quantity. Carry set: out of range.
 BagScreenGetEntry:
 	ld c, a
+	ld a, [wBagScreenMode]
+	cp BAGSCREEN_MODE_ACHAT
+	jr nz, .notShop
+	; shop stock: single item ids, $FF-terminated, no quantities
+	ld a, c
+	ld e, a
+	ld d, 0
+	ld hl, wItemList
+	inc hl ; skip the entry count byte: LoadItemList copies count first
+	add hl, de
+	ld a, [hl]
+	cp $ff
+	jp z, .outOfRange
+	ld b, 99 ; full quantity for the buy prompt
+	and a
+	ret
+.notShop
+	cp BAGSCREEN_MODE_PC
+	jr nz, .fromBag
+	; PC box: count byte, then id+qty pairs, $FF-terminated
+	ld a, [wNumBoxItems]
+	cp c
+	jp z, .outOfRange
+	jp c, .outOfRange
+	ld a, c
+	add a
+	ld e, a
+	ld d, 0
+	ld hl, wNumBoxItems
+	inc hl
+	add hl, de
+	ld a, [hli]
+	ld b, [hl]
+	and a
+	ret
+.fromBag
 	ld a, [wBagScreenCompartment]
 	and a
 	jr z, .fromObjet
@@ -736,6 +908,27 @@ BagScreenGetEntry:
 
 ; a = number of entries in the active compartment
 BagScreenCountEntries:
+	ld a, [wBagScreenMode]
+	cp BAGSCREEN_MODE_ACHAT
+	jr nz, .notShop
+	ld hl, wItemList
+	inc hl ; skip the entry count byte: LoadItemList copies count first
+	ld c, 0
+.shopLoop
+	ld a, [hli]
+	cp $ff
+	jr z, .shopDone
+	inc c
+	jr .shopLoop
+.shopDone
+	ld a, c
+	ret
+.notShop
+	cp BAGSCREEN_MODE_PC
+	jr nz, .fromBag
+	ld a, [wNumBoxItems]
+	ret
+.fromBag
 	ld a, [wBagScreenCompartment]
 	and a
 	jr z, .objet
@@ -793,12 +986,53 @@ BagScreenCountEntries:
 	ld a, c
 	ret
 
-; Print the highlighted item's description in the compact description box.
+; Print the highlighted item's description (bag and buy mode) or the
+; vendor's line (sell mode) in the compact description box. In every
+; mode the highlighted item id lands in wcf91: the icon and the mart's
+; GetItemPrice both read it.
 BagScreenDrawDescription:
 	; blank the text lines first (rows 13-16, inside the box)
 	coord hl, 1, 13
 	lb bc, 4, 18
 	call ClearScreenArea
+	ld a, [wBagScreenMode]
+	and a
+	jr z, .itemDescription
+	cp BAGSCREEN_MODE_PC
+	jr z, .itemDescription
+	cp BAGSCREEN_MODE_STOCK
+	jr z, .itemDescription
+	ld a, [wBagScreenEntryCount]
+	and a
+	jr z, .vendorLine
+	ld a, [wBagScreenCursor]
+	call BagScreenGetEntry
+	jr c, .vendorLine
+	ld [wcf91], a
+.vendorLine
+	ld a, [wBagScreenMode]
+	cp BAGSCREEN_MODE_ACHAT
+	jr nz, .sellingLine
+	; buy mode: owned count below the "Sac" label at (1,6), then the
+	; item description where the vendor line used to sit
+	ld a, [wBagScreenEntryCount]
+	and a
+	ret z
+	ld a, [wBagScreenCursor]
+	call BagScreenGetEntry
+	ret c
+	ld [wcf91], a
+	call BagScreenDrawOwnedCount
+	jr .itemDescription
+.sellingLine
+	coord hl, 1, 14
+	ld de, BagScreenSellingLine1
+	call PlaceString
+	coord hl, 1, 16
+	ld de, BagScreenSellingLine2
+	call PlaceString
+	ret
+.itemDescription
 	ld a, [wBagScreenEntryCount]
 	and a
 	ret z
@@ -831,7 +1065,7 @@ BagScreenDrawIcon:
 .sessionOn
 	; keep the erase paths restoring the description box top border:
 	; these cells hold it for the whole screen lifetime
-	call SaveItemFrameTiles
+	callba SaveItemFrameTiles ; cross-bank: the icon engine moved to its own bank
 	ld a, [wBagScreenEntryCount]
 	and a
 	jr z, .emptyIcon
@@ -886,15 +1120,15 @@ BagScreenDrawIcon:
 	ld [hli], a
 	inc a
 	ld [hl], a
-	call SetItemIconColor ; GBC: point the 9 cells at the borrowed palette
-	call ForceEnhancedBGPPalRefill ; serve the borrowed slot immediately
+	callba SetItemIconColor ; GBC: point the 9 cells at the borrowed palette
+	callba ForceEnhancedBGPPalRefill ; serve the borrowed slot immediately
 	ret
 .emptyIcon
 	; empty list or item without an icon: blank cells in the frame
-	call ClearItemIconCells
+	callba ClearItemIconCells
 	ld a, $FF
 	ld [wItemIconState], a
-	call ForceEnhancedBGPPalRefill
+	callba ForceEnhancedBGPPalRefill
 	ret
 
 ; swap the 2-byte entries (id, quantity) at absolute indices b and c
@@ -967,3 +1201,116 @@ BagScreenStartLogo:
 	db $CC, $CD, $CE, "@"
 BagScreenTriText:
 	db "Tri@"
+BagScreenBagLabelText:
+	db "Sac@"
+
+; Print the player's money in the banner, cols 12-18. DisplayMoneyBox
+; idiom: write the currency string first, then the BCD number over its
+; leading spaces so the ¥ stays put at the right edge.
+; buy mode: print the owned total of the stock item in [wcf91] below the
+; "Sac" label, at (1,6)-(3,6)
+BagScreenDrawOwnedCount:
+	ld a, [wcf91]
+	ld e, a
+	callba GetBagItemQuantity ; d = owned across compartments
+	ld a, d
+	cp 99
+	jr c, .gotCount
+	ld a, 99
+.gotCount
+	cp 10
+	jr nc, .twoDigits
+	add "0"
+	ld d, a
+	coord hl, 1, 6
+	ld a, "×"
+	ld [hli], a
+	ld a, d
+	ld [hli], a
+	ld a, " "
+	ld [hl], a
+	ret
+.twoDigits
+	ld e, "0"
+.tensLoop
+	inc e
+	sub 10
+	cp 10
+	jr nc, .tensLoop
+	add "0" ; ones digit
+	ld d, a
+	coord hl, 1, 6
+	ld a, "×"
+	ld [hli], a
+	ld a, e
+	ld [hli], a
+	ld a, d
+	ld [hl], a
+	ret
+
+BagScreenDrawMoney:
+	coord hl, 12, 1
+	ld de, BagScreenCurrencyText
+	call PlaceString
+	coord hl, 12, 1
+	ld de, wPlayerMoney
+	ld c, LEADING_ZEROES | 3
+	call PrintBCDNumber
+	ret
+
+BagScreenCurrencyText:
+	db "      ¥@"
+
+BagScreenBuyTitle:
+	db "Achat@"
+BagScreenPCTitleText:
+	db "PC@"
+BagScreenSellingLine1:
+	db "Que désires-tu@"
+BagScreenSellingLine2:
+	db "vendre?@"
+
+BagScreenCannotSellText:
+	TX_FAR _TooImportantToTossText
+	db "@"
+
+; a = number of sellable entries in the bag: Objet, Utilitaire and the
+; owned TMs (HMs and Important are never sold)
+MartBagSellableCount:
+	ld a, [wNumBagItems]
+	ld b, a
+	ld a, [wBagUtilityNum]
+	add b
+	ld b, a
+	ld hl, wBagTMQuantities
+	ld d, NUM_TMS
+.tmLoop
+	ld a, [hli]
+	and a
+	jr z, .tmNext
+	inc b
+.tmNext
+	dec d
+	jr nz, .tmLoop
+	ld a, b
+	and a
+	ret
+
+; sell [wItemQuantity] copies of the TM in [wcf91]; the quantity prompt
+; already bounds the amount to the owned quantity
+MartSellTM:
+	ld a, [wcf91]
+	sub TM01_MEGA_PUNCH
+	ld e, a
+	ld d, 0
+	ld hl, wBagTMQuantities
+	add hl, de
+	ld a, [wItemQuantity]
+	ld b, a
+	ld a, [hl]
+	sub b
+	jr nc, .store
+	xor a
+.store
+	ld [hl], a
+	ret

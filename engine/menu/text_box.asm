@@ -215,6 +215,11 @@ TextBoxTextAndCoordTable:
 	dw JapanesePokedexMenu
 	db 12,10 ; text coordinates
 
+	db WITHDRAW_TOSS_MENU_TEMPLATE
+	db 10,10,19,14 ; text box coordinates
+	dw WithdrawTossText
+	db 12,11 ; text coordinates
+
 ; note that there is no terminator
 
 BuySellQuitText:
@@ -224,6 +229,10 @@ BuySellQuitText:
 
 UseTossText:
 	db   "Util."
+	next "Jeter@"
+
+WithdrawTossText:
+	db   "Retirer"
 	next "Jeter@"
 
 JapaneseSaveMessageText:

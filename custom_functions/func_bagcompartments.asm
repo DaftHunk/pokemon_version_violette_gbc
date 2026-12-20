@@ -472,3 +472,62 @@ ObjetCompartmentFullText:
 UtilityCompartmentFullText:
 	TX_FAR _CompartmentUtilityFullText
 	db "@"
+
+; Checks if the item in [wcf91] is an Important pocket item.
+; Out: carry set if it is
+; Clobbers a, c, hl
+PCIsImportantItem:
+	ld a, [wcf91]
+	ld hl, ImportantItemsOrder
+	ld bc, ImportantItemsOrderEnd - ImportantItemsOrder
+.loop
+	cp [hl]
+	jr z, .found
+	inc hl
+	dec c
+	jr nz, .loop
+	and a ; not an Important item
+	ret
+.found
+	scf
+	ret
+
+; Deposit of an Important item: the copy now lives in the PC box,
+; clear its bitmask bit.
+; Clobbers a, b, c, hl
+PCDepositImportant:
+	ld a, [wcf91]
+	ld hl, ImportantItemsOrder
+	ld bc, ImportantItemsOrderEnd - ImportantItemsOrder
+	ld b, 0
+.loop
+	cp [hl]
+	jr z, .found
+	inc hl
+	inc b
+	dec c
+	jr nz, .loop
+	ret ; not an Important item: nothing to clear
+.found
+	ld hl, wBagImportantBitmask
+	jp ClearBagBit
+
+; Deposit of [wItemQuantity] copies of the TM in [wcf91]: subtract
+; them from the bag TM table (clamped at zero, like the mart sell path)
+; Clobbers a, b, hl
+PCDepositTM:
+	ld a, [wcf91]
+	sub TM01_MEGA_PUNCH
+	ld e, a
+	ld d, 0
+	ld hl, wBagTMQuantities
+	add hl, de
+	ld a, [wItemQuantity]
+	ld b, a
+	ld a, [hl]
+	sub b
+	jr nc, .stored
+	xor a ; never store below zero
+.stored
+	ld [hl], a
+	ret

@@ -3827,6 +3827,9 @@ wBagScreenDescEntry:: ; dee3
 wBagScreenSwapIndex:: ; dee8
 ; SELECT reorder: grabbed entry index + 1, 0 = none. Objet/Utilitaire only
 	ds 1
+wBagScreenMode:: ; dee9
+; BAGSCREEN_MODE_* value; every caller sets it before calling BagScreen
+	ds 1
 
 SECTION "Follower Idle", WRAM0[$df00]
 wFollowerIdleScratch:: ; df00

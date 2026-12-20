@@ -36,41 +36,28 @@ DisplayPokemartDialogue_:
 	dec a ; quitting?
 	jp z, .done
 .sellMenu
-
-; the same variables are set again below, so this code has no effect
-	xor a
-	ld [wPrintItemPrices], a
 	ld a, INIT_BAG_ITEM_LIST
 	ld [wInitListType], a
-	callab InitList
-
-	ld a, [wNumBagItems]
+	callab InitList ; sets wItemPrices for GetItemPrice
+	callba MartBagSellableCount
 	and a
 	jp z, .bagEmpty
+	xor a
+	ld [wBagScreenCursor], a ; start the mart lists from the top: the
+	ld [wBagScreenScroll], a ; persisted bag position does not fit them
 	ld hl, PokemonSellingGreetingText
 	call PrintText
 	call SaveScreenTilesToBuffer1 ; save screen
 .sellMenuLoop
-	call LoadScreenTilesFromBuffer1 ; restore saved screen
-	ld a, MONEY_BOX
-	ld [wTextBoxID], a
-	call DisplayTextBoxID ; draw money text box
-	ld hl, wNumBagItems
-	ld a, l
-	ld [wListPointer], a
-	ld a, h
-	ld [wListPointer + 1], a
-	xor a
-	ld [wPrintItemPrices], a
-	ld [wCurrentMenuItem], a
-	ld a, ITEMLISTMENU
-	ld [wListMenuID], a
-	call DisplayListMenuID
+	ld a, BAGSCREEN_MODE_VENTE
+	ld [wBagScreenMode], a
+	farcall BagScreen ; the bag in sell mode: carry clear = item chosen
 	jp c, .returnToMainPokemartMenu ; if the player closed the menu
 .confirmItemSale ; if the player is trying to sell a specific item
 	ld a, PRICEDITEMLISTMENU
 	ld [wListMenuID], a
 	ld [hHalveItemPrices], a ; halve prices when selling
+	call GetItemPrice ; the screen chose the item: fill hItemPrice
 	call DisplayChooseQuantityMenu
 	inc a
 	jr z, .sellMenuLoop ; if the player closed the choose quantity menu with the B button
@@ -99,9 +86,29 @@ DisplayPokemartDialogue_:
 	inc a
 	ld [wBoughtOrSoldItemInMart], a
 .skipSettingFlag1
-	call AddAmountSoldToMoney
+	ld de, wPlayerMoney + 2
+	ld hl, $ffa1 ; total price of items
+	ld c, 3 ; length of money in bytes
+	predef AddBCDPredef ; add without the vanilla money box redraw: the
+	; bag screen owns the money display in mart mode
+	ld a, SFX_PURCHASE
+	call PlaySoundWaitForCurrent
+	call WaitForSoundToFinish
+	; remove the sold quantity from the pocket that owns the item
+	ld a, [wBagScreenCompartment]
+	cp BAGCOMPARTMENT_UTILITAIRE
+	jr z, .soldUtility
+	cp BAGCOMPARTMENT_CT
+	jr z, .soldTM
 	ld hl, wNumBagItems
 	call RemoveItemFromInventory
+	jp .sellMenuLoop
+.soldUtility
+	ld hl, wBagUtilityNum
+	call RemoveItemFromInventory
+	jp .sellMenuLoop
+.soldTM
+	callba MartSellTM
 	jp .sellMenuLoop
 .bagEmpty
 	ld hl, PokemartItemBagEmptyText
@@ -109,39 +116,25 @@ DisplayPokemartDialogue_:
 	call SaveScreenTilesToBuffer1
 	jp .returnToMainPokemartMenu
 .buyMenu
-
-; the same variables are set again below, so this code has no effect
-	ld a, 1
-	ld [wPrintItemPrices], a
 	ld a, INIT_OTHER_ITEM_LIST
 	ld [wInitListType], a
-	callab InitList
-
+	callab InitList ; sets wItemPrices for GetItemPrice
+	xor a
+	ld [wBagScreenCursor], a ; start the mart lists from the top: the
+	ld [wBagScreenScroll], a ; persisted bag position does not fit them
 	ld hl, PokemartBuyingGreetingText
 	call PrintText
 	call SaveScreenTilesToBuffer1
 .buyMenuLoop
-	call LoadScreenTilesFromBuffer1
-	ld a, MONEY_BOX
-	ld [wTextBoxID], a
-	call DisplayTextBoxID
-	ld hl, wItemList
-	ld a, l
-	ld [wListPointer], a
-	ld a, h
-	ld [wListPointer + 1], a
-	xor a
-	ld [wCurrentMenuItem], a
-	inc a
-	ld [wPrintItemPrices], a
-	inc a ; a = 2 (PRICEDITEMLISTMENU)
+	ld a, BAGSCREEN_MODE_ACHAT
+	ld [wBagScreenMode], a
+	farcall BagScreen ; shop stock on the bag screen: carry clear = item chosen
+	jp c, .returnToMainPokemartMenu ; if the player closed the menu
+	ld a, PRICEDITEMLISTMENU
 	ld [wListMenuID], a
-	call DisplayListMenuID
-	jr c, .returnToMainPokemartMenu ; if the player closed the menu
-	ld a, 99
-	ld [wMaxItemQuantity], a
 	xor a
 	ld [hHalveItemPrices], a ; don't halve item prices when buying
+	call GetItemPrice ; the screen chose the item: fill hItemPrice
 	call DisplayChooseQuantityMenu
 	inc a
 	jr z, .buyMenuLoop ; if the player closed the choose quantity menu with the B button
@@ -172,7 +165,12 @@ DisplayPokemartDialogue_:
 	ld hl, wNumBagItems
 	call AddItemToInventory
 	jr nc, .bagFull
-	call SubtractAmountPaidFromMoney
+	ld de, wPlayerMoney + 2
+	ld hl, hMoney + 2 ; total price of items
+	ld c, 3 ; length of money in bytes
+	predef SubBCDPredef ; subtract without the vanilla money box redraw:
+	; the bag screen owns the money display in mart mode (the funds check
+	; above already ran the same comparison)
 	ld a, [wBoughtOrSoldItemInMart]
 	and a
 	jr nz, .skipSettingFlag2
@@ -186,7 +184,10 @@ DisplayPokemartDialogue_:
 	call PrintText
 	jp .buyMenuLoop
 .returnToMainPokemartMenu
+	callba EndItemIconSession ; direct buy exits skip the screen's B path
+	call UpdateSprites
 	call LoadScreenTilesFromBuffer1
+	callba MakeAndTransferOverworldBGMapAttributes_OpenText ; the bag screen pointed the icon cells at the borrowed palette in the BG attributes: recompute them from the map like a text box opening does
 	ld a, MONEY_BOX
 	ld [wTextBoxID], a
 	call DisplayTextBoxID
