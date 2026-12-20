@@ -2698,6 +2698,19 @@ wBagItems:: ; d352
 wBagItemsTerminator::	;holds FF when the bag becomes full
 	ds 1 ; end
 
+wBagImportantBitmask::	; one owned bit per item in ImportantItemsOrder
+	ds IMPORTANT_BITMASK_BYTES
+wBagUtilityNum::
+	ds 1
+wBagUtilityItems::
+	ds UTILITY_ITEM_CAPACITY * 2
+wBagUtilityTerminator::	;holds FF when the utility list becomes full
+	ds 1
+wBagTMQuantities::	; one quantity byte per TM, indexed by TM id - TM01
+	ds NUM_TMS
+wBagHMBitmask::	; one owned bit per HM, indexed by HM id - HM01
+	ds 1
+
 wPlayerMoney:: ; d38f
 	ds 3 ; BCD
 
@@ -3289,14 +3302,6 @@ wVolcanoB2FCurScript:: ; d609
 	ds 1
 wTempFieldMoveSlots::	;joenote - for field move slot
 	ds 6
-wBagBackupSpace::	;joenote - added to expand the bag space (62 bytes long)
-wBagNumBackup::
-	ds 1
-wBagItemsBackup::
-	ds BAG_ITEM_CAPACITY * 2
-wBagItemsBackupTerminator::
-	ds 1
-wBagBackupSpaceEnd::
 wGameProgressFlagsEnd::
 
 
@@ -3800,6 +3805,28 @@ wTrappingDamagePlayer:: ; dedb
 wTrappingDamageEnemy:: ; dedd
 ; damage of the enemy's last landed trapping hit. not saved
 	ds 2
+
+SECTION "Bag screen", WRAM0[$dedf]
+; full screen bag state, in the free WRAM margin before the follower
+; idle area. not saved
+wBagScreenCompartment:: ; dedf
+; active compartment, a BAGCOMPARTMENT_* value; persists between openings
+	ds 1
+wBagScreenCursor:: ; dee0
+; absolute index of the highlighted entry in the active compartment
+	ds 1
+wBagScreenScroll:: ; dee1
+; absolute index of the top visible entry (4 rows are shown)
+	ds 1
+wBagScreenEntryCount:: ; dee2
+; number of entries in the active compartment
+	ds 1
+wBagScreenDescEntry:: ; dee3
+; 5-byte copy of the description TX_FAR table entry
+	ds 5
+wBagScreenSwapIndex:: ; dee8
+; SELECT reorder: grabbed entry index + 1, 0 = none. Objet/Utilitaire only
+	ds 1
 
 SECTION "Follower Idle", WRAM0[$df00]
 wFollowerIdleScratch:: ; df00

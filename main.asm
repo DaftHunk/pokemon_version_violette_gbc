@@ -1922,6 +1922,8 @@ INCLUDE "constants/pic_banks/pic8.asm"
 SECTION "bank32",ROMX,BANK[$32]
 
 INCLUDE "custom_functions/func_bag.asm"
+INCLUDE "custom_functions/func_bagcompartments.asm"
+INCLUDE "custom_functions/func_bagscreen.asm"
 INCLUDE "custom_functions/func_emuchecks.asm"
 INCLUDE "engine/overworld/cut3.asm"
 INCLUDE "engine/menu/multi_choice_menu.asm"

@@ -165,14 +165,9 @@ TextBoxTextAndCoordTable:
 	dw JapaneseMochimonoText
 	db 3,0   ; text coordinates
 
-;	db USE_TOSS_MENU_TEMPLATE
-;	db 12,10,19,14 ; text box coordinates
-;	dw UseTossText
-;	db 14,11 ; text coordinates
-	;dafthunk : #4 
-	db USE_INFO_TOSS_MENU_TEMPLATE
-	db 12,10,19,16 ; text box coordinates
-	dw UseInfoTossText
+	db USE_TOSS_MENU_TEMPLATE
+	db 12,10,19,14 ; text box coordinates
+	dw UseTossText
 	db 14,11 ; text coordinates
 
 	db JP_SAVE_MESSAGE_MENU_TEMPLATE
@@ -227,13 +222,8 @@ BuySellQuitText:
 	next "Vendre"
 	next "Salut!@@"
 
-;UseTossText:
-;	db   "Util."
-;	next "Jeter@"
-;dafthunk : #4 
-UseInfoTossText:
+UseTossText:
 	db   "Util."
-	next "Info"
 	next "Jeter@"
 
 JapaneseSaveMessageText:

@@ -10,7 +10,6 @@ AddItemToInventory_:
 	push bc
 	push de
 	push hl
-	push hl
 
 ;	ld d, PC_ITEM_CAPACITY ; how many items the PC can hold
 ;	ld a, wNumBagItems & $FF	;d31d & ff = 1d
@@ -25,9 +24,13 @@ AddItemToInventory_:
 ;joenote - rewriting the above to be a little more workable
 	ld d, PC_ITEM_CAPACITY ; how many items the PC can hold
 	call .checkIfBox
-	jr z, .checkIfInventoryFull	;if z flag set, then hl points to the PC box
-	;else assume that it points to bag space
-	ld d, BAG_ITEM_CAPACITY ; how many items the bag can hold
+	jr z, .gotList		;if z flag set, then hl points to the PC box
+	;else the item is routed to its bag compartment
+	ld a, [wcf91]
+	callba RouteBagItemAdd ; carry set = stored via bitmask or TM table
+	jr c, .routedDone
+.gotList
+	push hl
 .checkIfInventoryFull
 	ld a, [hl]
 	sub d
@@ -100,6 +103,14 @@ AddItemToInventory_:
 	pop bc
 	ld a, b
 	ld [wItemQuantity], a ; restore the initial value from when the function was called
+	ret
+
+.routedDone
+	; bitmask / TM compartment routes return here (carry = result)
+	pop hl
+	pop de
+	pop bc
+	pop bc
 	ret
 
 .checkIfBox	;joenote - sets z flag if hl points to PC box, else unsets z flag

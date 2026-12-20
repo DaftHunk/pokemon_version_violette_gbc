@@ -901,16 +901,19 @@ ItemUseEvoStone:
 	ld a, SFX_HEAL_AILMENT
 	call PlaySoundWaitForCurrent
 	call WaitForSoundToFinish
-	callab TryEvolvingMon ; try to evolve pokemon
+	ld a, [wcf91]
+	ld [hItemToRemoveID], a	; stash: evolution clobbers wcf91
+	callab TryEvolvingMon	; try to evolve pokemon
 	ld a, [wEvolutionOccurred]
 	and a
 	jr z, .noEffect
 	pop af
 	ld [wWhichPokemon], a
-	ld hl, wNumBagItems
-	ld a, 1 ; remove 1 stone
-	ld [wItemQuantity], a
-	jp RemoveItemFromInventory
+	; restore from the WRAM copy: $FFDB is a shared scratch byte and
+	; the long evolution cutscene is not guaranteed to preserve it
+	ld a, [wEvoStoneItemID]
+	ld [wcf91], a
+	jp RemoveUsedItem
 .noEffect
 	call ItemUseNoEffect
 .canceledItemUse
@@ -2368,6 +2371,7 @@ ItemUsePPRestore:
 	push af
 	ld a, [wcf91]
 	ld [wPPRestoreItem], a
+	push af ; keep the item ID: the party menu overwrites wcf91 with the species
 .chooseMon
 	xor a
 	ld [wUpdateSpritesEnabled], a
@@ -2433,6 +2437,8 @@ ItemUsePPRestore:
 	ld hl, PPIncreasedText
 	call PrintText
 .done
+	pop af
+	ld [wcf91], a ; restore the item ID clobbered by the party menu
 	pop af
 	ld [wWhichPokemon], a
 	call GBPalWhiteOut
@@ -2551,6 +2557,7 @@ ItemUsePPRestore:
 .itemNotUsed
 	call GBPalWhiteOut
 	call RunDefaultPaletteCommand
+	pop af
 	pop af
 	xor a
 	ld [wActionResultOrTookBattleTurn], a ; item use failed
@@ -2704,10 +2711,9 @@ PrintItemUseTextAndRemoveItem:
 	call WaitForTextScrollButtonPress ; wait for button press
 
 RemoveUsedItem:
-	ld hl, wNumBagItems
-	ld a, 1 ; one item
-	ld [wItemQuantity], a
-	jp RemoveItemFromInventory
+	ld a, [wcf91]
+	ld [hItemToRemoveID], a
+	jpba RemoveBagItemByID
 
 ItemUseNoEffect:
 	ld hl, ItemUseNoEffectText
@@ -3048,8 +3054,31 @@ TossItem_:
 	ret z ; return if the player chose No
 ; if the player chose Yes
 	push hl
+	ld a, [wcf91]
+	cp TM50_SUBSTITUTE + 1
+	jr nc, .listRemoval ; not a TM
+	cp TM01_MEGA_PUNCH
+	jr c, .listRemoval ; not a TM
+	; TM toss: subtract the quantity from the TM table
+	ld a, [wcf91]
+	sub TM01_MEGA_PUNCH
+	ld e, a
+	ld d, 0
+	ld hl, wBagTMQuantities
+	add hl, de
+	ld a, [wItemQuantity]
+	ld b, a
+	ld a, [hl]
+	sub b
+	jr nc, .tmQtyStored
+	xor a ; never store below zero
+.tmQtyStored
+	ld [hl], a
+	jr .removalDone
+.listRemoval
 	ld a, [wWhichPokemon]
 	call RemoveItemFromInventory
+.removalDone
 	ld a, [wcf91]
 	ld [wPokedexNum], a
 	call GetItemName

@@ -1,102 +1,12 @@
 ;joenote - this is a general function for doing stuff with the bag data
-;Entered by pressing START on the bag menu list
+;START now just sorts the displayed list
 HandleBagData:
 	ld a, [wListMenuID]
 	cp ITEMLISTMENU
 	ret nz
-	
-	ld a, [hJoyHeld]
-	bit BIT_SELECT, a
-	jp nz, SortItems	;if holding SELECT, then prompt to sort items
-	
-	;if holding RIGHT or LEFT, then send the item to the backup bag space
-	bit BIT_D_RIGHT, a	
-	jp nz, SendToBackupBag
-	bit BIT_D_LEFT, a	
-	jp nz, SendToBackupBag
-;else fall through	
+	jp SortItems	;sort the displayed list
 
-;joenote - This function swaps the primary bag data with a second set of stored bag data
-SwapBagData:
-	;do not swap bag data if the current list shown is the PC item box
-	ld a, [wMiscFlags]
-	bit BIT_NO_SPRITE_UPDATES, a
-	ret nz
-	
-	push bc
-	push de
-	push hl
-	
-	coord hl, 5, 3
-	ld de, .swaptext
-	call PlaceString
-	ld c, 9
-	call DelayFrames
-	
-	call BackupBagSwap
-
-	call UpdateMenuInfo
-	
-	ld a, [wNumBagItems]
-	ld [wListCount], a
-	cp 2 ; does the list have less than 2 entries?
-	jr c, .setMenuVariables
-	ld a, 2 ; max menu item ID is 2 if the list has at least 2 entries
-.setMenuVariables
-	ld [wMaxMenuItem], a
-	
-	ld a, SFX_START_MENU
-	call PlaySound
-
-	call DrawItemIcon ; refresh the icon: the bag contents changed
-	
-	pop hl
-	pop de
-	pop bc
-	ret
-.swaptext
-	db " [changement]@"
-
-BackupBagSwap:
-	;swap out the items
-	push bc
-	push de
-
-	;format the terminator at the end
-	ld a, $FF
-	ld [wBagItemsBackupTerminator], a
-	;format the list terminator given the number of items
-	ld a, [wBagNumBackup]
-	ld b, $00
-	ld c, a
-	ld hl, wBagItemsBackup
-	add hl, bc
-	add hl, bc
-	ld [hl], $FF
-	
-	ld c, wBagBackupSpaceEnd - wBagBackupSpace
-	ld de, wBagBackupSpace
-	ld hl, wNumBagItems
-	call SwapDataSmall
-
-	pop de
-	pop bc
-	ret
-
-SwapDataSmall:
-; Swap c bytes from hl to de using a and b.
-	ld a, [hl]
-	ld b, a
-	ld a, [de]
-	ld [hl], a
-	ld a, b
-	ld [de], a
-	inc de
-	inc hl
-	dec c
-	jr nz, SwapDataSmall
-	ret
-
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 UpdateMenuInfo:
 	; update menu info
 	xor a
@@ -107,80 +17,7 @@ UpdateMenuInfo:
 	ld [wMenuItemToSwap], a
 	ret
 
-SendToBackupBag:
 
-	;do not do anything if the current list shown is the PC item box
-	ld a, [wMiscFlags]
-	bit BIT_NO_SPRITE_UPDATES, a
-	ret nz
-
-	push bc
-	push de
-	push hl
-;First we have to find out which item the cursor is pointing to and put it in wcf91
-	ld a, [wCurrentMenuItem]
-	ld c, a
-	ld a, [wListScrollOffset]
-	add c
-	ld c, a
-	ld a, [wListCount]
-	and a ; is the list empty?
-	jr z, .return ; if so, return
-	dec a
-	cp c ; did the player select Cancel?
-	jr c, .return ; if so, exit the menu
-	ld a, c
-	ld [wWhichPokemon], a	;Store the index (within the inventory) of the item
-	sla c ; item entries are 2 bytes long, so multiply by 2
-	ld a, [wListPointer]
-	ld l, a
-	ld a, [wListPointer + 1]
-	ld h, a
-	inc hl ; hl = beginning of list entries
-	ld b, 0
-	add hl, bc
-	ld a, [hl]
-	ld [wcf91], a
-;Now to get the quantity of that item and put it in wMaxItemQuantity and wItemQuantity
-	inc hl
-	ld a, [hl] ; a = item quantity
-	ld [wMaxItemQuantity], a
-	ld [wItemQuantity], a
-;Display some text
-	coord hl, 5, 3
-	ld de, .shifttext
-	call PlaceString
-	ld c, 18
-	call DelayFrames
-;Copy item to backup bag space
-	ld hl, wBagNumBackup
-	call AddItemToInventory
-	jr nc, .return	;jump if no room available in the backup bag
-;Remove from the active bag space
-	ld hl, wNumBagItems
-	call RemoveItemFromInventory
-;Update the menu list
-	call UpdateMenuInfo
-	ld a, [wListCount]
-	cp 2 ; does the list have less than 2 entries?
-	jr c, .setMenuVariables
-	ld a, 2 ; max menu item ID is 2 if the list has at least 2 entries
-.setMenuVariables
-	ld [wMaxMenuItem], a
-;Play a sound effect
-	ld a, SFX_TINK
-	call PlaySound
-	call UpdateMenuInfo
-	call DrawItemIcon ; refresh the icon: the list contents changed
-.return
-	pop hl
-	pop de
-	pop bc
-	ret
-.shifttext
-	db " [déplacement]@"
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;Implementing the bag sorting feature written by devolov
 ;Wasn't hard to also make this work with the PC item box
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -219,7 +56,7 @@ SortItems:
 	xor a
 	ld [hSwapTemp], a ; 1 if something in the bag got sorted
 	ld de, 0
-	ld hl, ItemSortList
+	call .ldHLsorttable
 	ld b, [hl] ; This is the first item to check for
 	call .ldHLbagorbox
 	ld c, 0 ; Relative to wBagItems, this is where we'd like to begin swapping
@@ -236,7 +73,7 @@ SortItems:
 .findNextItem
 	ld d, 0
 	inc e
-	ld hl, ItemSortList
+	call .ldHLsorttable
 	add hl, de
 	ld b, [hl]
 	call .ldHLbagorbox ; Resets hl to start at the beginning of the bag
@@ -278,215 +115,92 @@ SortItems:
 .cont
 	inc c
 	inc c
-	ld h, d
-	ld l, e
 	pop de
-	jr .findNextItem
+	; keep placing extra stacks of the same item: duplicates used to
+	; stay behind at the bottom of the list
+	call .ldHLbagorbox
+	ld a, c
+	add l
+	ld l, a
+	jr nc, .recheckLoop
+	inc h
+.recheckLoop
+	ld a, [hl]
+	cp $ff
+	jr z, .findNextItem ; no more stacks of this item
+	cp b
+	jr z, .hasItem ; place the next stack too
+	inc hl
+	inc hl
+	jr .recheckLoop
 
 ;joenote - allow for sorting both the bag and the item PC box
 .ldHLbagorbox
 	ld hl, wBagItems
 	push af
+	ld a, [wIsInBattle]
+	and a
+	jr nz, .ldHLbagorbox_next ; battle bag is always the Objet list
 	ld a, [wMiscFlags]
 	bit BIT_NO_SPRITE_UPDATES, a
-	jr z, .ldHLbagorbox_next
+	jr z, .checkCompartment
 	ld hl, wBoxItems
+	jr .ldHLbagorbox_next
+.checkCompartment
+	ld a, [wBagScreenCompartment]
+	cp BAGCOMPARTMENT_UTILITAIRE
+	jr nz, .ldHLbagorbox_next
+	ld hl, wBagUtilityItems
 .ldHLbagorbox_next
 	pop af
 	ret
 
+; pick the sort table matching the list .ldHLbagorbox will sort:
+; the utility compartment sorts by UtilityItemsOrder, everything else
+; (battle bag, PC box, Objet compartment) by ObjItemsOrder
+.ldHLsorttable
+	ld hl, ObjItemsOrder
+	push af
+	ld a, [wIsInBattle]
+	and a
+	jr nz, .ldHLsorttable_next ; battle bag is always the Objet list
+	ld a, [wMiscFlags]
+	bit BIT_NO_SPRITE_UPDATES, a
+	jr nz, .ldHLsorttable_next ; PC box keeps the Objet order
+	ld a, [wBagScreenCompartment]
+	cp BAGCOMPARTMENT_UTILITAIRE
+	jr nz, .ldHLsorttable_next
+	ld hl, UtilityItemsOrder
+.ldHLsorttable_next
+	pop af
+	ret
 
-ItemSortList::	;only for items that are bag-accessed
-	; Active-Usage Key Items
-	db BICYCLE
-	db ITEMFINDER
-	db TOWN_MAP
-	db SURFBOARD
-	db PHOTO_ALBUM
-	; Rods
-	db OLD_ROD
-	db GOOD_ROD
-	db SUPER_ROD
-	; Balls
-	db POKE_BALL
-	db GREAT_BALL
-	db ULTRA_BALL
-	db MASTER_BALL
-	; Common Items
-	db REPEL
-	db SUPER_REPEL
-	db MAX_REPEL
-	db ESCAPE_ROPE
-	db POKE_DOLL
-	; Health
-	db POTION
-	db SUPER_POTION
-	db HYPER_POTION
-	db MAX_POTION
-	db FULL_RESTORE
-	db FRESH_WATER
-	db SODA_POP
-	db LEMONADE
-	; Revival
-	db REVIVE
-	db MAX_REVIVE
-	; Status
-	db ANTIDOTE
-	db BURN_HEAL
-	db ICE_HEAL
-	db AWAKENING
-	db PARLYZ_HEAL
-	db FULL_HEAL
-	db POKE_FLUTE
-	; PP
-	db ETHER
-	db MAX_ETHER
-	db ELIXER
-	db MAX_ELIXER
-	; Battle Raises
-	db X_ACCURACY
-	db X_ATTACK
-	db X_DEFEND
-	db X_SPEED
-	db X_SP_ATK
-	db X_SP_DEF
-	db GUARD_SPEC
-	db DIRE_HIT
-	; Permanent Raises
-	db RARE_CANDY
-	db HP_UP
-	db PROTEIN
-	db IRON
-	db CARBOS
-	db CALCIUM
-	db ZINC
-	db PP_UP
-	db M_GENE
-	db BERSERK_ADN
-	; Stones
-	db LEAF_STONE
-	db FIRE_STONE
-	db THUNDER_STONE
-	db WATER_STONE
-	db MOON_STONE
-	db SOUL_STONE
-	db MIST_STONE
-	db METAL_COAT
-	; Money
-	db COIN_CASE
-	db NUGGET
-	; Gift Passives
-	db EXP_ALL
-	db EXP_CATCH_UP
-	db DOME_FOSSIL
-	db HELIX_FOSSIL
-	db OLD_AMBER
-	; Key Items With No Active Use
-	db S_S_TICKET
-	db SILPH_SCOPE
-	db SECRET_KEY
-	db LIFT_KEY
-	db CARD_KEY
-	; Key Items That Are Used For Events
-	db GOLD_TEETH
-	db BIKE_VOUCHER
-	db OAKS_PARCEL
-	; TMs
-	db TM01_MEGA_PUNCH
-	db TM01_MEGA_PUNCH + 1
-	db TM01_MEGA_PUNCH + 2
-	db TM01_MEGA_PUNCH + 3
-	db TM01_MEGA_PUNCH + 4
-	db TM01_MEGA_PUNCH + 5
-	db TM01_MEGA_PUNCH + 6
-	db TM01_MEGA_PUNCH + 7
-	db TM01_MEGA_PUNCH + 8
-	db TM01_MEGA_PUNCH + 9
-	db TM01_MEGA_PUNCH + 10
-	db TM01_MEGA_PUNCH + 11
-	db TM01_MEGA_PUNCH + 12
-	db TM01_MEGA_PUNCH + 13
-	db TM01_MEGA_PUNCH + 14
-	db TM01_MEGA_PUNCH + 15
-	db TM01_MEGA_PUNCH + 16
-	db TM01_MEGA_PUNCH + 17
-	db TM01_MEGA_PUNCH + 18
-	db TM01_MEGA_PUNCH + 19
-	db TM01_MEGA_PUNCH + 20
-	db TM01_MEGA_PUNCH + 21
-	db TM01_MEGA_PUNCH + 22
-	db TM01_MEGA_PUNCH + 23
-	db TM01_MEGA_PUNCH + 24
-	db TM01_MEGA_PUNCH + 25
-	db TM01_MEGA_PUNCH + 26
-	db TM01_MEGA_PUNCH + 27
-	db TM01_MEGA_PUNCH + 28
-	db TM01_MEGA_PUNCH + 29
-	db TM01_MEGA_PUNCH + 30
-	db TM01_MEGA_PUNCH + 31
-	db TM01_MEGA_PUNCH + 32
-	db TM01_MEGA_PUNCH + 33
-	db TM01_MEGA_PUNCH + 34
-	db TM01_MEGA_PUNCH + 35
-	db TM01_MEGA_PUNCH + 36
-	db TM01_MEGA_PUNCH + 37
-	db TM01_MEGA_PUNCH + 38
-	db TM01_MEGA_PUNCH + 39
-	db TM01_MEGA_PUNCH + 40
-	db TM01_MEGA_PUNCH + 41
-	db TM01_MEGA_PUNCH + 42
-	db TM01_MEGA_PUNCH + 43
-	db TM01_MEGA_PUNCH + 44
-	db TM01_MEGA_PUNCH + 45
-	db TM01_MEGA_PUNCH + 46
-	db TM01_MEGA_PUNCH + 47
-	db TM01_MEGA_PUNCH + 48
-	db TM01_MEGA_PUNCH + 49
-	; HMs
-	db HM01_CUT
-	db HM01_CUT + 1
-	db HM01_CUT + 2
-	db HM01_CUT + 3
-	db HM01_CUT + 4
-	db $FF ; end
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 ; Adapted from pureRGB
 ; Called from DisplayRepelWoreOffText (home bank 0) when a repel wears off.
-; Scans the ACTIVE bag (wBagItems) for REPEL, then SUPER_REPEL, then MAX_REPEL
-; (weakest first, like pureRGB) and offers to use one.
-; The backup bag space is deliberately NOT searched: it is storage-only and
-; RemoveUsedItem consumes from the active bag anyway.
-; Do not use IsItemInBag here: joenote's GetQuantityOfItemInBag predef
-; also searches the backup bag, which would offer unusable repels.
+; Checks REPEL, then SUPER_REPEL, then MAX_REPEL (weakest first, like
+; pureRGB) and offers to use the first one owned, in any compartment.
+; Removal goes by item ID, so any compartment works.
 UseAnotherRepel:
 	ld hl, .repelList
 .nextRepel
 	ld a, [hli]
-	ld d, a ; d = repel item ID
+	ld e, a		; e = repel item ID
 	cp $FF
-	ret z ; end of the list, no repel in the active bag
-; scan the active bag for this repel (b = bag index)
-	push hl ; save the position in the repel list
-	ld hl, wBagItems
-	ld b, $00
-.scan
-	ld a, [hli] ; a = item ID of the current bag slot
-	cp $FF
-	jr z, .notInActiveBag ; end of the bag without a match
-	cp d
-	jr z, .found
-	inc hl ; skip the quantity byte
-	inc b
-	jr .scan
-.found
-	pop hl ; drop the saved list pointer (balance the stack)
-; stash everything in WRAM before PrintText/YesNoChoice clobber the registers
-	ld a, d
-	ld [wcf91], a ; item ID for UseItem_
-	ld [wPokedexNum], a ; item ID for GetItemName
+	ret z ; end of the list: no repel owned
+; check if the player owns this repel (all bag compartments)
+	push hl	; save the position in the repel list
+	call GetBagItemQuantity	; b = quantity, z flag set if none
 	ld a, b
-	ld [wWhichPokemon], a ; bag index for RemoveUsedItem
+	pop hl
+	and a
+	jr z, .nextRepel
+; found: stash the repel id in WRAM before PrintText/YesNoChoice
+	ld a, e
+	ld [wcf91], a	; item ID for UseItem_
+	ld [wPokedexNum], a	; item ID for GetItemName
 	ld hl, RepelUseAnotherText
 	call PrintText
 	call YesNoChoice
@@ -497,10 +211,6 @@ UseAnotherRepel:
 	call CopyStringToCF4B ; copy name to wcf4b (wStringBuffer) so it shows in the use text
 	call UseItem
 	ret
-.notInActiveBag
-	pop hl
-	jr .nextRepel
-
 .repelList
 	db REPEL
 	db SUPER_REPEL
@@ -973,17 +683,15 @@ DrawBagCountPanel:
 	ret nz
 	push de
 	push bc
-	; c = total quantity of item b across both bag lists
-	ld c, 0
-	ld hl, wNumBagItems
-	call .sumList
-	ld hl, wBagNumBackup
-	call .sumList
-	ld a, c
+	; c = total quantity of item b across all bag compartments
+	ld e, b
+	call GetBagItemQuantity	; b = quantity (same bank)
+	ld a, b
 	cp 99
-	jr c, .gotCount
-	ld c, 99
-.gotCount
+	jr c, .gotCount2
+	ld a, 99
+.gotCount2
+	ld c, a
 	; write "×" followed by the count at (1,5) to (3,5)
 	ld a, c
 	cp 10
@@ -1017,28 +725,6 @@ DrawBagCountPanel:
 .done
 	pop bc
 	pop de
-	ret
-; adds the quantities of item b found in the list at hl to c.
-; Bounded by the list's count byte: no terminator needed, and safe on
-; fresh (all-zero) backup WRAM where no $FF has been written yet
-; (AddItemToInventory only writes the $FF inside the list, after the
-; last entry; the end-of-region byte is written by BackupBagSwap only).
-.sumList
-	ld a, [hli] ; a = number of entries
-	or a
-	ret z
-	ld e, a ; e = entries left
-.entryLoop
-	ld a, [hli] ; entry ID
-	cp b
-	jr nz, .nextEntry
-	ld a, [hl] ; matching entry: add its quantity
-	add c
-	ld c, a
-.nextEntry
-	inc hl
-	dec e
-	jr nz, .entryLoop
 	ret
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

@@ -818,4 +818,4 @@ ENDC
 	dw TextCommand_WAIT_BUTTON   ; TX_WAIT
 	dw TextCommand_JUMP          ; TX_JUMP
 	dw TextCommand_CALL          ; TX_CALL
-	; greater TX_* constants are handled directly by NextTextCommand 
+	; greater TX_* constants are handled directly by NextTextCommand

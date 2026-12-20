@@ -3331,6 +3331,16 @@ _TooImportantToTossText::
 	cont "trop important!"
 	prompt
 
+_CompartmentObjetFullText::
+	text "Ton Sac d'Objet"
+	line "est rempli!"
+	prompt
+
+_CompartmentUtilityFullText::
+	text "Ton Sac d'Utili-"
+	line "taire est rempli!"
+	prompt
+
 _AlreadyKnowsText::
 	text_ram wcd6d
 	text_start
