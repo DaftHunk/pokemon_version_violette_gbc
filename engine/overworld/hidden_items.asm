@@ -57,13 +57,8 @@ FoundHiddenItemText:
 	call WaitForTextScrollButtonPress ; wait for button press
 	xor a
 	ld [wDoNotWaitForButtonPressAfterDisplayingText], a
-	ld hl, HiddenItemBagFullText
-	call PrintText
+	callba BagPrintFullText ; names the full compartment
 	jp TextScriptEnd
-
-HiddenItemBagFullText:
-	TX_FAR _HiddenItemBagFullText
-	db "@"
 
 HiddenCoins:
 	ld b, COIN_CASE

@@ -2012,12 +2012,6 @@ PrintListMenuEntries::
 	cp ITEMLISTMENU
 	jr nz, .nextListEntry
 .printItemQuantity
-	ld a, [wPokedexNum]
-	ld [wcf91], a
-	call IsKeyItem ; check if item is unsellable
-	ld a, [wIsKeyItem]
-	and a ; is the item unsellable?
-	jr nz, .skipPrintingItemQuantity ; if so, don't print the quantity
 	push hl
 	ld bc, SCREEN_WIDTH + 8 ; 1 row down and 8 columns right
 	add hl, bc
@@ -2036,7 +2030,6 @@ PrintListMenuEntries::
 	pop af
 	ld [wPokedexNum], a
 	pop hl
-.skipPrintingItemQuantity
 	inc de
 	pop bc
 	inc c

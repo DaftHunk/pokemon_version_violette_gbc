@@ -492,14 +492,9 @@ StartMenu_Item:
 	jr z, .cannotTossItem
 	cp BAGCOMPARTMENT_CT
 	jr z, .tossTM
-	call IsKeyItem
-	ld a, [wIsKeyItem]
-	and a
-	jr nz, .skipAskingQuantity
 	call DisplayChooseQuantityMenu
 	inc a
 	jr z, .tossZeroItems
-.skipAskingQuantity
 	ld hl, wNumBagItems ; toss from the active compartment list
 	ld a, [wBagScreenCompartment]
 	cp BAGCOMPARTMENT_UTILITAIRE

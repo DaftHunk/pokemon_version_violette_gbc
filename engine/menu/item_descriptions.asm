@@ -1,15 +1,3 @@
-DisplayItemDescription::
-	ld a, [wcf91]
-	dec a
-	cp a, HM01_CUT - 1
-	jr c, .ok
-	sub HM01_CUT - NUM_ITEMS - 1 ;dafthunk Always put last item here
-.ok
-	ld hl, ItemDescriptionPointers
-	ld bc, 5
-	call AddNTimes
-	jp PrintText
-
 ; copies the description TX_FAR entry to WRAM (the table is banked) and
 ; prints it without waiting for a button press
 BagScreenPrintItemDescription:

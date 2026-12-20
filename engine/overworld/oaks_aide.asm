@@ -28,8 +28,7 @@ OaksAideScript:
 	ld a, $1
 	jr .done
 .bagFull
-	ld hl, OaksAideNoRoomText
-	call PrintText
+	callba BagPrintFullText ; names the full compartment
 	xor a
 	jr .done
 .notEnoughOwnedMons
@@ -64,8 +63,4 @@ OaksAideHereYouGoText:
 OaksAideGotItemText:
 	TX_FAR _OaksAideGotItemText
 	TX_SFX_ITEM_1
-	db "@"
-
-OaksAideNoRoomText:
-	TX_FAR _OaksAideNoRoomText
 	db "@"

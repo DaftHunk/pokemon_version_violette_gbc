@@ -38,8 +38,8 @@ ViridianForestEntranceText2:
 	ld hl, ViridianForestEntranceAfterMonText
 	jr .endScript
 .noSpace
-	ld hl, ViridianForestEntranceNoMoreRoomForItemText
-	jr .endScript
+	callba BagPrintFullText ; names the full compartment
+	jp TextScriptEnd
 
 ViridianForestEntranceAskMonText:
 	TX_FAR _ViridianForestEntranceAskMonText
@@ -52,10 +52,6 @@ ViridianForestEntranceShowedMonText:
 ViridianForestEntranceFoundItemText:
 	TX_FAR _ViridianForestEntranceItemText
 	TX_SFX_ITEM_1
-	db "@"
-
-ViridianForestEntranceNoMoreRoomForItemText:
-	TX_FAR _NoMoreRoomForItemText
 	db "@"
 
 ViridianForestEntranceAfterMonText:

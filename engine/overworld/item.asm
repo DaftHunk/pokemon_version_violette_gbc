@@ -67,19 +67,14 @@ PickUpItem:
 	ld a, 1
 	ld [wDoNotWaitForButtonPressAfterDisplayingText], a
 	ld hl, FoundItemText
-	jr .print
+	call PrintText
+	ret
 
 .BagFull
-	ld hl, NoMoreRoomForItemText
-.print
-	call PrintText
+	callba BagPrintFullText ; names the full compartment
 	ret
 
 FoundItemText:
 	TX_FAR _FoundItemText
 	TX_SFX_ITEM_1
-	db "@"
-
-NoMoreRoomForItemText:
-	TX_FAR _NoMoreRoomForItemText
 	db "@"

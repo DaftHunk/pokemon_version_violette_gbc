@@ -250,8 +250,8 @@ HandlePrizeChoice:
 	predef SubBCDPredef
 	jp PrintPrizePrice
 .bagFull
-	ld hl, PrizeRoomBagIsFullTextPtr
-	jp PrintText
+	callba BagPrintFullText ; names the full compartment
+	ret
 .notEnoughCoins
 	ld hl, SorryNeedMoreCoinsText
 	jp PrintText
@@ -274,11 +274,6 @@ SoYouWantPrizeTextPtr:
 
 SorryNeedMoreCoinsText:
 	TX_FAR _SorryNeedMoreCoinsText
-	TX_WAIT
-	db "@"
-
-PrizeRoomBagIsFullTextPtr:
-	TX_FAR _OopsYouDontHaveEnoughRoomText
 	TX_WAIT
 	db "@"
 

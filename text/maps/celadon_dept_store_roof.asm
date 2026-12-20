@@ -125,11 +125,6 @@ _VendingMachineText5::
 	text "!"
 	done
 
-_VendingMachineText6::
-	text "L'inventaire est"
-	line "plein!"
-	done
-
 _VendingMachineText7::
 	text "Pas soif!"
 	done

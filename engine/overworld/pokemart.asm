@@ -68,13 +68,6 @@ DisplayPokemartDialogue_:
 	call DisplayListMenuID
 	jp c, .returnToMainPokemartMenu ; if the player closed the menu
 .confirmItemSale ; if the player is trying to sell a specific item
-	call IsKeyItem
-	ld a, [wIsKeyItem]
-	and a
-	jr nz, .unsellableItem
-	ld a, [wcf91]
-	call IsItemHM
-	jr c, .unsellableItem
 	ld a, PRICEDITEMLISTMENU
 	ld [wListMenuID], a
 	ld [hHalveItemPrices], a ; halve prices when selling
@@ -110,10 +103,6 @@ DisplayPokemartDialogue_:
 	ld hl, wNumBagItems
 	call RemoveItemFromInventory
 	jp .sellMenuLoop
-.unsellableItem
-	ld hl, PokemartUnsellableItemText
-	call PrintText
-	jp .returnToMainPokemartMenu
 .bagEmpty
 	ld hl, PokemartItemBagEmptyText
 	call PrintText
@@ -214,8 +203,7 @@ DisplayPokemartDialogue_:
 	call PrintText
 	jr .returnToMainPokemartMenu
 .bagFull
-	ld hl, PokemartItemBagFullText
-	call PrintText
+	callba BagPrintFullText ; names the full compartment
 	jr .returnToMainPokemartMenu
 .done
 	ld hl, PokemartThankYouText
@@ -243,10 +231,6 @@ PokemartNotEnoughMoneyText:
 	TX_FAR _PokemartNotEnoughMoneyText
 	db "@"
 
-PokemartItemBagFullText:
-	TX_FAR _PokemartItemBagFullText
-	db "@"
-
 PokemonSellingGreetingText:
 	TX_FAR _PokemonSellingGreetingText
 	db "@"
@@ -257,10 +241,6 @@ PokemartTellSellPriceText:
 
 PokemartItemBagEmptyText:
 	TX_FAR _PokemartItemBagEmptyText
-	db "@"
-
-PokemartUnsellableItemText:
-	TX_FAR _PokemartUnsellableItemText
 	db "@"
 
 PokemartThankYouText:
