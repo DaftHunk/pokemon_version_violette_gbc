@@ -120,6 +120,8 @@ DisplayPokemartDialogue_:
 	ld [wInitListType], a
 	callab InitList ; sets wItemPrices for GetItemPrice
 	xor a
+	ld [hHalveItemPrices], a ; a sell session may have left the halve
+	; flag set: the buy list must show full prices
 	ld [wBagScreenCursor], a ; start the mart lists from the top: the
 	ld [wBagScreenScroll], a ; persisted bag position does not fit them
 	ld hl, PokemartBuyingGreetingText

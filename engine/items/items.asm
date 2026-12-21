@@ -905,8 +905,6 @@ ItemUseEvoStone:
 	ld a, SFX_HEAL_AILMENT
 	call PlaySoundWaitForCurrent
 	call WaitForSoundToFinish
-	ld a, [wcf91]
-	ld [hItemToRemoveID], a	; stash: evolution clobbers wcf91
 	callab TryEvolvingMon	; try to evolve pokemon
 	ld a, [wEvolutionOccurred]
 	and a
