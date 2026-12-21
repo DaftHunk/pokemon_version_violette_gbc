@@ -216,7 +216,7 @@ DEF NUM_CITY_MAPS EQU const_value
 	mapconst ROCKET_HIDEOUT_B2F,              14, 15 ; $CA
 	mapconst ROCKET_HIDEOUT_B3F,              14, 15 ; $CB
 	mapconst ROCKET_HIDEOUT_B4F,              12, 15 ; $CC
-	mapconst ROCKET_HIDEOUT_ELEVATOR,          4,  3 ; $CD
+	mapconst ROCKET_HIDEOUT_ELEVATOR,          3,  2 ; $CD
 	mapconst CELADON_SCHOOL,                   4,  4 ; $CE
 	mapconst SAFFRON_UNIVERSITY,               0,  0 ; $CF
 	mapconst SAFFRON_SILPH_CO_2F,              9, 15 ; $D0
