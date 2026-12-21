@@ -240,6 +240,8 @@ ItemDescriptionPointers:
 	text_end
 	TX_FAR _PhotoAlbumDescription
 	text_end
+	TX_FAR _MusicPlayerDescription
+	text_end
 	TX_FAR _HM01Description
 	text_end
 	TX_FAR _HM02Description

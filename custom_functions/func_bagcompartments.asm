@@ -21,6 +21,8 @@ ImportantItemsOrder:
 	db GOOD_ROD
 	db SUPER_ROD
 	db PHOTO_ALBUM
+	db MUSIC_PLAYER
+	db TOWN_MAP
 	; Passive
 	db EXP_ALL
 	db EXP_CATCH_UP

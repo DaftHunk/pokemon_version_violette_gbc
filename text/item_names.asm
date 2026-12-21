@@ -103,3 +103,4 @@ ItemNames:
 	db "Pierre Ame@"
 	db "Pierre Brume@"
 	db "Album Photo@"
+	db "Baladeur@"

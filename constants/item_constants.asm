@@ -106,6 +106,7 @@ SAFARI_ROCK           EQU $16 ; overload
 	const SOUL_STONE    ; $66
 	const MIST_STONE    ; $67
 	const PHOTO_ALBUM   ; $68
+	const MUSIC_PLAYER  ; $69
 
 DEF NUM_ITEMS EQU const_value - 1
 

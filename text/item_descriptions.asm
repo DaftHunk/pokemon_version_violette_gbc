@@ -360,6 +360,11 @@ _PhotoAlbumDescription::
 	next "pour l'ouvrir."
 	done
 
+_MusicPlayerDescription::
+	text "Un Baladeur"
+	next "dernier cri!"
+	done
+
 _HM01Description::
 	text "Coupe:Insecte"
 	next "Dég: 55;Pré: 100"

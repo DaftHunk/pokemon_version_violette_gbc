@@ -129,6 +129,7 @@ ItemUsePtrTable:
 	dw ItemUseEvoStone   ; SOUL_STONE
 	dw ItemUseEvoStone   ; MIST_STONE
 	dw ItemUsePhotoAlbum ; PHOTO_ALBUM
+	dw ItemUseMusicPlayer; MUSIC_PLAYER
 
 ItemUseBall:
 
@@ -763,13 +764,40 @@ ItemUseTownMap:
 	ld a, [wIsInBattle]
 	and a
 	jp nz, ItemUseNotTime
-	jpba DisplayTownMap
+	callba HideFollowerForMenu ; the map screen covers the map view
+	callba DisplayTownMap
+	jpba ShowFollowerAfterMenu
 
 ItemUsePhotoAlbum:
 	ld a, [wIsInBattle]
 	and a
 	jp nz, ItemUseNotTime
 	jpba PhotoAlbumMenu
+
+ItemUseMusicPlayer:
+	ld a, [wIsInBattle]
+	and a
+	jp nz, ItemUseNotTime
+; open the sound test screen like the START menu Lecteur entry, then
+; return to the bag (the Photo Album flow)
+	ld a, $ff ; freeze the empty OAM: the bag screen hid the sprites and
+	ld [wUpdateSpritesEnabled], a ; the world must not flash through
+	callba HideFollowerForMenu ; the screen covers the map view
+	xor a
+	ld [H_AUTOBGTRANSFERENABLED], a
+	call ClearScreen
+	ld a, $01
+	ld [H_AUTOBGTRANSFERENABLED], a ; the sound test menu expects auto transfer enabled
+	ld de, KeysLogoGraphics
+	ld hl, vChars1 + $400
+	lb bc, BANK(KeysLogoGraphics), (KeysLogoGraphicsEnd - KeysLogoGraphics) / $10
+	call CopyVideoData ; load the button icon tiles used by the music player prompts
+	callfar DisplaySoundTestMenu
+	callba ShowFollowerAfterMenu
+	call LoadTextBoxTilePatterns ; the KeysLogo copy overwrote font tiles:
+	; the bag redraw needs the font back (the screen itself is redrawn
+	; from scratch by the bag flow, so no buffer restore here)
+	ret
 
 ItemUseBicycle:
 	ld a, [wIsInBattle]
