@@ -51,11 +51,6 @@ _BikeShopText_1d82f::
 	cont "grottes!"
 	done
 
-_BikeShopText_1d834::
-	text "Ton inventaire"
-	line "est plein!"
-	done
-
 _BikeShopText_1d843::
 	text "Un Vélo de ville,"
 	line "c'est ce qu'il y"

@@ -75,9 +75,6 @@ _CeladonMartRoofText_48520::
 	para "CT49..."
 	line "Triplattaque!@@"
 
-_CeladonMartRoofText_48526::
-	text "Plus de place!@@"
-
 _CeladonMartRoofText_4852c::
 	text "Heu..."
 	line "Non merci."

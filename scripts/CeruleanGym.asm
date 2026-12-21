@@ -56,9 +56,7 @@ CeruleanGymScript_GiveTM:
 	SetEvent EVENT_GOT_TM11
 	jr .endScript
 .bagFull
-	ld a, $7
-	ld [hSpriteIndexOrTextID], a
-	call DisplayTextID
+	callba BagPrintNoRoomText
 .endScript
 	ld hl, wObtainedBadges
 	set BIT_CASCADEBADGE, [hl]

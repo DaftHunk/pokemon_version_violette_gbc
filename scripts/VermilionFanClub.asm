@@ -120,8 +120,7 @@ FanClubText5:
 	SetEvent EVENT_GOT_BIKE_VOUCHER
 	jr .done
 .BagFull
-	ld hl, .bagfulltext
-	call PrintText
+	callba BagPrintNoRoomText
 	jr .done
 .nothanks
 	ld hl, .nostorytext
@@ -153,10 +152,6 @@ FanClubText5:
 
 .finaltext
 	TX_FAR FanClubChairFinalText
-	db "@"
-
-.bagfulltext
-	TX_FAR FanClubBagFullText
 	db "@"
 
 FanClubText6:

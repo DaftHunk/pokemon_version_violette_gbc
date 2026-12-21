@@ -202,8 +202,8 @@ Museum1FText3:
 	ld hl, ReceivedOldAmberText
 	jr .asm_5c288
 .BagFull
-	ld hl, Museum1FText_5c29e
-	jr .asm_5c288
+	callba BagPrintNoRoomText
+	jp TextScriptEnd
 .asm_5c285
 	ld hl, Museum1FText_5c299
 .asm_5c288
@@ -221,10 +221,6 @@ ReceivedOldAmberText:
 
 Museum1FText_5c299:
 	TX_FAR _Museum1FText_5c299
-	db "@"
-
-Museum1FText_5c29e:
-	TX_FAR _Museum1FText_5c29e
 	db "@"
 
 Museum1FText4:

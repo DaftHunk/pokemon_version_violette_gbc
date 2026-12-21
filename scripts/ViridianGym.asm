@@ -174,9 +174,7 @@ ViridianGymScript_GiveTM:
 
 	jp ViridianGymScript_Reset
 .bagFull
-	ld a, $f
-	ld [hSpriteIndexOrTextID], a
-	call DisplayTextID
+	callba BagPrintNoRoomText
 	jp ViridianGymScript_Reset
 
 ViridianGymTextPointers:

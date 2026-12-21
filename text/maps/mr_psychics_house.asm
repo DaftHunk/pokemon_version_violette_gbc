@@ -21,7 +21,3 @@ _TM46ExplanationText::
 	cont "cible!"
 	done
 
-_TM46NoRoomText::
-	text "Ton inventaire"
-	line "est plein!"
-	done

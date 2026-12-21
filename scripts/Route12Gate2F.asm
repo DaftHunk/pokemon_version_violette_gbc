@@ -19,8 +19,7 @@ Route12GateUpstairsText1:
 	SetEvent EVENT_GOT_TM39
 	jr .asm_4ba56
 .BagFull
-	ld hl, TM39NoRoomText
-	call PrintText
+	callba BagPrintNoRoomText
 	jr .asm_4ba56
 .asm_0ad3c
 	ld hl, TM39ExplanationText
@@ -39,10 +38,6 @@ ReceivedTM39Text:
 
 TM39ExplanationText:
 	TX_FAR _TM39ExplanationText
-	db "@"
-
-TM39NoRoomText:
-	TX_FAR _TM39NoRoomText
 	db "@"
 
 Route12GateUpstairsText_Place:

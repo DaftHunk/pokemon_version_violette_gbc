@@ -18,8 +18,8 @@ Route1Text1:
 	ld hl, Route1Text_1cae8
 	jr .asm_1cadd
 .BagFull
-	ld hl, Route1Text_1caf3
-	jr .asm_1cadd
+	callba BagPrintFullText ; names the full compartment
+	jp TextScriptEnd
 .asm_1cada
 	ld hl, Route1Text_1caee
 .asm_1cadd
@@ -37,10 +37,6 @@ Route1Text_1cae8:
 
 Route1Text_1caee:
 	TX_FAR _Route1Text_1caee
-	db "@"
-
-Route1Text_1caf3:
-	TX_FAR _Route1Text_1caf3
 	db "@"
 
 Route1Text2:

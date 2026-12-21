@@ -61,10 +61,6 @@ _TM31ExplanationText2::
 	cont "pas d'bouger!"
 	done
 
-_TM31NoRoomText::
-	text "T'en veux pas?@"
-	text_end
-
 _CopycatsHouse2FText2::
 	text "Doduo: Doduuu!"
 

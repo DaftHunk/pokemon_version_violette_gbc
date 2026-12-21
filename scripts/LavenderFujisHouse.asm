@@ -97,8 +97,7 @@ LavenderFujisHouseText5:
 	SetEvent EVENT_GOT_POKE_FLUTE
 	jr .asm_da749
 .BagFull
-	ld hl, FluteNoRoomText
-	call PrintText
+	callba BagPrintFullText ; names the full compartment
 	jr .asm_da749
 .asm_15ac2
 ;;;;;;;;;;;;;;;;;;;;;;;;
@@ -164,10 +163,6 @@ ReceivedFluteText:
 	TX_FAR _ReceivedFluteText
 	TX_SFX_KEY_ITEM
 	TX_FAR _FluteExplanationText
-	db "@"
-
-FluteNoRoomText:
-	TX_FAR _FluteNoRoomText
 	db "@"
 
 MrFujiAfterFluteText:

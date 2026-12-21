@@ -34,8 +34,7 @@ CopycatsHouse2FText1:
 	SetEvent EVENT_GOT_TM31
 	jr .asm_62ecd
 .BagFull
-	ld hl, TM31NoRoomText
-	call PrintText
+	callba BagPrintNoRoomText
 	jr .asm_62ecd
 .asm_7ccf3
 	ld hl, TM31ExplanationText2
@@ -61,11 +60,6 @@ TM31ExplanationText1:
 
 TM31ExplanationText2:
 	TX_FAR _TM31ExplanationText2
-	db "@"
-
-TM31NoRoomText:
-	TX_FAR _TM31NoRoomText
-	TX_WAIT
 	db "@"
 
 CopycatsHouse2FText2:

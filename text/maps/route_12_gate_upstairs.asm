@@ -25,11 +25,6 @@ _TM39ExplanationText::
 	cont "coup!"
 	done
 
-_TM39NoRoomText::
-	text "Ton inventaire"
-	line "est plein!"
-	done
-
 _Route12GateUpstairsText_Binoculars::
 	text "Vous regardez"
 	line "dans les jumelles"

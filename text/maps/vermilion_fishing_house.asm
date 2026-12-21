@@ -52,10 +52,3 @@ _VermilionHouse2Text_560c5::
 	para "Ça mord?"
 	line "Hein? Hein?"
 	done
-
-_VermilionHouse2Text_560ca::
-	text "Oh non!"
-
-	para "T'as plus d'place"
-	line "pour mon cadeau!"
-	done

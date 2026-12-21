@@ -130,11 +130,6 @@ FanClubChairFinalText::
 	para "Non? Dommage!"
 	done
 
-FanClubBagFullText::
-	text "Votre inventaire"
-	line "est plein!"
-	done
-
 _FanClubText6::
 	text "Notre maître est"
 	line "très bavard en ce"

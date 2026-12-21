@@ -80,15 +80,15 @@ _ReceivedTM28Text2::
 	line "Bye bye!@"
 	text_end
 
-_TM28NoRoomText::
-	text "Tu portes trop"
-	line "d'trucs!"
+;_TM28NoRoomText::
+;	text "Tu portes trop"
+;	line "d'trucs!"
 
-	para "Je dois te donner"
-	line "ça avant d'fuir."
-	cont "C'est écrit dans"
-	cont "l'histoire!"
-	done
+;	para "Je dois te donner"
+;	line "ça avant d'fuir."
+;	cont "C'est écrit dans"
+;	cont "l'histoire!"
+;	done
 
 _CeruleanCityText_196ee::
 	text "Stop!"

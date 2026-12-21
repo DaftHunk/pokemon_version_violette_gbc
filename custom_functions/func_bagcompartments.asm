@@ -504,6 +504,17 @@ UtilityCompartmentFullText:
 	TX_FAR _CompartmentUtilityFullText
 	db "@"
 
+; Defensive "bag full" print for give paths that can no longer fail
+; (bitmask and TM compartments always succeed): prints the generic
+; no-room text, true whatever the compartment.
+BagPrintNoRoomText:
+	ld hl, NoRoomForItemText
+	jp PrintText
+
+NoRoomForItemText:
+	TX_FAR _NoRoomForItemText
+	db "@"
+
 ; Checks if the item in [wcf91] is an Important pocket item.
 ; Out: carry set if it is
 ; Clobbers a, c, hl

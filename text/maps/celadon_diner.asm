@@ -49,11 +49,6 @@ _ReceivedCoinCaseText::
 	text "!@"
 	text_end
 
-_CoinCaseNoRoomText::
-	text "T'as plus de"
-	line "place!"
-	done
-
 _CeladonDinerText_491b7::
 	text "Faut qu'j'me"
 	line "refasse..."

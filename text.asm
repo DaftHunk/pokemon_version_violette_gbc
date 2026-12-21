@@ -3323,6 +3323,11 @@ _CompartmentUtilityFullText::
 	line "taire est rempli!"
 	prompt
 
+_NoRoomForItemText::
+	text "Votre inventaire"
+	line "est plein!"
+	done
+
 _AlreadyKnowsText::
 	text_ram wcd6d
 	text_start

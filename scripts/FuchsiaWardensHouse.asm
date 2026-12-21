@@ -58,8 +58,7 @@ FuchsiaHouse2Text1:
 
 	jr .endScript
 .BagFull
-	ld hl, HM04NoRoomText
-	call PrintText
+	callba BagPrintNoRoomText
 .endScript
 	jp TextScriptEnd
 
@@ -98,10 +97,6 @@ HM04ExplanationText:
 
 WardenHouseText_SecretHouse:
 	TX_FAR _WardenHouseText_SecretHouse
-	db "@"
-
-HM04NoRoomText:
-	TX_FAR _HM04NoRoomText
 	db "@"
 
 FuchsiaHouse2Text5:

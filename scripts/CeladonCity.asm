@@ -58,8 +58,7 @@ CeladonCityText5:
 	lb bc, TM37_SLUDGE_BOMB, 1
 	call GiveItem
 	jr c, .Success
-	ld hl, TM37NoRoomText
-	call PrintText
+	callba BagPrintNoRoomText
 	jr .Done
 .Success
 	ld hl, ReceivedTM37Text
@@ -83,10 +82,6 @@ ReceivedTM37Text:
 
 TM37ExplanationText:
 	TX_FAR _TM37ExplanationText
-	db "@"
-
-TM37NoRoomText:
-	TX_FAR _TM37NoRoomText
 	db "@"
 
 CeladonCityText6:

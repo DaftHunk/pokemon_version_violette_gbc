@@ -55,12 +55,6 @@ _SSAnne7Text_61932::
 	cont "va lever l'ancre!"
 	done
 
-_HM01NoRoomText::
-	text "Ha zut! Tu n'as"
-	line "plus de place"
-	cont "pour cet objet!"
-	done
-
 _SSAnne7Text2::
 	text "Quoi?!?"
 	line "Il a mangé ça???"

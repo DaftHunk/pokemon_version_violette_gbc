@@ -346,14 +346,8 @@ MtMoonB2FText_49f6f:
 	db "@"
 
 MtMoonB2FScript_49f76:
-	ld hl, MtMoonB2FText_49f7f
-	call PrintText
+	callba BagPrintNoRoomText
 	jp TextScriptEnd
-
-MtMoonB2FText_49f7f:
-	TX_FAR _MtMoonB2FText_49f7f
-	TX_WAIT
-	db "@"
 
 MtMoonB2FText_49f85:
 	TX_FAR _MtMoonB2FText_49f85

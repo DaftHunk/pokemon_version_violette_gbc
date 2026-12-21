@@ -85,9 +85,7 @@ DirectorText:
 	jp TextScriptEnd
 
 .bagFull
-	ld a, $a
-	ld [hSpriteIndexOrTextID], a
-	call DisplayTextID
+	callba BagPrintFullText ; names the full compartment
 	ld a, $1
 	ld [wDoNotWaitForButtonPressAfterDisplayingText], a
 	jp TextScriptEnd

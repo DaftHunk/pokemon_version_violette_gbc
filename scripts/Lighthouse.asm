@@ -37,8 +37,8 @@ LighthouseText_Keeper:
 	ld hl, LighthouseText_Surfboard
 	jr .endScript
 .noSpace
-	ld hl, LighthouseText_NoRoom
-	jr .endScript
+	callba BagPrintNoRoomText
+	jp TextScriptEnd
 
 LighthouseText_KeeperQuest:
 	TX_FAR _LighthouseText_KeeperQuest
@@ -55,10 +55,6 @@ LighthouseText_ReceivedSurfboard:
 
 LighthouseText_Surfboard:
 	TX_FAR _LighthouseText_Surfboard
-	db "@"
-
-LighthouseText_NoRoom:
-	TX_FAR _LighthouseText_NoRoom
 	db "@"
 
 LighthouseText_Trade:

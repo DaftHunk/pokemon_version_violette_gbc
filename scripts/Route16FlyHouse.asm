@@ -19,7 +19,8 @@ Route16HouseText1:
 	ld hl, ReceivedHM02Text
 	jr .asm_13616
 .BagFull
-	ld hl, HM02NoRoomText
+	callba BagPrintNoRoomText
+	jp TextScriptEnd
 .asm_13616
 	call PrintText
 	jp TextScriptEnd
@@ -35,10 +36,6 @@ ReceivedHM02Text:
 
 HM02ExplanationText:
 	TX_FAR _HM02ExplanationText
-	db "@"
-
-HM02NoRoomText:
-	TX_FAR _HM02NoRoomText
 	db "@"
 
 Route16HouseText2:

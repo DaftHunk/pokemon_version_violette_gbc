@@ -56,9 +56,7 @@ PewterGymScriptGiveTM:
 	SetEvent EVENT_GOT_TM34
 	jr .endScript
 .bagFull
-	ld a, $6
-	ld [hSpriteIndexOrTextID], a
-	call DisplayTextID
+	callba BagPrintNoRoomText
 .endScript
 	ld hl, wObtainedBadges
 	set BIT_BOULDERBADGE, [hl]

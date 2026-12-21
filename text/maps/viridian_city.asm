@@ -99,11 +99,6 @@ _TM42Explanation::
 	cont "...(pionce)..."
 	done
 
-_TM42NoRoomText::
-	text "Tu es trop"
-	line "chargé."
-	done
-
 _ViridianCityText_1920a::
 	text "Ahh... Un p'tit"
 	line "somme, un bon"

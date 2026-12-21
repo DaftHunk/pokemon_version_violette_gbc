@@ -43,8 +43,7 @@ CeladonDinerText5:
 	call PrintText
 	jr .asm_68b61
 .BagFull
-	ld hl, CoinCaseNoRoomText
-	call PrintText
+	callba BagPrintNoRoomText
 	jr .asm_68b61
 .asm_eb14d
 	ld hl, CeladonDinerText_491b7
@@ -59,10 +58,6 @@ CeladonDinerText_491a7:
 ReceivedCoinCaseText:
 	TX_FAR _ReceivedCoinCaseText
 	TX_SFX_KEY_ITEM
-	db "@"
-
-CoinCaseNoRoomText:
-	TX_FAR _CoinCaseNoRoomText
 	db "@"
 
 CeladonDinerText_491b7:

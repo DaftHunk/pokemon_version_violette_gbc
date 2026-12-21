@@ -84,8 +84,7 @@ CinnabarLabTradeRoomText1:
 	call PrintText
 	jr .textEnd
 .bagFull
-	ld hl, CinnabarLabTradeRoomTextFossileBagFull
-	call PrintText
+	callba BagPrintNoRoomText
 	jr .textEnd
 .textEnd
 	jp TextScriptEnd
@@ -111,10 +110,6 @@ CinnabarLabTradeRoomTextFossileNo:
 CinnabarLabTradeRoomTextFossileNoMoney:
 	TX_FAR _CinnabarLabTradeRoomTextFossileNoMoney
 	db "@"
-CinnabarLabTradeRoomTextFossileBagFull:
-	TX_FAR _CinnabarLabTradeRoomTextFossileBagFull
-	db "@"
-
 CinnabarLabTradeRoomText2:
 	TX_ASM
 	ld a, $7

@@ -22,8 +22,7 @@ CinnabarLabMetronomeRoomText1:
 	SetEvent EVENT_GOT_TM35
 	jr .asm_eb896
 .BagFull
-	ld hl, TM35NoRoomText
-	call PrintText
+	callba BagPrintNoRoomText
 	jr .asm_eb896
 .asm_e551a
 	ld hl, TM35ExplanationText
@@ -42,10 +41,6 @@ ReceivedTM35Text:
 
 TM35ExplanationText:
 	TX_FAR _TM35ExplanationText
-	db "@"
-
-TM35NoRoomText:
-	TX_FAR _TM35NoRoomText
 	db "@"
 
 CinnabarLabMetronomeRoomText2:

@@ -15,12 +15,6 @@ _MtMoonB2FText_49f6f::
 	text "!@"
 	text_end
 
-_MtMoonB2FText_49f7f::
-	text "Attends, ton"
-	line "inventaire est"
-	cont "plein!@"
-	text_end
-
 _MtMoonB2FText_49f85::
 	text "Hep! Toi là!"
 
