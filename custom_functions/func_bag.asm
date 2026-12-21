@@ -305,6 +305,8 @@ UseAnotherRepel:
 	ret nz ; player chose No (or pressed B)
 	call GetItemName
 	call CopyStringToCF4B ; copy name to wcf4b (wStringBuffer) so it shows in the use text
+	ld a, $FF ; no bag screen selection: force the by-ID removal
+	ld [wWhichPokemon], a ; (the smallest stack first)
 	call UseItem
 	ret
 .repelList

@@ -118,5 +118,7 @@ AccessedMyPCText:
 ; removes one of the specified item ID [hItemToRemoveID] from bag (if existent)
 ; searches every bag compartment (Objet, Important, Utilitaire, CT, CS)
 RemoveItemByID:
+	ld a, $FF ; script removals have no bag screen selection: make sure
+	ld [wWhichPokemon], a ; .removeFromList takes its by-ID path
 	jpba RemoveBagItemByID
 	

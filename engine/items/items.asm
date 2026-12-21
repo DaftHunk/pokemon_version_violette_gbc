@@ -132,6 +132,11 @@ ItemUsePtrTable:
 
 ItemUseBall:
 
+; stash the ball ID: the removal at the end is by ID, and the safari
+; pseudo-throw has no bag screen selection (wWhichPokemon is stale)
+	ld a, [wcf91]
+	ld [hItemToRemoveID], a
+
 ;joenote - restrict throwing a ball for nuzlocke mode
 	push de
 	callba NoCatch_NuzlockeHandler
@@ -683,11 +688,10 @@ ItemUseBall:
 	and a ; is this the old man battle?
 	ret nz ; if so, don't remove a ball from the bag
 
-; Remove a ball from the bag.
-	ld hl, wNumBagItems
-	inc a
-	ld [wItemQuantity], a
-	jp RemoveItemFromInventory
+; Remove a ball from the bag by ID (the smallest stack first): the
+; safari pseudo-throw has no bag screen selection, and wWhichPokemon
+; is stale there, which used to remove whatever entry it indexed.
+	jpba RemoveBagItemByID
 
 .ballcheat
 ;joenote - let's add in an old urban legend as a cheat code

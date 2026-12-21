@@ -265,7 +265,7 @@ TestBagBit:
 
 ; Removes one of the item in [hItemToRemoveID] from the bag.
 ; Returns carry set if the item was found and removed.
-; Clobbers a, b, c, e, hl
+; Clobbers a, b, c, d, e, hl
 RemoveBagItemByID:
 	ld a, [hItemToRemoveID]
 	cp HM01_CUT
@@ -323,31 +323,37 @@ RemoveBagItemByID:
 	scf
 	ret
 
-; Searches the item list at hl for item e.
-; Returns carry set + c = index if found; carry clear if not found.
+; Searches the item list at hl for item e and returns the index of its
+; smallest stack. Returns carry set + c = index if found; carry clear if not.
 .searchList
-	ld c, 0
+	ld b, 0 ; current stack index
+	ld d, $FF ; quantity of the smallest stack so far
 .loop
 	ld a, [hli]
 	cp -1 ; terminator?
 	jr z, .nope
 	cp e
-	jr z, .found
-	inc hl ; skip quantity
-	inc c
+	jr nz, .next
+	ld a, [hl] ; quantity of this stack
+	cp d
+	jr nc, .next ; not smaller than the best stack so far
+	ld d, a
+	ld c, b ; remember the smallest stack's index
+.next
+	inc hl
+	inc b
 	jr .loop
 .nope
-	and a ; carry clear
-	ret
-.found
-	scf
+	ld a, d
+	cp $FF ; carry is set when a stack was found, clear when not
 	ret
 
 ; Removes one of item e from the list whose pairs start at hl.
 ; If the stack selected in the bag screen ([wWhichPokemon]) is in
 ; range and holds the item, that exact stack is consumed; otherwise
-; the first stack found is removed (by-ID behavior). Needed because
-; a 100th pickup leaves the same item in several stacks.
+; the smallest stack is removed (by-ID behavior): a by-ID use like
+; the worn-repel prompt depletes partial stacks first, so the second
+; stack of a 100th pickup cleans itself up.
 ; Sets carry if removed, clears it if the list has none.
 .removeFromList
 	push hl
@@ -371,10 +377,13 @@ RemoveBagItemByID:
 	jr .listRemove
 .listSearch
 	pop hl
+	push hl
 	call .searchList
 	jr nc, .listNotFound
 	ld a, c
 	ld [wWhichPokemon], a
+	pop hl
+	dec hl ; hl = list head
 .listRemove
 	ld a, 1
 	ld [wItemQuantity], a
@@ -382,6 +391,7 @@ RemoveBagItemByID:
 	scf
 	ret
 .listNotFound
+	pop hl
 	and a ; carry clear
 	ret
 
