@@ -69,6 +69,9 @@ InitItemIconState:
 	ld a, $FE ; active, nothing drawn yet
 	ld [wItemIconState], a
 .refreshIconPal
+	; load the borrowed slot before the refill: even a frame with no
+	; icon drawn (empty list, Annuler) must use the right slot
+	callba PickItemIconPalSlot
 	; UpdateGBCPal_BGP only refills the GBC palettes when rBGP changed
 	; since the last refill (it compares rBGP with wLastBGP). Opening a
 	; list menu usually leaves rBGP unchanged, so the borrowed slot
@@ -512,14 +515,13 @@ DrawBagCountPanel:
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; GBC color for the item icon (enhanced GBC mode only)
-; BGP slot ITEM_ICON_PAL is borrowed for the icon: the palette data is
-; redirected at the source (.ReadMasterPals in func_enhancedcolor.asm)
-; whenever an icon session is active, so every LoadGBPal refill serves
-; the PAL_MEWMON colors and the slot is put back automatically when the
-; session ends. This routine only points the 9 icon cells at the slot.
+; A BGP slot is borrowed for the icon: the palette data is redirected
+; at the source (.ReadMasterPals in func_enhancedcolor.asm) whenever
+; an icon session is active, so every LoadGBPal refill serves the
+; PAL_MEWMON colors and the slot is put back automatically when the
+; session ends. PickItemIconPalSlot loads wItemIconPalSlot for the
+; map's tileset; this routine points the 9 icon cells at that slot.
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
-ITEM_ICON_PAL EQU PAL_ENH_OVW_PINK ; borrowed pink overworld palette slot (rarely used, so the tint is less noticeable)
 
 ; Called at the end of every actual icon draw
 SetItemIconColor:
@@ -536,6 +538,11 @@ SetItemIconColorAt:
 	ld a, [wGraphicOptions]
 	bit BIT_GRAPHIC_ENHANCED_GBC, a
 	ret z
+	; load the borrowed slot: BagScreenDrawIcon and DrawReceivedItemIcon
+	; open sessions without going through InitItemIconState
+	push bc ; keep the icon top row across the callba
+	callba PickItemIconPalSlot
+	pop bc
 	; point the 9 icon cells at the borrowed palette
 	; While a text window is open (always the case for list menus), the
 	; screen shows the vBGMap1 tile map (the GBC window); the overworld
@@ -563,7 +570,8 @@ SetItemIconColorAt:
 	ld b, 2 ; update vBGMap0 and vBGMap1
 .mapLoop
 	push hl ; base of the 9 cells in the current BG map
-	ld e, ITEM_ICON_PAL
+	ld a, [wItemIconPalSlot]
+	ld e, a
 	ld c, 3 ; three rows
 .rowLoop
 	push bc

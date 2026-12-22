@@ -327,9 +327,9 @@ CutTreeBlockSwaps:
 	db $35, $4C
 	db $60, $6E
 	db $0B, $0A
-	db $3C, $35
-	db $3F, $35
-	db $3D, $36
+	db $3C, $35 ; Unused ?
+	db $3F, $35 ; Unused ?
+	db $3D, $36 ; Unused ?
 	db $40, $0A	;joenote - plateau grass
 	db $9B, $A9
 	db $A7, $A8
