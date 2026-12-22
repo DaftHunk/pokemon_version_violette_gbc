@@ -2701,6 +2701,11 @@ _PokemartNotEnoughMoneyText::
 	line "pas d'copains!"
 	prompt
 
+_PokemartItemLockedText::
+	text "Cet article est"
+	line "indisponible!"
+	prompt
+
 _PokemartItemBagFullText::
 	text "L'inventaire"
 	line "est plein."

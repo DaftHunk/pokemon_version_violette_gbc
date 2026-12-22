@@ -132,14 +132,38 @@ DisplayPokemartDialogue_:
 	ld [wBagScreenMode], a
 	farcall BagScreen ; shop stock on the bag screen: carry clear = item chosen
 	jp c, .returnToMainPokemartMenu ; if the player closed the menu
+	callba IsMartItemLocked
+	jr nz, .itemAvailable
+	ld hl, PokemartItemLockedText
+	call PrintText
+	jp .buyMenuLoop ; same pattern as the bought-item message
+.itemAvailable
 	ld a, PRICEDITEMLISTMENU
 	ld [wListMenuID], a
 	xor a
 	ld [hHalveItemPrices], a ; don't halve item prices when buying
 	call GetItemPrice ; the screen chose the item: fill hItemPrice
+	ld a, [wcf91]
+	cp OLD_ROD
+	jr z, .uniqueBuy ; the rod is a one-of-a-kind item
 	call DisplayChooseQuantityMenu
 	inc a
 	jr z, .buyMenuLoop ; if the player closed the choose quantity menu with the B button
+	jr .confirmBuy
+.uniqueBuy
+	ld a, 1
+	ld [wItemQuantity], a
+	ld hl, hItemPrice ; quantity 1: the total is the unit price
+	ld de, hMoney
+	ld a, [hli]
+	ld [de], a
+	inc de
+	ld a, [hli]
+	ld [de], a
+	inc de
+	ld a, [hl]
+	ld [de], a
+.confirmBuy
 	ld a, [wcf91] ; item ID
 	ld [wPokedexNum], a ; store item ID for GetItemName
 	call GetItemName
@@ -173,6 +197,11 @@ DisplayPokemartDialogue_:
 	predef SubBCDPredef ; subtract without the vanilla money box redraw:
 	; the bag screen owns the money display in mart mode (the funds check
 	; above already ran the same comparison)
+	ld a, [wcf91]
+	cp OLD_ROD
+	jr nz, .notUniqueItem
+	ResetEvent EVENT_NOT_BOUGHT_OLD_ROD ; unique: can never be bought again
+.notUniqueItem
 	ld a, [wBoughtOrSoldItemInMart]
 	and a
 	jr nz, .skipSettingFlag2
@@ -232,6 +261,10 @@ PokemartBoughtItemText:
 
 PokemartNotEnoughMoneyText:
 	TX_FAR _PokemartNotEnoughMoneyText
+	db "@"
+
+PokemartItemLockedText:
+	TX_FAR _PokemartItemLockedText
 	db "@"
 
 PokemonSellingGreetingText:

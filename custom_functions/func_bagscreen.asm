@@ -727,6 +727,8 @@ BagScreenDrawList:
 	push hl
 	ld a, [wPokedexNum]
 	ld [wcf91], a
+	call IsMartItemLocked
+	jr z, .priceLocked
 	call GetItemPrice ; hItemPrice = 3-byte BCD, de = hItemPrice
 	pop hl
 	ld bc, SCREEN_WIDTH + 5 ; one row down and 5 columns right
@@ -735,6 +737,107 @@ BagScreenDrawList:
 	call PrintBCDNumber
 	pop af ; discard the unused quantity
 	ret
+.priceLocked
+	; same 7-cell block the price would occupy
+	pop hl
+	ld bc, SCREEN_WIDTH + 5 ; one row down and 5 columns right
+	add hl, bc
+	ld de, MartItemLockedText
+	call PlaceString
+	pop af ; discard the unused quantity
+	ret
+
+; (item ID, event bit index) pairs: an item listed here shows "Indisp."
+; instead of its price and can only be bought once its event is set.
+; Event indexes are 16-bit. The lock applies in every shop that sells
+; the item. Terminated by a $ff item byte.
+MartLockedItems:
+	; Viridian, Pewter, Cerulean
+	db OLD_ROD
+	dw EVENT_NOT_BOUGHT_OLD_ROD
+	; Pewter
+	db TM34_BIDE
+	dw EVENT_BEAT_BROCK
+	; Cerulean
+	db TM11_BUBBLEBEAM
+	dw EVENT_BEAT_MISTY
+	; Vermilion
+	db TM25_THUNDER
+	dw EVENT_BEAT_LT_SURGE
+	; Celadon
+	db TM21_MEGA_DRAIN
+	dw EVENT_BEAT_ERIKA
+	; Fuchsia
+	db TM06_TOXIC
+	dw EVENT_BEAT_KOGA
+	; Saffron
+	db TM29_PSYCHIC_M
+	dw EVENT_BEAT_SABRINA
+	; Cinnabar
+	db TM38_FIRE_BLAST
+	dw EVENT_BEAT_BLAINE
+	; Viridian
+	db TM27_FISSURE
+	dw EVENT_BEAT_VIRIDIAN_GYM_GIOVANNI
+	db $ff
+
+; item ID in wcf91 (what the mart flows and GetItemPrice already use)
+; z = the item is locked (its event has not been set yet)
+; clobbers a, b, c, d, e, hl
+IsMartItemLocked:
+	ld a, [wcf91]
+	ld b, a ; b = item ID
+	ld hl, MartLockedItems
+.next
+	ld a, [hli]
+	cp $ff
+	jr z, .notLocked ; end of the table
+	cp b
+	jr z, .found
+	inc hl ; skip the event byte
+	inc hl ; (16-bit event index)
+	jr .next
+.notLocked
+	or 1 ; a = $ff here: nz = not listed
+	ret
+.found
+	ld a, [hli] ; event bit index, low byte
+	ld c, a
+	ld a, [hli] ; high byte
+	ld d, a
+	ld a, c
+	and 7
+	ld b, a ; bit within the byte
+	ld a, c
+	rrca
+	rrca
+	rrca
+	and $1f ; low byte / 8
+	ld e, a
+	ld a, d
+	add a
+	add a
+	add a
+	add a
+	add a ; high byte * 32
+	or e ; byte offset in wEventFlags
+	ld e, a
+	ld d, 0
+	ld hl, wEventFlags
+	add hl, de
+	ld a, [hl]
+	inc b ; rotate the flag bit down to bit 0
+.shiftLoop
+	dec b
+	jr z, .shifted
+	rrca
+	jr .shiftLoop
+.shifted
+	and 1
+	ret ; z = locked
+
+MartItemLockedText:
+	db "Indisp.@"
 
 ; write "×N" at hl; a = quantity 1-99
 BagScreenDrawQty:

@@ -114,6 +114,7 @@ OakSpeech:
 .notNewGamePlus
 	SetEvent EVENT_AT_LEAST_ONE_CATCHED	;joenote - set a flag to indicate that a pokemon hasn't been caught yet
 	SetEvent EVENT_POKEBALL_ACCESS	;joenote - nuzlocke: set a flag to indicate there is no access to pokeballs yet
+	SetEvent EVENT_NOT_BOUGHT_OLD_ROD	; Old Rod: one-time mart purchase
 
 	ld a, [wDefaultMap]
 	ld [wDestinationMap], a
