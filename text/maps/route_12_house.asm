@@ -59,12 +59,3 @@ _Route12HouseText_564d4::
 	para "Pêche, pêche,"
 	line "et pêche encore! "
 	done
-
-_Route12HouseText_564d9::
-	text "Ha ben non!"
-
-	para "J'avais un cadeau"
-	line "pour toi, mais"
-	cont "t'as plus de"
-	cont "place!"
-	done

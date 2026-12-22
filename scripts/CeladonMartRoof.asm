@@ -124,8 +124,8 @@ CeladonMartRoofScript_GiveDrinkToGirl:
 	SetEvent EVENT_GOT_TM13
 	ret
 .bagFull
-	ld hl, CeladonMartRoofText_48526
-	jp PrintText
+	callba BagPrintNoRoomText
+	ret
 .alreadyGaveDrink
 	ld hl, CeladonMartRoofText_4852c
 	jp PrintText
@@ -170,11 +170,6 @@ ReceivedTM49Text:
 	TX_FAR _ReceivedTM49Text
 	TX_SFX_ITEM_1
 	TX_FAR _CeladonMartRoofText_48520
-	TX_WAIT
-	db "@"
-
-CeladonMartRoofText_48526:
-	TX_FAR _CeladonMartRoofText_48526
 	TX_WAIT
 	db "@"
 

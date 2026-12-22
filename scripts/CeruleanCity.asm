@@ -308,8 +308,7 @@ CeruleanCityText2:
 	lb bc, TM28_DIG, 1
 	call GiveItem
 	jr c, .Success
-	ld hl, TM28NoRoomText
-	call PrintText
+	callba BagPrintNoRoomText
 	callba CeruleanMoveGuardOnly	;joenote - move just the guard to prevent getting stuck in the front door
 	jr .Done
 .Success
@@ -330,10 +329,6 @@ ReceivedTM28Text:
 	TX_SFX_ITEM_1
 	TX_FAR _ReceivedTM28Text2
 	TX_WAIT
-	db "@"
-
-TM28NoRoomText:
-	TX_FAR _TM28NoRoomText
 	db "@"
 
 CeruleanCityText_196ee:

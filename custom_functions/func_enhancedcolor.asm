@@ -209,7 +209,7 @@ OverworldTilePalPointers:
 ;A value of 8 is a "wild card" to set the color register based on the current town.
 PalSettings_OVERWORLD:   	; 0		- done
 ;	00	01	02	03	04	05	06	07	08	09	0A	0B	0C	0D	0E	0F
-db	3,	6,	6,	1,	4,	8,	8,	8,	8,	8,	3,	6,	6,	3,	6,	3;
+db	3,	6,	6,	5,	4,	8,	8,	8,	8,	8,	3,	6,	6,	3,	6,	3;
 ;	10	11	12	13	14	15	16	17	18	19	1A	1B	1C	1D	1E	1F
 db	3,	6,	8,	6,	7,	8,	8,	8,	8,	8,	3,	6,	6,	6,	6,	3;
 ;	20	21	22	23	24	25	26	27	28	29	2A	2B	2C	2D	2E	2F
@@ -527,7 +527,7 @@ db	3,	3,	7,	7,	5,	5,	4,	4,	1,	1,	5,	5,	0,	0,	4,	4;
 db	6,	6,	3,	6,	6,	3,	3,	3,	3,	6,	6,	6,	6,	6,	6,	6;
 PalSettings_ALPHA:          ; 16
 ;	00	01	02	03	04	05	06	07	08	09	0A	0B	0C	0D	0E	0F
-db	3,	6,	6,	1,	4,	8,	8,	8,	8,	8,	3,	6,	6,	3,	6,	3;
+db	3,	6,	6,	5,	4,	8,	8,	8,	8,	8,	3,	6,	6,	3,	6,	3;
 ;	10	11	12	13	14	15	16	17	18	19	1A	1B	1C	1D	1E	1F
 db	3,	6,	8,	6,	7,	8,	8,	8,	8,	8,	3,	6,	6,	6,	6,	3;
 ;	20	21	22	23	24	25	26	27	28	29	2A	2B	2C	2D	2E	2F
@@ -1339,15 +1339,56 @@ TransferGBCEnhancedOverworldPalettes:
 ; joenote - This is a function specifically for translating the default enhanced GBC pals into the GBC color buffer
 ; DE is passed-in containing the address of a pal pattern...like FadePal4 or something
 ; 8-byte GBC palette borrowed by the item icon menus (PAL_MEWMON tones)
-; selected by .ReadMasterPals instead of the usual overworld entry 1
-; (PAL_ENH_OVW_PINK: rare in the tilesets, so the borrowed tint is
-; less noticeable) whenever an item icon session is active
+; selected by .ReadMasterPals instead of the usual overworld entry
+; wItemIconPalSlot whenever an item icon session is active
 ; (wItemIconState != 0)
 ItemIconPalGBC:
 	RGB 31, 31, 31 ; white
 	RGB 30, 17, 11 ; dark tan
 	RGB 11,  5, 14 ; purple
 	RGB  3,  3,  3 ; black
+
+; BGP slot borrowed by the item icon, one entry per tileset (index =
+; wCurMapTileset, same order as OverworldTilePalPointers). Never use
+; GRAY ($03): text windows and menus render with it. Where the entry
+; is a slot the tileset never uses, the borrow is invisible; PINK
+; keeps the old fixed behavior. Tune by eye where no slot is free.
+ItemIconPalSlotsByTileset:
+	db PAL_ENH_OVW_PINK   ; $00 OVERWORLD: pink = flower tile only
+	db PAL_ENH_OVW_PINK   ; $01 REDS_HOUSE: pink unused
+	db PAL_ENH_OVW_PURPLE ; $02 MART: pink floor, purple unused
+	db PAL_ENH_OVW_PINK   ; $03 FOREST: pink unused
+	db PAL_ENH_OVW_PURPLE ; $04 POKECENTER: pink floor, purple unused
+	db PAL_ENH_OVW_PINK   ; $05 GYM: all slots used, almost no item balls
+	db PAL_ENH_OVW_PINK   ; $06 HOUSE: pink unused
+	db PAL_ENH_OVW_RED    ; $07 UNDERGROUND: pink floor, red unused
+	db PAL_ENH_OVW_RED    ; $08 GATE: red is the only unused slot
+	db PAL_ENH_OVW_PINK   ; $09 SHIP: pink unused
+	db PAL_ENH_OVW_PINK   ; $0A SHIP_PORT: pink unused
+	db PAL_ENH_OVW_PINK   ; $0B CEMETERY: pink unused
+	db PAL_ENH_OVW_RED    ; $0C INTERIOR: pink floor, red unused
+	db PAL_ENH_OVW_PINK   ; $0D CAVERN: pink unused
+	db PAL_ENH_OVW_PINK   ; $0E LOBBY: pink unused
+	db PAL_ENH_OVW_RED    ; $0F MANSION: pink floors, red unused
+	db PAL_ENH_OVW_PINK   ; $10 LAB: pink unused
+	db PAL_ENH_OVW_YELLOW ; $11 CLUB: yellow is the only unused slot
+	db PAL_ENH_OVW_RED    ; $12 FACILITY: red is the only unused slot
+	db PAL_ENH_OVW_PINK   ; $13 REACTOR: pink unused
+	db PAL_ENH_OVW_PINK   ; $14 VOLCANO: pink unused
+	db PAL_ENH_OVW_PURPLE ; $15 PLATEAU: purple unused, town pal is blue
+	db PAL_ENH_OVW_PINK   ; $16 ALPHA: pink = flower tile only
+	db PAL_ENH_OVW_PINK   ; $17 PRINT_HOUSE: pink unused
+
+; Stores the tileset's borrowed BGP slot in wItemIconPalSlot
+PickItemIconPalSlot:
+	ld a, [wCurMapTileset]
+	ld c, a
+	ld b, 0
+	ld hl, ItemIconPalSlotsByTileset
+	add hl, bc
+	ld a, [hl]
+	ld [wItemIconPalSlot], a
+	ret
 
 BufferAllEnhancedColorsGBC:
 	call .BGP0to3Loop
@@ -1433,16 +1474,20 @@ BufferAllEnhancedColorsGBC:
 	ld e, a
 
 ; item icon override: while an icon session is active (wItemIconState
-; nonzero), BGP slot 1 (PAL_ENH_OVW_PINK) must carry the icon colors.
+; nonzero), the BGP slot from wItemIconPalSlot must carry the icon colors.
 ; Redirecting the source entry here makes every LoadGBPal refill (once
 ; per list menu loop iteration, once per overworld frame) keep the
 ; borrowed colors, instead of the refill overwriting them afterwards.
-	cp PAL_ENH_OVW_PINK * 8
-	jr nz, .notItemIconPal
 	ld hl, wItemIconState
 	ld a, [hl]
 	and a
 	jr z, .notItemIconPal
+	ld a, [wItemIconPalSlot]
+	add a
+	add a
+	add a
+	cp e
+	jr nz, .notItemIconPal
 	; only override while a text window covers the screen: menus and
 	; their submenus all display over the GBC window (hWY=0). If a session
 	; state leaks past the menu exit (rope, evolution), the overworld

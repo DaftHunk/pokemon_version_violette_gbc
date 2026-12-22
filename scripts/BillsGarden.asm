@@ -201,9 +201,7 @@ BillsGarden_ResetScript:
 	jp .end
 .bagFull
 	SetEvent EVENT_BERSERK_ADN_WAIT
-	ld a, $5
-	ld [hSpriteIndexOrTextID], a
-	call DisplayTextID
+	callba BagPrintFullText ; names the full compartment
 .end
 	xor a
 	ld [hJoyHeld], a

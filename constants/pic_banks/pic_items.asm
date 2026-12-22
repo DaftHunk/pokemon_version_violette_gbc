@@ -7,7 +7,7 @@ ItemIcons:: ; anchor label: gives the ROM bank to CopyVideoData
 	UltraBallIcon:     INCBIN "gfx/items/ultra_ball.2bpp"
 	GreatBallIcon:     INCBIN "gfx/items/great_ball.2bpp"
 	PokeBallIcon:      INCBIN "gfx/items/poke_ball.2bpp"
-	TownMapIcon:       INCBIN "gfx/items/townmap.2bpp"
+	TownMapIcon:       INCBIN "gfx/items/town_map.2bpp"
 	BicycleIcon:       INCBIN "gfx/items/bicycle.2bpp"
 	SurfboardIcon:     INCBIN "gfx/items/surfboard.2bpp"
 	SafariBallIcon:    INCBIN "gfx/items/safari_ball.2bpp"
@@ -61,6 +61,7 @@ ItemIcons:: ; anchor label: gives the ROM bank to CopyVideoData
 	MistStoneIcon:     INCBIN "gfx/items/mist_stone.2bpp"
 	TMHMIcon:          INCBIN "gfx/items/tm_hm.2bpp"        ; shared by every TM/HM
 	PhotoAlbum:        INCBIN "gfx/items/photo_album.2bpp"
+	MusicPlayer:       INCBIN "gfx/items/music_player.2bpp"
 
 ; one pointer per item ID ($01-$65), indexed by (item ID - 1) * 2
 ; 0 = no icon (badges, COIN, elevator floors); TMs/HMs ($C4	) are handled in code
@@ -69,7 +70,7 @@ ItemIconPointers::
 	dw UltraBallIcon      ; $02 ULTRA_BALL
 	dw GreatBallIcon      ; $03 GREAT_BALL
 	dw PokeBallIcon       ; $04 POKE_BALL
-	dw 0                  ; $05 TOWN_MAP (no icon)
+	dw TownMapIcon        ; $05 TOWN_MAP
 	dw BicycleIcon        ; $06 BICYCLE
 	dw SurfboardIcon      ; $07 SURFBOARD
 	dw 0                  ; $08 SAFARI_BALL (no icon)
@@ -169,6 +170,7 @@ ItemIconPointers::
 	dw SoulStoneIcon      ; $66 SOUL_STONE
 	dw MistStoneIcon      ; $67 MIST_STONE
 	dw PhotoAlbum         ; $68 PHOTO_ALBUM
+	dw MusicPlayer        ; $69 MUSIC_PLAYER
 
 GetItemIconPointer::
 ; input: de = byte offset within ItemIconPointers

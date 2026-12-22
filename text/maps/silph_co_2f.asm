@@ -26,11 +26,6 @@ _TM36ExplanationText::
 	cont "qui l'utilise!!!"
 	done
 
-_TM36NoRoomText::
-	text "Plus de place"
-	line "pour cet objet!!!"
-	done
-
 _SilphCo2BattleText1::
 	text "A l'aide! Je suis"
 	line "un employé de la"

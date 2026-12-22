@@ -45,7 +45,6 @@ BerserkADN_Text:
 
 	lb bc, SOUL_STONE, 1
 	call GiveItem
-	ld hl, _TXTBag
 	jr nc, .next	;jump if not enough room in bag
 
 	SetEvent EVENT_GOT_SACHA_STONE
@@ -57,7 +56,7 @@ BerserkADN_Text:
 	jr .end
 
 .next
-	call PrintText
+	callba BagPrintFullText ; names the full compartment
 .end
 	xor a
 	ld [wDoNotWaitForButtonPressAfterDisplayingText], a
@@ -168,10 +167,4 @@ _TXTBookP5:
 _TXTSacha_Stone:
 	text "Vous recevez la"
 	line "Pierre Ame!@@"
-	db "@"
-
-_TXTBag:
-	text "Votre sac"
-	line "est plein."
-	done
 	db "@"

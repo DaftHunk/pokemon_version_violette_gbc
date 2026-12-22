@@ -129,8 +129,14 @@ ItemUsePtrTable:
 	dw ItemUseEvoStone   ; SOUL_STONE
 	dw ItemUseEvoStone   ; MIST_STONE
 	dw ItemUsePhotoAlbum ; PHOTO_ALBUM
+	dw ItemUseMusicPlayer; MUSIC_PLAYER
 
 ItemUseBall:
+
+; stash the ball ID: the removal at the end is by ID, and the safari
+; pseudo-throw has no bag screen selection (wWhichPokemon is stale)
+	ld a, [wcf91]
+	ld [hItemToRemoveID], a
 
 ;joenote - restrict throwing a ball for nuzlocke mode
 	push de
@@ -683,11 +689,10 @@ ItemUseBall:
 	and a ; is this the old man battle?
 	ret nz ; if so, don't remove a ball from the bag
 
-; Remove a ball from the bag.
-	ld hl, wNumBagItems
-	inc a
-	ld [wItemQuantity], a
-	jp RemoveItemFromInventory
+; Remove a ball from the bag by ID (the smallest stack first): the
+; safari pseudo-throw has no bag screen selection, and wWhichPokemon
+; is stale there, which used to remove whatever entry it indexed.
+	jpba RemoveBagItemByID
 
 .ballcheat
 ;joenote - let's add in an old urban legend as a cheat code
@@ -759,13 +764,40 @@ ItemUseTownMap:
 	ld a, [wIsInBattle]
 	and a
 	jp nz, ItemUseNotTime
-	jpba DisplayTownMap
+	callba HideFollowerForMenu ; the map screen covers the map view
+	callba DisplayTownMap
+	jpba ShowFollowerAfterMenu
 
 ItemUsePhotoAlbum:
 	ld a, [wIsInBattle]
 	and a
 	jp nz, ItemUseNotTime
 	jpba PhotoAlbumMenu
+
+ItemUseMusicPlayer:
+	ld a, [wIsInBattle]
+	and a
+	jp nz, ItemUseNotTime
+; open the sound test screen like the START menu Lecteur entry, then
+; return to the bag (the Photo Album flow)
+	ld a, $ff ; freeze the empty OAM: the bag screen hid the sprites and
+	ld [wUpdateSpritesEnabled], a ; the world must not flash through
+	callba HideFollowerForMenu ; the screen covers the map view
+	xor a
+	ld [H_AUTOBGTRANSFERENABLED], a
+	call ClearScreen
+	ld a, $01
+	ld [H_AUTOBGTRANSFERENABLED], a ; the sound test menu expects auto transfer enabled
+	ld de, KeysLogoGraphics
+	ld hl, vChars1 + $400
+	lb bc, BANK(KeysLogoGraphics), (KeysLogoGraphicsEnd - KeysLogoGraphics) / $10
+	call CopyVideoData ; load the button icon tiles used by the music player prompts
+	callfar DisplaySoundTestMenu
+	callba ShowFollowerAfterMenu
+	call LoadTextBoxTilePatterns ; the KeysLogo copy overwrote font tiles:
+	; the bag redraw needs the font back (the screen itself is redrawn
+	; from scratch by the bag flow, so no buffer restore here)
+	ret
 
 ItemUseBicycle:
 	ld a, [wIsInBattle]
@@ -901,16 +933,17 @@ ItemUseEvoStone:
 	ld a, SFX_HEAL_AILMENT
 	call PlaySoundWaitForCurrent
 	call WaitForSoundToFinish
-	callab TryEvolvingMon ; try to evolve pokemon
+	callab TryEvolvingMon	; try to evolve pokemon
 	ld a, [wEvolutionOccurred]
 	and a
 	jr z, .noEffect
 	pop af
 	ld [wWhichPokemon], a
-	ld hl, wNumBagItems
-	ld a, 1 ; remove 1 stone
-	ld [wItemQuantity], a
-	jp RemoveItemFromInventory
+	; restore from the WRAM copy: $FFDB is a shared scratch byte and
+	; the long evolution cutscene is not guaranteed to preserve it
+	ld a, [wEvoStoneItemID]
+	ld [wcf91], a
+	jp RemoveUsedItem
 .noEffect
 	call ItemUseNoEffect
 .canceledItemUse
@@ -2368,6 +2401,7 @@ ItemUsePPRestore:
 	push af
 	ld a, [wcf91]
 	ld [wPPRestoreItem], a
+	push af ; keep the item ID: the party menu overwrites wcf91 with the species
 .chooseMon
 	xor a
 	ld [wUpdateSpritesEnabled], a
@@ -2433,6 +2467,8 @@ ItemUsePPRestore:
 	ld hl, PPIncreasedText
 	call PrintText
 .done
+	pop af
+	ld [wcf91], a ; restore the item ID clobbered by the party menu
 	pop af
 	ld [wWhichPokemon], a
 	call GBPalWhiteOut
@@ -2551,6 +2587,7 @@ ItemUsePPRestore:
 .itemNotUsed
 	call GBPalWhiteOut
 	call RunDefaultPaletteCommand
+	pop af
 	pop af
 	xor a
 	ld [wActionResultOrTookBattleTurn], a ; item use failed
@@ -2704,10 +2741,9 @@ PrintItemUseTextAndRemoveItem:
 	call WaitForTextScrollButtonPress ; wait for button press
 
 RemoveUsedItem:
-	ld hl, wNumBagItems
-	ld a, 1 ; one item
-	ld [wItemQuantity], a
-	jp RemoveItemFromInventory
+	ld a, [wcf91]
+	ld [hItemToRemoveID], a
+	jpba RemoveBagItemByID
 
 ItemUseNoEffect:
 	ld hl, ItemUseNoEffectText
@@ -3048,8 +3084,34 @@ TossItem_:
 	ret z ; return if the player chose No
 ; if the player chose Yes
 	push hl
+	ld a, [wBagScreenMode]
+	cp BAGSCREEN_MODE_PC
+	jr z, .listRemoval ; PC box tosses are plain list removals: the bag TM table must not move
+	ld a, [wcf91]
+	cp TM50_SUBSTITUTE + 1
+	jr nc, .listRemoval ; not a TM
+	cp TM01_MEGA_PUNCH
+	jr c, .listRemoval ; not a TM
+	; TM toss: subtract the quantity from the TM table
+	ld a, [wcf91]
+	sub TM01_MEGA_PUNCH
+	ld e, a
+	ld d, 0
+	ld hl, wBagTMQuantities
+	add hl, de
+	ld a, [wItemQuantity]
+	ld b, a
+	ld a, [hl]
+	sub b
+	jr nc, .tmQtyStored
+	xor a ; never store below zero
+.tmQtyStored
+	ld [hl], a
+	jr .removalDone
+.listRemoval
 	ld a, [wWhichPokemon]
 	call RemoveItemFromInventory
+.removalDone
 	ld a, [wcf91]
 	ld [wPokedexNum], a
 	call GetItemName

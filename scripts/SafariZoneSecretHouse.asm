@@ -23,8 +23,8 @@ SafariZoneSecretHouseText_Main:
 	ld hl, SecretHouseText_ReceivedHM03	
 	jr .endScript
 .BagFull
-	ld hl, SecretHouseText_HM03NoRoom
-	jr .endScript
+	callba BagPrintNoRoomText
+	jp TextScriptEnd
 .hmExplanation
 	ld hl, SecretHouseText_HM03Explanation
 	jr .endScript
@@ -91,10 +91,6 @@ SecretHouseText_ReceivedHM03:
 
 SecretHouseText_HM03Explanation:
 	TX_FAR _SecretHouseText_HM03Explanation
-	db "@"
-
-SecretHouseText_HM03NoRoom:
-	TX_FAR _SecretHouseText_HM03NoRoom
 	db "@"
 
 SecretHouseText_ChiefChallenge:

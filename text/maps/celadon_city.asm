@@ -64,11 +64,6 @@ _TM37ExplanationText::
 	line "le monde!"
 	done
 
-_TM37NoRoomText::
-	text "Oh! Ton sac est"
-	line "plein!"
-	done
-
 _CeladonCityText6::
 	text "C'est mon copain:"
 	line "Tartard!"

@@ -60,9 +60,7 @@ FuchsiaGymScript_GiveTM:
 	SetEvent EVENT_GOT_TM06
 	jr .endScript
 .bagFull
-	ld a, $b
-	ld [hSpriteIndexOrTextID], a
-	call DisplayTextID
+	callba BagPrintNoRoomText
 .endScript
 	ld hl, wObtainedBadges
 	set BIT_SOULBADGE, [hl]

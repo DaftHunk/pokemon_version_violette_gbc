@@ -97,8 +97,8 @@ SSAnne6Text8: ;joenote - gym guy for post-game tournament
 	jr .endtournament
 .nobagroom
 	SetEvent EVENT_WAITING_FOR_TOURNAMENT_BAG_ROOM
-	ld hl, SSAnne6Text_GymGuy_noroom
-	jr .endprint
+	callba BagPrintFullText ; names the full compartment
+	jp .end
 .notyet
 	;ask if continue
 	ld hl, SSAnne6Text_GymGuy_keepgoing
@@ -198,9 +198,6 @@ SSAnne6Text_GymGuy_battleend:
 	db "@"
 SSAnne6Text_GymGuy_party:
 	TX_FAR _SSAnne6Text_GymGuy_party
-	db "@"
-SSAnne6Text_GymGuy_noroom:
-	TX_FAR _SSAnne6Text_GymGuy_noroom
 	db "@"
 SSAnne6Text_GymGuy_keepgoing:
 	TX_FAR _SSAnne6Text_GymGuy_keepgoing

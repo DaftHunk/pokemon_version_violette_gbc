@@ -24,8 +24,8 @@ Route12HouseText1:
 	ld hl, Route12HouseText_564c5
 	jr .asm_df984
 .BagFull
-	ld hl, Route12HouseText_564d9
-	jr .asm_df984
+	callba BagPrintNoRoomText
+	jp TextScriptEnd
 .asm_a2d76
 	ld hl, Route12HouseText_564cf
 	jr .asm_df984
@@ -53,6 +53,3 @@ Route12HouseText_564d4:
 	TX_FAR _Route12HouseText_564d4
 	db "@"
 
-Route12HouseText_564d9:
-	TX_FAR _Route12HouseText_564d9
-	db "@"

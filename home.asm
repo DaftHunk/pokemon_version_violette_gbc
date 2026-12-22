@@ -1642,11 +1642,9 @@ DisplayListMenuIDLoop::
 	ld hl, wStatusFlags5
 	res 6, [hl] ; turn on letter printing delay
 	jp BankswitchBack
-.checkOtherKeys ; check B, SELECT, Up, and Down keys, and START key
+.checkOtherKeys ; check B, Up, and Down keys, and START key
 	bit 1, a ; was the B button pressed?
 	jp nz, ExitListMenu ; if so, exit the menu
-	bit 2, a ; was the select button pressed?
-	jp nz, .swapListItems ; if so, allow the player to swap menu entries
 	bit 3, a ; joenote - was the start button pressed?
 	jr nz, .startPressed
 	ld b, a
@@ -1670,11 +1668,6 @@ DisplayListMenuIDLoop::
 	jp DisplayListMenuIDLoop
 .startPressed
 	homecall HandleBagData	;joenote - adding swappable bag space and organization
-	jp DisplayListMenuIDLoop
-
-.swapListItems
-	; SELECT pressed: swap two entries via predef (bank-safe, bank is restored)
-	predef HandleItemListSwapping
 	jp DisplayListMenuIDLoop
 
 DisplayChooseQuantityMenu::
@@ -2019,12 +2012,6 @@ PrintListMenuEntries::
 	cp ITEMLISTMENU
 	jr nz, .nextListEntry
 .printItemQuantity
-	ld a, [wPokedexNum]
-	ld [wcf91], a
-	call IsKeyItem ; check if item is unsellable
-	ld a, [wIsKeyItem]
-	and a ; is the item unsellable?
-	jr nz, .skipPrintingItemQuantity ; if so, don't print the quantity
 	push hl
 	ld bc, SCREEN_WIDTH + 8 ; 1 row down and 8 columns right
 	add hl, bc
@@ -2043,7 +2030,6 @@ PrintListMenuEntries::
 	pop af
 	ld [wPokedexNum], a
 	pop hl
-.skipPrintingItemQuantity
 	inc de
 	pop bc
 	inc c

@@ -272,8 +272,7 @@ ViridianCityText6:
 	SetEvent EVENT_GOT_TM42
 	jr .asm_3c73c
 .BagFull
-	ld hl, TM42NoRoomText
-	call PrintText
+	callba BagPrintNoRoomText
 	jr .asm_3c73c
 .asm_4e5a0
 	ld hl, TM42Explanation
@@ -292,10 +291,6 @@ ReceivedTM42Text:
 
 TM42Explanation:
 	TX_FAR _TM42Explanation
-	db "@"
-
-TM42NoRoomText:
-	TX_FAR _TM42NoRoomText
 	db "@"
 
 ViridianCityText7:

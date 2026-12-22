@@ -144,11 +144,13 @@ SilphCo2Text1:
 	call PrintText
 	lb bc, TM36_SELFDESTRUCT, 1
 	call GiveItem
-	ld hl, TM36NoRoomText
-	jr nc, .asm_59de7
+	jr nc, .noRoom
 	SetEvent EVENT_GOT_TM36
 	ld hl, ReceivedTM36Text
 	jr .asm_59de7
+.noRoom
+	callba BagPrintNoRoomText
+	jp TextScriptEnd
 .asm_59de4
 	ld hl, TM36ExplanationText
 .asm_59de7
@@ -166,10 +168,6 @@ ReceivedTM36Text:
 
 TM36ExplanationText:
 	TX_FAR _TM36ExplanationText
-	db "@"
-
-TM36NoRoomText:
-	TX_FAR _TM36NoRoomText
 	db "@"
 
 SilphCo2Text2:

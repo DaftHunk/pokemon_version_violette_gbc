@@ -75,9 +75,6 @@ _CeladonMartRoofText_48520::
 	para "CT49..."
 	line "Triplattaque!@@"
 
-_CeladonMartRoofText_48526::
-	text "Plus de place!@@"
-
 _CeladonMartRoofText_4852c::
 	text "Heu..."
 	line "Non merci."
@@ -123,11 +120,6 @@ _VendingMachineText5::
 	line "@"
 	TX_RAM wcf4b
 	text "!"
-	done
-
-_VendingMachineText6::
-	text "L'inventaire est"
-	line "plein!"
 	done
 
 _VendingMachineText7::

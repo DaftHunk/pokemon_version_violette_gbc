@@ -7,7 +7,7 @@ PickUpItem:
 .itemBallsListLoop
 	ld a, [hli]
 	cp $ff
-	jr z, .missablesListLoop ; not an item ball -> check scripted missable balls
+	jr z, .checkMissablesList ; not an item ball -> check scripted missable balls
 	cp b
 	jr z, .isItemBall
 	inc hl
@@ -15,8 +15,9 @@ PickUpItem:
  
 ; some item balls are shown/hidden by map scripts (SILPH_SCOPE, LIFT_KEY, M_GENE):
 ; they stay in the missable objects system and are hidden through HideObject
-.missablesListLoop
+.checkMissablesList
 	ld hl, wMissableObjectList
+.missablesListLoop
 	ld a, [hli]
 	cp $ff
 	ret z ; not a missable object either
@@ -26,8 +27,11 @@ PickUpItem:
 	jr .missablesListLoop
 
 .isMissableBall
+	; stash the missable index in WRAM before GiveItem: hItemToRemoveID is a
+	; shared scratch byte and the give-item call chain (item icon draw,
+	; VBlank handlers) is not guaranteed to preserve it
 	ld a, [hl]
-	ld [hItemToRemoveID], a
+	ld [wMissableObjectIndex], a
 	ld hl, wMapSpriteExtraData
 	ld a, [hSpriteIndexOrTextID]
 	dec a
@@ -40,8 +44,6 @@ PickUpItem:
 	ld c, 1 ; quantity
 	call GiveItem
 	jr nc, .BagFull
-	ld a, [hItemToRemoveID]
-	ld [wMissableObjectIndex], a
 	predef HideObject
 	jr .foundItem
 
@@ -67,19 +69,14 @@ PickUpItem:
 	ld a, 1
 	ld [wDoNotWaitForButtonPressAfterDisplayingText], a
 	ld hl, FoundItemText
-	jr .print
+	call PrintText
+	ret
 
 .BagFull
-	ld hl, NoMoreRoomForItemText
-.print
-	call PrintText
+	callba BagPrintFullText ; names the full compartment
 	ret
 
 FoundItemText:
 	TX_FAR _FoundItemText
 	TX_SFX_ITEM_1
-	db "@"
-
-NoMoreRoomForItemText:
-	TX_FAR _NoMoreRoomForItemText
 	db "@"

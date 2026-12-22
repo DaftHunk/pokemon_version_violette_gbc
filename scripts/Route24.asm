@@ -179,8 +179,7 @@ Route24Text1:
 	call PrintText
 	jp TextScriptEnd
 .BagFull
-	ld hl, Route24Text_51521
-	call PrintText
+	callba BagPrintFullText ; names the full compartment
 	SetEvent EVENT_NUGGET_REWARD_AVAILABLE
 	jp TextScriptEnd
 
@@ -194,10 +193,6 @@ Route24Text_5151a:
 	TX_FAR _Route24Text_5151a
 	TX_SFX_ITEM_1
 	TX_BLINK
-	db "@"
-
-Route24Text_51521:
-	TX_FAR _Route24Text_51521
 	db "@"
 
 Route24Text_51526:

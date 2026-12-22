@@ -84,8 +84,8 @@ VendingMachineMenu:
 	ld [wTextBoxID], a
 	jp DisplayTextBoxID
 .BagFull
-	ld hl, VendingMachineText6
-	jp PrintText
+	callba BagPrintFullText ; names the full compartment
+	ret
 .notThirsty
 	ld hl, VendingMachineText7
 	jp PrintText
@@ -112,10 +112,6 @@ VendingMachineText4:
 
 VendingMachineText5:
 	TX_FAR _VendingMachineText5
-	db "@"
-
-VendingMachineText6:
-	TX_FAR _VendingMachineText6
 	db "@"
 
 VendingMachineText7:

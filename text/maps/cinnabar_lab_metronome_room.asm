@@ -28,11 +28,6 @@ _TM35ExplanationText::
 	cont "inconnues!"
 	done
 
-_TM35NoRoomText::
-	text "Votre inventaire"
-	line "est plein!"
-	done
-
 _CinnabarLabMetronomeRoomText2::
 	text "Evoli évolue en"
 	line "5 #mon de"

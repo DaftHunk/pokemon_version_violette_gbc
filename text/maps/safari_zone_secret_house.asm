@@ -57,12 +57,6 @@ _SecretHouseText_HM03Explanation::
 	cont "bouchon!"
 	done
 
-_SecretHouseText_HM03NoRoom::
-	text "Heu... Tu n'as"
-	line "pas assez de"
-	cont "place!"
-	done
-
 ;;;;;;;;;;;;;;;;;;;;;;joenote - adding text for Chief battle
 _SecretHouseText_ChiefChallenge::
 	text "Tu veux me défier"

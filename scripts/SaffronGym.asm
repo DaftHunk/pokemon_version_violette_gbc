@@ -56,9 +56,7 @@ SaffronGymText_GiveTM:
 	SetEvent EVENT_GOT_TM29
 	jr .endScript
 .bagFull
-	ld a, $c
-	ld [hSpriteIndexOrTextID], a
-	call DisplayTextID
+	callba BagPrintNoRoomText
 .endScript
 	ld hl, wObtainedBadges
 	set BIT_MARSHBADGE, [hl]

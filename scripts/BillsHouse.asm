@@ -182,8 +182,7 @@ BillsHouseText2:
 	call PrintText
 	jr .asm_1e8b7
 .BagFull
-	ld hl, SSTicketNoRoomText
-	call PrintText
+	callba BagPrintNoRoomText
 .asm_1e8b7
 	jp TextScriptEnd
 
@@ -195,10 +194,6 @@ SSTicketReceivedText:
 	TX_FAR _SSTicketReceivedText
 	TX_SFX_KEY_ITEM
 	TX_BLINK
-	db "@"
-
-SSTicketNoRoomText:
-	TX_FAR _SSTicketNoRoomText
 	db "@"
 
 BillsHouseText_1e8cb:

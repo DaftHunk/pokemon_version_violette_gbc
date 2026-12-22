@@ -94,11 +94,6 @@ _FoundItemText::
 	text "!@"
 	text_end
 
-_NoMoreRoomForItemText::
-	text "Votre inventaire"
-	line "est plein!"
-	done
-
 _OaksAideHiText::
 	text "Salut! Tu te"
 	line "rappelles? Je"
@@ -174,14 +169,6 @@ _OaksAideGotItemText::
 	text_ram wOaksAideRewardItemName
 	text "!@"
 	text_end
-
-_OaksAideNoRoomText::
-	text "Oh! Tu n'as plus"
-	line "de place pour"
-	cont "@"
-	text_ram wOaksAideRewardItemName
-	text "."
-	done
 
 INCLUDE "text/maps/viridian_forest.asm"
 INCLUDE "text/maps/mt_moon_1f.asm"
@@ -2735,11 +2722,6 @@ _PokemartItemBagEmptyText::
 	text "Rien à vendre!"
 	prompt
 
-_PokemartUnsellableItemText::
-	text "Je ne peux pas"
-	line "acheter ça."
-	prompt
-
 _PokemartThankYouText::
 	text "Merci!"
 	done
@@ -3330,6 +3312,21 @@ _TooImportantToTossText::
 	line "C'est beaucoup"
 	cont "trop important!"
 	prompt
+
+_CompartmentObjetFullText::
+	text "Ton Sac d'Objet"
+	line "est rempli!"
+	prompt
+
+_CompartmentUtilityFullText::
+	text "Ton Sac d'Utili-"
+	line "taire est rempli!"
+	prompt
+
+_NoRoomForItemText::
+	text "Votre inventaire"
+	line "est plein!"
+	done
 
 _AlreadyKnowsText::
 	text_ram wcd6d

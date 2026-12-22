@@ -336,8 +336,7 @@ SilphCo11Text1:
 	SetEvent EVENT_GOT_MASTER_BALL
 	jr .endScript
 .BagFull
-	ld hl, SilphCoMasterBallNoRoomText
-	call PrintText
+	callba BagPrintFullText ; names the full compartment
 	jr .endScript
 .asm_62308
 	ld hl, SilphCo10Text_6231c
@@ -356,10 +355,6 @@ ReceivedSilphCoMasterBallText:
 
 SilphCo10Text_6231c:
 	TX_FAR _SilphCo10Text_6231c
-	db "@"
-
-SilphCoMasterBallNoRoomText:
-	TX_FAR _SilphCoMasterBallNoRoomText
 	db "@"
 
 SilphCo11Text_Secretary:

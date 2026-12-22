@@ -23,8 +23,8 @@ VermilionHouse2Text1:
 	ld hl, VermilionHouse2Text_560b6
 	jr .asm_5dd95
 .BagFull
-	ld hl, VermilionHouse2Text_560ca
-	jr .asm_5dd95
+	callba BagPrintNoRoomText
+	jp TextScriptEnd
 .asm_eb1b7
 	ld hl, VermilionHouse2Text_560c0
 	jr .asm_5dd95
@@ -52,6 +52,3 @@ VermilionHouse2Text_560c5:
 	TX_FAR _VermilionHouse2Text_560c5
 	db "@"
 
-VermilionHouse2Text_560ca:
-	TX_FAR _VermilionHouse2Text_560ca
-	db "@"

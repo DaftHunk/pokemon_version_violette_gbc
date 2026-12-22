@@ -1922,6 +1922,8 @@ INCLUDE "constants/pic_banks/pic8.asm"
 SECTION "bank32",ROMX,BANK[$32]
 
 INCLUDE "custom_functions/func_bag.asm"
+INCLUDE "custom_functions/func_bagcompartments.asm"
+INCLUDE "custom_functions/func_bagscreen.asm"
 INCLUDE "custom_functions/func_emuchecks.asm"
 INCLUDE "engine/overworld/cut3.asm"
 INCLUDE "engine/menu/multi_choice_menu.asm"
@@ -1930,6 +1932,10 @@ INCLUDE "engine/menu/change_box_menu.asm"
 INCLUDE "engine/items/tm_prices.asm"
 INCLUDE "data/maps/collision_tile_ids.asm"
 
+SECTION "Item icon engine",ROMX,BANK[$43]
+INCLUDE "custom_functions/func_itemicons.asm"
+
+SECTION "Custom tilesets GFX",ROMX,BANK[$43]
 Lab_GFX:           INCBIN "gfx/tilesets/lab.2bpp"
 Lab_Block:         INCBIN "gfx/blocksets/lab.bst"
 Club_GFX:          INCBIN "gfx/tilesets/club.2bpp"

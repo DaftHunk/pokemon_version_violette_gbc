@@ -99,11 +99,6 @@ _Museum1FText_5c299::
 	cont "morceau d'Ambre!"
 	done
 
-_Museum1FText_5c29e::
-	text "Votre inventaire"
-	line "est plein!"
-	done
-
 _Museum1FText_5c2ad::
 	text "Nous avons 2"
 	line "fossiles dont"

@@ -25,11 +25,6 @@ _TM18ExplanationText::
 	cont "double de dégâts!"
 	done
 
-_TM18NoRoomText::
-	text "Ton sac est plein"
-	line "à craquer!"
-	done
-
 _CeladonMart3Text2::
 	text "Tous les #mon"
 	line "capturés ont un"

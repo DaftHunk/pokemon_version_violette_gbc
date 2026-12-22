@@ -2698,13 +2698,26 @@ wBagItems:: ; d352
 wBagItemsTerminator::	;holds FF when the bag becomes full
 	ds 1 ; end
 
-wPlayerMoney:: ; d38f
+wBagImportantBitmask::	; one owned bit per item in ImportantItemsOrder
+	ds IMPORTANT_BITMASK_BYTES
+wBagUtilityNum::
+	ds 1
+wBagUtilityItems::
+	ds UTILITY_ITEM_CAPACITY * 2
+wBagUtilityTerminator::	;holds FF when the utility list becomes full
+	ds 1
+wBagTMQuantities::	; one quantity byte per TM, indexed by TM id - TM01
+	ds NUM_TMS
+wBagHMBitmask::	; one owned bit per HM, indexed by HM id - HM01
+	ds 1
+
+wPlayerMoney:: ; d3ef
 	ds 3 ; BCD
 
-wRivalName:: ; d392
+wRivalName:: ; d3f2
 	ds NAME_LENGTH
 
-wOptions:: ; d39d
+wOptions:: ; d3fd
 ; bit 7 = battle animation
 ; 0: On
 ; 1: Off
@@ -2722,7 +2735,7 @@ wOptions:: ; d39d
 ; 5: Slow
 	ds 1
 
-wObtainedBadges:: ; d39e
+wObtainedBadges:: ; d3fe
 	flag_array 8
 ;	BIT_BOULDERBADGE ; 0
 ;	BIT_CASCADEBADGE ; 1
@@ -2733,57 +2746,57 @@ wObtainedBadges:: ; d39e
 ;	BIT_VOLCANOBADGE ; 6
 ;	BIT_EARTHBADGE   ; 7
 
-wLetterPrintingDelayFlags:: ; d39f
+wLetterPrintingDelayFlags:: ; d3ff
 ; bit 0: If 0, limit the delay to 1 frame. Note that this has no effect if
 ;        the delay has been disabled entirely through bit 1 of this variable
 ;        or bit 6 of wStatusFlags5.
 ; bit 1: If 0, no delay.
 	ds 1
 
-wPlayerID:: ; d3a0
+wPlayerID:: ; d400
 	ds 2
 
-wMapMusicSoundID:: ; d3a2
+wMapMusicSoundID:: ; d402
 	ds 1
 
-wMapMusicROMBank:: ; d3a3
+wMapMusicROMBank:: ; d403
 	ds 1
 
-wMapPalOffset:: ; d3a4
+wMapPalOffset:: ; d404
 ; offset subtracted from FadePal4 to get the background and object palettes for the current map
 ; normally, it is 0. it is 6 when Flash is needed, causing FadePal2 to be used instead of FadePal4
 	ds 1
 
-wCurMap:: ; d3a5
+wCurMap:: ; d405
 	ds 1
 
-wCurrentTileBlockMapViewPointer:: ; d3a6
+wCurrentTileBlockMapViewPointer:: ; d406
 ; pointer to the upper left corner of the current view in the tile block map
 	ds 2
 
-wYCoord:: ; d3a8
+wYCoord:: ; d408
 ; player’s position on the current map
 	ds 1
 
-wXCoord:: ; d3a9
+wXCoord:: ; d409
 	ds 1
 
-wYBlockCoord:: ; d3aa
+wYBlockCoord:: ; d40a
 ; player's y position (by block)
 	ds 1
 
-wXBlockCoord:: ; d3ab
+wXBlockCoord:: ; d40b
 	ds 1
 
-wLastMap:: ; d3ac
+wLastMap:: ; d40c
 	ds 1
 
-wItemFinderAttributes:: ; d3ad	;joenote - also use this byte for improved itemfinder functions
+wItemFinderAttributes:: ; d40d	;joenote - also use this byte for improved itemfinder functions
 ;bit 0 - above
 ;bit 1 - below
 ;bit 2 - left
 ;bit 3 - right
-wTempAIBattleFlags:: ; d3ad	;joenote - use this to track which ai pokemon have switched & shiny state
+wTempAIBattleFlags:: ; d40d	;joenote - use this to track which ai pokemon have switched & shiny state
 	ds 1
 ;bit 0: set if player mon shiny
 ;bit 1: 1st pkmn (position 0)
@@ -2794,262 +2807,262 @@ wTempAIBattleFlags:: ; d3ad	;joenote - use this to track which ai pokemon have s
 ;bit 6: 6th pkmn (position 5)
 ;bit 7: set if enemy mon shiny
 
-wCurMapTileset:: ; d3ae
+wCurMapTileset:: ; d40e
 	ds 1
 
-wCurMapHeight:: ; d3af
+wCurMapHeight:: ; d40f
 ; blocks
 	ds 1
 
-wCurMapWidth:: ; d3b0
+wCurMapWidth:: ; d410
 ; blocks
 	ds 1
 
-wMapDataPtr:: ; d3b1
+wMapDataPtr:: ; d411
 	ds 2
 
-wMapTextPtr:: ; d3b3
+wMapTextPtr:: ; d413
 	ds 2
 
-wMapScriptPtr:: ; d3b5
+wMapScriptPtr:: ; d415
 	ds 2
 
-wMapConnections:: ; d3b7
+wMapConnections:: ; d417
 ; connection byte
 	ds 1
 
-wMapConn1Ptr:: ; d3b8
+wMapConn1Ptr:: ; d418
 	ds 1
 
-wNorthConnectionStripSrc:: ; d3b9
+wNorthConnectionStripSrc:: ; d419
 	ds 2
 
-wNorthConnectionStripDest:: ; d3bb
+wNorthConnectionStripDest:: ; d41b
 	ds 2
 
-wNorthConnectionStripWidth:: ; d3bd
+wNorthConnectionStripWidth:: ; d41d
 	ds 1
 
-wNorthConnectedMapWidth:: ; d3be
+wNorthConnectedMapWidth:: ; d41e
 	ds 1
 
-wNorthConnectedMapYAlignment:: ; d3bf
+wNorthConnectedMapYAlignment:: ; d41f
 	ds 1
 
-wNorthConnectedMapXAlignment:: ; d3c0
+wNorthConnectedMapXAlignment:: ; d420
 	ds 1
 
-wNorthConnectedMapViewPointer:: ; d3c1
+wNorthConnectedMapViewPointer:: ; d421
 	ds 2
 
-wMapConn2Ptr:: ; d3c3
+wMapConn2Ptr:: ; d423
 	ds 1
 
-wSouthConnectionStripSrc:: ; d3c4
+wSouthConnectionStripSrc:: ; d424
 	ds 2
 
-wSouthConnectionStripDest:: ; d3c6:
+wSouthConnectionStripDest:: ; d426:
 	ds 2
 
-wSouthConnectionStripWidth:: ; d3c8
+wSouthConnectionStripWidth:: ; d428
 	ds 1
 
-wSouthConnectedMapWidth:: ; d3c9
+wSouthConnectedMapWidth:: ; d429
 	ds 1
 
-wSouthConnectedMapYAlignment:: ; d3ca
+wSouthConnectedMapYAlignment:: ; d42a
 	ds 1
 
-wSouthConnectedMapXAlignment:: ; d3cb
+wSouthConnectedMapXAlignment:: ; d42b
 	ds 1
 
-wSouthConnectedMapViewPointer:: ; d3cc
+wSouthConnectedMapViewPointer:: ; d42c
 	ds 2
 
-wMapConn3Ptr:: ; d3ce
+wMapConn3Ptr:: ; d42e
 	ds 1
 
-wWestConnectionStripSrc:: ; d3cf
+wWestConnectionStripSrc:: ; d42f
 	ds 2
 
-wWestConnectionStripDest:: ; d3d1
+wWestConnectionStripDest:: ; d431
 	ds 2
 
-wWestConnectionStripHeight:: ; d3d3
+wWestConnectionStripHeight:: ; d433
 	ds 1
 
-wWestConnectedMapWidth:: ; d3d4
+wWestConnectedMapWidth:: ; d434
 	ds 1
 
-wWestConnectedMapYAlignment:: ; d3d5
+wWestConnectedMapYAlignment:: ; d435
 	ds 1
 
-wWestConnectedMapXAlignment:: ; d3d6
+wWestConnectedMapXAlignment:: ; d436
 	ds 1
 
-wWestConnectedMapViewPointer:: ; d3d7
+wWestConnectedMapViewPointer:: ; d437
 	ds 2
 
-wMapConn4Ptr:: ; d3d9
+wMapConn4Ptr:: ; d439
 	ds 1
 
-wEastConnectionStripSrc:: ; d3da
+wEastConnectionStripSrc:: ; d43a
 	ds 2
 
-wEastConnectionStripDest:: ; d3dc
+wEastConnectionStripDest:: ; d43c
 	ds 2
 
-wEastConnectionStripHeight:: ; d3de
+wEastConnectionStripHeight:: ; d43e
 	ds 1
 
-wEastConnectedMapWidth:: ; d3df
+wEastConnectedMapWidth:: ; d43f
 	ds 1
 
-wEastConnectedMapYAlignment:: ; d3e0
+wEastConnectedMapYAlignment:: ; d440
 	ds 1
 
-wEastConnectedMapXAlignment:: ; d3e1
+wEastConnectedMapXAlignment:: ; d441
 	ds 1
 
-wEastConnectedMapViewPointer:: ; d3e2
+wEastConnectedMapViewPointer:: ; d442
 	ds 2
 
-wSpriteSet:: ; d3e4
+wSpriteSet:: ; d444
 ; sprite set for the current map (11 sprite picture ID's)
 	ds 11
 
-wSpriteSetID:: ; d3ef
+wSpriteSetID:: ; d44f
 ; sprite set ID for the current map
 	ds 1
 
-wObjectDataPointerTemp:: ; d3f0
+wObjectDataPointerTemp:: ; d450
 	ds 2
 
-wMapBackgroundTile:: ; d3f2
+wMapBackgroundTile:: ; d452
 ; the tile shown outside the boundaries of the map
 	ds 1
 
-wNumberOfWarps:: ; d3f3
+wNumberOfWarps:: ; d453
 ; number of warps in current map
 	ds 1
 
-wWarpEntries:: ; d3f4
+wWarpEntries:: ; d454
 ; current map warp entries
 	ds 128
 
-wDestinationWarpID:: ; d474
+wDestinationWarpID:: ; d4d4
 ; if $ff, the player's coordinates are not updated when entering the map
 	ds 1
 
 ;wGBCFullPalBuffer moved to wram bank 3 ($d500, see w2GBCFullPalBuffer)
 
-wNumSigns:: ; d475
+wNumSigns:: ; d4d5
 ; number of signs in the current map (up to 16)
 	ds 1
 
-wSignCoords:: ; d476
+wSignCoords:: ; d4d6
 ; 2 bytes each
 ; Y, X
 	ds 32
 
-wSignTextIDs:: ; d496
+wSignTextIDs:: ; d4f6
 	ds 16
 
-wNumSprites:: ; d4a6
+wNumSprites:: ; d506
 ; number of sprites on the current map
 	ds 1
 
 ; these two variables track the X and Y offset in blocks from the last special warp used
 ; they don't seem to be used for anything
-wYOffsetSinceLastSpecialWarp:: ; d4a7
+wYOffsetSinceLastSpecialWarp:: ; d507
 	ds 1
-wXOffsetSinceLastSpecialWarp:: ; d4a8
+wXOffsetSinceLastSpecialWarp:: ; d508
 	ds 1
 
-wMapSpriteData:: ; d4a9
+wMapSpriteData:: ; d509
 ; two bytes per sprite (movement byte 2, text ID)
 	ds 32
 
-wMapSpriteExtraData:: ; d4c9
+wMapSpriteExtraData:: ; d529
 ; two bytes per sprite (trainer class/item ID, trainer set ID)
 	ds 32
 
-wCurrentMapHeight2:: ; d4e9
+wCurrentMapHeight2:: ; d549
 ; map height in 2x2 meta-tiles
 	ds 1
 
-wCurrentMapWidth2:: ; d4ea
+wCurrentMapWidth2:: ; d54a
 ; map width in 2x2 meta-tiles
 	ds 1
 
-wMapViewVRAMPointer:: ; d4eb
+wMapViewVRAMPointer:: ; d54b
 ; the address of the upper left corner of the visible portion of the BG tile map in VRAM
 	ds 2
 
 ; In the comments for the player direction variables below, "moving" refers to
 ; both walking and changing facing direction without taking a step.
 
-wPlayerMovingDirection:: ; d4ed
+wPlayerMovingDirection:: ; d54d
 ; if the player is moving, the current direction
 ; if the player is not moving, zero
 ; map scripts write to this in order to change the player's facing direction
 	ds 1
 
-wPlayerLastStopDirection:: ; d4ee
+wPlayerLastStopDirection:: ; d54e
 ; the direction in which the player was moving before the player last stopped
 	ds 1
 
-wPlayerDirection:: ; d4ef
+wPlayerDirection:: ; d54f
 ; if the player is moving, the current direction
 ; if the player is not moving, the last the direction in which the player moved
 	ds 1
 
-wTilesetBank:: ; d4f0
+wTilesetBank:: ; d550
 	ds 1
 
-wTilesetBlocksPtr:: ; d4f1
+wTilesetBlocksPtr:: ; d551
 ; maps blocks (4x4 tiles) to tiles
 	ds 2
 
-wTilesetGfxPtr:: ; d4f3
+wTilesetGfxPtr:: ; d553
 	ds 2
 
-wTilesetCollisionPtr:: ; d4f5
+wTilesetCollisionPtr:: ; d555
 ; list of all walkable tiles
 	ds 2
 
-wTilesetTalkingOverTiles:: ; d4f7
+wTilesetTalkingOverTiles:: ; d557
 	ds 3
 
-wGrassTile:: ; d4fa
+wGrassTile:: ; d55a
 	ds 1
 
-wNumBoxItems:: ; d4fb
+wNumBoxItems:: ; d55b
 	ds 1
-wBoxItems:: ; d4fc
+wBoxItems:: ; d55c
 ; item, quantity
 	ds PC_ITEM_CAPACITY * 2
 	ds 1 ; end
 
-wCurrentBoxNum:: ; d54d
+wCurrentBoxNum:: ; d585
 ; bits 0-6: box number
 ; bit 7: whether the player has changed boxes before
 	ds 2
 
-wNumHoFTeams:: ; d54f
+wNumHoFTeams:: ; d587
 ; number of HOF teams
 	ds 1
 
 ;this gets zeroed out when entering a map
 ;stays preserved if exiting a battle
 ;bit 7 is set if coming out of a battle
-wTempBattleFlag:: ; d550	;joenote - use for the random npc win streak 
+wTempBattleFlag:: ; d588	;joenote - use for the random npc win streak 
 	ds 1
 
-wPlayerCoins:: ; d551
+wPlayerCoins:: ; d589
 	ds 2 ; BCD
 
-wMissableObjectFlags:: ; d553
+wMissableObjectFlags:: ; d58b
 ; bit array of missable objects. set = removed
 ; 24 bytes = 192 missable object slots (indexes $00-$BF)
 	ds 24
@@ -3061,242 +3074,234 @@ wItemBallFlags::
 
 wd5cd:: ds 1 ; temp copy of c1x2 (sprite facing/anim)
 
-wMissableObjectList:: ; d57c
+wMissableObjectList:: ; d5b4
 ; each entry consists of 2 bytes
 ; * the sprite ID (depending on the current map)
 ; * the missable object index (global, used for wMissableObjectFlags)
 ; terminated with $FF
 	ds 17 * 2
 
-wGameProgressFlags:: ; d59e
+wGameProgressFlags:: ; d5d6
 ; $c8 bytes
 	ds 0
 
-wOaksLabCurScript:: ; d59e
+wOaksLabCurScript:: ; d5d6
 	ds 1
-wPalletTownCurScript:: ; d59f
+wPalletTownCurScript:: ; d5d7
 	ds 1
-wLighthouseCurScript:: ; d5a0
+wLighthouseCurScript:: ; d5d8
 	ds 1
-wBluesHouseCurScript:: ; d5a1
+wBluesHouseCurScript:: ; d5d9
 	ds 1
-wViridianCityCurScript:: ; d5a2
+wViridianCityCurScript:: ; d5da
 	ds 1
-wPewterCityCurScript:: ; d5a3
+wPewterCityCurScript:: ; d5db
 	ds 1
-wRoute3CurScript:: ; d5a4
+wRoute3CurScript:: ; d5dc
 	ds 1
-wRoute4CurScript:: ; d5a5
+wRoute4CurScript:: ; d5dd
 	ds 1
 wRoute10SouthCurScript::
 	ds 1
-wViridianGymCurScript:: ; d5a7
+wViridianGymCurScript:: ; d5df
 	ds 1
-wPewterGymCurScript:: ; d5a8
+wPewterGymCurScript:: ; d5e0
 	ds 1
-wCeruleanGymCurScript:: ; d5a9
+wCeruleanGymCurScript:: ; d5e1
 	ds 1
-wVermilionGymCurScript:: ; d5aa
+wVermilionGymCurScript:: ; d5e2
 	ds 1
-wCeladonGymCurScript:: ; d5ab
+wCeladonGymCurScript:: ; d5e3
 	ds 1
-wRoute6CurScript:: ; d5ac
+wRoute6CurScript:: ; d5e4
 	ds 1
-wRoute8CurScript:: ; d5ad
+wRoute8CurScript:: ; d5e5
 	ds 1
-wRoute24CurScript:: ; d5ae
+wRoute24CurScript:: ; d5e6
 	ds 1
-wRoute25CurScript:: ; d5af
+wRoute25CurScript:: ; d5e7
 	ds 1
-wRoute9CurScript:: ; d5b0
+wRoute9CurScript:: ; d5e8
 	ds 1
-wRoute10CurScript:: ; d5b1
+wRoute10CurScript:: ; d5e9
 	ds 1
-wMtMoon1FCurScript:: ; d5b2
+wMtMoon1FCurScript:: ; d5ea
 	ds 1
-wMtMoonB1FCurScript:: ; d5b3
+wMtMoonB1FCurScript:: ; d5eb
 	ds 1
-wSSAnne8CurScript:: ; d5b4
+wSSAnne8CurScript:: ; d5ec
 	ds 1
-wSSAnne9CurScript:: ; d5b5
+wSSAnne9CurScript:: ; d5ed
 	ds 1
-wRoute22CurScript:: ; d5b6
+wRoute22CurScript:: ; d5ee
 	ds 1
 wMtMoonB2FCurScript::
 	ds 1
-wRedsHouse2CurScript:: ; d5b8
+wRedsHouse2CurScript:: ; d5f0
 	ds 1
-wViridianMarketCurScript:: ; d5b9
+wViridianMarketCurScript:: ; d5f1
 	ds 1
-wRoute22GateCurScript:: ; d5ba
+wRoute22GateCurScript:: ; d5f2
 	ds 1
-wCeruleanCityCurScript:: ; d5bb
+wCeruleanCityCurScript:: ; d5f3
 	ds 1
-wSSAnne5CurScript:: ; d5bc
+wSSAnne5CurScript:: ; d5f4
 	ds 1
-wViridianForestCurScript:: ; d5bd
+wViridianForestCurScript:: ; d5f5
 	ds 1
-wMuseum1fCurScript:: ; d5be
+wMuseum1fCurScript:: ; d5f6
 	ds 1
-wRoute13CurScript:: ; d5bf
+wRoute13CurScript:: ; d5f7
 	ds 1
-wRoute14CurScript:: ; d5c0
+wRoute14CurScript:: ; d5f8
 	ds 1
-wRoute17CurScript:: ; d5c1
+wRoute17CurScript:: ; d5f9
 	ds 1
-wRoute19CurScript:: ; d5c2
+wRoute19CurScript:: ; d5fa
 	ds 1
-wRoute21CurScript:: ; d5c3
+wRoute21CurScript:: ; d5fb
 	ds 1
-wSafariZoneEntranceCurScript:: ; d5c4
+wSafariZoneEntranceCurScript:: ; d5fc
 	ds 1
-wRockTunnel2CurScript:: ; d5c5
+wRockTunnel2CurScript:: ; d5fd
 	ds 1
-wRockTunnel1CurScript:: ; d5c6
+wRockTunnel1CurScript:: ; d5fe
 	ds 1
 wForgottenTownCurScript::
 	ds 1
-wRoute11CurScript:: ; d5c8
+wRoute11CurScript:: ; d600
 	ds 1
-wRoute12CurScript:: ; d5c9
+wRoute12CurScript:: ; d601
 	ds 1
-wRoute15CurScript:: ; d5ca
+wRoute15CurScript:: ; d602
 	ds 1
-wRoute16CurScript:: ; d5cb
+wRoute16CurScript:: ; d603
 	ds 1
-wRoute18CurScript:: ; d5cc
+wRoute18CurScript:: ; d604
 	ds 1
-wRoute20CurScript:: ; d5cd
+wRoute20CurScript:: ; d605
 	ds 1
-wSSAnne10CurScript:: ; d5ce
+wSSAnne10CurScript:: ; d606
 	ds 1
-wVermilionCityCurScript:: ; d5cf
+wVermilionCityCurScript:: ; d607
 	ds 1
-wPokemonTower2CurScript:: ; d5d0
+wPokemonTower2CurScript:: ; d608
 	ds 1
-wPokemonTower3CurScript:: ; d5d1
+wPokemonTower3CurScript:: ; d609
 	ds 1
-wPokemonTower4CurScript:: ; d5d2
+wPokemonTower4CurScript:: ; d60a
 	ds 1
-wPokemonTower5CurScript:: ; d5d3
+wPokemonTower5CurScript:: ; d60b
 	ds 1
-wPokemonTower6CurScript:: ; d5d4
+wPokemonTower6CurScript:: ; d60c
 	ds 1
-wPokemonTower7CurScript:: ; d5d5
+wPokemonTower7CurScript:: ; d60d
 	ds 1
-wRocketHideout1CurScript:: ; d5d6
+wRocketHideout1CurScript:: ; d60e
 	ds 1
-wRocketHideout2CurScript:: ; d5d7
+wRocketHideout2CurScript:: ; d60f
 	ds 1
-wRocketHideout3CurScript:: ; d5d8
+wRocketHideout3CurScript:: ; d610
 	ds 1
-wRocketHideout4CurScript:: ; d5d9
+wRocketHideout4CurScript:: ; d611
 	ds 2
-wRoute6GateCurScript:: ; d5db
+wRoute6GateCurScript:: ; d613
 	ds 1
-wRoute8GateCurScript:: ; d5dc
+wRoute8GateCurScript:: ; d614
 	ds 2
-wCinnabarIslandCurScript:: ; d5de
+wCinnabarIslandCurScript:: ; d616
 	ds 1
-wMansion1CurScript:: ; d5df
+wMansion1CurScript:: ; d617
 	ds 2
-wMansion2FCurScript:: ; d5e1
+wMansion2FCurScript:: ; d619
 	ds 1
-wMansion3FCurScript:: ; d5e2
+wMansion3FCurScript:: ; d61a
 	ds 1
-wCinnabarMansionB1FCurScript:: ; d5e3
+wCinnabarMansionB1FCurScript:: ; d61b
 	ds 1
-wVictoryRoad2CurScript:: ; d5e4
+wVictoryRoad2CurScript:: ; d61c
 	ds 1
-wVictoryRoad3CurScript:: ; d5e5
+wVictoryRoad3CurScript:: ; d61d
 	ds 2
-wFightingDojoCurScript:: ; d5e7
+wFightingDojoCurScript:: ; d61f
 	ds 1
-wSilphCo2CurScript:: ; d5e8
+wSilphCo2CurScript:: ; d620
 	ds 1
-wSilphCo3CurScript:: ; d5e9
+wSilphCo3CurScript:: ; d621
 	ds 1
-wSilphCo4CurScript:: ; d5ea
+wSilphCo4CurScript:: ; d622
 	ds 1
-wSilphCo5CurScript:: ; d5eb
+wSilphCo5CurScript:: ; d623
 	ds 1
-wSilphCo6CurScript:: ; d5ec
+wSilphCo6CurScript:: ; d624
 	ds 1
-wSilphCo7CurScript:: ; d5ed
+wSilphCo7CurScript:: ; d625
 	ds 1
-wSilphCo8CurScript:: ; d5ee
+wSilphCo8CurScript:: ; d626
 	ds 1
-wSilphCo9CurScript:: ; d5ef
+wSilphCo9CurScript:: ; d627
 	ds 1
-wHallOfFameRoomCurScript:: ; d5f0
+wHallOfFameRoomCurScript:: ; d628
 	ds 1
-wRivalCurScript:: ; d5f1
+wRivalCurScript:: ; d629
 	ds 1
-wLoreleiCurScript:: ; d5f2
+wLoreleiCurScript:: ; d62a
 	ds 1
-wBrunoCurScript:: ; d5f3
+wBrunoCurScript:: ; d62b
 	ds 1
-wAgathaCurScript:: ; d5f4
+wAgathaCurScript:: ; d62c
 	ds 1
-wUnknownDungeon3CurScript:: ; d5f5
+wUnknownDungeon3CurScript:: ; d62d
 	ds 1
-wVictoryRoad1CurScript:: ; d5f6
+wVictoryRoad1CurScript:: ; d62e
 	ds 1
-wLanceCurScript:: ; d5f7
+wLanceCurScript:: ; d62f
 	ds 1
-wSilphCo10CurScript:: ; d5f8
+wSilphCo10CurScript:: ; d630
 	ds 1
-wSilphCo11CurScript:: ; d5f9
+wSilphCo11CurScript:: ; d631
 	ds 1
 wFuchsiaPokecenterCurScript::
 	ds 1
-wFuchsiaGymCurScript:: ; d5fb
+wFuchsiaGymCurScript:: ; d633
 	ds 1
-wSaffronGymCurScript:: ; d5fc
+wSaffronGymCurScript:: ; d634
 	ds 1
-wCinnabarGymCurScript:: ; d5fd
+wCinnabarGymCurScript:: ; d635
 	ds 1
-wCeladonGameCornerCurScript:: ; d5fe
+wCeladonGameCornerCurScript:: ; d636
 	ds 1
-wRoute16GateCurScript:: ; d5ff
+wRoute16GateCurScript:: ; d637
 	ds 1
-wBillsHouseCurScript:: ; d600
+wBillsHouseCurScript:: ; d638
 	ds 1
-wRoute5GateCurScript:: ; d601
+wRoute5GateCurScript:: ; d639
 	ds 1
-wPowerPlantCurScript:: ; d602
+wPowerPlantCurScript:: ; d63a
 wPowerPlant1FCurScript::
 ; overload
 	ds 0
-wRoute7GateCurScript:: ; d602
+wRoute7GateCurScript:: ; d63a
 ; overload
 	ds 1
-wBillsGardenCurScript:: ; d603
+wBillsGardenCurScript:: ; d63b
 	ds 1
-wSSAnne2CurScript:: ; d604
+wSSAnne2CurScript:: ; d63c
 	ds 1
-wSeafoamIslands4CurScript:: ; d605
+wSeafoamIslands4CurScript:: ; d63d
 	ds 1
-wRoute23CurScript:: ; d606
+wRoute23CurScript:: ; d63e
 	ds 1
-wSeafoamIslands5CurScript:: ; d607
+wSeafoamIslands5CurScript:: ; d63f
 	ds 1
-wRoute18GateCurScript:: ; d608
+wRoute18GateCurScript:: ; d640
 	ds 1
-wVolcano1FCurScript:: ; d609
-wVolcanoB1FCurScript:: ; d609
-wVolcanoB2FCurScript:: ; d609
+wVolcano1FCurScript:: ; d641
+wVolcanoB1FCurScript:: ; d641
+wVolcanoB2FCurScript:: ; d641
 	ds 1
 wTempFieldMoveSlots::	;joenote - for field move slot
 	ds 6
-wBagBackupSpace::	;joenote - added to expand the bag space (62 bytes long)
-wBagNumBackup::
-	ds 1
-wBagItemsBackup::
-	ds BAG_ITEM_CAPACITY * 2
-wBagItemsBackupTerminator::
-	ds 1
-wBagBackupSpaceEnd::
 wGameProgressFlagsEnd::
 
 
@@ -3344,7 +3349,7 @@ wObtainedHiddenItemsFlags::
 wObtainedHiddenCoinsFlags::
 	ds 2
 
-wWalkBikeSurfState:: ; d694
+wWalkBikeSurfState:: ; d68e
 ; $00 = walking
 ; $01 = biking
 ; $02 = surfing
@@ -3364,31 +3369,31 @@ wMovedexSeenEnd::
 
 ENDU
 
-wTownVisitedFlag:: ; d6ad
+wTownVisitedFlag:: ; d6a7
 	flag_array 13
 
-wSafariSteps:: ; d6af
+wSafariSteps:: ; d6a9
 ; starts at 502
 	ds 2
 
-wFossilItem:: ; d6b1
+wFossilItem:: ; d6ab
 ; item given to cinnabar lab
 	ds 1
 
-wFossilMon:: ; d6b2
+wFossilMon:: ; d6ac
 ; mon that will result from the item
 	ds 1
-wFossilMonDVs::	;d6b3 (2 bytes)	;joenote - added to store some values
+wFossilMonDVs::	;d6ad (2 bytes)	;joenote - added to store some values
 	ds 2
 
-wEnemyMonOrTrainerClass:: ; d6b5
+wEnemyMonOrTrainerClass:: ; d6af
 ; trainer classes start at OPP_ID_OFFSET
 	ds 1
 
-wPlayerJumpingYScreenCoordsIndex:: ; d6b6
+wPlayerJumpingYScreenCoordsIndex:: ; d6b0
 	ds 1
 
-wRivalStarter:: ; d6b7
+wRivalStarter:: ; d6b1
 	ds 1
 
 wStatsToDisplay::
@@ -3397,21 +3402,21 @@ wStatsToDisplay::
 	;2 = EV
 	ds 1
 
-wPlayerStarter:: ; d6b9
+wPlayerStarter:: ; d6b3
 	ds 1
 
-wBoulderSpriteIndex:: ; d6ba
+wBoulderSpriteIndex:: ; d6b4
 ; sprite index of the boulder the player is trying to push
 	ds 1
 
-wLastBlackoutMap:: ; d6bb
+wLastBlackoutMap:: ; d6b5
 	ds 1
 
-wDestinationMap:: ; d6bc
+wDestinationMap:: ; d6b6
 ; destination map (for certain types of special warps, not ordinary walking)
 	ds 1
 
-wTempCombatStats:: ; d6bd	;joenote - used as a backup address for a stat being raised/lowered via stat mods
+wTempCombatStats:: ; d6b7	;joenote - used as a backup address for a stat being raised/lowered via stat mods
 	;0 = none
 	;1 = attack
 	;2 = defense
@@ -3421,25 +3426,25 @@ wTempCombatStats:: ; d6bd	;joenote - used as a backup address for a stat being r
 	;6 = evasion
 	ds 1
 
-wTileInFrontOfBoulderAndBoulderCollisionResult:: ; d6be
+wTileInFrontOfBoulderAndBoulderCollisionResult:: ; d6b8
 ; used to store the tile in front of the boulder when trying to push a boulder
 ; also used to store the result of the collision check ($ff for a collision and $00 for no collision)
 	ds 1
 
-wDungeonWarpDestinationMap:: ; d6bf
+wDungeonWarpDestinationMap:: ; d6b9
 ; destination map for dungeon warps
 	ds 1
 
-wWhichDungeonWarp:: ; d6c0
+wWhichDungeonWarp:: ; d6ba
 ; which dungeon warp within the source map was used
 	ds 1
 
-wDamageIntention:: ; d6c1	;joenote - used as a backup address for the wDamage value (2 bytes)
+wDamageIntention:: ; d6bb	;joenote - used as a backup address for the wDamage value (2 bytes)
 	ds 1
-wSpinnerTileFrameCount::	;d6c2	;joenote - used as a counter for the spinner tiles out of battle
+wSpinnerTileFrameCount::	;d6bc	;joenote - used as a counter for the spinner tiles out of battle
 	ds 1							
 
-wGraphicOptions:: ; d6c3	;joenote - use to set various wram flags
+wGraphicOptions:: ; d6bd	;joenote - use to set various wram flags
 	ds 1
 	;bit 0 - player is female trainer if set (reserved for female trainer tagged code)
 	;bit 1 - follower mon displayed
@@ -3451,11 +3456,11 @@ wGraphicOptions:: ; d6c3	;joenote - use to set various wram flags
 	;bit 7 - enhanced GBC colors toggle
 ;;;;;;;;;;;;;;joenote - use these unused locations for debugging and parsing DV scores or holding temp values
 wTempIVFlags:: 
-wItemIconSavedTiles:: ; d6c4
+wItemIconSavedTiles:: ; d6be
 ; 2 background tiles under the bottom row of the item icon
 	ds 4
 wUnusedD726::
-wItemIconState:: ; d6c8
+wItemIconState:: ; d6c2
 ; item icon state for the inventory list menus
 ; 0 = icons inactive
 ; $FF = active with nothing drawn
@@ -3473,7 +3478,7 @@ wGameplayOptions::
 	;bit 6 - 
 	;bit 7 - 
 ;;;;;;;;;;;;;;
-wStatusFlags1:: ; d6ca
+wStatusFlags1:: ; d6c4
 ; bit 0: using Strength outside of battle
 ; bit 1: set by IsSurfingAllowed when surfing's allowed, but the caller resets it after checking the result
 ; bit 3: received Old Rod
@@ -3483,10 +3488,10 @@ wStatusFlags1:: ; d6ca
 ; bit 7: set by ItemUseCardKey, which is leftover code from a previous implementation of the Card Key
 			;joenote - repurposed for exp all message now
 	ds 1
-wLowHealthTonePairs::	;d6cb			;joenote - in battle, used as a counter for low hp alarm tone pairs
+wLowHealthTonePairs::	;d6c5			;joenote - in battle, used as a counter for low hp alarm tone pairs
 	ds 1								; bit 7 gets set if tones are actively being played
 
-wBeatSpecial4Flags:: ; d6cc
+wBeatSpecial4Flags:: ; d6c6
 ; redundant because it matches wObtainedBadges
 ; used to determine whether to show name on statue and in two NPC text scripts
 ;joenote - now repurposed to track post-game special battles
@@ -3496,16 +3501,16 @@ wBeatSpecial4Flags:: ; d6cc
 	;bit 3 - joelle
 	ds 1
 
-wBeatGymLeadersRematch:: ; d6cd
+wBeatGymLeadersRematch:: ; d6c7
 	ds 1
 
-wStatusFlags2:: ; d6ce
+wStatusFlags2:: ; d6c8
 ; bit 0: if not set, the 3 minimum steps between random battles have passed
 ; bit 1: prevent audio fade out
 ; bit 7: set when FLASH is used from the party menu or SELECT, consumed by the map script light-up animation
 	ds 1
 
-wStatusFlags3:: ; d6cf
+wStatusFlags3:: ; d6c9
 ; This variable is used for temporary flags and as the destination map when
 ; warping to the Trade Center or Colosseum.
 ; bit 0: sprite facing directions have been initialised in the Trade Center
@@ -3518,7 +3523,7 @@ wStatusFlags3:: ; d6cf
 ; battles anyway).
 	ds 1
 
-wStatusFlags4:: ; d6d0
+wStatusFlags4:: ; d6ca
 ; bit 0: the player has received Lapras in the Silph Co. building
 ; bit 1: set in various places, but doesn't appear to have an effect
 ; bit 2: the player has healed pokemon at a pokemon center at least once
@@ -3529,7 +3534,7 @@ wStatusFlags4:: ; d6d0
 ; bit 7: set if scripted NPC movement has been initialised
 	ds 1
 
-wStatusFlags5:: ; d6d1
+wStatusFlags5:: ; d6cb
 ; bit 0: NPC sprite being moved by script
 ; bit 2: Input is being ignored for half a second
 ; bit 5: ignore joypad input
@@ -3537,7 +3542,7 @@ wStatusFlags5:: ; d6d1
 ; bit 7: set if joypad states are being simulated in the overworld or an NPC's movement is being scripted
 	ds 1
 
-wStatusFlags6:: ; d6d2
+wStatusFlags6:: ; d6cc
 ; bit 0: play time being counted
 ; bit 1: remnant of debug mode; only set by the debug build.
 ; if it is set:
@@ -3557,7 +3562,7 @@ wStatusFlags6:: ; d6d2
 ; bit 6: map destination is [wLastBlackoutMap] (usually the last used pokemon center, but could be the player's house)
 	ds 1
 
-wStatusFlags7:: ; d6d3
+wStatusFlags7:: ; d6cd
 ; bit 0: running a test battle
 ; bit 1: prevent music from changing when entering new map
 ; bit 2: skip the joypad check in CheckWarpsNoCollision (used for the forced warp down the waterfall in the Seafoam Islands)
@@ -3570,12 +3575,12 @@ wStatusFlags7:: ; d6d3
 ; bit 7: used fly out of battle
 	ds 1
 
-wBeatLorelei:: ; d6d4
+wBeatLorelei:: ; d6ce
 ; bit 1: set when you beat Lorelei and reset in Indigo Plateau lobby
 ; the game uses this to tell when Elite 4 events need to be reset
 	ds 2
 
-wMovementFlags:: ; d6d6
+wMovementFlags:: ; d6d0
 ; bit 0: check if the player is standing on a door and make him walk down a step if so
 ; bit 1: the player is currently stepping down from a door
 ; bit 2: standing on a warp
@@ -3583,56 +3588,56 @@ wMovementFlags:: ; d6d6
 ; bit 7: player sprite spinning due to spin tiles (Rocket hideout / Viridian Gym)
 	ds 1
 
-wCompletedInGameTradeFlags:: ; d6d7
+wCompletedInGameTradeFlags:: ; d6d1
 	ds 2
 
-wWarpedFromWhichWarp:: ; d6d9
+wWarpedFromWhichWarp:: ; d6d3
 	ds 1
 
-wWarpedFromWhichMap:: ; d6da
+wWarpedFromWhichMap:: ; d6d4
 	ds 1
 
-wCardKeyDoorY:: ; d6db
+wCardKeyDoorY:: ; d6d5
 	ds 1
 
-wCardKeyDoorX:: ; d6dc
+wCardKeyDoorX:: ; d6d6
 	ds 1
 
-wFirstLockTrashCanIndex:: ; d6dd
+wFirstLockTrashCanIndex:: ; d6d7
 	ds 1
 
-wSecondLockTrashCanIndex:: ; d6de
+wSecondLockTrashCanIndex:: ; d6d8
 	ds 1
 
-wEventFlags:: ; d6df
+wEventFlags:: ; d6d9
 	ds 320
 
-wLinkEnemyTrainerName:: ; d81f
+wLinkEnemyTrainerName:: ; d819
 ; linked game's trainer name
 
-wGrassRate:: ; d81f
+wGrassRate:: ; d819
 	ds 1
 
-wGrassMons:: ; d820
+wGrassMons:: ; d81a
 	;ds 20
 
 	ds 11
 ; Overload wGrassMons
-wSerialEnemyDataBlock:: ; d82b
+wSerialEnemyDataBlock:: ; d825
 	ds 9
 
-wEnemyPartyCount:: ds 1     ; d834	;value of 1 to 6
-wEnemyPartyMons::  ds PARTY_LENGTH + 1 ; d835
+wEnemyPartyCount:: ds 1     ; d82e	;value of 1 to 6
+wEnemyPartyMons::  ds PARTY_LENGTH + 1 ; d82f
 
 ; Overload enemy party data
 UNION
 
-wWaterRate:: db ; d83c
-wWaterMons:: db ; d83d
+wWaterRate:: db ; d836
+wWaterMons:: db ; d837
 
 NEXTU
 
-wEnemyMons:: ; d83c
+wEnemyMons:: ; d836
 wEnemyMon1:: party_struct wEnemyMon1
 wEnemyMon2:: party_struct wEnemyMon2
 wEnemyMon3:: party_struct wEnemyMon3
@@ -3640,32 +3645,32 @@ wEnemyMon4:: party_struct wEnemyMon4
 wEnemyMon5:: party_struct wEnemyMon5
 wEnemyMon6:: party_struct wEnemyMon6
 
-wEnemyMonOT::    ds NAME_LENGTH * PARTY_LENGTH ; d95c
-wEnemyMonNicks:: ds NAME_LENGTH * PARTY_LENGTH ; d99e
+wEnemyMonOT::    ds NAME_LENGTH * PARTY_LENGTH ; d956
+wEnemyMonNicks:: ds NAME_LENGTH * PARTY_LENGTH ; d998
 
 ENDU
 
 
-wTrainerHeaderPtr:: ; d9e0
+wTrainerHeaderPtr:: ; d9da
 	ds 2
 
-wOpponentAfterWrongAnswer:: ; d9e2
+wOpponentAfterWrongAnswer:: ; d9dc
 ; the trainer the player must face after getting a wrong answer in the Cinnabar
 ; gym quiz
 
-wUnusedDA38:: ; d9e2
+wUnusedDA38:: ; d9dc
 	ds 1
 
-wCurMapScript:: ; d9e3
+wCurMapScript:: ; d9dd
 ; index of current map script, mostly used as index for function pointer array
 ; mostly copied from map-specific map script pointer and written back later
 	ds 1
 
-wRomHackVersion:: ;d9e4
+wRomHackVersion:: ;d9de
 ;joenote - starting with version 1.24, each major update increments this by 1
 	ds 1
 
-wRandomizerSeed:: 	;d9e5
+wRandomizerSeed:: 	;d9df
 ;joenote - generate a random seed for fisher-yates randomizer functions
 	ds 1
 
@@ -3675,49 +3680,49 @@ wRandomizerSeed:: 	;d9e5
 wSurfingMinigameHiScore::
 	ds 2
 
-wPlayTimeHours:: ; d9e8
+wPlayTimeHours:: ; d9e2
 	ds 1
-wPlayTimeMaxed:: ; d9e9
+wPlayTimeMaxed:: ; d9e3
 	ds 1
-wPlayTimeMinutes:: ; d9ea
+wPlayTimeMinutes:: ; d9e4
 	ds 1
-wPlayTimeSeconds:: ; d9eb
+wPlayTimeSeconds:: ; d9e5
 	ds 1
-wPlayTimeFrames:: ; d9ec
-	ds 1
-
-wSafariZoneGameOver:: ; d9ed
+wPlayTimeFrames:: ; d9e6
 	ds 1
 
-wNumSafariBalls:: ; d9ee
+wSafariZoneGameOver:: ; d9e7
+	ds 1
+
+wNumSafariBalls:: ; d9e8
 	ds 1
 
 
-wDayCareInUse:: ; d9ef
+wDayCareInUse:: ; d9e9
 ; 0 if no pokemon is in the daycare
 ; 1 if pokemon is in the daycare
 	ds 1
 
-wDayCareMonName:: ds NAME_LENGTH ; d9f0
-wDayCareMonOT::   ds NAME_LENGTH ; d9fb
+wDayCareMonName:: ds NAME_LENGTH ; d9ea
+wDayCareMonOT::   ds NAME_LENGTH ; d9f5
 
-wDayCareMon:: box_struct wDayCareMon ; da06
+wDayCareMon:: box_struct wDayCareMon ; da00
 
 wMainDataEnd::
 
 
 wBoxDataStart::
 
-wNumInBox::  ds 1 ; da29
+wNumInBox::  ds 1 ; da23
 wBoxSpecies:: ds MONS_PER_BOX + 1
 
 wBoxMons::
-wBoxMon1:: box_struct wBoxMon1 ; da3f
-wBoxMon2:: ds box_struct_length * (MONS_PER_BOX + -1) ; da62
+wBoxMon1:: box_struct wBoxMon1 ; da39
+wBoxMon2:: ds box_struct_length * (MONS_PER_BOX + -1) ; da5c
 
-wBoxMonOT::    ds NAME_LENGTH * MONS_PER_BOX ; dcfb
-wBoxMonNicks:: ds NAME_LENGTH * MONS_PER_BOX ; ddd7
-wBoxMonNicksEnd:: ; deb3
+wBoxMonOT::    ds NAME_LENGTH * MONS_PER_BOX ; dcf5
+wBoxMonNicks:: ds NAME_LENGTH * MONS_PER_BOX ; ddd1
+wBoxMonNicksEnd:: ; dead
 
 wBoxDataEnd::
 
@@ -3731,13 +3736,13 @@ wEXPBarKeepFullFlag:: ds 1
 wdeed::
 ds 1
 
-wTownMapAreaState:: ; debf
+wTownMapAreaState:: ; deb9
 ; the wild mon area state currently displayed on the town map
 ; 0 = land (grass/caves), 1 = water (surfing), 2 = old rod,
 ; 3 = good rod, 4 = super rod
 	ds 1
 
-wMonAreaTypeFlags:: ; dec0
+wMonAreaTypeFlags:: ; deba
 ; used by the pokedex area function to indicate
 ; which kinds of locations are available for a pokemon
 ; bit 0: the mon has land (grass/cave) locations
@@ -3750,20 +3755,20 @@ wMonAreaTypeFlags:: ; dec0
 ;adding GB_PRINTER
 ;GB Printer settings - placed after the last mapped label (deef) so nothing
 ;moves, and outside any save block
-wPrinterSettings:: ; dec1
+wPrinterSettings:: ; debb
 ; bits 0-6: how dark to make the prints
 	ds 1
-wPrinterConnectionOpen:: ; dec2
+wPrinterConnectionOpen:: ; debc
 ; bit 0: a printer transmission is in progress
 	ds 1
-wPrinterOpcode:: ; dec3
+wPrinterOpcode:: ; debd
 ; current serial operation, 0 = idle
 	ds 1
-wPrinterDisplayOnly:: ; dec4
+wPrinterDisplayOnly:: ; debe
 ; set while the print screen should only be displayed on screen instead of
 ; being transmitted to the GB Printer (NON at the print confirmation prompt)
 	ds 1
-wPrinterPokedexMode:: ; dec5
+wPrinterPokedexMode:: ; debf
 ; set while the pokedex is opened from the printer menu: the side menu
 ; shows the printer options (print the selected pokedex entry) instead
 ; of the normal ones, and SELECT/START are disabled
@@ -3772,7 +3777,7 @@ wPrinterPokedexMode:: ; dec5
 ; saved copy of the RNG seed (4 bytes), written once at boot by Init
 ; and read by RNG_Correction at the main menu. kept outside the saved
 ; MainData block on purpose: never written to SRAM
-wSavedRngSeed:: ; dec6
+wSavedRngSeed:: ; dec0
 	ds 4
 
 ; per-map list of item balls: (sprite ID, item ball index) pairs, $FF-terminated
@@ -3780,26 +3785,55 @@ wSavedRngSeed:: ; dec6
 wItemBallList::
 	ds 7 * 2
 
-wMusicPlayerTrack:: ; ded8
+wMusicPlayerTrack:: ; ded2
 ; last track selected in the music player menu, so reopening the menu
 ; stays on the content displayed when it was last quit. not saved
 	ds 1
-wMusicPlayerOverrideEnabled:: ; ded9
+wMusicPlayerOverrideEnabled:: ; ded3
 ; 0 = world music override disabled, 1 = world map music (interior/exterior/
 ; surf/bike) is replaced by wMusicPlayerOverrideSong. not saved
 	ds 1
-wMusicPlayerOverrideSong:: ; deda
+wMusicPlayerOverrideSong:: ; ded4
 ; music id forced on world maps while wMusicPlayerOverrideEnabled is 1. not saved
 	ds 1
 
-wTrappingDamagePlayer:: ; dedb
+wTrappingDamagePlayer:: ; ded5
 ; damage of the player's last landed trapping hit (Wrap, Bind, Fire Spin, Clamp).
 ; wDamage is shared and gets overwritten while the trapped target acts,
 ; so this value is reloaded into wDamage on each continuation turn. not saved
 	ds 2
-wTrappingDamageEnemy:: ; dedd
+wTrappingDamageEnemy:: ; ded7
 ; damage of the enemy's last landed trapping hit. not saved
 	ds 2
+
+SECTION "Bag screen", WRAM0[$dedf]
+; full screen bag state, in the free WRAM margin before the follower
+; idle area. not saved
+wBagScreenCompartment:: ; dedf
+; active compartment, a BAGCOMPARTMENT_* value; persists between openings
+	ds 1
+wBagScreenCursor:: ; dee0
+; absolute index of the highlighted entry in the active compartment
+	ds 1
+wBagScreenScroll:: ; dee1
+; absolute index of the top visible entry (4 rows are shown)
+	ds 1
+wBagScreenEntryCount:: ; dee2
+; number of entries in the active compartment
+	ds 1
+wBagScreenDescEntry:: ; dee3
+; 5-byte copy of the description TX_FAR table entry
+	ds 5
+wBagScreenSwapIndex:: ; dee8
+; SELECT reorder: grabbed entry index + 1, 0 = none. Objet/Utilitaire only
+	ds 1
+wBagScreenMode:: ; dee9
+; BAGSCREEN_MODE_* value; every caller sets it before calling BagScreen
+	ds 1
+
+wItemIconPalSlot:: ; deea
+; BGP slot borrowed by the item icon, loaded per map tileset
+	ds 1
 
 SECTION "Follower Idle", WRAM0[$df00]
 wFollowerIdleScratch:: ; df00

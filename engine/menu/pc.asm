@@ -116,40 +116,9 @@ AccessedMyPCText:
 	db "@"
 
 ; removes one of the specified item ID [hItemToRemoveID] from bag (if existent)
-;joenote - altered this function to work with the backup bag space
+; searches every bag compartment (Objet, Important, Utilitaire, CT, CS)
 RemoveItemByID:
-	call .search	;search regular bag space
-	jp nz, RemoveItemFromInventory	;remove if found, and we're done here
-;else handle the backup bag space
-	callba BackupBagSwap	;swap with backup bag inventory
-	call .search			;search the backup bag inventory
-	call nz, RemoveItemFromInventory	;remove if found
-	callba BackupBagSwap	;swap it back
-	ret
-	
-.search	;returns with z if not found, and with nz if found
-	ld hl, wBagItems
-	ld a, [hItemToRemoveID]
-	ld b, a
-	xor a
-	ld [hItemToRemoveIndex], a
-.loop
-	ld a, [hli]
-	cp -1 ; reached terminator?
-	ret z
-	cp b
-	jr z, .foundItem
-	inc hl
-	ld a, [hItemToRemoveIndex]
-	inc a
-	ld [hItemToRemoveIndex], a
-	jr .loop
-.foundItem
-	ld a, $1
-	and a
-	ld [wItemQuantity], a
-	ld a, [hItemToRemoveIndex]
-	ld [wWhichPokemon], a
-	ld hl, wNumBagItems
-	ret
+	ld a, $FF ; script removals have no bag screen selection: make sure
+	ld [wWhichPokemon], a ; .removeFromList takes its by-ID path
+	jpba RemoveBagItemByID
 	

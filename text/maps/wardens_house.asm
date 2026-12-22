@@ -90,11 +90,6 @@ _WardenHouseText_SecretHouse::
 	cont "Surf!"
 	done
 
-_HM04NoRoomText::
-	text "Ton sac est"
-	line "plein!"
-	done
-
 _FuchsiaHouse2Text_75176::
 	text "Photos et"
 	line "fossiles de"

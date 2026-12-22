@@ -48,8 +48,8 @@ Museum2FPikachuGirlText:
 	call PrintText
 	jp TextScriptEnd
 .noSpace
-	ld hl, Museum2FNoMoreRoomForItemText
-	jr .endScript
+	callba BagPrintFullText ; names the full compartment
+	jp TextScriptEnd
 
 Museum2FAskMonText:
 	TX_FAR _Museum2FAskMonText
@@ -62,10 +62,6 @@ Museum2FShowedMonText:
 Museum2FFoundItemText:
 	TX_FAR _FoundItemText
 	TX_SFX_ITEM_1
-	db "@"
-
-Museum2FNoMoreRoomForItemText:
-	TX_FAR _NoMoreRoomForItemText
 	db "@"
 
 Museum2FPikachuGirlDadText:

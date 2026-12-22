@@ -36,11 +36,6 @@ _HM02ExplanationText::
 	cont "suivre..."
 	done
 
-_HM02NoRoomText::
-	text "Votre inventaire"
-	line "est plein."
-	done
-
 _Route16HouseText_1e652::
 	text "Vrivri:"
 	line "Piiiiiik!"

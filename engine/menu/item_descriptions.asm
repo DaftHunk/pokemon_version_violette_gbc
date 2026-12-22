@@ -1,4 +1,6 @@
-DisplayItemDescription::
+; copies the description TX_FAR entry to WRAM (the table is banked) and
+; prints it without waiting for a button press
+BagScreenPrintItemDescription:
 	ld a, [wcf91]
 	dec a
 	cp a, HM01_CUT - 1
@@ -8,7 +10,26 @@ DisplayItemDescription::
 	ld hl, ItemDescriptionPointers
 	ld bc, 5
 	call AddNTimes
-	jp PrintText
+	ld de, wBagScreenDescEntry
+	ld a, [hli] ; $17 far-text marker
+	ld [de], a
+	inc de
+	ld a, [hli] ; text bank
+	ld [de], a
+	inc de
+	ld a, [hli] ; text address low
+	ld [de], a
+	inc de
+	ld a, [hli] ; text address high
+	ld [de], a
+	inc de
+	ld a, [hli] ; $50 text_end
+	ld [de], a
+	; print through the standard text engine
+	ld hl, wBagScreenDescEntry
+	coord bc, 1, 14
+	call TextCommandProcessor
+	ret
 
 ItemDescriptionPointers:
 	TX_FAR _MasterBallDescription
@@ -218,6 +239,8 @@ ItemDescriptionPointers:
 	TX_FAR _MistStoneDescription
 	text_end
 	TX_FAR _PhotoAlbumDescription
+	text_end
+	TX_FAR _MusicPlayerDescription
 	text_end
 	TX_FAR _HM01Description
 	text_end

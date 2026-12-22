@@ -51,8 +51,8 @@ CeladonMart3Text1:
 	ld hl, ReceivedTM18Text
 	jr .asm_81359
 .BagFull
-	ld hl, TM18NoRoomText
-	jr .asm_81359
+	callba BagPrintNoRoomText
+	jp TextScriptEnd
 .asm_a5463
 	ld hl, TM18ExplanationText
 .asm_81359
@@ -70,10 +70,6 @@ ReceivedTM18Text:
 
 TM18ExplanationText:
 	TX_FAR _TM18ExplanationText
-	db "@"
-
-TM18NoRoomText:
-	TX_FAR _TM18NoRoomText
 	db "@"
 
 CeladonMart3Text2:

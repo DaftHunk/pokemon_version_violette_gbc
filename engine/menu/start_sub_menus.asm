@@ -328,7 +328,15 @@ ErasePartyMenuCursors:
 	ret
 
 ItemMenuLoop:
+	; skip the palette reset while an item icon session is active: it
+	; overwrites the borrowed icon slot and attributes, graying the icon
+	; until the bag screen redraws it (the bag screen refills the
+	; palettes itself via Refresh -> LoadGBPal)
+	ld a, [wItemIconState]
+	and a
+	jr nz, .iconSessionOn
 	call RunDefaultPaletteCommand	;GBCNote - make sure this comes first for GBC enhanced colors
+.iconSessionOn
 	call LoadScreenTilesFromBuffer2DisableBGTransfer ; restore saved screen
 
 StartMenu_Item:
@@ -339,18 +347,12 @@ StartMenu_Item:
 	call PrintText
 	jr .exitMenu
 .notInCableClubRoom
-	ld bc, wNumBagItems
-	ld hl, wListPointer
-	ld a, c
-	ld [hli], a
-	ld [hl], b ; store item bag pointer in wListPointer (for DisplayListMenuID)
 	xor a
 	ld [wPrintItemPrices], a
-	ld a, ITEMLISTMENU
-	ld [wListMenuID], a
+	ld [wBagScreenMode], a ; the START menu always opens the bag screen
 	ld a, [wBagSavedMenuItem]
 	ld [wCurrentMenuItem], a
-	call DisplayListMenuID
+	farcall BagScreen ; full screen bag: carry clear = item chosen
 	ld a, [wCurrentMenuItem]
 	ld [wBagSavedMenuItem], a
 	jr nc, .choseItem
@@ -381,8 +383,7 @@ StartMenu_Item:
 ;	cp SURFBOARD	;joenote - fixing surfboard glitch freeze
 ;	jp z, .useOrTossItem
 ;.notBicycle1
-;	ld a, USE_TOSS_MENU_TEMPLATE
-	ld a, USE_INFO_TOSS_MENU_TEMPLATE ; dafthunk #4
+	ld a, USE_TOSS_MENU_TEMPLATE
 	ld [wTextBoxID], a
 	call DisplayTextBoxID
 	ld hl, wTopMenuItemY
@@ -393,8 +394,7 @@ StartMenu_Item:
 	xor a
 	ld [hli], a ; current menu item ID
 	inc hl
-;	inc a ; a = 1
-	ld a, 2 ; dafthunk #4
+	inc a ; a = 1
 	ld [hli], a ; max menu item ID
 	ld a, A_BUTTON | B_BUTTON
 	ld [hli], a ; menu watched keys
@@ -410,11 +410,9 @@ StartMenu_Item:
 	ld [wPokedexNum], a
 	call GetItemName
 	call CopyStringToCF4B ; copy name to wcf4b
-	ld a, [wCurrentMenuItem] ; dafthunk #4
-	cp a, 2
-	jp z, .tossItem
+	ld a, [wCurrentMenuItem] ; 0 = Utiliser, 1 = Jeter
 	cp a, 1
-	jp z, .infoItem
+	jp z, .tossItem
 	; the SURFBOARD/BICYCLE checks below test the item ID: reload it here,
 	; the submenu checks above left the menu index (0 for Utiliser) in a
 	ld a, [wcf91]
@@ -488,27 +486,46 @@ StartMenu_Item:
 	ld [wUpdateSpritesEnabled], a
 	jp ItemMenuLoop
 .tossItem
-	call IsKeyItem
-	ld a, [wIsKeyItem]
-	and a
-	jr nz, .skipAskingQuantity
-	ld a, [wcf91]
-	call IsItemHM
-	jr c, .skipAskingQuantity
+	; Important is never tossable; the CT/CS pocket only tosses
+	; TMs (HMs stay blocked in .tossTM)
+	ld a, [wBagScreenCompartment]
+	cp BAGCOMPARTMENT_IMPORTANT
+	jr z, .cannotTossItem
+	cp BAGCOMPARTMENT_CT
+	jr z, .tossTM
 	call DisplayChooseQuantityMenu
 	inc a
 	jr z, .tossZeroItems
-.skipAskingQuantity
-	ld hl, wNumBagItems
+	ld hl, wNumBagItems ; toss from the active compartment list
+	ld a, [wBagScreenCompartment]
+	cp BAGCOMPARTMENT_UTILITAIRE
+	jr nz, .tossList
+	ld hl, wBagUtilityNum
+.tossList
 	call TossItem
 .tossZeroItems
 	jp ItemMenuLoop
-.infoItem
-	farcall DisplayItemDescription
+.tossTM
+	ld a, [wcf91]
+	cp TM01_MEGA_PUNCH
+	jr c, .cannotTossItem ; CS are never tossable
+	call DisplayChooseQuantityMenu
+	inc a
+	jr z, .tossZeroItems
+	ld hl, wBagTMQuantities ; unused by the TM branch of TossItem_
+	call TossItem
+	jp ItemMenuLoop
+.cannotTossItem
+	ld hl, CannotTossFromBagText
+	call PrintText
 	jp ItemMenuLoop
 
 CannotUseItemsHereText:
 	TX_FAR _CannotUseItemsHereText
+	db "@"
+
+CannotTossFromBagText:
+	TX_FAR _TooImportantToTossText
 	db "@"
 
 CannotGetOffHereText:

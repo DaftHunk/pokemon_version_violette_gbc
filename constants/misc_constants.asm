@@ -31,8 +31,29 @@ PARTY_LENGTH EQU 6
 MONS_PER_BOX EQU 20
 NUM_BOXES    EQU 12
 
-BAG_ITEM_CAPACITY EQU 30
-PC_ITEM_CAPACITY  EQU 40
+BAG_ITEM_CAPACITY      EQU 30 ; Objet compartment
+UTILITY_ITEM_CAPACITY  EQU 20 ; Utilitaire compartment
+PC_ITEM_CAPACITY       EQU 20
+
+; bag compartments stored as bits / quantity tables
+NUM_TMS EQU 50 ; TM01..TM50, contiguous item ids $C9-$FA
+IMPORTANT_ITEM_COUNT EQU 24 ; key items, see ImportantItemsOrder
+IMPORTANT_BITMASK_BYTES EQU (IMPORTANT_ITEM_COUNT + 7) / 8
+
+; bag screen compartments (wBagScreenCompartment)
+BAGCOMPARTMENT_OBJET      EQU 0
+BAGCOMPARTMENT_UTILITAIRE EQU 1
+BAGCOMPARTMENT_IMPORTANT  EQU 2
+BAGCOMPARTMENT_CT         EQU 3 ; TMs followed by HMs in one pocket
+BAGCOMPARTMENT_COUNT      EQU 4
+
+; bag screen modes (wBagScreenMode)
+BAGSCREEN_MODE_SAC    EQU 0 ; START menu bag
+BAGSCREEN_MODE_ACHAT  EQU 1 ; mart shop stock
+BAGSCREEN_MODE_VENTE  EQU 2 ; mart sell: the bag, prices at selection
+BAGSCREEN_MODE_PC     EQU 3 ; player PC: the box, withdraw/toss popup
+BAGSCREEN_MODE_STOCK  EQU 4 ; player PC: the bag, A deposits the item
+BAGSCREEN_MODE_COMBAT EQU 5 ; battle: Objet and Important pockets, A uses the item
 
 HOF_MON           EQU $10
 HOF_TEAM          EQU PARTY_LENGTH * HOF_MON
@@ -82,8 +103,7 @@ NPC_MOVEMENT_RIGHT EQU $C0
 MESSAGE_BOX                       EQU $01
 FIELD_MOVE_MON_MENU               EQU $04
 JP_MOCHIMONO_MENU_TEMPLATE        EQU $05
-;USE_TOSS_MENU_TEMPLATE            EQU $06
-USE_INFO_TOSS_MENU_TEMPLATE       EQU $06 ;dafthunk : #4
+USE_TOSS_MENU_TEMPLATE            EQU $06
 JP_SAVE_MESSAGE_MENU_TEMPLATE     EQU $08
 JP_SPEED_OPTIONS_MENU_TEMPLATE    EQU $09
 BATTLE_MENU_TEMPLATE              EQU $0b
@@ -98,6 +118,7 @@ TWO_OPTION_MENU                   EQU $14
 BUY_SELL_QUIT_MENU                EQU $15
 JP_POKEDEX_MENU_TEMPLATE          EQU $1a
 SAFARI_BATTLE_MENU_TEMPLATE       EQU $1b
+WITHDRAW_TOSS_MENU_TEMPLATE       EQU $1c
 
 ; two option menu constants
 YES_NO_MENU       EQU 0

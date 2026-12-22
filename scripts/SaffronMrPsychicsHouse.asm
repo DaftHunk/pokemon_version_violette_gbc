@@ -18,8 +18,7 @@ SaffronMrPsyHouseText1:
 	SetEvent EVENT_GOT_TM46
 	jr .asm_fe4e1
 .BagFull
-	ld hl, TM46NoRoomText
-	call PrintText
+	callba BagPrintNoRoomText
 	jr .asm_fe4e1
 .asm_9e72b	
 	ld hl, TM46ExplanationText
@@ -40,6 +39,3 @@ TM46ExplanationText:
 	TX_FAR _TM46ExplanationText
 	db "@"
 
-TM46NoRoomText:
-	TX_FAR _TM46NoRoomText
-	db "@"

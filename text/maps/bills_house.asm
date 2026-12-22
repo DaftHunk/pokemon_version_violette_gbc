@@ -62,11 +62,6 @@ _SSTicketReceivedText::
 	text "!@"
 	text_end
 
-_SSTicketNoRoomText::
-	text "Ton inventaire"
-	line "est plein, mec!"
-	done
-
 _BillsHouseText_1e8cb::
 	text "L'Océane, le"
 	line "bateau, est à"

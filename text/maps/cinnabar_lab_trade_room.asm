@@ -84,9 +84,3 @@ _CinnabarLabTradeRoomTextFossileNoMoney::
 	cont "n'as pas l'argent."
 	done
 
-_CinnabarLabTradeRoomTextFossileBagFull::
-	text "Je serais ravi"
-	line "de te le vendre"
-	cont "mais il te faut"
-	cont "de la place!"
-	done

@@ -30,8 +30,7 @@ SSAnne7Text1:
 	SetEvent EVENT_GOT_HM01
 	jr .asm_0faf5
 .BagFull
-	ld hl, HM01NoRoomText
-	call PrintText
+	callba BagPrintNoRoomText
 	ld hl, wStatusFlags3
 	set 5, [hl]
 	jr .asm_0faf5
@@ -69,10 +68,6 @@ ReceivedHM01Text:
 
 SSAnne7Text_61932:
 	TX_FAR _SSAnne7Text_61932
-	db "@"
-
-HM01NoRoomText:
-	TX_FAR _HM01NoRoomText
 	db "@"
 
 SSAnne7Text2:

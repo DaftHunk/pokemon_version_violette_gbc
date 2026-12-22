@@ -12,16 +12,13 @@ Route19BeachHouseTextPointers:
 
 Route19BeachHouseText_Fisher:
 	TX_ASM
-	; the minigame requires a Surfboard in the active bag
-	ld hl, wBagItems
-.itemLoop
-	ld a, [hli]
-	cp $ff
+	; the minigame requires a Surfboard in the bag
+	ld b, SURFBOARD
+	predef GetQuantityOfItemInBag
+	ld a, b
+	and a
 	jr z, .noSurfboard
-	cp SURFBOARD
-	jr z, .gotSurfBoard
-	inc hl
-	jr .itemLoop
+	jr .gotSurfBoard
 .noSurfboard
 	ld hl, Route19BeachHouseText_FisherGreeting
 	jr .displayText
@@ -160,16 +157,13 @@ Route19BeachHouseText_Pikachu:
 	jp TextScriptEnd
 
 .startMinigame
-	; the minigame requires a Surfboard in the active bag
-	ld hl, wBagItems
-.itemLoop
-	ld a, [hli]
-	cp $ff
+	; the minigame requires a Surfboard in the bag
+	ld b, SURFBOARD
+	predef GetQuantityOfItemInBag
+	ld a, b
+	and a
 	jr z, .noSurfboard
-	cp SURFBOARD
-	jr z, .hasSurfboard
-	inc hl
-	jr .itemLoop
+	jr .hasSurfboard
 .noSurfboard
 	ld hl, .noSurfboardText
 	call PrintText

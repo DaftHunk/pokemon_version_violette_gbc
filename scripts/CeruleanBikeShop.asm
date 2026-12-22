@@ -33,8 +33,7 @@ BikeShopText1:
 	call PrintText
 	jr .Done
 .BagFull
-	ld hl, BikeShopText_1d834
-	call PrintText
+	callba BagPrintNoRoomText
 	jr .Done
 .asm_41190
 	ld hl, BikeShopText_1d810
@@ -119,10 +118,6 @@ BikeShopComeAgainText:
 
 BikeShopText_1d82f:
 	TX_FAR _BikeShopText_1d82f
-	db "@"
-
-BikeShopText_1d834:
-	TX_FAR _BikeShopText_1d834
 	db "@"
 
 BikeShopText2:

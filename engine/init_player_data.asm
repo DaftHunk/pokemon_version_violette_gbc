@@ -27,10 +27,19 @@ InitPlayerData2:
 	ld hl, wNumBagItems
 	call InitializeEmptyList
 
+	; clear the Important bitmask, TM quantities and HM bitmask
+	; (also zeroes the utility list slots, so init the list after this)
+	xor a
+	ld hl, wBagImportantBitmask
+	ld bc, wBagHMBitmask + 1 - wBagImportantBitmask
+	call FillMemory
+
+	ld hl, wBagUtilityNum
+	call InitializeEmptyList
+
 	ld hl, wNumBoxItems
 	call InitializeEmptyList
 	
-	;note that the new extra bag space is wiped out when all the game progress flags get cleared
 
 START_MONEY EQU $3000
 	ld hl, wPlayerMoney + 1

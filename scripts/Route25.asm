@@ -283,8 +283,8 @@ Route25AfterBattleText6:
 	call PrintText
 	jp TextScriptEnd
 .noSpace
-	ld hl, Route25NoMoreRoomForItemText
-	jr .endScript
+	callba BagPrintFullText ; names the full compartment
+	jp TextScriptEnd
 
 Route25AskMonText:
 	TX_FAR _Route25AfterBattleText6
@@ -297,10 +297,6 @@ Route25ShowedMonText:
 Route25FoundItemText:
 	TX_FAR _FoundItemText
 	TX_SFX_ITEM_1
-	db "@"
-
-Route25NoMoreRoomForItemText:
-	TX_FAR _NoMoreRoomForItemText
 	db "@"
 
 Route25BattleText7:

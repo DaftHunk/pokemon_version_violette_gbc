@@ -37,6 +37,8 @@ BluesHouseText1:
 .GiveMap
 	ld hl, DaisyOfferMapText
 	call PrintText
+	lb bc, TOWN_MAP, 1
+	call GiveItem
 	ld a, HS_TOWN_MAP
 	ld [wMissableObjectIndex], a
 	predef HideObject ; hide table map object
