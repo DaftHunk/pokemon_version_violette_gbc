@@ -1042,6 +1042,10 @@ INCLUDE "data/maps/headers/Route25.asm"
 INCLUDE "data/maps/objects/Route25.asm"
 Route25Blocks: INCBIN "maps/Route25.blk"
 
+INCLUDE "data/maps/headers/CeruleanCape.asm"
+INCLUDE "data/maps/objects/CeruleanCape.asm"
+CeruleanCapeBlocks: INCBIN "maps/CeruleanCape.blk"
+
 INCLUDE "data/maps/headers/IndigoPlateau.asm"
 INCLUDE "scripts/IndigoPlateau.asm"
 INCLUDE "data/maps/objects/IndigoPlateau.asm"
@@ -1057,6 +1061,7 @@ INCLUDE "scripts/Route22.asm"
 INCLUDE "scripts/Route23.asm"
 INCLUDE "scripts/Route24.asm"
 INCLUDE "scripts/Route25.asm"
+INCLUDE "scripts/CeruleanCape.asm"
 
 INCLUDE "data/maps/headers/VictoryRoad2F.asm"
 INCLUDE "scripts/VictoryRoad2F.asm"

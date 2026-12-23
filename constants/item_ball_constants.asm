@@ -120,7 +120,7 @@ const_value = 0
 	const HS_CINNABAR_MANSION_B1F_ITEM_6       ; 6F
 	const HS_HIDDEN_VILLAGE_ITEM_1             ; 70
 	const HS_HIDDEN_VILLAGE_ITEM_2             ; 71
-	                                           ; 72
+	const HS_CERULEAN_CAPE                     ; 72
 	                                           ; 73
 	                                           ; 74
 	                                           ; 75

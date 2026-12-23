@@ -47,6 +47,7 @@ MapHSPointers:
 	dw BillsGardenHS
 	dw NoHS ; MT_MOON_SQUARE
 	dw NoHS ; HIDDEN_VILLAGE
+	dw NoHS ; CERULEAN_CAPE
 	dw NoHS ; ROUTE_25
 	dw NoHS ; PALLET_REDS_HOUSE_1F
 	dw RedsHouse2FHS

@@ -42,6 +42,7 @@ MapHeaderPointers::
 	dw BillsGarden_h
 	dw MtMoonSquare_h
 	dw HiddenVillage_h
+	dw CeruleanCape_h
 	dw Route25_h
 	dw RedsHouse1F_h
 	dw RedsHouse2F_h

@@ -1,5 +1,4 @@
 Route25Script:
-	call Route25Script_515e1
 	call EnableAutoTextBoxDrawing
 	ld hl, Route25TrainerHeader0
 	ld de, Route25ScriptPointers
@@ -7,33 +6,6 @@ Route25Script:
 	call ExecuteCurMapScriptInTable
 	ld [wRoute25CurScript], a
 	ret
-
-Route25Script_515e1:
-	ld hl, wCurrentMapScriptFlags
-	bit BIT_CUR_MAP_LOADED_2, [hl]
-	res BIT_CUR_MAP_LOADED_2, [hl]
-	ret z
-	CheckEventHL EVENT_LEFT_BILLS_HOUSE_AFTER_HELPING
-	ret nz
-	CheckEventReuseHL EVENT_MET_BILL_2
-	jr nz, .asm_515ff
-	ResetEventReuseHL EVENT_BILL_SAID_USE_CELL_SEPARATOR
-	ld a, HS_BILL_POKEMON
-	ld [wMissableObjectIndex], a
-	predef_jump ShowObject
-.asm_515ff
-	CheckEventAfterBranchReuseHL EVENT_GOT_SS_TICKET, EVENT_MET_BILL_2
-	ret z
-	SetEventReuseHL EVENT_LEFT_BILLS_HOUSE_AFTER_HELPING
-	ld a, HS_NUGGET_BRIDGE_GUY
-	ld [wMissableObjectIndex], a
-	predef HideObject
-	ld a, HS_BILL_1
-	ld [wMissableObjectIndex], a
-	predef HideObject
-	ld a, HS_BILL_2
-	ld [wMissableObjectIndex], a
-	predef_jump ShowObject
 
 Route25ScriptPointers:
 	dw CheckFightingMapTrainers
@@ -49,10 +21,8 @@ Route25TextPointers:
 	dw Route25Text6
 	dw Route25Text7
 	dw Route25Text8
-	dw Route25Text9
 	dw PickUpItemText
-	dw Route25Text11
-	
+
 Route25TrainerHeader0:
 	dbEventFlagBit EVENT_BEAT_ROUTE_25_TRAINER_0
 	db ($2 << 4) ; trainer's view range
@@ -100,7 +70,7 @@ Route25TrainerHeader4:
 
 Route25TrainerHeader5:
 	dbEventFlagBit EVENT_BEAT_ROUTE_25_TRAINER_5
-	db ($4 << 4) ; trainer's view range
+	db ($3 << 4) ; trainer's view range
 	dwEventFlagAddress EVENT_BEAT_ROUTE_25_TRAINER_5
 	dw Route25BattleText6 ; TextBeforeBattle
 	dw Route25AfterBattleText6 ; TextAfterBattle
@@ -109,7 +79,7 @@ Route25TrainerHeader5:
 
 Route25TrainerHeader6:
 	dbEventFlagBit EVENT_BEAT_ROUTE_25_TRAINER_6
-	db ($3 << 4) ; trainer's view range
+	db ($2 << 4) ; trainer's view range
 	dwEventFlagAddress EVENT_BEAT_ROUTE_25_TRAINER_6
 	dw Route25BattleText7 ; TextBeforeBattle
 	dw Route25AfterBattleText7 ; TextAfterBattle
@@ -125,17 +95,8 @@ Route25TrainerHeader7:
 	dw Route25EndBattleText8 ; TextEndBattle
 	dw Route25EndBattleText8 ; TextEndBattle
 
-Route25TrainerHeader8:
-	dbEventFlagBit EVENT_BEAT_ROUTE_25_TRAINER_8, 1
-	db ($2 << 4) ; trainer's view range
-	dwEventFlagAddress EVENT_BEAT_ROUTE_25_TRAINER_8, 1
-	dw Route25BattleText9 ; TextBeforeBattle
-	dw Route25AfterBattleText9 ; TextAfterBattle
-	dw Route25EndBattleText9 ; TextEndBattle
-	dw Route25EndBattleText9 ; TextEndBattle
-
 	db $ff
-	
+
 Route25Text1:
 	TX_ASM
 	ld hl, Route25TrainerHeader0
@@ -181,12 +142,6 @@ Route25Text7:
 Route25Text8:
 	TX_ASM
 	ld hl, Route25TrainerHeader7
-	call TalkToTrainer
-	jp TextScriptEnd
-
-Route25Text9:
-	TX_ASM
-	ld hl, Route25TrainerHeader8
 	call TalkToTrainer
 	jp TextScriptEnd
 
@@ -259,44 +214,7 @@ Route25EndBattleText6:
 	db "@"
 
 Route25AfterBattleText6:
-	TX_ASM
-	ld hl,Route25AskMonText
-	; Check if already done
-	CheckEvent EVENT_ROUTE_25_SHOWED_CLEFAIRY
-	jr nz, .endScript
-	; Check if not right mon in first position
-	ld a, [wPartyMon1Species]
-	cp CLEFAIRY
-	jr nz, .endScript
-	; Else show your mon
-	ld hl, Route25ShowedMonText
-	call PrintText
-	; Give reward
-	lb bc, MOON_STONE, 1
-	call GiveItem
-	jr nc, .noSpace
-	; If reward given
-	SetEvent EVENT_ROUTE_25_SHOWED_CLEFAIRY
-	ld hl, Route25FoundItemText
-	; fallthrough
-.endScript
-	call PrintText
-	jp TextScriptEnd
-.noSpace
-	callba BagPrintFullText ; names the full compartment
-	jp TextScriptEnd
-
-Route25AskMonText:
 	TX_FAR _Route25AfterBattleText6
-	db "@"
-
-Route25ShowedMonText:
-	TX_FAR _Route25ShowedMonText
-	db "@"
-
-Route25FoundItemText:
-	TX_FAR _FoundItemText
-	TX_SFX_ITEM_1
 	db "@"
 
 Route25BattleText7:
@@ -321,20 +239,4 @@ Route25EndBattleText8:
 
 Route25AfterBattleText8:
 	TX_FAR _Route25AfterBattleText8
-	db "@"
-
-Route25BattleText9:
-	TX_FAR _Route25BattleText9
-	db "@"
-
-Route25EndBattleText9:
-	TX_FAR _Route25EndBattleText9
-	db "@"
-
-Route25AfterBattleText9:
-	TX_FAR _Route25AfterBattleText9
-	db "@"
-
-Route25Text11:
-	TX_FAR _Route25Text11
 	db "@"

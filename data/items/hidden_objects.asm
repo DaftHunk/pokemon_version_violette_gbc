@@ -35,6 +35,7 @@ HiddenObjectMaps:
 	db INDIGO_PLATEAU
 	db ROUTE_22	;joenote - added hidden item
 	db ROUTE_25
+	db CERULEAN_CAPE
 	db ROUTE_8	;joenote - added hidden item
 	db ROUTE_9
 	db SS_ANNE_KITCHEN
@@ -144,6 +145,7 @@ HiddenObjectPointers:
 	dw IndigoPlateauHiddenObjects
 	dw Route22HiddenObjects		;joenote - added hidden item
 	dw Route25HiddenObjects	
+	dw CeruleanCapeHiddenObjects	
 	dw Route8HiddenObjects	;joenote - added hidden item
 	dw Route9HiddenObjects
 	dw SSAnne6HiddenObjects
@@ -589,10 +591,14 @@ Route22HiddenObjects:	;joenote - added hidden item
 	db 2,35,POTION
 	dbw BANK(HiddenItems),HiddenItems
 	db $FF
-Route25HiddenObjects:	
-	db $05,$36,ETHER
+Route25HiddenObjects:
+	db $02,$0a,ELIXER
 	dbw BANK(HiddenItems),HiddenItems
-	db $04,$0a,ELIXER
+	db $FF
+CeruleanCapeHiddenObjects:
+	db $10,$15,ETHER
+	dbw BANK(HiddenItems),HiddenItems
+	db $21,$13,NUGGET
 	dbw BANK(HiddenItems),HiddenItems
 	db $FF
 Route8HiddenObjects:	;joenote - added hidden item

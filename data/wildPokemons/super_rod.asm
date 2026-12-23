@@ -97,7 +97,7 @@ SuperRodData:
 	dbw ROUTE_24, FishingGroup3
 	dbw BILLS_GARDEN, FishingGroup3
 	dbw HIDDEN_VILLAGE, FishingGroup3
-	dbw ROUTE_25, FishingGroup3
+	dbw CERULEAN_CAPE, FishingGroup3
 	dbw CERULEAN_GYM, FishingGroup3
 	dbw VERMILION_DOCK, FishingGroup4
 	dbw SEAFOAM_ISLANDS_B3F, FishingGroup5

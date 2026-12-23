@@ -41,7 +41,8 @@ MapSpriteSets:
 	db $0b ; BILLS_GARDEN
 	db $0b ; MT_MOON_SQUARE
 	db $02 ; HIDDEN_VILLAGE
-	db $fd ; ROUTE_25
+	db $02 ; CERULEAN_CAPE
+	db $02 ; ROUTE_25
 
 ; Format:
 ; 00: determines whether the map is split East/West or North/South

@@ -42,6 +42,7 @@ MapHeaderBanks:
 	db BANK(BillsGarden_h)
 	db BANK(MtMoonSquare_h)
 	db BANK(HiddenVillage_h)
+	db BANK(CeruleanCape_h)
 	db BANK(Route25_h) ; ROUTE_25
 	db BANK(RedsHouse1F_h)
 	db BANK(RedsHouse2F_h)

@@ -92,85 +92,53 @@ _Route25AfterBattleText5::
 	done
 
 _Route25BattleText6::
-	text "Mon copain a des"
-	line "#mon trognons!"
-	cont "Je suis jalouse!"
-	done
-
-_Route25EndBattleText6::
-	text "J'suis"
-	line "pas jalouse,"
-	cont "j'suis nulle!"
-	prompt
-
-_Route25AfterBattleText6::
-	text "Tu viens du Mont"
-	line "Sélénite? Tu as"
-	cont "un Mélofée?"
-	done
-
-_Route25ShowedMonText::
-	text "Trop mignon ton"
-	line "Mélofée!"
-
-	para "Tiens, il parait"
-	line "qu'ils raffolent"
-	cont "de cette Pierre!"
-	prompt
-
-_Route25BattleText7::
 	text "J'arrive du Mont"
 	line "Sélénite, et je"
 	cont "suis prêt!"
 	done
 
-_Route25EndBattleText7::
+_Route25EndBattleText6::
 	text "Pfiou!"
 	line "T'es un balèze!"
 	prompt
 
-_Route25AfterBattleText7::
+_Route25AfterBattleText6::
 	text "Aaaaaaargh!"
 	line "Je me suis fait"
 	cont "mordre par un"
 	cont "Nosferapti."
 	done
 
-_Route25BattleText8::
+_Route25BattleText7::
 	text "Je cherche le"
 	line "collectionneur de"
 	cont "#mon!"
 	done
 
-_Route25EndBattleText8::
+_Route25EndBattleText7::
 	text "Heu!"
 	line "J'suis eu."
 	prompt
 
-_Route25AfterBattleText8::
+_Route25AfterBattleText7::
 	text "Le collectionneur"
 	line "a plein de"
 	cont "#mon rares."
 	done
 
-_Route25BattleText9::
+_Route25BattleText8::
 	text "Tu vas voir Léo?"
 	line "Ok, mais d'abord,"
 	cont "BASTOONNN!"
 	done
 
-_Route25EndBattleText9::
+_Route25EndBattleText8::
 	text "Hmm."
 	line "Tu te bats bien."
 	prompt
 
-_Route25AfterBattleText9::
+_Route25AfterBattleText8::
 	text "La route, en bas,"
 	line "est un raccourci"
 	cont "vers Azuria."
-	done
-
-_Route25Text11::
-	text "Villa"
-	line "Léo habite ici!"
 	done

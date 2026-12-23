@@ -75,6 +75,8 @@ Route24Name:
 	db "Route 24@"
 Route25Name:
 	db "Route 25@"
+CeruleanCapeName:
+	db "Cap Azuréen@"
 ViridianForestName:
 	db "Forêt de Jade@"
 HiddenVillageName:

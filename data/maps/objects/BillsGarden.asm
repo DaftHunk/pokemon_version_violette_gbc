@@ -1,7 +1,9 @@
 BillsGardenObject:
 	db $0F ; border block
 
-	db 0 ; warps
+	db 2 ; warps
+	warp  9, 15, 2, BILLS_HOUSE
+	warp 10, 15, 2, BILLS_HOUSE
 
 	db 0 ; signs
 

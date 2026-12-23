@@ -41,6 +41,7 @@ ExternalMapEntries:
 	EMAP $C,$0,BillsGardenName
 	EMAP $6,$2,MountMoonName
 	EMAP $2,$2,HiddenVillageName
+	EMAP $C,$0,CeruleanCapeName
 	EMAP $B,$0,Route25Name
 
 InternalMapEntries:

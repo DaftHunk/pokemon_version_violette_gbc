@@ -3806,6 +3806,10 @@ wTrappingDamageEnemy:: ; ded7
 ; damage of the enemy's last landed trapping hit. not saved
 	ds 2
 
+wCeruleanCapeCurScript:: ; ded9
+; script state of CERULEAN_CAPE, parked in the free WRAM margin. not saved
+	ds 1
+
 SECTION "Bag screen", WRAM0[$dedf]
 ; full screen bag state, in the free WRAM margin before the follower
 ; idle area. not saved

@@ -48,10 +48,11 @@ DEF NUM_CITY_MAPS EQU const_value
 	mapconst ROUTE_22,                         9, 20 ; $24
 	mapconst ROUTE_23,                        72, 10 ; $25
 	mapconst ROUTE_24,                        18, 10 ; $26
-	mapconst BILLS_GARDEN,                     7, 11 ; $27
+	mapconst BILLS_GARDEN,                     8, 11 ; $27
 	mapconst MT_MOON_SQUARE,                   9, 15 ; $28
 	mapconst HIDDEN_VILLAGE,                  10, 30 ; $29
-	mapconst ROUTE_25,                        10, 30 ; $2A
+	mapconst CERULEAN_CAPE,                   20, 13 ; $2A
+	mapconst ROUTE_25,                         7, 17 ; $2B
 
 ; Interior maps
 	mapconst PALLET_REDS_HOUSE_1F,             4,  4 ; $2B

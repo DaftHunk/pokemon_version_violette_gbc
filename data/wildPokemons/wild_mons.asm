@@ -41,6 +41,7 @@ WildDataPointers:
 	dw BillsGardenMons          ; BILLS_GARDEN
 	dw MtMoonSquareMons         ; MT_MOON_SQUARE
 	dw HiddenVillageMons        ; HIDDEN_VILLAGE
+	dw NoMons                   ; CERULEAN_CAPE
 	dw Route25Mons              ; ROUTE_25
 	dw NoMons                   ; PALLET_REDS_HOUSE_1F
 	dw NoMons                   ; PALLET_REDS_HOUSE_2F

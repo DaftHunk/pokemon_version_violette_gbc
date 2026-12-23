@@ -12,6 +12,7 @@ TownMapOrder:
 	db CERULEAN_CITY
 	db ROUTE_24
 	db ROUTE_25
+	db CERULEAN_CAPE
 	db BILLS_HOUSE
 	db ROUTE_5
 	db ROUTE_6

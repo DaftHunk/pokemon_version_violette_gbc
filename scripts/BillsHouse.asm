@@ -232,7 +232,7 @@ BillsGarden:	;joenote - adding this as an easter egg
 	ld [wBillsHouseCurScript], a
 	ld a, 1
 	ld [wDestinationWarpID], a
-	ld a, -1
+	ld a, BILLS_GARDEN
 	ld [hWarpDestinationMap], a
 	ld hl, wStatusFlags3
 	set 3, [hl]	;set bit for a scripted warp
