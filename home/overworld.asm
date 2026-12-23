@@ -1321,6 +1321,8 @@ TilePairCollisionsWater::
 	db CAVERN, $43, $38
 	db GYM	 , $11, $32	;joenote - can't surf into statue base
 	db GYM	 , $11, $33 ;joenote - can't surf into statue base
+	db ALPHA , $14, $66
+	db ALPHA , $66, $32
 	db $FF
 
 ; this builds a tile map from the tile block map based on the current X/Y coordinates of the player's character
