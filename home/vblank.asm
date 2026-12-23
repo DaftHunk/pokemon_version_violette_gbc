@@ -38,17 +38,25 @@ VBlank::
 	call VBlankCopyDouble
 	call UpdateMovingBgTiles
 .skipBGMap
-
 	ld a, [hFlagsFFFA]	;see if OAM skip has been enabled (such as while overworld sprites are updating)
 	bit 0, a
 	jr nz, .skipOAM
 	call $ff80 ; hOAMDMA where DMARoutine: is copied
 ;joenote - doing this in DelayFrame instead
+;
 ;	ld a, BANK(PrepareOAMData)
 ;	ld [H_LOADEDROMBANK], a
 ;	ld [MBC1RomBank], a
 ;	call PrepareOAMData
 .skipOAM
+;GBCnote - for enhanced GBC colors, do the bg map attributes for new rows/columns if required
+;do it while still inside vblank: after UpdateSound the copy misses vblank
+;and stalls on every byte waiting for hblank
+	ld a, [hVblankBackup]
+	and %11
+	jr z, .skip_GBCEnhancedRedrawRowOrColumn
+	callba GBCEnhancedRedrawRowOrColumn
+.skip_GBCEnhancedRedrawRowOrColumn
 	; VBlank-sensitive operations end.
 
 	call Random
@@ -79,13 +87,6 @@ VBlank::
 	ld a, [hDisableJoypadPolling]
 	and a
 	call z, ReadJoypad
-
-;GBCnote - for enhanced GBC colors, do the bg map attributes for new rows/columns if required
-	ld a, [hVblankBackup]
-	and %11
-	jr z, .skip_GBCEnhancedRedrawRowOrColumn
-	callba GBCEnhancedRedrawRowOrColumn
-.skip_GBCEnhancedRedrawRowOrColumn
 
 	ld a, [wVBlankSavedROMBank]
 	ld [H_LOADEDROMBANK], a

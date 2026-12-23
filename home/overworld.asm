@@ -1164,16 +1164,6 @@ IsSpriteInFrontOfPlayer2::
 	set 7, [hl] ; set flag to make the sprite face the player
 	ld a, e
 	ld [hSpriteIndexOrTextID], a
-;a lower-index stale struct can shadow the Snorlax's front tile:
-;force index 7 when the player is facing the Snorlax
-	ld a, [wSpriteStateData1 + 7 * $10 + 4] ; struct 7 Y
-	cp b
-	ret nz
-	ld a, [wSpriteStateData1 + 7 * $10 + 6] ; struct 7 X
-	cp c
-	ret nz
-	ld a, $7
-	ld [hSpriteIndexOrTextID], a
 	ret
 
 ; function to check if the player will jump down a ledge and check if the tile ahead is passable (when not surfing)

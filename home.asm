@@ -2780,7 +2780,20 @@ CheckForEngagingTrainers::
 	ld a, [wSpriteIndex]
 	swap a
 	ld [wTrainerSpriteOffset], a
+; skip the predef for off-screen trainers (mirrors TrainerEngage's first check)
+	ld h, wSpriteStateData1 / $100
+	ld a, [wTrainerSpriteOffset]
+	add wSpriteStateData1 % $100 + 2
+	ld l, a
+	ld a, [hl] ; c1x2: image index, $ff = off-screen
+	inc a
+	jr nz, .trainerOnScreen
+	xor a ; same as the predef's no-engage result
+	ld [wTrainerSpriteOffset], a
+	jr .trainerChecked
+.trainerOnScreen
 	predef TrainerEngage
+.trainerChecked
 	pop de
 	pop hl
 	ld a, [wTrainerSpriteOffset]

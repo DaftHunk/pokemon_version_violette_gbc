@@ -617,7 +617,7 @@ MakeOverworldBGMapAttributes:
 	
 	ld hl, hFlags_0xFFF6
 	bit 3, [hl]
-	jp nz, MakeOverworldBGMapAttributes_RolColUpdate	
+	jp nz, .return	;walking: converted in vblank now (GBCEnhancedRedrawRowOrColumn)
 
 ;back up the stack pointer
 	ld hl, sp + 0
@@ -819,7 +819,8 @@ MakeOverworldBGMapAttributes:
 	
 	
 ;same as above but just for updating the row/column when the player walks
-MakeOverworldBGMapAttributes_RolColUpdate:	
+;called from vblank only (GBCEnhancedRedrawRowOrColumn), wram bank 2 active
+MakeOverworldBGMapAttributes_RolColUpdate:
 	call .getTileset
 	ld a, [wSpriteStateData1 + 3]
 	cp $01
@@ -831,7 +832,7 @@ MakeOverworldBGMapAttributes_RolColUpdate:
 	jr z, .east
 	cp $ff
 	jr z, .west
-	jp MakeOverworldBGMapAttributes.return
+	ret
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
 .south
 	ld hl, wTileMap + (SCREEN_WIDTH*SCREEN_HEIGHT - 2*SCREEN_WIDTH)
@@ -868,7 +869,7 @@ MakeOverworldBGMapAttributes_RolColUpdate:
 	
 	call .copyrow
 	call .copyrow
-	jp MakeOverworldBGMapAttributes.return
+	ret
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
 .north
 	ld hl, wTileMap
@@ -892,7 +893,7 @@ MakeOverworldBGMapAttributes_RolColUpdate:
 	
 	call .copyrow
 	call .copyrow
-	jp MakeOverworldBGMapAttributes.return	
+	ret
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
 .east
 	ld hl, wTileMap + (SCREEN_WIDTH - 2)
@@ -926,7 +927,7 @@ MakeOverworldBGMapAttributes_RolColUpdate:
 	
 	call .copycol
 	call .copycol
-	jp MakeOverworldBGMapAttributes.return
+	ret
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
 .west
 	ld hl, wTileMap
@@ -950,7 +951,7 @@ MakeOverworldBGMapAttributes_RolColUpdate:
 	
 	call .copycol
 	call .copycol
-	jp MakeOverworldBGMapAttributes.return
+	ret
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
 .copyrow	;copy a row from tile map address in HL to map attribute address in DE
 	ld c, SCREEN_WIDTH
@@ -1140,6 +1141,7 @@ GBCEnhancedRedrawRowOrColumn:
 	ld [wSVBKSave], a
 	ld a, 2
 	ld [rSVBK], a	;switch over to wram bank 2
+	call MakeOverworldBGMapAttributes_RolColUpdate	;convert new tiles into the attribute buffer
 
 	ld a, [hRedrawRowOrColumnDest]
 	ld e, a
@@ -1205,6 +1207,7 @@ GBCEnhancedRedrawRowOrColumn:
 	ld [wSVBKSave], a
 	ld a, 2
 	ld [rSVBK], a	;switch over to wram bank 2
+	call MakeOverworldBGMapAttributes_RolColUpdate	;convert new tiles into the attribute buffer
 
 	ld a, [hRedrawRowOrColumnDest]
 	ld e, a

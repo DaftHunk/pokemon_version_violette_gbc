@@ -91,6 +91,7 @@ FollowerUpdate::
 ; because FollowerUpdate replaces UpdateNPCSprite for struct 15, so the
 ; vanilla check never runs for it.
 	callba GetTileSpriteStandsOn
+	push hl	; save the tile lookup for the grass check below
 	ld d, $79
 	ld a, [hli]
 	cp d
@@ -108,6 +109,7 @@ FollowerUpdate::
 	jr nc, .hiddenByTextBox
 	jr .noTextBox
 .hiddenByTextBox
+	pop hl
 	ld a, $ff
 	ld [wSpriteStateData1 + $f2], a
 	ret
@@ -122,7 +124,7 @@ FollowerUpdate::
 ; player walks, so its grass state must not be frozen then.
 ; GetTileSpriteStandsOn reads the follower's position through
 ; H_CURRENTSPRITEOFFSET, which is $f0 here.
-	callba GetTileSpriteStandsOn
+	pop hl
 	ld a, [hl] ; the tile the follower stands on
 	ld c, a
 	ld hl, wSpriteStateData2 + $f7
