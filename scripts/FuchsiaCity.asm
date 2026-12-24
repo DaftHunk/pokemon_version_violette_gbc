@@ -26,6 +26,7 @@ FuchsiaCityTextPointers:
 	dw FuchsiaCityText_DisplaySlowpoke
 	dw FuchsiaCityText_DisplayLapras
 	dw FuchsiaCityText_DisplayFossile
+	dw FuchsiaCityText_Fisher
 
 FuchsiaCityText_DidYouKnow:
 	TX_FAR _FuchsiaCityText_DidYouKnow
@@ -190,4 +191,8 @@ FuchsiaCityText_DisplayFossile:
 
 FuchsiaCityText_NicoFound:
 	TX_FAR _FuchsiaCityText_NicoFound
+	db "@"
+
+FuchsiaCityText_Fisher:
+	TX_FAR _FuchsiaCityText_Fisher
 	db "@"

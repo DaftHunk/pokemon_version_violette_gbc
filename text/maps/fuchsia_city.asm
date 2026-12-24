@@ -137,3 +137,8 @@ _FuchsiaCityText_NicoFound::
 	cont "possible,"
 	cont "j'te jure..."
 	done
+
+_FuchsiaCityText_Fisher::
+	text "Maison du VRAI"
+	line "Maître Pêcheur"
+	done
