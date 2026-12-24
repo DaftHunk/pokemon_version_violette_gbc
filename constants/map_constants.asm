@@ -29,10 +29,10 @@ DEF NUM_CITY_MAPS EQU const_value
 	mapconst ROUTE_6,                         18, 10 ; $11
 	mapconst ROUTE_7,                          9, 10 ; $12
 	mapconst ROUTE_8,                          9, 30 ; $13
-	mapconst ROUTE_9,                          9, 29 ; $14
+	mapconst ROUTE_9,                         11, 29 ; $14
 	mapconst ROUTE_10,                        27, 12 ; $15
 	mapconst ROUTE_10_SOUTH,                  12, 12 ; $16
-	mapconst ROUTE_11,                         9, 30 ; $17
+	mapconst ROUTE_11,                        11, 30 ; $17
 	mapconst ROUTE_12,                        54, 10 ; $18
 	mapconst ROUTE_13,                         9, 30 ; $19
 	mapconst ROUTE_14,                        27, 10 ; $1A
@@ -47,7 +47,7 @@ DEF NUM_CITY_MAPS EQU const_value
 	mapconst ROUTE_21,                        45, 10 ; $23
 	mapconst ROUTE_22,                         9, 20 ; $24
 	mapconst ROUTE_23,                        72, 10 ; $25
-	mapconst ROUTE_24,                        18, 10 ; $26
+	mapconst ROUTE_24,                        17, 10 ; $26
 	mapconst BILLS_GARDEN,                     8, 11 ; $27
 	mapconst MT_MOON_SQUARE,                   9, 15 ; $28
 	mapconst HIDDEN_VILLAGE,                  10, 30 ; $29

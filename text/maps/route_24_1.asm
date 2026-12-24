@@ -1,27 +1,22 @@
-_Route24Text_51510::
+_Route24Text_RocketCongrat::
 	text "Félicitations!"
 	line "Tu as battu les"
 	cont "5 dresseurs!@@"
 
-_Route24Text_51515::
+_Route24Text_RocketGivePrize::
 	db $0
 	para "Ouvre tes mains"
 	line "pendant que je"
 	cont "sors mes pépites."
 	prompt
 
-_Route24Text_5151a::
+_Route24Text_RocketPrize::
 	text "<PLAYER> obtient:"
 	line "@"
 	text_ram wStringBuffer
 	text "!@@"
 
-_Route24Text_51521::
-	text "Votre inventaire"
-	line "est plein!"
-	done
-
-_Route24Text_51526::
+_Route24Text_RocketBattle::
 	text "Veux-tu rejoindre"
 	line "les rangs de la"
 	cont "Team Rocket?"
@@ -48,12 +43,12 @@ _Route24Text_51526::
 	cont "persuasif!"
 	done
 
-_Route24Text_5152b::
+_Route24Text_RocketEndBattle::
 	text "Arrgh!"
 	line "Tu es très fort!"
 	prompt
 
-_Route24Text_51530::
+_Route24Text_RocketAfterBattle::
 	text "Tu pourrais vite"
 	line "devenir un chef"
 	cont "au sein de la"

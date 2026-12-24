@@ -7,7 +7,7 @@ Route24Script:
 	ld [wRoute24CurScript], a
 	ret
 
-Route24Script_513c0:
+Route24Script_End:
 	xor a
 	ld [wJoyIgnore], a
 	ld [wRoute24CurScript], a
@@ -45,7 +45,7 @@ Route24Script0:
 	ret
 
 CoordsData_5140e:
-	db $0F,$0A,$FF
+	db $0D,$0A,$FF
 
 Route24Script4:
 	ld a, [wSimulatedJoypadStatesIndex]
@@ -60,7 +60,7 @@ Route24Script4:
 Route24Script3:
 	ld a, [wIsInBattle]
 	cp $ff
-	jp z, Route24Script_513c0
+	jp z, Route24Script_End
 	call UpdateSprites
 	ld a, $f0
 	ld [wJoyIgnore], a
@@ -76,7 +76,7 @@ Route24Script3:
 	ret
 
 Route24TextPointers:
-	dw Route24Text1
+	dw Route24Text_Rocket
 	dw Route24Text2
 	dw Route24Text3
 	dw Route24Text4
@@ -143,26 +143,28 @@ Route24TrainerHeader5:
 
 	db $ff
 
-Route24Text1:
+Route24Text_Rocket:
 	TX_ASM
 	ResetEvent EVENT_NUGGET_REWARD_AVAILABLE
 	CheckEvent EVENT_GOT_NUGGET
-	jr nz, .asm_514f9
-	ld hl, Route24Text_51510
+	jr nz, .rewardGot
+
+	ld hl, Route24Text_RocketCongrat
 	call PrintText
 	lb bc, NUGGET, 1
 	call GiveItem
 	jr nc, .BagFull
+
 	SetEvent EVENT_GOT_NUGGET
-	ld hl, Route24Text_5151a
+	ld hl, Route24Text_RocketPrize
 	call PrintText
-	ld hl, Route24Text_51526
+	ld hl, Route24Text_RocketBattle
 	call PrintText
 	ld hl, wStatusFlags3
 	set 6, [hl]
 	set 7, [hl]
-	ld hl, Route24Text_5152b
-	ld de, Route24Text_5152b
+	ld hl, Route24Text_RocketEndBattle
+	ld de, Route24Text_RocketEndBattle
 	call SaveEndBattleTextPointers
 	ld a, [hSpriteIndexOrTextID]
 	ld [wSpriteIndex], a
@@ -174,8 +176,8 @@ Route24Text1:
 	ld [wRoute24CurScript], a
 	ld [wCurMapScript], a
 	jp TextScriptEnd
-.asm_514f9
-	ld hl, Route24Text_51530
+.rewardGot
+	ld hl, Route24Text_RocketAfterBattle
 	call PrintText
 	jp TextScriptEnd
 .BagFull
@@ -183,28 +185,28 @@ Route24Text1:
 	SetEvent EVENT_NUGGET_REWARD_AVAILABLE
 	jp TextScriptEnd
 
-Route24Text_51510:
-	TX_FAR _Route24Text_51510
+Route24Text_RocketCongrat:
+	TX_FAR _Route24Text_RocketCongrat
 	TX_SFX_ITEM_1
-	TX_FAR _Route24Text_51515
+	TX_FAR _Route24Text_RocketGivePrize
 	db "@"
 
-Route24Text_5151a:
-	TX_FAR _Route24Text_5151a
+Route24Text_RocketPrize:
+	TX_FAR _Route24Text_RocketPrize
 	TX_SFX_ITEM_1
 	TX_BLINK
 	db "@"
 
-Route24Text_51526:
-	TX_FAR _Route24Text_51526
+Route24Text_RocketBattle:
+	TX_FAR _Route24Text_RocketBattle
 	db "@"
 
-Route24Text_5152b:
-	TX_FAR _Route24Text_5152b
+Route24Text_RocketEndBattle:
+	TX_FAR _Route24Text_RocketEndBattle
 	db "@"
 
-Route24Text_51530:
-	TX_FAR _Route24Text_51530
+Route24Text_RocketAfterBattle:
+	TX_FAR _Route24Text_RocketAfterBattle
 	db "@"
 
 Route24Text2:

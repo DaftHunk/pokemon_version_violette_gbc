@@ -2,7 +2,7 @@ _Route24BattleText1::
 	text "Je t'ai vu!"
 	done
 
-	_Route24EndBattleText1::
+_Route24EndBattleText1::
 	text "Oh!"
 	line "J'ai vu ma"
 	cont "défaite!"
@@ -61,8 +61,7 @@ _Route24EndBattleText4::
 	prompt
 
 _Route24AfterBattleText4::
-	text "J'ai fait de mon"
-	line "mieux!"
+	text "J'ai tout donné!"
 	done
 
 _Route24BattleText5::

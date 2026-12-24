@@ -606,7 +606,7 @@ Route8HiddenObjects:	;joenote - added hidden item
 	dbw BANK(HiddenItems),HiddenItems
 	db $FF
 Route9HiddenObjects:
-	db $07,$0e,ETHER
+	db $09,$0e,ETHER
 	dbw BANK(HiddenItems),HiddenItems
 	db $FF
 SSAnne6HiddenObjects:
@@ -887,9 +887,9 @@ BikeShopHiddenObjects:
 	dbw BANK(PrintNewBikeText), PrintNewBikeText
 	db $FF
 Route11HiddenObjects:
-	db $0f,$30,ESCAPE_ROPE
+	db $11,$30,ESCAPE_ROPE
 	dbw BANK(HiddenItems),HiddenItems
-	db $0,$37,MAX_REVIVE	;joenote - added hidden item
+	db $02,$37,MAX_REVIVE	;joenote - added hidden item
 	dbw BANK(HiddenItems),HiddenItems
 	db $FF
 Route12HiddenObjects:
