@@ -252,7 +252,7 @@
     font-size: 13px; display: none;
   }
   #poi-tip h3 { display: flex; align-items: center; gap: 8px; margin: 4px 0 2px; font-size: 15px; }
-  #poi-tip img.itic { width: 48px; height: 48px; image-rendering: pixelated; background: #efe6f2; border-radius: 6px; padding: 2px; flex: none; }
+  #poi-tip img.itic { width: 32px; height: 32px; image-rendering: pixelated; background: #efe6f2; border-radius: 6px; padding: 2px; flex: none; }
   #poi-tip .chip {
     display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.5px;
     text-transform: uppercase; color: #fff; border-radius: 8px; padding: 2px 8px;
@@ -547,6 +547,7 @@ const MAP_ROUTE24_B64 = "https://raw.githubusercontent.com/DaftHunk/pokemon_vers
 const MAP_ROUTE25_B64 = "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/screenshots/Maps/Route25.png";
 const MAP_BILLSHOUSE_B64 = "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/screenshots/Maps/BillsHouse.png";
 const MAP_BILLSGARDEN_B64 = "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/screenshots/Maps/BillsGarden.png";
+const MAP_CERULEANCAPE_B64 = "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/screenshots/Maps/CeruleanCape.png";
 const MAP_ROUTE9_B64 = "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/screenshots/Maps/Route9.png";
 const MAP_ROUTE10_B64 = "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/screenshots/Maps/Route10.png";
 const MAP_ROUTE10SOUTH_B64 = "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/screenshots/Maps/Route10South.png";
@@ -664,6 +665,7 @@ soul_stone: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette
   bulbasaur: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/pokemon/follower/bulbasaur.png",
   oddish: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/pokemon/follower/oddish.png",
   sandshrew: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/pokemon/follower/sandshrew.png",
+  charmander: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/pokemon/follower/charmander.png",
   paras: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/pokemon/follower/paras.png",
   staryu: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/pokemon/follower/staryu.png",
   growlithe: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/pokemon/follower/growlithe.png",
@@ -1172,7 +1174,7 @@ const INDEXED_FIX = {
   tentacruel: { "90,165,255": 0, "214,16,16": 1 },    // PAL_REDBLUEMON
 };
 const ICONS = {};
-const PNJ_SPRITES = ["bug_catcher", "oak", "girl", "fisher2", "gambler", "lying_old_man", "blue", "guard", "gym_helper", "ball", "pokeball", "oak_aide", "black_hair_boy_1", "black_hair_boy_2", "foulard_woman", "burglar", "blackbelt", "juggler", "tamer", "soldier", "lass", "rocker", "nurse", "mart_guy", "cable_club_woman", "chansey", "spearow", "boulder", "cup", "nerd", "gentleman", "giovanni", "brunette_girl", "young_boy", "balding_guy", "little_girl", "clipboard", "book_map_dex", "mom", "daisy", "lorelei", "bruno", "agatha", "lance", "brock", "fisher", "gameboy_kid", "hiker", "old_person", "jigglypuff", "nidoranm", "old_amber", "pokedex", "map", "rocket", "jessie", "james", "clefairy", "dome", "omanyte", "fat_bald_guy", "misty", "swimmer", "bike_shop_guy", "mom_geisha", "old_medium_woman", "slowbro", "rhyhorn", "bulbasaur", "oddish", "sandshrew", "sacha", "hooh", "pikachu", "medium", "mr_fuji", "mr_masterball", "psyduck", "nidorino", "cubone", "zapdos", "snorlax", "lapras_giver", "kimonowoman", "pidgeot", "koichi", "sabrina", "doduo", "bird", "pidgey", "waiter", "jenny", "sailor", "surge", "machop", "mew", "seel", "cook", "ss_captain", "machoke", "wigglytuff", "paper_sheet", "erika", "polywrath", "meowth", "nidoranf", "white_player", "koga", "warden", "biker", "fearow", "kangaskhan", "slowpoke", "lapras", "blaine", "firefighter", "keeper", "moltres_ow", "articuno_ow", "mewtwo_ow", "paras", "staryu", "growlithe"];
+const PNJ_SPRITES = ["bug_catcher", "oak", "girl", "fisher2", "gambler", "lying_old_man", "blue", "guard", "gym_helper", "ball", "pokeball", "oak_aide", "black_hair_boy_1", "black_hair_boy_2", "foulard_woman", "burglar", "blackbelt", "juggler", "tamer", "soldier", "lass", "rocker", "nurse", "mart_guy", "cable_club_woman", "chansey", "spearow", "boulder", "cup", "nerd", "gentleman", "giovanni", "brunette_girl", "young_boy", "balding_guy", "little_girl", "clipboard", "book_map_dex", "mom", "daisy", "lorelei", "bruno", "agatha", "lance", "brock", "fisher", "gameboy_kid", "hiker", "old_person", "jigglypuff", "nidoranm", "old_amber", "pokedex", "map", "rocket", "jessie", "james", "clefairy", "dome", "omanyte", "fat_bald_guy", "misty", "swimmer", "bike_shop_guy", "mom_geisha", "old_medium_woman", "slowbro", "rhyhorn", "bulbasaur", "oddish", "sandshrew", "charmander", "sacha", "hooh", "pikachu", "medium", "mr_fuji", "mr_masterball", "psyduck", "nidorino", "cubone", "zapdos", "snorlax", "lapras_giver", "kimonowoman", "pidgeot", "koichi", "sabrina", "doduo", "bird", "pidgey", "waiter", "jenny", "sailor", "surge", "machop", "mew", "seel", "cook", "ss_captain", "machoke", "wigglytuff", "paper_sheet", "erika", "polywrath", "meowth", "nidoranf", "white_player", "koga", "warden", "biker", "fearow", "kangaskhan", "slowpoke", "lapras", "blaine", "firefighter", "keeper", "moltres_ow", "articuno_ow", "mewtwo_ow", "paras", "staryu", "growlithe"];
 async function buildIcons() {
   for (const k of PNJ_SPRITES)
     ICONS[k] = await recolor(ICONS_B64[k], PNJ_SPRITE_PAL[k] || PNJ, true);
@@ -1694,26 +1696,28 @@ const MARKERS_DCAVE = [
 
 /* Entrée Route 11 de la Cave Taupiqueur (DiglettsCaveRoute11.asm) :
    Croupier émerveillé (« Whoaaaa! Les Taupiqueur ont creusé ce tunnel! ») ;
-   sortie vers la Route 11, atterrissage (4,5) = warp_to 4 ;
+   sortie vers la Route 11, atterrissage (4,7) = warp_to 4 ;
    la porte intérieure mène à la Cave Taupiqueur. */
 const MARKERS_R11CAVE = [
   { cat: "pnj", spr: true, icon: "gambler", x: 2, y: 3, name: "Joueur" },
-  { cat: "warp", x: 2, y: 7, name: "Route 11", dx: 4, dy: 5, badge: "Sortie" },
+  { cat: "warp", x: 2, y: 7, name: "Route 11", dx: 4, dy: 7, badge: "Sortie" },
   { cat: "warp", x: 4, y: 4, name: "Cave Taupiqueur", dx: 37, dy: 31, badge: "Cave Taupiqueur" }
 ];
 
 
-/* Marqueurs de la Route 3 (data/maps/objects/Route3.asm) : 8 dresseurs
-   (3 Scouts, 2 Gamins, 3 Fillettes) et un garçon fatigué ; pas de warps
-   (la Route 3 est reliée par connections de cartes, pas de portes). */
+/* Marqueurs de la Route 3 (data/maps/objects/Route3.asm, rework 01a1e50e) :
+   8 dresseurs (3 Scouts, 2 Gamins, 3 Fillettes, sprites bug_catcher pour
+   les 2 Gamins) et un garçon fatigué ; Fillette n°2 déplacée en (25,4),
+   Scout n°3 en (34,4), Gamin n°2 en (49,4) ; 1 panneau ignoré ; pas de
+   warps (la Route 3 est reliée par connections de cartes, pas de portes). */
 const MARKERS_ROUTE3 = [
   { cat: "trainer", spr: true, icon: "bug_catcher", x: 10, y: 6, dir: "right", name: "Scout n°1", team: [["metapod", "Chrysacier", 8], ["kakuna", "Coconfort", 8], ["butterfree", "Papilusion", 10]] },
-  { cat: "trainer", spr: true, icon: "young_boy", x: 14, y: 4, name: "Gamin n°1", team: [["rattata", "Rattata", 11], ["ekans", "Abo", 11]] },
+  { cat: "trainer", spr: true, icon: "bug_catcher", x: 14, y: 4, dir: "down", name: "Gamin n°1", team: [["rattata", "Rattata", 11], ["ekans", "Abo", 11]] },
   { cat: "trainer", spr: true, icon: "lass", x: 16, y: 9, dir: "left", name: "Fillette n°1", team: [["pidgey", "Roucool", 9], ["pidgey", "Roucool", 9]] },
   { cat: "trainer", spr: true, icon: "bug_catcher", x: 19, y: 5, name: "Scout n°2", team: [["weedle", "Aspicot", 9], ["kakuna", "Coconfort", 9], ["caterpie", "Chenipan", 9], ["metapod", "Chrysacier", 9]] },
-  { cat: "trainer", spr: true, icon: "lass", x: 23, y: 4, dir: "left", name: "Fillette n°2", team: [["rattata", "Rattata", 10], ["nidoranm", "Nidoran♂", 10]] },
-  { cat: "trainer", spr: true, icon: "young_boy", x: 22, y: 9, dir: "left", name: "Gamin n°2", team: [["spearow", "Piafabec", 14]] },
-  { cat: "trainer", spr: true, icon: "bug_catcher", x: 24, y: 6, dir: "right", name: "Scout n°3", team: [["metapod", "Chrysacier", 9], ["paras", "Paras", 9], ["metapod", "Chrysacier", 9]] },
+  { cat: "trainer", spr: true, icon: "lass", x: 25, y: 4, dir: "left", name: "Fillette n°2", team: [["rattata", "Rattata", 10], ["nidoranm", "Nidoran♂", 10]] },
+  { cat: "trainer", spr: true, icon: "bug_catcher", x: 49, y: 4, dir: "left", name: "Gamin n°2", team: [["spearow", "Piafabec", 14]] },
+  { cat: "trainer", spr: true, icon: "bug_catcher", x: 34, y: 4, dir: "right", name: "Scout n°3", team: [["metapod", "Chrysacier", 9], ["paras", "Paras", 9], ["metapod", "Chrysacier", 9]] },
   { cat: "trainer", spr: true, icon: "lass", x: 33, y: 10, dir: "up", name: "Fillette n°3", team: [["jigglypuff", "Rondoudou", 14]] },
   { cat: "pnj", spr: true, icon: "black_hair_boy_2", x: 57, y: 11, name: "Homme" }
 ];
@@ -1944,39 +1948,40 @@ const MARKERS_MELANIE = [
    pont (script Pont Pépite : « Félicitations! Tu as battu les 5 dresseurs! »,
    il donne une Pépite puis attaque, EVENT_GOT_NUGGET ; équipe
    data/battle/trainer_parties.asm RocketData ; CT45 = TM45_THUNDER_WAVE).
-   Aucun objet caché, aucun panneau. */
+   Aucun objet caché, aucun panneau. Damien et sa Salamèche (route_24_2.asm :
+   « Je sais pas entraîner mes Pokémons. Je devrais peut-être relâcher mon
+   Salamèche... » ; la Salamèche montre son entrée Pokédex). Rework
+   346f0844 : carte raccourcie de 2 tuiles, marqueurs remontés d'autant. */
 const MARKERS_ROUTE24 = [
-  { cat: "trainer", spr: true, icon: "rocket", x: 11, y: 15, dir: "left", name: "Rocket", team: [["ekans", "Abo", 15], ["zubat", "Nosferapti", 15]], give: ["nugget", "Pépite"] },
-  { cat: "trainer", spr: true, icon: "black_hair_boy_1", x: 5, y: 20, dir: "up", name: "TopDresseur♂ n°1", team: [["mankey", "Férosinge", 18]] },
-  { cat: "trainer", spr: true, icon: "black_hair_boy_1", x: 11, y: 19, dir: "left", name: "TopDresseur♂ n°2", team: [["rattata", "Rattata", 14], ["ekans", "Abo", 14], ["zubat", "Nosferapti", 14]] },
-  { cat: "trainer", spr: true, icon: "lass", x: 10, y: 22, dir: "right", name: "TopDresseur♀ n°1", team: [["pidgey", "Roucool", 16], ["nidoranf", "Nidoran♀", 16]] },
-  { cat: "trainer", spr: true, icon: "bug_catcher", x: 11, y: 25, dir: "left", name: "TopDresseur♂ n°3", team: [["butterfree", "Papilusion", 13], ["beedrill", "Dardargnan", 13]] },
-  { cat: "trainer", spr: true, icon: "lass", x: 10, y: 28, dir: "right", name: "TopDresseur♀ n°2", team: [["jigglypuff", "Rondoudou", 15], ["oddish", "Mystherbe", 15]] },
-  { cat: "trainer", spr: true, icon: "bug_catcher", x: 11, y: 31, dir: "left", name: "TopDresseur♂ n°4", team: [["diglett", "Taupiqueur", 15], ["psyduck", "Psykokwak", 15]] },
-  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 10, y: 5, name: "CT45 CageEcl" }
+  { cat: "trainer", spr: true, icon: "rocket", x: 11, y: 13, dir: "left", name: "Rocket", team: [["ekans", "Abo", 15], ["zubat", "Nosferapti", 15]], give: ["nugget", "Pépite"] },
+  { cat: "trainer", spr: true, icon: "black_hair_boy_1", x: 5, y: 18, dir: "up", name: "TopDresseur♂ n°1", team: [["mankey", "Férosinge", 18]] },
+  { cat: "trainer", spr: true, icon: "black_hair_boy_1", x: 11, y: 17, dir: "left", name: "TopDresseur♂ n°2", team: [["rattata", "Rattata", 14], ["ekans", "Abo", 14], ["zubat", "Nosferapti", 14]] },
+  { cat: "trainer", spr: true, icon: "lass", x: 10, y: 20, dir: "right", name: "TopDresseur♀ n°1", team: [["pidgey", "Roucool", 16], ["nidoranf", "Nidoran♀", 16]] },
+  { cat: "trainer", spr: true, icon: "bug_catcher", x: 11, y: 23, dir: "left", name: "TopDresseur♂ n°3", team: [["butterfree", "Papilusion", 13], ["beedrill", "Dardargnan", 13]] },
+  { cat: "trainer", spr: true, icon: "lass", x: 10, y: 26, dir: "right", name: "TopDresseur♀ n°2", team: [["jigglypuff", "Rondoudou", 15], ["oddish", "Mystherbe", 15]] },
+  { cat: "trainer", spr: true, icon: "bug_catcher", x: 11, y: 29, dir: "left", name: "TopDresseur♂ n°4", team: [["diglett", "Taupiqueur", 15], ["psyduck", "Psykokwak", 15]] },
+  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 10, y: 3, name: "CT45 CageEcl" },
+  { cat: "pnj", spr: true, icon: "black_hair_boy_1", x: 6, y: 2, dir: "down", name: "Damien" },
+  { cat: "pnj", spr: true, icon: "charmander", x: 7, y: 2, dir: "down", name: "Salamèche de Damien" }
 ];
-/* Route 25 (data/maps/objects/Route25.asm) : 9 dresseurs du chemin de la
-   Villa Léo, CT19 FrappAt (TM19_SEISMIC_TOSS), 2 objets cachés
-   (data/items/hidden_objects.asm Route25HiddenObjects, format y,x :
-   Huile y=5,x=54 ; Elixir y=4,x=10) ; panneau « Villa — Léo habite ici! »
-   ignoré (pas de catégorie) ; 1 warp : la porte de la Villa Léo ; la faille
-   nord (45,2)/(46,2), qui re-téléporte dans la maison (astuce d'accès au
-   Jardin de Léo), n'est pas cartographiée : on ressort par la
-   porte avant. */
+/* Route 25 (data/maps/objects/Route25.asm, rework Cap Azuréen 675bc8e9) :
+   8 dresseurs du chemin (la Fillette au Mélofée a déménagé au Cap Azuréen),
+   CT19 FrappAt (TM19_SEISMIC_TOSS, (22,2)), 1 objet caché (Elixir,
+   data/items/hidden_objects.asm Route25HiddenObjects $02,$0a, format y,x :
+   y=2,x=10 ; l'ancienne Huile y=5,x=54 a disparu avec le raccourcissement
+   de la carte) ; la Villa Léo n'est plus sur la route : elle est au Cap
+   Azuréen (connection EAST vers CERULEAN_CAPE, 0, 0). 0 warp, 0 panneau. */
 const MARKERS_ROUTE25 = [
-  { cat: "trainer", spr: true, icon: "bug_catcher", x: 14, y: 4, dir: "down", name: "Gamin n°1", team: [["rattata", "Rattata", 16], ["spearow", "Piafabec", 16]] },
-  { cat: "trainer", spr: true, icon: "bug_catcher", x: 18, y: 7, dir: "up", name: "Gamin n°2", team: [["slowpoke", "Ramoloss", 17]] },
-  { cat: "trainer", spr: true, icon: "black_hair_boy_1", x: 24, y: 6, dir: "down", name: "Dresseur jr♂", team: [["diglett", "Taupiqueur", 15], ["psyduck", "Psykokwak", 15]] },
-  { cat: "trainer", spr: true, icon: "lass", x: 18, y: 10, dir: "right", name: "Fillette n°1", team: [["wigglytuff", "Grodoudou", 16]] },
-  { cat: "trainer", spr: true, icon: "bug_catcher", x: 32, y: 5, dir: "left", name: "Gamin n°3", team: [["ekans", "Abo", 16], ["sandshrew", "Sabelette", 16]] },
-  { cat: "trainer", spr: true, icon: "lass", x: 37, y: 6, dir: "down", name: "Fillette n°2", team: [["oddish", "Mystherbe", 16], ["pidgey", "Roucool", 16], ["oddish", "Mystherbe", 16]] },
-  { cat: "trainer", spr: true, icon: "hiker", x: 8, y: 6, dir: "right", name: "Montagnard n°1", team: [["machop", "Machoc", 16], ["geodude", "Racaillou", 16]] },
-  { cat: "trainer", spr: true, icon: "hiker", x: 23, y: 11, dir: "up", name: "Montagnard n°2", team: [["geodude", "Racaillou", 15], ["zubat", "Nosferapti", 15], ["machop", "Machoc", 15], ["geodude", "Racaillou", 15]] },
-  { cat: "trainer", spr: true, icon: "hiker", x: 13, y: 9, dir: "right", name: "Montagnard n°3", team: [["onix", "Onix", 18]] },
-  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 22, y: 4, name: "CT19 FrappAt" },
-  { cat: "hidden", tipIcon: "ether", x: 54, y: 5, name: "Huile" },
-  { cat: "hidden", tipIcon: "elixer", x: 10, y: 4, name: "Elixir" },
-  { cat: "warp", x: 45, y: 5, name: "Villa Léo", dx: 2, dy: 7, badge: "Léo" },
+  { cat: "trainer", spr: true, icon: "bug_catcher", x: 14, y: 2, dir: "down", name: "Gamin n°1", team: [["rattata", "Rattata", 16], ["spearow", "Piafabec", 16]] },
+  { cat: "trainer", spr: true, icon: "bug_catcher", x: 18, y: 5, dir: "up", name: "Gamin n°2", team: [["slowpoke", "Ramoloss", 17]] },
+  { cat: "trainer", spr: true, icon: "black_hair_boy_1", x: 24, y: 4, dir: "down", name: "Dresseur jr♂", team: [["diglett", "Taupiqueur", 15], ["psyduck", "Psykokwak", 15]] },
+  { cat: "trainer", spr: true, icon: "lass", x: 18, y: 8, dir: "right", name: "Fillette n°1", team: [["wigglytuff", "Grodoudou", 16]] },
+  { cat: "trainer", spr: true, icon: "bug_catcher", x: 29, y: 2, dir: "down", name: "Gamin n°3", team: [["ekans", "Abo", 16], ["sandshrew", "Sabelette", 16]] },
+  { cat: "trainer", spr: true, icon: "hiker", x: 8, y: 4, dir: "right", name: "Montagnard n°1", team: [["machop", "Machoc", 16], ["geodude", "Racaillou", 16]] },
+  { cat: "trainer", spr: true, icon: "hiker", x: 23, y: 9, dir: "up", name: "Montagnard n°2", team: [["geodude", "Racaillou", 15], ["zubat", "Nosferapti", 15], ["machop", "Machoc", 15], ["geodude", "Racaillou", 15]] },
+  { cat: "trainer", spr: true, icon: "hiker", x: 13, y: 7, dir: "right", name: "Montagnard n°3", team: [["onix", "Onix", 18]] },
+  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 22, y: 2, name: "CT19 FrappAt" },
+  { cat: "hidden", tipIcon: "elixer", x: 10, y: 2, name: "Elixir" },
 ];
 /* Villa Léo (data/maps/objects/BillsHouse.asm, scripts/BillsHouse.asm) :
    Léo transformé en Flagadoss par son Téléporteur (Cell Separator), Léo
@@ -1984,33 +1989,58 @@ const MARKERS_ROUTE25 = [
    de sa collec' : montrer un Mew révèle le Jardin de Léo et y téléporte,
    montrer un Noctali évoque la rumeur du camion (Mew sous le camion) ; le PC
    de Léo (BillsHousePC) est ignoré (pas de catégorie). warp_to (3,2) : arrivée
-   depuis le jardin secret, case sans warp de départ -> pas de marqueur. */
+   depuis le jardin secret, case sans warp de départ -> pas de marqueur.
+   La villa a déménagé de la Route 25 au Cap Azuréen (675bc8e9) ; les warps
+   de sortie (2,7)/(3,7) sont dynamiques (-1 : retour vers la carte de
+   provenance, désormais le Cap). */
 const MARKERS_BILLSHOUSE = [
   { cat: "pnj", spr: true, icon: "black_hair_boy_2", x: 6, y: 5, name: "Léo", scripted: true, give: ["s_s_ticket", "Passe Bateau"] },
   { cat: "pnj", spr: true, icon: "black_hair_boy_2", x: 4, y: 4, hs: "cache", name: "Homme" },
   { cat: "pnj", spr: true, icon: "black_hair_boy_2", x: 6, y: 5, hs: "cache", name: "Homme" },
-  { cat: "warp", x: 2, y: 7, name: "Route 25", dx: 45, dy: 5, badge: "Sortie" }
+  { cat: "warp", x: 2, y: 7, name: "Cap Azuréen", dx: 11, dy: 3, badge: "Sortie" }
 ];
 /* Jardin de Léo (data/maps/objects/BillsGarden.asm, scripts/BillsGarden.asm) :
-   jardin secret derrière la Villa Léo ; le sud de la carte est collé sans
-   transition à la Route 25 (SOUTH_MAP_CONNECTION BILLS_GARDEN, ROUTE_25 :
-   pas de warp), l'accès de jeu passe par l'easter egg Mew de la Villa Léo
-   (Léo téléporte sur la faille 45,2 de la Route 25, qui re-téléporte dans la
-   maison puis on ressort par la porte avant ; les warps faille ne sont pas
-   cartographiés). Ho-Oh statique n. 80 (bataille
+   jardin secret au nord du Cap Azuréen (675bc8e9 : le sud de la carte est
+   collé sans transition au cap, SOUTH_MAP_CONNECTION BILLS_GARDEN,
+   CERULEAN_CAPE : pas de warp) ; l'accès de jeu passe par l'easter egg Mew
+   de la Villa Léo (Léo téléporte directement dans le jardin : scripted warp
+   BILLS_GARDEN, destination warp 1 (10,15)) ; les portes sud (9,15)/(10,15)
+   ramènent dans la Villa (warp_to (3,2), retour du jardin secret). Ho-Oh
+   statique n. 80 (bataille
    événement EVENT_BEAT_HOOH, ShinyAttract actif), duel de Sacha
    (trainer_parties.asm SachaData : Pikachu n. 88, Tauros 85, Dracaufeu 85,
    Roucarnage 85, Ronflex 87, Scarhino 83) qui donne l'ADN Berserk et fait
    réapparaître tous les légendaires battus (Ho-Oh, Ossatueur fantôme,
    Artikodin, Sulfura, Electhor, Mewtwo, Mew + dresseurs du Volcan) ;
-   Pikachu montre l'entrée Pokédex. warp_to (9,15)/(10,15) hors carte
-   (garbage) : ignorés. Rencontres sauvages uniques : starters, Evoli et
-   Porygon sauvages n. 10-15. */
+   Pikachu montre l'entrée Pokédex. Rencontres sauvages uniques : starters,
+   Evoli et Porygon sauvages n. 10-15. */
 const MARKERS_BILLSGARDEN = [
   { cat: "trainer", spr: true, icon: "hooh", x: 6, y: 3, hs: "cache", name: "Ho-Oh", team: [["hooh", "Ho-Oh", 80]] },
   { cat: "trainer", spr: true, icon: "sacha", x: 5, y: 5, name: "Sacha", team: [["pikachu", "Pikachu", 88], ["tauros", "Tauros", 85], ["charizard", "Dracaufeu", 85], ["pidgeot", "Roucarnage", 85], ["snorlax", "Ronflex", 87], ["heracross", "Scarhino", 83]], give: ["berserk_adn", "ADN Berserk"] },
-  { cat: "pnj", spr: true, icon: "pikachu", x: 10, y: 5, name: "Pikachu" }
+  { cat: "pnj", spr: true, icon: "pikachu", x: 10, y: 5, name: "Pikachu" },
+  { cat: "warp", x: 9, y: 15, name: "Villa Léo", dx: 3, dy: 2, badge: "Léo" }
 ];
+/* Cap Azuréen (nouvelle carte 675bc8e9, data/maps/CeruleanCape*) : la villa
+   de Léo a déménagé ici depuis la Route 25 ; la Fillette au Mélofée
+   (OPP_LASS 9, ex-Route 25 : Mystherbe/Roucool/Mystherbe n. 16) demande un
+   Mélofée après le combat et offre une Pierre Lune si un Mélofée est en
+   tête d'équipe (EVENT_CERULEAN_CAPE_SHOWED_CLEFAIRY) ; Pierre Ame au sol
+   (SOUL_STONE, (4,30)) ; 2 PNJ du cap (l'amoureuse qui cite Ondine, le
+   garçon seul) ; 2 objets cachés (Huile $10,$15 et Pépite $21,$13,
+   format y,x) ; 2 panneaux ignorés (« Villa — Léo habite ici! » et
+   « Cap Azuréen ») ; 1 warp : la Villa Léo (11,3). Pas de rencontres
+   sauvages ; pêche identique à la Route 24 (SuperRodData FishingGroup3,
+   GoodRodMons index 42&3 = 2 : Poissirène n. 9). */
+const MARKERS_CERULEANCAPE = [
+  { cat: "trainer", spr: true, icon: "lass", x: 5, y: 4, dir: "down", name: "Fillette", scripted: true, team: [["oddish", "Mystherbe", 16], ["pidgey", "Roucool", 16], ["oddish", "Mystherbe", 16]], give: ["moon_stone", "Pierre Lune"], badge: "Si Mélofée en tête" },
+  { cat: "pnj", spr: true, icon: "lass", x: 6, y: 19, dir: "down", name: "Jeune fille" },
+  { cat: "pnj", spr: true, icon: "black_hair_boy_1", x: 7, y: 19, dir: "down", name: "Garçon" },
+  { cat: "item", spr: true, icon: "ball", tipIcon: "soul_stone", ballMini: true, x: 4, y: 30, name: "Pierre Ame" },
+  { cat: "hidden", tipIcon: "ether", x: 21, y: 16, name: "Huile" },
+  { cat: "hidden", tipIcon: "nugget", x: 19, y: 33, name: "Pépite" },
+  { cat: "warp", x: 11, y: 3, name: "Villa Léo", dx: 2, dy: 7, badge: "Léo" }
+];
+
 /* Route 9 (data/maps/objects/Route9.asm) : 9 dresseurs, CT30 Télépor
    (TM30_TELEPORT), l'ouvrier de chantier non-dresseur remplace le buisson
    Coupe bloquant du jeu d'origine (commentaire joenote du dépôt) ; « Albert »
@@ -2018,22 +2048,22 @@ const MARKERS_BILLSGARDEN = [
    28,SANDSHREW). Albert et le Scout n°1 ont échangé leurs postes, la
    Sabelette d'Albert les sépare (929d49c1). 0 warp, 1 panneau ignoré,
    aucune entrée hide_show (NoHS),
-   1 objet caché (Huile, y=7 x=14), pas d'eau (pêche impossible). Rencontres : Rattata
+   1 objet caché (Huile, y=9 x=14), pas d'eau (pêche impossible). Rencontres : Rattata
    103/256 (n. 14 à 17), Piafabec 89 (n. 13 à 17), Sabelette 64 (n. 11 à 17). */
 const MARKERS_ROUTE9 = [
-  { cat: "trainer", spr: true, icon: "lass", x: 13, y: 10, dir: "left", name: "Dresseur jr♀ n°1", team: [["oddish", "Mystherbe", 21], ["bellsprout", "Chétiflor", 21], ["tangela", "Saquedeneu", 21], ["pidgeotto", "Roucoups", 21]] },
-  { cat: "trainer", spr: true, icon: "black_hair_boy_1", x: 22, y: 2, dir: "down", name: "Dresseur jr♂ n°1 (Albert)", team: [["sandshrew", "Sabelette", 28]] },
-  { cat: "trainer", spr: true, icon: "black_hair_boy_1", x: 31, y: 7, dir: "right", name: "Dresseur jr♂ n°2", team: [["raticate", "Rattatac", 21], ["diglett", "Taupiqueur", 21], ["bellsprout", "Chétiflor", 21], ["sandshrew", "Sabelette", 21]] },
-  { cat: "trainer", spr: true, icon: "lass", x: 48, y: 8, dir: "right", name: "Dresseur jr♀ n°2", team: [["meowth", "Miaouss", 24]] },
-  { cat: "trainer", spr: true, icon: "hiker", x: 16, y: 15, dir: "left", name: "Montagnard n°1", team: [["geodude", "Racaillou", 24], ["onix", "Onix", 24]] },
-  { cat: "trainer", spr: true, icon: "hiker", x: 43, y: 3, dir: "left", name: "Montagnard n°2", team: [["geodude", "Racaillou", 22], ["machop", "Machoc", 22], ["geodude", "Racaillou", 22]] },
-  { cat: "trainer", spr: true, icon: "bug_catcher", x: 24, y: 7, dir: "left", name: "Scout n°1", team: [["butterfree", "Papilusion", 21], ["beedrill", "Dardargnan", 21], ["scyther", "Insécateur", 21]] },
-  { cat: "pnj", spr: true, icon: "sandshrew", x: 23, y: 2, dir: "down", name: "Sabelette d'Albert" },
-  { cat: "trainer", spr: true, icon: "hiker", x: 45, y: 15, dir: "right", name: "Montagnard n°3", team: [["machop", "Machoc", 23], ["onix", "Onix", 23]] },
-  { cat: "trainer", spr: true, icon: "bug_catcher", x: 40, y: 8, dir: "right", name: "Scout n°2", team: [["venonat", "Mimitoss", 23], ["pinsir", "Scarabrute", 23]] },
-  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 10, y: 15, name: "CT30 Télépor" },
-  { cat: "pnj", spr: true, icon: "hiker", x: 5, y: 8, name: "Montagnard" },
-  { cat: "hidden", tipIcon: "ether", x: 14, y: 7, name: "Huile" }
+  { cat: "trainer", spr: true, icon: "lass", x: 13, y: 12, dir: "left", name: "Dresseur jr♀ n°1", team: [["oddish", "Mystherbe", 21], ["bellsprout", "Chétiflor", 21], ["tangela", "Saquedeneu", 21], ["pidgeotto", "Roucoups", 21]] },
+  { cat: "trainer", spr: true, icon: "black_hair_boy_1", x: 22, y: 4, dir: "down", name: "Dresseur jr♂ n°1 (Albert)", team: [["sandshrew", "Sabelette", 28]] },
+  { cat: "trainer", spr: true, icon: "black_hair_boy_1", x: 31, y: 9, dir: "right", name: "Dresseur jr♂ n°2", team: [["raticate", "Rattatac", 21], ["diglett", "Taupiqueur", 21], ["bellsprout", "Chétiflor", 21], ["sandshrew", "Sabelette", 21]] },
+  { cat: "trainer", spr: true, icon: "lass", x: 48, y: 10, dir: "right", name: "Dresseur jr♀ n°2", team: [["meowth", "Miaouss", 24]] },
+  { cat: "trainer", spr: true, icon: "hiker", x: 16, y: 17, dir: "left", name: "Montagnard n°1", team: [["geodude", "Racaillou", 24], ["onix", "Onix", 24]] },
+  { cat: "trainer", spr: true, icon: "hiker", x: 43, y: 5, dir: "left", name: "Montagnard n°2", team: [["geodude", "Racaillou", 22], ["machop", "Machoc", 22], ["geodude", "Racaillou", 22]] },
+  { cat: "trainer", spr: true, icon: "bug_catcher", x: 24, y: 9, dir: "left", name: "Scout n°1", team: [["butterfree", "Papilusion", 21], ["beedrill", "Dardargnan", 21], ["scyther", "Insécateur", 21]] },
+  { cat: "pnj", spr: true, icon: "sandshrew", x: 23, y: 4, dir: "down", name: "Sabelette d'Albert" },
+  { cat: "trainer", spr: true, icon: "hiker", x: 45, y: 17, dir: "right", name: "Montagnard n°3", team: [["machop", "Machoc", 23], ["onix", "Onix", 23]] },
+  { cat: "trainer", spr: true, icon: "bug_catcher", x: 40, y: 10, dir: "right", name: "Scout n°2", team: [["venonat", "Mimitoss", 23], ["pinsir", "Scarabrute", 23]] },
+  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 10, y: 17, name: "CT30 Télépor" },
+  { cat: "pnj", spr: true, icon: "hiker", x: 5, y: 10, name: "Montagnard" },
+  { cat: "hidden", tipIcon: "ether", x: 14, y: 9, name: "Huile" }
 ];
 /* Route 10 (data/maps/objects/Route10.asm) : 2 dresseurs — le PokéManiac
    dressé devant la Centrale (équipe 43,MAGMAR,JYNX,LAPRAS, commentaire du
@@ -2975,6 +3005,7 @@ const MARKERS_SYLPH11F = [
   { cat: "warp", x: 9, y: 0, name: "Sylphe SARL E9", dx: 10, dy: 0, badge: "E9" },
   { cat: "warp", x: 13, y: 0, name: "Ascenseur Sylphe", dx: 1, dy: 3, badge: "ASC" },
   { cat: "warp", x: 3, y: 2, name: "Sylphe SARL E6", dx: 5, dy: 7, badge: "E6" },
+  { cat: "warp", x: 5, y: 5, name: "Sylphe SARL E6", dx: 5, dy: 3, badge: "Carte", scripted: true },
 ];
 
 /* Ascenseur Sylphe (data/maps/objects/SaffronSilphCoElevator.asm) :
@@ -3055,7 +3086,8 @@ const MARKERS_R7GATE = [
    (sud, (2,37)) ; Cilque (4,20) propose un Duel Miroir après la Ligue
    (OPP_GENTLEMAN : équipe = copie du joueur, script bloqué jusqu'à
    EVENT_ELITE_4_BEATEN) ; Total Soin (5,8) et Atq.Spé + (4,34) cachés
-   (hidden_objects.asm) ; NoHS, aucune
+   (hidden_objects.asm ; l'objet X Spécial est devenu Atq.Spé + quand
+   le hack a ajouté les objets de défense spéciale). NoHS, aucune
    rencontre. */
 const MARKERS_UPNS = [
   { cat: "trainer", spr: true, icon: "waiter", x: 4, y: 20, dir: "right", name: "Cilque", scripted: true, spoil2: true, t2label: "Mec louche" },
@@ -3221,6 +3253,9 @@ MARKERS_AZURIA.forEach(m => {
 MARKERS_ROUTE25.forEach(m => {
   if (m.cat === "hidden") m.badge = String(++hidCount);
 });
+MARKERS_CERULEANCAPE.forEach(m => {
+  if (m.cat === "hidden") m.badge = String(++hidCount);
+});
 MARKERS_ROUTE9.forEach(m => {
   if (m.cat === "hidden") m.badge = String(++hidCount);
 });
@@ -3318,16 +3353,16 @@ MARKERS_VDOCK.forEach(m => {
    Miaouss 42 (n. 17 à 20), Caninos 38 (n. 18 à 22), Goupix 36 (n. 18 à 20).
    Route 11 (Route11Mons, taux $0F = 15) : Sabelette 103/256 (n. 12 à 15), Piafabec 89 (n. 13 à 17),
    Soporifik 64 (n. 9 à 15).
-   Bourg Palette, Jadielle, Argenta, Azuria, Villa Léo, Safrania, Route 10 South, Plateau
+   Bourg Palette, Jadielle, Argenta, Azuria, Villa Léo, Cap Azuréen, Safrania, Route 10 South, Plateau
    Indigo et Tour Pokémon 1F/2F : pas de rencontres sauvages (wild: null) ; idem les 10 étages
    de la tour Sylphe (2F-11F), son ascenseur, les Souterrains et les postes de garde, ainsi que Carmin sur Mer et son dock. */
 
-/* Trente-six cartes de surface (chemin de Bourg Palette à Cramois'Ile,
+/* Trente-sept cartes de surface (chemin de Bourg Palette à Cramois'Ile,
    nord en haut) :
    Plateau Indigo (20×18), Route 23 (20×144), Route 22 (40×18), Argenta (20×18),
-   Route 2 (24×72), Jadielle (40×36), Route 1 (24×36), Bourg Palette (20×18), Route 3 (70×18), Route 4 (90×18), Azuria (40×36), Route 24 (20×36), Route 25 (60×20),
-   Jardin de Léo (22×14), Route 9 (58×18), Route 10 (24×54),
-   Route 10 South (24×24), Lavanville (22×18), Route 8 (60×18), Route 12 (20×108), Safrania (40×36), Route 5 (20×36), Route 6 (20×36), Route 7 (20×18), Carmin sur Mer (40×36), Route 11 (60×18),
+   Route 2 (24×72), Jadielle (40×36), Route 1 (24×36), Bourg Palette (20×18), Route 3 (70×18), Route 4 (90×18), Azuria (40×36), Route 24 (20×34), Route 25 (34×14),
+   Cap Azuréen (26×40), Jardin de Léo (22×16), Route 9 (58×22), Route 10 (24×54),
+   Route 10 South (24×24), Lavanville (22×18), Route 8 (60×18), Route 12 (20×108), Safrania (40×36), Route 5 (20×36), Route 6 (20×36), Route 7 (20×18), Carmin sur Mer (40×36), Route 11 (60×22),
    puis Route 16-18, Parmanie, Chenal 19 (10×27), Chenal 20 (50×10),
    Cramois'Ile (10×9), Chenal 21 (10×45), centrées horizontalement.
    Plus les intérieurs de la zone Ligue, regroupés par zone dans la colonne est :
@@ -3697,14 +3732,14 @@ const MAPS = [
     fish: [] },
   { id: "HiddenVillageMelanieHouse", label: "Maison Mélanie", spoil: true, w: 128, h: 128, b64: MAP_HVMELANIE_B64, wild: null,
     fish: [] },
-  { id: "Route24", label: "Route 24", w: 320, h: 576, b64: MAP_ROUTE24_B64, rate: "25",
+  { id: "Route24", label: "Route 24", w: 320, h: 544, b64: MAP_ROUTE24_B64, rate: "25",
     wild: [["pidgey", "Roucool", "n. 12 à 13", "20,3 %"], ["caterpie", "Chenipan", "n. 7", "19,9 %"], ["metapod", "Chrysacier", "n. 8", "19,9 %"], ["bellsprout", "Chétiflor", "n. 13 à 14", "19,5 %"], ["abra", "Abra", "n. 8 à 12", "16,0 %"], ["oddish", "Mystherbe", "n. 12", "4,3 %"]],
     fish: [
       ["Canne", [["magikarp", "Magicarpe", "n. 4", "50 %"], ["goldeen", "Poissirène", "n. 9", "50 %"]]],
       ["Super Canne", [["goldeen", "Poissirène", "n. 9 à 12", "37,5 %"], ["psyduck", "Psykokwak", "n. 12", "18,75 %"], ["shellder", "Kokiyas", "n. 12", "18,75 %"]]],
       ["Méga Canne", [["psyduck", "Psykokwak", "n. 15", "23,1 %"], ["goldeen", "Poissirène", "n. 15", "23,1 %"], ["staryu", "Stari", "n. 15", "23,1 %"]]]
     ] },
-  { id: "Route25", label: "Route 25", w: 960, h: 320, b64: MAP_ROUTE25_B64, rate: "15",
+  { id: "Route25", label: "Route 25", w: 544, h: 224, b64: MAP_ROUTE25_B64, rate: "15",
     wild: [["caterpie", "Chenipan", "n. 8", "19,9 %"], ["metapod", "Chrysacier", "n. 9", "19,9 %"], ["bellsprout", "Chétiflor", "n. 13 à 14", "19,5 %"], ["pidgey", "Roucool", "n. 13", "15,2 %"], ["abra", "Abra", "n. 10 à 12", "14,8 %"], ["kakuna", "Coconfort", "n. 7", "5,1 %"], ["charmander", "Salamèche", "n. 10", "4,3 %"], ["weedle", "Aspicot", "n. 8", "1,2 %"]],
     fish: [
       ["Canne", [["magikarp", "Magicarpe", "n. 4", "50 %"], ["goldeen", "Poissirène", "n. 9", "50 %"]]],
@@ -3713,14 +3748,14 @@ const MAPS = [
     ] },
   { id: "BillsHouse", label: "Villa Léo", w: 128, h: 128, b64: MAP_BILLSHOUSE_B64, wild: null,
     fish: [] },
-  { id: "BillsGarden", label: "Jardin de Léo", spoil: true, w: 352, h: 224, b64: MAP_BILLSGARDEN_B64, rate: "15",
+  { id: "BillsGarden", label: "Jardin de Léo", spoil: true, w: 352, h: 256, b64: MAP_BILLSGARDEN_B64, rate: "15",
     wild: [["abra", "Abra", "n. 15", "19,9 %"], ["pikachu", "Pikachu", "n. 14", "19,9 %"], ["clefairy", "Mélofée", "n. 13", "15,2 %"], ["eevee", "Evoli", "n. 10 à 15", "11,3 %"], ["squirtle", "Carapuce", "n. 13", "9,8 %"], ["charmander", "Salamèche", "n. 12", "9,8 %"], ["bulbasaur", "Bulbizarre", "n. 14", "9,8 %"], ["porygon", "Porygon", "n. 15", "4,3 %"]],
     fish: [
       ["Canne", [["magikarp", "Magicarpe", "n. 4", "50 %"], ["goldeen", "Poissirène", "n. 12", "50 %"]]],
       ["Super Canne", [["goldeen", "Poissirène", "n. 12", "18,75 %"], ["psyduck", "Psykokwak", "n. 12", "18,75 %"], ["shellder", "Kokiyas", "n. 12", "18,75 %"], ["tentacool", "Tentacool", "n. 5", "18,75 %"]]],
       ["Méga Canne", [["psyduck", "Psykokwak", "n. 15", "23,1 %"], ["goldeen", "Poissirène", "n. 15", "23,1 %"], ["staryu", "Stari", "n. 15", "23,1 %"]]]
     ] },
-  { id: "Route9", label: "Route 9", w: 928, h: 288, b64: MAP_ROUTE9_B64, rate: "15",
+  { id: "Route9", label: "Route 9", w: 928, h: 352, b64: MAP_ROUTE9_B64, rate: "15",
     wild: [["rattata", "Rattata", "n. 14 à 17", "40,2 %"], ["spearow", "Piafabec", "n. 13 à 17", "34,8 %"], ["sandshrew", "Sabelette", "n. 11 à 17", "25,0 %"]],
     fish: [] },
   { id: "Route10", label: "Route 10", w: 384, h: 864, b64: MAP_ROUTE10_B64, rate: "15",
@@ -3919,7 +3954,7 @@ const MAPS = [
       ["Super Canne", [["poliwag", "Ptitard", "n. 4", "18,75 %"], ["poliwag", "Ptitard", "n. 5", "18,75 %"], ["psyduck", "Psykokwak", "n. 12", "18,75 %"], ["krabby", "Krabby", "n. 12", "18,75 %"]]],
       ["Méga Canne", [["krabby", "Krabby", "n. 15", "30 %"], ["shellder", "Kokiyas", "n. 15", "30 %"]]]
     ] },
-  { id: "Route11", label: "Route 11", w: 960, h: 288, b64: MAP_ROUTE11_B64, rate: "15",
+  { id: "Route11", label: "Route 11", w: 960, h: 352, b64: MAP_ROUTE11_B64, rate: "15",
     wild: [["sandshrew", "Sabelette", "n. 12 à 15", "40,2 %"], ["spearow", "Piafabec", "n. 13 à 17", "34,8 %"], ["drowzee", "Soporifik", "n. 9 à 15", "25,0 %"]],
     fish: [] },
   { id: "Route11Gate1F", label: "Porte Route 11", w: 128, h: 160, b64: MAP_R11GATE1F_B64, wild: null,
@@ -4241,6 +4276,12 @@ const MAPS = [
       ["Super Canne", [["poliwag", "Ptitard", "n. 5", "18,75 %"], ["goldeen", "Poissirène", "n. 9", "18,75 %"], ["psyduck", "Psykokwak", "n. 12", "18,75 %"], ["krabby", "Krabby", "n. 12", "18,75 %"]]],
       ["Méga Canne", [["psyduck", "Psykokwak", "n. 15", "23,1 %"], ["goldeen", "Poissirène", "n. 15", "23,1 %"], ["staryu", "Stari", "n. 15", "23,1 %"]]]
     ] },
+  { id: "CeruleanCape", label: "Cap Azuréen", w: 416, h: 640, b64: MAP_CERULEANCAPE_B64, wild: null,
+    fish: [
+      ["Canne", [["magikarp", "Magicarpe", "n. 4", "50 %"], ["goldeen", "Poissirène", "n. 9", "50 %"]]],
+      ["Super Canne", [["goldeen", "Poissirène", "n. 9 à 12", "37,5 %"], ["psyduck", "Psykokwak", "n. 12", "18,75 %"], ["shellder", "Kokiyas", "n. 12", "18,75 %"]]],
+      ["Méga Canne", [["psyduck", "Psykokwak", "n. 15", "23,1 %"], ["goldeen", "Poissirène", "n. 15", "23,1 %"], ["staryu", "Stari", "n. 15", "23,1 %"]]]
+    ] },
 ];
 /* Pages du menu du haut : Monde = surface ; Intérieurs et Donjons = une page
    par groupe de lieu (tous les étages / intérieurs ensemble). */
@@ -4281,6 +4322,7 @@ const ZONES = {
   HiddenVillageMelanieHouse: ["interieur", "Village caché"],
   Route24: ["monde", null],
   Route25: ["monde", null],
+  CeruleanCape: ["monde", null],
   BillsHouse: ["interieur", "Villa Léo"],
   BillsGarden: ["monde", null],
   Route9: ["monde", null],
@@ -4490,31 +4532,32 @@ MAPS[132].markers = MARKERS_VMFH;
 MAPS[133].markers = MARKERS_VMTH;
 MAPS[134].markers = MARKERS_VDOCK;
 
-/* Route 11 (data/maps/objects + text/maps/route_11_1.asm) : 10 dresseurs —
+/* Route 11 (data/maps/objects + text/maps/route_11_1.asm, rework 346f0844 :
+   carte allongée vers le bas) : 10 dresseurs —
    4 Pillards (Ptitard/Hypotrempe, Chétiflor/Mystherbe, Soporifik/Kadabra,
    Caninos/Goupix n. 19), 4 Mécanos (Métamorph 21, Magnéti 21, Elektek 20,
    Magnéti-Machoc-Magnéti n. 18) et 2 Gamins (Sabelette/Abo n. 19,
-   Nidoran♂-Nidorino n. 18) ; entrée de la Cave Taupiqueur (4,5) et poste
-   de garde à l'est (51/58, 8). Taux $0F = 15 (wild_Route11.asm) :
+   Nidoran♂-Nidorino n. 18) ; entrée de la Cave Taupiqueur (4,7) et poste
+   de garde à l'est (51/58, 10). Taux $0F = 15 (wild_Route11.asm) :
    Sabelette 103/256, Piafabec 89, Soporifik 64 ; aucun point d'eau ;
-   Corde Sortie et Rappel Max cachés (hidden_objects.asm : $05,$30,
-   ESCAPE_ROPE et 17,55, MAX_REVIVE). */
+   Corde Sortie et Rappel Max cachés (hidden_objects.asm : $11,$30,
+   ESCAPE_ROPE et $02,$37, MAX_REVIVE). */
 const MARKERS_ROUTE11 = [
-  { cat: "trainer", spr: true, icon: "gambler", x: 10, y: 14, dir: "down", name: "Pillard n°1", team: [["poliwag", "Ptitard", 19], ["horsea", "Hypotrempe", 19]] },
-  { cat: "trainer", spr: true, icon: "gambler", x: 26, y: 9, dir: "down", name: "Pillard n°2", team: [["bellsprout", "Chétiflor", 19], ["oddish", "Mystherbe", 19]] },
-  { cat: "trainer", spr: true, icon: "black_hair_boy_2", x: 13, y: 5, dir: "left", name: "Mécano n°1", team: [["ditto", "Métamorph", 21]] },
-  { cat: "trainer", spr: true, icon: "black_hair_boy_2", x: 36, y: 11, dir: "down", name: "Mécano n°2", team: [["magnemite", "Magnéti", 21]] },
-  { cat: "trainer", spr: true, icon: "black_hair_boy_2", x: 22, y: 4, dir: "up", name: "Mécano n°3", team: [["electabuzz", "Elektek", 20]] },
-  { cat: "trainer", spr: true, icon: "gambler", x: 45, y: 7, dir: "down", name: "Pillard n°3", team: [["drowzee", "Soporifik", 19], ["kadabra", "Kadabra", 19]] },
-  { cat: "trainer", spr: true, icon: "gambler", x: 33, y: 3, dir: "up", name: "Pillard n°4", team: [["growlithe", "Caninos", 19], ["vulpix", "Goupix", 19]] },
-  { cat: "trainer", spr: true, icon: "bug_catcher", x: 43, y: 5, dir: "right", name: "Gamin n°1", team: [["sandshrew", "Sabelette", 19], ["ekans", "Abo", 19]] },
-  { cat: "trainer", spr: true, icon: "black_hair_boy_2", x: 45, y: 16, dir: "left", name: "Mécano n°4", team: [["magnemite", "Magnéti", 18], ["machop", "Machoc", 18], ["magnemite", "Magnéti", 18]] },
-  { cat: "trainer", spr: true, icon: "bug_catcher", x: 22, y: 12, dir: "up", name: "Gamin n°2", team: [["nidoranm", "Nidoran♂", 18], ["nidorino", "Nidorino", 18]] },
-  { cat: "hidden", tipIcon: "escape_rope", x: 48, y: 5, name: "Corde Sortie" },
-  { cat: "hidden", tipIcon: "max_revive", x: 55, y: 17, name: "Rappel Max" },
-  { cat: "warp", x: 51, y: 8, name: "Porte Route 11", dx: 0, dy: 4, badge: "Porte" },
-  { cat: "warp", x: 58, y: 8, name: "Porte Route 11", dx: 7, dy: 4, badge: "Porte" },
-  { cat: "warp", x: 4, y: 5, name: "Entrée Route 11 Cave Taupiqueur", dx: 2, dy: 7, badge: "Entrée" }
+  { cat: "trainer", spr: true, icon: "gambler", x: 10, y: 16, dir: "down", name: "Pillard n°1", team: [["poliwag", "Ptitard", 19], ["horsea", "Hypotrempe", 19]] },
+  { cat: "trainer", spr: true, icon: "gambler", x: 26, y: 11, dir: "down", name: "Pillard n°2", team: [["bellsprout", "Chétiflor", 19], ["oddish", "Mystherbe", 19]] },
+  { cat: "trainer", spr: true, icon: "black_hair_boy_2", x: 13, y: 7, dir: "left", name: "Mécano n°1", team: [["ditto", "Métamorph", 21]] },
+  { cat: "trainer", spr: true, icon: "black_hair_boy_2", x: 36, y: 13, dir: "down", name: "Mécano n°2", team: [["magnemite", "Magnéti", 21]] },
+  { cat: "trainer", spr: true, icon: "black_hair_boy_2", x: 22, y: 6, dir: "up", name: "Mécano n°3", team: [["electabuzz", "Elektek", 20]] },
+  { cat: "trainer", spr: true, icon: "gambler", x: 45, y: 9, dir: "down", name: "Pillard n°3", team: [["drowzee", "Soporifik", 19], ["kadabra", "Kadabra", 19]] },
+  { cat: "trainer", spr: true, icon: "gambler", x: 33, y: 5, dir: "up", name: "Pillard n°4", team: [["growlithe", "Caninos", 19], ["vulpix", "Goupix", 19]] },
+  { cat: "trainer", spr: true, icon: "bug_catcher", x: 48, y: 6, dir: "left", name: "Gamin n°1", team: [["sandshrew", "Sabelette", 19], ["ekans", "Abo", 19]] },
+  { cat: "trainer", spr: true, icon: "black_hair_boy_2", x: 45, y: 18, dir: "left", name: "Mécano n°4", team: [["magnemite", "Magnéti", 18], ["machop", "Machoc", 18], ["magnemite", "Magnéti", 18]] },
+  { cat: "trainer", spr: true, icon: "bug_catcher", x: 22, y: 14, dir: "up", name: "Gamin n°2", team: [["nidoranm", "Nidoran♂", 18], ["nidorino", "Nidorino", 18]] },
+  { cat: "hidden", tipIcon: "escape_rope", x: 48, y: 17, name: "Corde Sortie" },
+  { cat: "hidden", tipIcon: "max_revive", x: 55, y: 2, name: "Rappel Max" },
+  { cat: "warp", x: 51, y: 10, name: "Porte Route 11", dx: 0, dy: 4, badge: "Porte" },
+  { cat: "warp", x: 58, y: 10, name: "Porte Route 11", dx: 7, dy: 4, badge: "Porte" },
+  { cat: "warp", x: 4, y: 7, name: "Entrée Route 11 Cave Taupiqueur", dx: 2, dy: 7, badge: "Entrée" }
 ];
 
 /* Porte Route 11, 1F (data/maps/objects/Route11Gate1F.asm) : le garde
@@ -4523,8 +4566,8 @@ const MARKERS_ROUTE11 = [
    (6,8) vers le 2F. NoHS, aucune rencontre. */
 const MARKERS_R11GATE1F = [
   { cat: "pnj", spr: true, icon: "guard", x: 4, y: 1, name: "Garde" },
-  { cat: "warp", x: 0, y: 4, name: "Route 11", dx: 51, dy: 8, badge: "Sortie" },
-  { cat: "warp", x: 7, y: 4, name: "Route 11", dx: 58, dy: 8, badge: "Sortie" },
+  { cat: "warp", x: 0, y: 4, name: "Route 11", dx: 51, dy: 10, badge: "Sortie" },
+  { cat: "warp", x: 7, y: 4, name: "Route 11", dx: 58, dy: 10, badge: "Sortie" },
   { cat: "warp", x: 6, y: 8, name: "Porte Route 11 E1", dx: 7, dy: 7, badge: "E1" }
 ];
 
@@ -5201,8 +5244,11 @@ const MARKERS_R18GATE2F = [
   { cat: "pnj", spr: true, icon: "bug_catcher", x: 4, y: 2, name: "Gamin", trade: ["lickitung", "Excelangue", "exeggcute", "Noeunoeuf"] },
   { cat: "warp", x: 7, y: 7, name: "Porte Route 18", dx: 6, dy: 8, badge: "RDC" }
 ];
-/* Parmanie : zoo (enclos scriptés : Leveinard, Kangourex, Ramoloss, Lokhlass,
-   Amonita et la balle truquée = Voltorbe), Scout, Joueur, Nico. */
+/* Parmanie (rework cb0324ca) : zoo (enclos scriptés : Leveinard, Kangourex,
+   Ramoloss, Lokhlass, Amonita et la balle truquée = Voltorbe ; les panneaux
+   d'enclos affichent l'entrée Pokédex, celui du fossile montre Amonita ou
+   Kabuto selon le fossile obtenu), Scout, Joueur, Nico (rejoint Julia au
+   Parc Safari après l'avoir rencontrée : EVENT_JULIA_MEET). */
 const MARKERS_FUCHSIA = [
   { cat: "pnj", spr: true, icon: "bug_catcher", x: 10, y: 12, name: "Gamin" },
   { cat: "pnj", spr: true, icon: "gambler", x: 28, y: 17, name: "Joueur" },
@@ -5217,12 +5263,12 @@ const MARKERS_FUCHSIA = [
   { cat: "warp", x: 5, y: 13, name: "Magasin (Parmanie)", dx: 3, dy: 7, badge: "Magasin" },
   { cat: "warp", x: 11, y: 27, name: "Maison du grand-père de Léo", dx: 2, dy: 7, badge: "Maison" },
   { cat: "warp", x: 19, y: 27, name: "Centre Pokémon (Parmanie)", dx: 3, dy: 7, badge: "Pokécentre" },
-  { cat: "warp", x: 27, y: 27, name: "Maison du Gardien (Parmanie)", dx: 4, dy: 7, badge: "Gardien" },
+  { cat: "warp", x: 29, y: 29, name: "Maison du Gardien (Parmanie)", dx: 4, dy: 7, badge: "Gardien" },
   { cat: "warp", x: 18, y: 3, name: "Entrée du Parc Safari", dx: 3, dy: 5, badge: "Safari" },
   { cat: "warp", x: 5, y: 27, name: "Arène de Parmanie", dx: 4, dy: 17, badge: "Arène" },
   { cat: "warp", x: 22, y: 13, name: "Salle de réunion (Parc Safari)", dx: 4, dy: 7, badge: "Réunion" },
-  { cat: "warp", x: 31, y: 27, name: "Maison du Pêcheur (Parmanie)", dx: 2, dy: 7, badge: "Pêcheur" },
-  { cat: "warp", x: 31, y: 24, name: "Maison du Pêcheur (Parmanie)", dx: 2, dy: 0, badge: "Pêcheur" }
+  { cat: "warp", x: 33, y: 26, name: "Maison du Pêcheur (Parmanie)", dx: 2, dy: 7, badge: "Pêcheur" },
+  { cat: "warp", x: 33, y: 29, name: "Maison du Pêcheur (Parmanie)", dx: 2, dy: 0, badge: "Pêcheur" }
 ];
 /* Centre Pokémon de Parmanie : l'infirmière Joëlle propose un rematch de haut
    niveau après la Ligue (joenote). sans spoil, elle apparaît comme
@@ -5276,7 +5322,7 @@ const MARKERS_FGRANDPA = [
 const MARKERS_FWARDENS = [
   { cat: "pnj", spr: true, icon: "warden", x: 2, y: 3, name: "Gardien Baoba", scripted: true, give: ["tm_hm", "CS04 Force"] },
   { cat: "item", spr: true, icon: "ball", tipIcon: "rare_candy", ballMini: true, x: 8, y: 3, name: "Super Bonbon" },
-  { cat: "warp", x: 4, y: 7, name: "Parmanie", dx: 27, dy: 27, badge: "Sortie" }
+  { cat: "warp", x: 4, y: 7, name: "Parmanie", dx: 29, dy: 29, badge: "Sortie" }
 ];
 const MARKERS_FMEETING = [
   { cat: "pnj", spr: true, icon: "white_player", x: 6, y: 2, name: "Guichetier" },
@@ -5288,8 +5334,8 @@ const MARKERS_FMEETING = [
    (joenote : les cannes bonne/super sont inversées). Porte arrière sur l'eau. */
 const MARKERS_FFISHER = [
   { cat: "pnj", spr: true, icon: "fisher", x: 5, y: 3, dir: "right", name: "Maître Pêcheur", scripted: true, give: ["super_rod", "Méga Canne"] },
-  { cat: "warp", x: 2, y: 0, name: "Parmanie", dx: 31, dy: 24, badge: "Sortie" },
-  { cat: "warp", x: 2, y: 7, name: "Parmanie", dx: 31, dy: 27, badge: "Sortie" }
+  { cat: "warp", x: 2, y: 0, name: "Parmanie", dx: 33, dy: 29, badge: "Sortie" },
+  { cat: "warp", x: 2, y: 7, name: "Parmanie", dx: 33, dy: 26, badge: "Sortie" }
 ];
 /* Entrée du Parc Safari : entrée à 500 P$ (30 Safari Ball, 502 pas) déclenchée
    au guichet par coordonnées (joenote : aucun sprite de caissier, pas de marqueur
@@ -5893,6 +5939,7 @@ MAPS[234].markers = MARKERS_CERU2F;
 MAPS[235].markers = MARKERS_CERUB1F;
 MAPS[236].markers = MARKERS_FGTOWN;
 MAPS[237].markers = MARKERS_HIDDENVILLAGE;
+MAPS[238].markers = MARKERS_CERULEANCAPE;
 /* ---------- Photos d'album (constants/photo.asm, data/photo.asm) ----------
    Chaque cadre affiche sa photo via DisplayPhoto (PHOTO_*, débloque
    EVENT_PHOTO_ALBUM_0 + index) puis imprime sa légende ; l'image est
@@ -5979,7 +6026,7 @@ MARKERS_PHOTOS.forEach(p => {
   if (mp) (mp.markers = mp.markers || []).push(p);
 });
 const MARKERS = MARKERS_VIRIDIAN.concat(
-MARKERS_ROUTE1, MARKERS_PALLET, MARKERS_ROUTE22, MARKERS_ROUTE23, MARKERS_INDIGO, MARKERS_GATE1F, MARKERS_GATE2F, MARKERS_VR1F, MARKERS_VR2F, MARKERS_VR3F, MARKERS_LOBBY, MARKERS_VPOKECENTER, MARKERS_VMART, MARKERS_VSCHOOL, MARKERS_VNICKHOUSE, MARKERS_VGYM, MARKERS_REDS1F, MARKERS_REDS2F, MARKERS_BLUEHOUSE, MARKERS_OAKSLAB, MARKERS_LORELEI, MARKERS_BRUNO, MARKERS_AGATHA, MARKERS_LANCE, MARKERS_CHAMPION, MARKERS_HOF, MARKERS_R2, MARKERS_ARG, MARKERS_R2GATE, MARKERS_R2TRADE, MARKERS_R2CAVE, MARKERS_ARGCENTER, MARKERS_ARGMART, MARKERS_ARGGYM, MARKERS_ARGMUS1F, MARKERS_ARGMUS2F, MARKERS_ARGNIDORAN, MARKERS_ARGSPEECH, MARKERS_FOREST, MARKERS_FNGATE, MARKERS_FSGATE, MARKERS_DCAVE, MARKERS_R11CAVE, MARKERS_ROUTE3, MARKERS_MOONSQ, MARKERS_MOON1F, MARKERS_MOONB1F, MARKERS_MOONB2F, MARKERS_MOONPC, MARKERS_ROUTE4, MARKERS_AZURIA, MARKERS_TRASHED, MARKERS_TRADEHOUSE, MARKERS_AZURPC, MARKERS_AZURGYM, MARKERS_BIKESHOP, MARKERS_AZURMART, MARKERS_BADGEHOUSE, MARKERS_PRINTER, MARKERS_MELANIE, MARKERS_ROUTE24, MARKERS_ROUTE25, MARKERS_BILLSHOUSE, MARKERS_BILLSGARDEN, MARKERS_ROUTE9, MARKERS_ROUTE10, MARKERS_ROUTE10SOUTH, MARKERS_LAVENDER, MARKERS_RTCENTER, MARKERS_RT1F, MARKERS_RTB1F, MARKERS_PP1F, MARKERS_PP2F, MARKERS_LPCCR, MARKERS_LMART, MARKERS_LFUJI, MARKERS_LCUBONE, MARKERS_LJUDGE, MARKERS_LT1F, MARKERS_LT2F, MARKERS_LT3F, MARKERS_LT4F, MARKERS_LT5F, MARKERS_LT6F, MARKERS_LT7F, MARKERS_ROUTE8, MARKERS_ROUTE12, MARKERS_SAFFRON, MARKERS_ROUTE5, MARKERS_R5GATE, MARKERS_R8GATE, MARKERS_UPR8, MARKERS_UPWE, MARKERS_R12GATE1F, MARKERS_R12GATE2F, MARKERS_R12HOUSE, MARKERS_CC1F, MARKERS_CC2F, MARKERS_DOJO, MARKERS_SGYM, MARKERS_SMART, MARKERS_MPSY, MARKERS_SPIDG, MARKERS_SPOKEC, MARKERS_SYLPH1F, MARKERS_UPR5, MARKERS_UPR7, MARKERS_PENSION, MARKERS_SYLPH2F, MARKERS_SYLPH3F, MARKERS_SYLPH4F, MARKERS_SYLPH5F, MARKERS_SYLPH6F, MARKERS_SYLPH7F, MARKERS_SYLPH8F, MARKERS_SYLPH9F, MARKERS_SYLPH10F, MARKERS_SYLPH11F, MARKERS_SGELEV, MARKERS_ROUTE6, MARKERS_ROUTE7, MARKERS_R6GATE, MARKERS_R7GATE, MARKERS_UPNS, MARKERS_UPR6, MARKERS_VMCITY, MARKERS_VMPC, MARKERS_VMFAN, MARKERS_VMMART, MARKERS_VMGYM, MARKERS_VMPH, MARKERS_VMFH, MARKERS_VMTH, MARKERS_VDOCK, MARKERS_ROUTE11, MARKERS_R11GATE1F, MARKERS_R11GATE2F,
+MARKERS_ROUTE1, MARKERS_PALLET, MARKERS_ROUTE22, MARKERS_ROUTE23, MARKERS_INDIGO, MARKERS_GATE1F, MARKERS_GATE2F, MARKERS_VR1F, MARKERS_VR2F, MARKERS_VR3F, MARKERS_LOBBY, MARKERS_VPOKECENTER, MARKERS_VMART, MARKERS_VSCHOOL, MARKERS_VNICKHOUSE, MARKERS_VGYM, MARKERS_REDS1F, MARKERS_REDS2F, MARKERS_BLUEHOUSE, MARKERS_OAKSLAB, MARKERS_LORELEI, MARKERS_BRUNO, MARKERS_AGATHA, MARKERS_LANCE, MARKERS_CHAMPION, MARKERS_HOF, MARKERS_R2, MARKERS_ARG, MARKERS_R2GATE, MARKERS_R2TRADE, MARKERS_R2CAVE, MARKERS_ARGCENTER, MARKERS_ARGMART, MARKERS_ARGGYM, MARKERS_ARGMUS1F, MARKERS_ARGMUS2F, MARKERS_ARGNIDORAN, MARKERS_ARGSPEECH, MARKERS_FOREST, MARKERS_FNGATE, MARKERS_FSGATE, MARKERS_DCAVE, MARKERS_R11CAVE, MARKERS_ROUTE3, MARKERS_MOONSQ, MARKERS_MOON1F, MARKERS_MOONB1F, MARKERS_MOONB2F, MARKERS_MOONPC, MARKERS_ROUTE4, MARKERS_AZURIA, MARKERS_TRASHED, MARKERS_TRADEHOUSE, MARKERS_AZURPC, MARKERS_AZURGYM, MARKERS_BIKESHOP, MARKERS_AZURMART, MARKERS_BADGEHOUSE, MARKERS_PRINTER, MARKERS_MELANIE, MARKERS_ROUTE24, MARKERS_ROUTE25, MARKERS_BILLSHOUSE, MARKERS_BILLSGARDEN, MARKERS_CERULEANCAPE, MARKERS_ROUTE9, MARKERS_ROUTE10, MARKERS_ROUTE10SOUTH, MARKERS_LAVENDER, MARKERS_RTCENTER, MARKERS_RT1F, MARKERS_RTB1F, MARKERS_PP1F, MARKERS_PP2F, MARKERS_LPCCR, MARKERS_LMART, MARKERS_LFUJI, MARKERS_LCUBONE, MARKERS_LJUDGE, MARKERS_LT1F, MARKERS_LT2F, MARKERS_LT3F, MARKERS_LT4F, MARKERS_LT5F, MARKERS_LT6F, MARKERS_LT7F, MARKERS_ROUTE8, MARKERS_ROUTE12, MARKERS_SAFFRON, MARKERS_ROUTE5, MARKERS_R5GATE, MARKERS_R8GATE, MARKERS_UPR8, MARKERS_UPWE, MARKERS_R12GATE1F, MARKERS_R12GATE2F, MARKERS_R12HOUSE, MARKERS_CC1F, MARKERS_CC2F, MARKERS_DOJO, MARKERS_SGYM, MARKERS_SMART, MARKERS_MPSY, MARKERS_SPIDG, MARKERS_SPOKEC, MARKERS_SYLPH1F, MARKERS_UPR5, MARKERS_UPR7, MARKERS_PENSION, MARKERS_SYLPH2F, MARKERS_SYLPH3F, MARKERS_SYLPH4F, MARKERS_SYLPH5F, MARKERS_SYLPH6F, MARKERS_SYLPH7F, MARKERS_SYLPH8F, MARKERS_SYLPH9F, MARKERS_SYLPH10F, MARKERS_SYLPH11F, MARKERS_SGELEV, MARKERS_ROUTE6, MARKERS_ROUTE7, MARKERS_R6GATE, MARKERS_R7GATE, MARKERS_UPNS, MARKERS_UPR6, MARKERS_VMCITY, MARKERS_VMPC, MARKERS_VMFAN, MARKERS_VMMART, MARKERS_VMGYM, MARKERS_VMPH, MARKERS_VMFH, MARKERS_VMTH, MARKERS_VDOCK, MARKERS_ROUTE11, MARKERS_R11GATE1F, MARKERS_R11GATE2F,
   MARKERS_SSA1F, MARKERS_SSA1FR, MARKERS_SSA2F, MARKERS_SSA2FR, MARKERS_SSA3F,
   MARKERS_SSAB1F, MARKERS_SSAB1FR, MARKERS_SSABOW, MARKERS_SSACPT, MARKERS_SSAKCH,
   MARKERS_CCITY, MARKERS_CPC, MARKERS_CGYM, MARKERS_CGC, MARKERS_CPRIZE, MARKERS_CDINER, MARKERS_CCHEF, MARKERS_CHOTEL, MARKERS_CSCHOOL,
@@ -6025,15 +6072,17 @@ MARKERS_ROUTE1, MARKERS_PALLET, MARKERS_ROUTE22, MARKERS_ROUTE23, MARKERS_INDIGO
    ligne 0 de la Route 4 : Azuria.x = 130 + 90 (largeur R4) = 220, y = 36 - 8 = 28.
    Azuria NORTH / Route24 SOUTH : NORTH_MAP_CONNECTION CERULEAN_CITY, ROUTE_24, 5, 0
    et SOUTH_MAP_CONNECTION ROUTE_24, CERULEAN_CITY, -3, 2 -> Route24.x = 220 + 2*5 = 230,
-   y = 28 - 36 (hauteur R24) = -8. Route24 EAST / Route25 WEST (-1, 0) :
-   Route25.x = 230 + 20 (largeur R24) = 250, y = -8 + 2*(-1) = -10.
-   Route25 NORTH / Jardin de Léo SOUTH (18, 0) : Jardin.x = 250 + 2*18 = 286,
-   y = -10 - 14 (hauteur du jardin) = -24 ; bord sud collé sans warp.
-   Azuria EAST / Route9 WEST : EAST_MAP_CONNECTION CERULEAN_CITY, ROUTE_9, 4, 0
-   et WEST_MAP_CONNECTION ROUTE_9, CERULEAN_CITY, -3, 1 -> Route9.y = 28 + 2*(4-0) = 36,
-   x = 220 + 40 (largeur Azuria en tuiles) = 260 ; cases traversantes 44-45 alignées (vérifié pixel).
-   Route9 EAST / Route10 WEST (-3, 0 et 3, 0) : Route10.x = 260 + 58 (largeur R9) = 318,
-   y = 36 - 6 = 30 ; cases traversantes 44-45 alignées (vérifié pixel).
+   y = 28 - 34 (hauteur R24, rework 346f0844) = -6. Route24 EAST / Route25
+   WEST (-1, 0 et 1, 0) : Route25.x = 230 + 20 (largeur R24) = 250,
+   y = -6 + 2*(-1) = -8. Route25 EAST / Cap Azuréen WEST (0, 0) :
+   Cap.x = 250 + 34 (largeur R25) = 284, y = -8 (bords ouest alignés).
+   Cap NORTH / Jardin de Léo SOUTH (1, 0 et 0, 1) : Jardin.x = 284 + 2 = 286,
+   y = -8 - 16 (hauteur du jardin) = -24 ; bord sud collé au cap sans warp.
+   Azuria EAST / Route9 WEST : EAST_MAP_CONNECTION CERULEAN_CITY, ROUTE_9, 3, 0
+   et WEST_MAP_CONNECTION ROUTE_9, CERULEAN_CITY, -2, 1 -> Route9.y = 28 + 2*3 = 34,
+   x = 220 + 40 (largeur Azuria en tuiles) = 260.
+   Route9 EAST / Route10 WEST (0, 2 et 2, 0) : Route10.x = 260 + 58 (largeur R9) = 318,
+   y = 34 - 4 = 30 (inchangée : la Route 9 a grandi vers le haut).
    Route10 SOUTH / Route10South NORTH (0, 0) : affleurantes, x = 318,
    y = 30 + 54 (hauteur R10) = 84. (Nota : le WEST_MAP_CONNECTION de la
    Route 10 South vers la Route 9 (3, 0) est un clone erroné du hack,
@@ -6062,7 +6111,7 @@ const WORLD_OFFSETS = { IndigoPlateau: [0, 2], Route23: [0, 20], Route22: [0, 16
      Route 4 (quasi centrée sur son haut) ; sa colonne d'eau (tuiles locales
      22-23 au bord sud) coïncide avec la cascade de la Route 4 (tuiles locales
      50-51 au bord nord) : colonnes monde 180-181 (158+22 = 130+50). */
-  MtMoonSquare: [158, 18], CeruleanCity: [220, 28], Route24: [230, -8], Route25: [250, -10], BillsGarden: [286, -24], Route9: [260, 36], Route10: [318, 30], Route10South: [318, 84], LavenderTown: [320, 108], Route8: [260, 108], Route12: [320, 126], SaffronCity: [220, 100], Route5: [230, 64],
+  MtMoonSquare: [158, 18], CeruleanCity: [220, 28], Route24: [230, -6], Route25: [250, -8], CeruleanCape: [284, -8], BillsGarden: [286, -24], Route9: [260, 34], Route10: [318, 30], Route10South: [318, 84], LavenderTown: [320, 108], Route8: [260, 108], Route12: [320, 126], SaffronCity: [220, 100], Route5: [230, 64],
   Route6: [230, 136], Route7: [200, 108], VermilionCity: [220, 172], Route11: [260, 180], CeladonCity: [150, 100],
   Route16: [110, 106], Route16West: [70, 110], Route17: [110, 126], Route18: [110, 270], FuchsiaCity: [160, 262],
   Route19: [170, 298], Route20: [70, 332], CinnabarIsland: [50, 334], Route21: [50, 244],
