@@ -500,13 +500,29 @@ SolidSubunitsLookup:
 	ld a, b
 	and a
 	jr z, .addedRows
+	cp $7f ; north edge: front Y < 0, srl gave a bogus row
+	jr z, .northEdge
 .rowsLoop
 	add hl, de
 	dec b
 	jr nz, .rowsLoop
+	jr .addedRows
+.northEdge
+	ld a, l
+	sub e ; front block row = -1
+	ld l, a
+	ld a, h
+	sbc $0
 .addedRows
+	ld a, c
+	cp $7f ; west edge: front X < 0, srl gave a bogus column
+	jr z, .westEdge
 	ld b, $0
 	add hl, bc ; + front block column
+	jr .gotBlock
+.westEdge
+	dec hl ; front block column = -1
+.gotBlock
 	ld a, [hl]
 	ld d, a ; d = front block id
 	pop af ; a = sub-unit index, flags restored
