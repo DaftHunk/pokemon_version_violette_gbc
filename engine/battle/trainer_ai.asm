@@ -44,16 +44,23 @@ AIEnemyTrainerChooseMoves:
 	ld a, [wEnemyMovePower]
 	ld [wAILastMovePower], a
 	
-	ld a, [wEnemyDisabledMove] ; forbid disabled move (if any)
-	swap a
-	and $f
+	ld a, [wEnemyDisabledMoveNumber] ; forbid disabled move (if any)
+	and a
 	jr z, .noMoveDisabled
-	ld hl, wBuffer
-	dec a
-	ld c, a
-	ld b, $0
-	add hl, bc    ; advance pointer to forbidden move
-	ld [hl], $50  ; forbid (highly discourage) disabled move
+	ld b, a        ; b = disabled move id
+	ld hl, wBuffer ; score array
+	ld de, wEnemyMonMoves
+	ld c, NUM_MOVES
+.disableFilterLoop
+	ld a, [de]
+	inc de
+	cp b
+	jr nz, .notDisabledCopy
+	ld [hl], $50   ; forbid (highly discourage) this copy
+.notDisabledCopy
+	inc hl
+	dec c
+	jr nz, .disableFilterLoop
 .noMoveDisabled
 	ld hl, TrainerClassMoveChoiceModifications
 	ld a, [wTrainerClass]

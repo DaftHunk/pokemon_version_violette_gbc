@@ -947,12 +947,16 @@ SwitchAndTeleportEffect:
 	ld a, [wPlayerMoveNum]
 	jr .playAnimAndPrintText
 .notWildBattle1
-	ld c, 50
-	call DelayFrames
-	ld hl, IsUnaffectedText
+; PureRGB behaviour: roar and whirlwind force the enemy trainer to switch
 	ld a, [wPlayerMoveNum]
 	cp TELEPORT
-	jp nz, PrintText
+	jr z, .playerTeleportFails ; teleport still fails in trainer battles
+	callba TrainerRoarForceEnemySwitch
+	ld b, $1 ; the target did not faint
+	ret
+.playerTeleportFails
+	ld c, 50
+	call DelayFrames
 	jp PrintButItFailedText_
 .handleEnemy
 	ld a, [wIsInBattle]
@@ -1000,12 +1004,16 @@ SwitchAndTeleportEffect:
 	ld a, [wEnemyMoveNum]
 	jr .playAnimAndPrintText
 .notWildBattle2
-	ld c, 50
-	call DelayFrames
-	ld hl, IsUnaffectedText
+; PureRGB behaviour: roar and whirlwind force the player to switch
 	ld a, [wEnemyMoveNum]
 	cp TELEPORT
-	jp nz, PrintText
+	jr z, .enemyTeleportFails ; teleport still fails in trainer battles
+	callba TrainerRoarForcePlayerSwitch
+	ld b, $1 ; the target did not faint
+	ret
+.enemyTeleportFails
+	ld c, 50
+	call DelayFrames
 	jp ConditionalPrintButItFailed
 .playAnimAndPrintText
 	push af
@@ -1277,7 +1285,7 @@ DisableEffect:
 	call MoveHitTest
 	ld a, [wMoveMissed]
 	and a
-	jr nz, .moveMissed
+	jp nz, .moveMissed
 	ld de, wEnemyDisabledMove
 	ld hl, wEnemyMonMoves
 	ld a, [H_WHOSETURN]
@@ -1290,6 +1298,19 @@ DisableEffect:
 	ld a, [de]
 	and a
 	jr nz, .moveMissed
+; PureRGB behaviour: try to disable the move the target previously selected
+	push de ; de = disabled-move pointer, needed again after the pick
+	push hl ; callba clobbers hl, and the random fallback needs the move list
+	callba DisablePickPrevSelectedMove
+	pop hl
+	jr c, .pickMoveToDisableRandom ; nothing valid selected: vanilla random pick
+	ld a, d ; a = move id
+	ld c, e ; c = slot index
+	ld b, $0
+	pop de
+	jr .gotDisableMove
+.pickMoveToDisableRandom
+	pop de
 .pickMoveToDisable
 	push hl		;preserve wBattleMonMoves/wEnemyMonMoves
 	call BattleRandom
@@ -1301,6 +1322,7 @@ DisableEffect:
 	pop hl		;get back wBattleMonMoves/wEnemyMonMoves
 	and a
 	jr z, .pickMoveToDisable ; loop until a non-00 move slot is found
+.gotDisableMove
 	ld [wPokedexNum], a ; store move number
 	push hl		;preserve wBattleMonMoves/wEnemyMonMoves
 	ld a, [H_WHOSETURN]
@@ -1332,9 +1354,13 @@ DisableEffect:
 	jr z, .pickMoveToDisable ; pick another move if this one had 0 PP
 ;.playerTurnNotLinkBattle
 ; non-link battle enemies have unlimited PP so the previous checks aren't needed
+.rollDisableDuration
 	call BattleRandom
 	and $7
-	inc a ; 1-8 turns disabled
+	cp $6 ; reroll 6-7 so the duration stays within 2-7 turns
+	jr nc, .rollDisableDuration
+	inc a
+	inc a ; 2-7 turns disabled
 
 	;joenote - will handle this a different way
 	;change the lower nybble (a = 0000xxxx) from [1,2,3,4,5,6,7,8] to instead be [9,A,B,C,D,E,F,0]

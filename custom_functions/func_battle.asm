@@ -22,6 +22,10 @@ LowPriorityMoves:
 	res TRAPPING_NEGATIVE, [hl]
 .next2
 	cp COUNTER
+	ret z
+	cp ROAR
+	ret z
+	cp WHIRLWIND
 	ret
 .CheckTrappingClause
 	res TRAPPING_COUNT, [hl]
@@ -817,5 +821,168 @@ PsywaveEnhanced:
 	pop de
 	ret
 
+;----------------------------------------------------------------
+; PureRGB-style Disable: pick the last move the target actually used.
+; self-contained: the callba macro loads this routine's address into
+;   hl, so it never receives the move list from the caller. Both the
+;   list and the last used move are derived from H_WHOSETURN instead.
+; output: carry set = nothing valid was selected (caller falls back
+;   to a random pick)
+;   carry clear = d: move id, e: slot index (0-3)
+; clobbers: a, b, c, hl (callba return wipes a/b/c, so d/e carry out)
+DisablePickPrevSelectedMove:
+	ld a, [H_WHOSETURN]
+	and a
+	ld a, [wEnemyUsedMove]
+	ld hl, wEnemyMonMoves
+	jr z, .gotMoveList
+	ld a, [wPlayerUsedMove]
+	ld hl, wBattleMonMoves
+.gotMoveList
+	and a
+	jr z, .nothingSelected ; no move was used yet
+	ld d, a
+	lb bc, $0, $0 ; b = 0, c = slot index
+.scanMoveSlots
+	ld a, [hli]
+	and a
+	jr z, .nothingSelected ; ran off the move list: stale selection
+	cp d
+	jr z, .foundMove
+	inc c
+	ld a, c
+	cp NUM_MOVES
+	jr c, .scanMoveSlots
+.nothingSelected
+	scf
+	jr .done
+.foundMove
+	ld e, c ; e = slot index, carry is clear from the comparison
+.done
+	ret
 
+; returns z if the enemy trainer has no unfainted pokemon besides the active one
+CheckCanForceEnemySwitch:
+	ld a, [wEnemyPartyCount]
+	ld hl, wEnemyMon1HP
+	jr CheckCanForceSwitchCommon
 
+; returns z if the player has no unfainted pokemon besides the active one
+CheckCanForcePlayerSwitch:
+	ld a, [wPartyCount]
+	ld hl, wPartyMon1HP
+; fall through
+CheckCanForceSwitchCommon:
+	ld d, a
+	ld e, a
+	ld bc, wEnemyMon2 - wEnemyMon1 - 1
+.partyLoop
+	xor a
+	or [hl] ; high HP byte
+	inc hl
+	or [hl] ; low HP byte
+	jr nz, .alive
+	dec d
+.alive
+	add hl, bc ; next party entry (one byte was already consumed)
+	dec e
+	jr nz, .partyLoop
+	ld a, d
+	dec a ; the active pokemon itself must not count as a replacement
+	ret
+
+; Cyclone/Hurlement: force the enemy trainer to withdraw its active pokemon.
+; called from SwitchAndTeleportEffect on the player's turn in trainer battles.
+TrainerRoarForceEnemySwitch:
+	ld a, [wLinkState]
+	cp LINK_STATE_BATTLING
+	jr z, .roarFailed ; keep the vanilla failure in link battles (desync guard)
+	call CheckCanForceEnemySwitch
+	jr z, .roarFailed ; no replacement left: the move fails
+	callba PlayCurrentMoveAnimation ; type 0: no post-animation shake, same as the wild flee path
+	ld c, 20
+	call DelayFrames
+	ld a, [wPlayerMoveNum]
+	ld hl, RoarRanAwayScaredText
+	cp ROAR
+	jr z, .printText
+	ld hl, RoarWasBlownAwayText
+.printText
+	call PrintText ; "Enemy MON was blown away!"
+; refund the enemy's PP if its selected move never got to execute
+	ld a, [H_WHOFIRST]
+	and a
+	jr nz, .noPPRefund
+	callba UndoEnemySelectionPPDecrement
+.noPPRefund
+	ld a, [H_WHOSETURN]
+	push af
+	callba SwitchEnemyMon ; withdraw text + AI's replacement (not random)
+	pop af
+	ld [H_WHOSETURN], a ; the switch clobbers whose-turn: restore it
+	ld hl, wEnemyBattleStatus1
+	res USING_TRAPPING_MOVE, [hl] ; the roared-out mon could be mid-wrap
+	xor a
+	ld [wEnemyNumAttacksLeft], a
+	ld a, $ff
+	ld [wEnemySelectedMove], a ; cancel the pending enemy move
+	ret
+.roarFailed
+	ld c, 50
+	call DelayFrames
+	callba PrintButItFailedText_
+	ret
+
+; Cyclone/Hurlement: force the player to withdraw their active pokemon.
+; called from SwitchAndTeleportEffect on the enemy's turn in trainer battles.
+TrainerRoarForcePlayerSwitch:
+	ld a, [wLinkState]
+	cp LINK_STATE_BATTLING
+	jr z, .roarFailed ; keep the vanilla failure in link battles (desync guard)
+	call CheckCanForcePlayerSwitch
+	jr z, .roarFailed ; no replacement left: the move fails
+	callba PlayCurrentMoveAnimation ; type 0: no post-animation shake, same as the wild flee path
+	ld c, 20
+	call DelayFrames
+	ld a, [wEnemyMoveNum]
+	ld hl, RoarRanAwayScaredText
+	cp ROAR
+	jr z, .printText
+	ld hl, RoarWasBlownAwayText
+.printText
+	call PrintText ; "MON was blown away!"
+; force the player to pick another pokemon through the party menu
+	ld a, [wPlayerMonNumber]
+	push af
+.pickReplacement
+	callba ChooseNextMon
+	pop bc ; b = the roared-out mon number
+	ld a, [wPlayerMonNumber]
+	cp b
+	jr nz, .gotReplacement
+	ld a, b
+	push af ; the roared-out mon must stay out: reopen the menu
+	jr .pickReplacement
+.gotReplacement
+	ld hl, wPlayerBattleStatus1
+	res USING_TRAPPING_MOVE, [hl] ; the roared-out mon could be mid-wrap
+	xor a
+	ld [wPlayerNumAttacksLeft], a
+	ld a, $ff
+	ld [wPlayerSelectedMove], a ; cancel the pending player move
+	ret
+.roarFailed
+	ld c, 50
+	call DelayFrames
+	callba PrintButItFailedText_
+	ret
+
+; local text wrappers: TX_FAR embeds the target bank, so these can be
+; printed from bank 31 while the strings stay in their own text bank
+RoarRanAwayScaredText:
+	TX_FAR _RanAwayScaredText
+	db "@"
+
+RoarWasBlownAwayText:
+	TX_FAR _WasBlownAwayText
+	db "@"

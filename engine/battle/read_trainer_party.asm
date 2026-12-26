@@ -143,10 +143,10 @@ ReadTrainer:
 	cp $ff
 	jr z, .FinishUp
 	cp b
-	jr nz, .asm_39c46
+	jr nz, .skipBlock
 	ld a, [hli]
 	cp c
-	jr nz, .asm_39c46
+	jr nz, .skipTriplets
 	ld d, h
 	ld e, l
 .writeAdditionalMoveDataLoop
@@ -167,12 +167,27 @@ ReadTrainer:
 	ld a, [de]
 	inc de
 	ld [hl], a
+; clear the leftover PP byte when emptying a move slot,
+; so a ghost PP value can't defeat "all moves out of PP" checks
+	and a ; was the slot emptied?
+	jr nz, .slotNotEmpty
+	ld bc, wEnemyMon1PP - wEnemyMon1Moves
+	add hl, bc
+	xor a
+	ld [hl], a
+.slotNotEmpty
 	jr .writeAdditionalMoveDataLoop
-.asm_39c46
+; skip entries as whole triplets so 0 moveids (empty slots)
+; cannot desync the header scan
+.skipBlock
+	inc hl
+.skipTriplets
 	ld a, [hli]
 	and a
-	jr nz, .asm_39c46
-	jr .loopAdditionalMoveData
+	jr z, .loopAdditionalMoveData
+	inc hl
+	inc hl
+	jr .skipTriplets
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;	
 
 .FinishUp

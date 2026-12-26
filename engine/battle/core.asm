@@ -1941,9 +1941,9 @@ SendOutMon:
 	ld [wBoostExpByExpAll], a
 	ld [wDamageMultipliers], a
 	ld [wPlayerMoveNum], a
-	ld hl, wPlayerUsedMove
-	ld [hli], a
-	ld [hl], a
+; keep wEnemyUsedMove: the enemy mon is unchanged when the player
+; sends a new mon out (Disable and Mirror Move need its last used move)
+	ld [wPlayerUsedMove], a
 	ld hl, wPlayerStatsToDouble
 	ld [hli], a
 	ld [hli], a
