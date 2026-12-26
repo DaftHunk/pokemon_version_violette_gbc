@@ -325,6 +325,10 @@ CutTreeBlockSwaps:
 	db $33, $6C
 	db $34, $6F
 	db $35, $4C
+	db $40, $01
+	db $41, $6D
+	db $46, $6E
+	db $5F, $4D
 	db $60, $6E
 	db $0B, $0A
 	db $9B, $A9
