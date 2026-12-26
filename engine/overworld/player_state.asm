@@ -513,6 +513,7 @@ SolidSubunitsLookup:
 	ld l, a
 	ld a, h
 	sbc $0
+	ld h, a
 .addedRows
 	ld a, c
 	cp $7f ; west edge: front X < 0, srl gave a bogus column

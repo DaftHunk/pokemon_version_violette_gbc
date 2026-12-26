@@ -327,10 +327,11 @@ CutTreeBlockSwaps:
 	db $35, $4C
 	db $60, $6E
 	db $0B, $0A
-	db $3C, $35 ; Unused ?
-	db $3F, $35 ; Unused ?
-	db $3D, $36 ; Unused ?
-	db $40, $0A	;joenote - plateau grass
 	db $9B, $A9
 	db $A7, $A8
+	db $40, $0A ; Plateau
+	db $49, $44 ; Plateau
+	db $4A, $0A	; Plateau
+	db $4B, $0A	; Plateau
+	db $CD, $6D ; Alpha
 	db $FF ; list terminator

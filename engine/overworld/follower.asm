@@ -139,7 +139,7 @@ FollowerUpdate::
 	jp nz, FollowerFaceAwayFromPlayer
 	ld a, [hl]
 	and $7f
-	cp $6
+	cp $7
 	jr c, .valid
 	xor a
 .valid
@@ -160,6 +160,7 @@ FollowerMovementStateTable:
 	dw FollowerMovementState_NormalFollow ; $3
 	dw FollowerMovementState_DoubleStep ; $4
 	dw FollowerMovementState_FastFollow ; $5
+	dw FollowerMovementState_FastDoubleStep ; $6
 
 FollowerMovementState_Init:
 ; status 0: convert the follower's map coords to screen pixels and show up
@@ -253,7 +254,21 @@ FollowerMovementState_ProcessCommand:
 	ld hl, wSpriteStateData1 + $f1
 	ld [hl], a
 	cp $4
-	jp z, FollowerDoubleStep
+	jr nz, .nearStep
+; far command (a ledge crossing or a catch-up conversion): its two tiles
+; cost a full step time at the normal pace, exactly what a running
+; player covers, so a gap of two or more tiles would never close.
+; Cross at the run's double pace instead, like the near steps below
+	ld a, [wJoyIgnore]
+	and a
+	jr nz, .farNormal
+	ld a, [hJoyHeld]
+	and B_BUTTON
+	jr z, .farNormal
+	jp FastFollowerDoubleStep
+.farNormal
+	jp FollowerDoubleStep
+.nearStep
 ; when the player is running, steps complete at double speed: always
 ; take fast (4-tick) steps to keep pace, instead of rubber-banding
 ; between slow steps and the backlog-gated fast follow
@@ -276,6 +291,7 @@ FollowerMovementState_Idle:
 ; player walks through it (DetectCollisionBetweenSprites skips the
 ; blocking bits for the follower) and it re-enters the trail behind
 ; them, like the follower in Pokemon Yellow
+	ld b, 4
 	call CheckFollowerDistanceToPlayer
 	jr c, .snap
 ; stand on the standing frame, like the player sprite when it stops moving
@@ -767,6 +783,69 @@ CorrectFollowerFollowStep:
 	ld a, b
 	ret
 .nearStep
+; if the follower stands on the last jump's takeoff and the player is at
+; or beyond its landing line, cross the gap with the stored far instead
+; of taking plain corrective steps: after a perpendicular step off the
+; landing the corrections would walk through the ledge tile one tile at
+; a time (and could park the follower standing on the cliff)
+	ld hl, wSpriteStateData2 + $f4
+	ld a, [$c2f9]
+	cp [hl]
+	jr nz, .noTakeoffCross
+	inc l
+	ld a, [$c2fa]
+	cp [hl]
+	jr nz, .noTakeoffCross
+	ld a, [$c2fb]
+	cp $5
+	jr z, .crossDown
+	cp $6
+	jr z, .crossUp
+	cp $7
+	jr z, .crossLeft
+	cp $8
+	jr z, .crossRight
+	jr .noTakeoffCross
+.crossDown
+	ld a, [$c2f9]
+	inc a
+	inc a
+	ld h, a
+	ld a, [wYCoord]
+	add $4
+	sub h ; player - landing: cross at or beyond (down ledge)
+	jp nc, .doFarCross
+	jr .noTakeoffCross
+.crossUp
+	ld a, [wYCoord]
+	add $4
+	ld h, a
+	ld a, [$c2f9]
+	dec a
+	dec a
+	sub h ; landing - player: cross at or beyond (up ledge)
+	jp nc, .doFarCross
+	jr .noTakeoffCross
+.crossLeft
+	ld a, [wXCoord]
+	add $4
+	ld h, a
+	ld a, [$c2fa]
+	dec a
+	dec a
+	sub h ; landing - player: cross at or beyond (left ledge)
+	jp nc, .doFarCross
+	jr .noTakeoffCross
+.crossRight
+	ld a, [$c2fa]
+	inc a
+	inc a
+	ld h, a
+	ld a, [wXCoord]
+	add $4
+	sub h ; player - landing: cross at or beyond (right ledge)
+	jp nc, .doFarCross
+.noTakeoffCross
 ; d = player Y - follower Y
 ; e = player X - follower X  (both in +4 map space)
 	ld a, [wYCoord]
@@ -953,6 +1032,12 @@ CorrectFollowerFollowStep:
 .hBackRight
 	ld a, $4			; right
 	ret
+.doFarCross
+; return the remembered ledge crossing: the takeoff check above already
+; verified the follower stands on its takeoff with the player at or
+; beyond its landing
+	ld a, [$c2fb]
+	ret
 .replay
 	ld a, b
 	ret
@@ -1033,12 +1118,40 @@ FollowerMovementState_DoubleStep:
 	ld [hl], $1
 	ret
 
+FastFollowerDoubleStep:
+; a far run at the running player's pace: FollowerDoubleStep's two tiles
+; take a full step time, exactly what a running player covers, so
+; trailing gaps of two or more tiles would never close. Half the ticks,
+; quadruple the pixel rate: the two tiles cross in half a run step and
+; each catch-up far gains one tile on the player
+	call FollowerGetStepTicks
+	srl a
+	ld hl, wSpriteStateData2 + $f8
+	ld [hl], a
+	ld hl, wSpriteStateData1 + $f1
+	ld [hl], $6
+	call AddFollowerStepVector
+	call AddFollowerStepVector
+FollowerMovementState_FastDoubleStep:
+	call QuadAddFollowerStepVectorToScreenPixelCoords
+	call GetFollowerWalkingAnimationSpeed
+	call UpdateFollowerWalkingSprite
+	ld hl, wSpriteStateData2 + $f8
+	dec [hl]
+	ret nz
+	call ResetFollowerStepVector
+	call ComputeFollowerFacingDirection
+	ld hl, wSpriteStateData1 + $f1
+	ld [hl], $1
+	ret
+
 ; facing, X step, Y step, movement status
 ; commands 1-4: one tile, 5-8: two tiles (ledge catch-up).
 ; The far commands use a one-tile delta like pokeyellow: FollowerDoubleStep
-; adds the step vector twice to the map coords and the DoubleAdd pixel
-; update moves 4 pixels per tick, covering two tiles in the same 8 ticks
-; as the player's jump.
+; (FastFollowerDoubleStep while running) adds the step vector twice to
+; the map coords and the DoubleAdd (QuadAdd while running) pixel update
+; moves 4 (8) pixels per tick, covering two tiles in the same 8 (4)
+; ticks as the player's jump (run step).
 FollowerMovementCommandData:
 	db  0,  0,  1, $3 ; 1 down
 	db  4,  0, -1, $3 ; 2 up
@@ -1140,6 +1253,41 @@ AddFollowerStepVectorToScreenPixelCoords:
 	add [hl] ; Y pixels
 	ld [hli], a
 	ld a, [hli] ; delta X
+	add a
+	add [hl] ; X pixels
+	ld [hl], a
+	ret
+
+QuadAddFollowerStepVectorToScreenPixelCoords:
+; 8 pixels per tick at 30fps, 4 at 60fps: the running far crosses its
+; two tiles in half a step time, so catch-up actually gains ground on a
+; running player instead of matching their pace exactly
+	ld a, [wGraphicOptions]
+	bit BIT_GRAPHIC_60_FPS, a
+	jr z, .doubleRate
+	ld hl, wSpriteStateData1 + $f3
+	ld a, [hli] ; delta Y
+	add a
+	add a
+	add [hl] ; Y pixels
+	ld [hli], a
+	ld a, [hli] ; delta X
+	add a
+	add a
+	add [hl] ; X pixels
+	ld [hl], a
+	ret
+.doubleRate
+	ld hl, wSpriteStateData1 + $f3
+	ld a, [hli] ; delta Y
+	add a
+	add a
+	add a
+	add [hl] ; Y pixels
+	ld [hli], a
+	ld a, [hli] ; delta X
+	add a
+	add a
 	add a
 	add [hl] ; X pixels
 	ld [hl], a
@@ -1401,6 +1549,7 @@ QueueFollowerFollowCommand::
 	ld [$c2fa], a
 	ld a, b
 	add 4 ; far commands 5-8 to cross the ledge gap
+	ld [$c2fb], a ; remember the crossing direction for corrective crossings
 	ld b, a
 	jr .append
 .secondLedgeStep
@@ -1609,7 +1758,8 @@ SnapFollowerToPlayer::
 	jp FollowerMovementState_Init
 
 CheckFollowerDistanceToPlayer:
-; carry = the follower is more than 2 tiles away from the player
+; carry = the follower is b or more tiles away from the player
+; (b = threshold, Chebyshev distance on either axis)
 	ld hl, wSpriteStateData2 + $f4
 	ld a, [wYCoord]
 	add $4
@@ -1628,7 +1778,7 @@ CheckFollowerDistanceToPlayer:
 	cpl
 	inc a
 .positive
-	cp 4
+	cp b
 	jr nc, .far
 	and a
 	ret
