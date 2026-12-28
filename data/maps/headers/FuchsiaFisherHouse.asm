@@ -1,6 +1,6 @@
-FuchsiaHouse3_h:
+FuchsiaFisherHouse_h:
 	db SHIP ; tileset
 	db FUCHSIA_FISHER_HOUSE_HEIGHT, FUCHSIA_FISHER_HOUSE_WIDTH ; dimensions (y, x)
-	dw FuchsiaHouse3Blocks, FuchsiaHouse3TextPointers, FuchsiaHouse3Script ; blocks, texts, scripts
+	dw FuchsiaFisherHouseBlocks, FuchsiaFisherHouseTextPointers, FuchsiaFisherHouseScript ; blocks, texts, scripts
 	db 0 ; connections
-	dw FuchsiaHouse3Object ; objects
+	dw FuchsiaFisherHouseObject ; objects

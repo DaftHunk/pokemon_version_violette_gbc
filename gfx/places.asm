@@ -56,3 +56,9 @@ PlaceAttrMap_Saffroncity:: INCBIN "gfx/places/saffroncity.attrmap"
 PlacePal_Saffroncity:: INCBIN "gfx/places/saffroncity.gbcpal"
 	ASSERT PlaceAttrMap_Saffroncity - PlaceGFX_Saffroncity == 16 * 12 * 16
 	ASSERT PlacePal_Saffroncity - PlaceAttrMap_Saffroncity == 16 * 12
+SECTION "Place Vermiliondock", ROMX
+PlaceGFX_Vermiliondock:: INCBIN "gfx/places/vermiliondock.2bpp"
+PlaceAttrMap_Vermiliondock:: INCBIN "gfx/places/vermiliondock.attrmap"
+PlacePal_Vermiliondock:: INCBIN "gfx/places/vermiliondock.gbcpal"
+	ASSERT PlaceAttrMap_Vermiliondock - PlaceGFX_Vermiliondock == 16 * 12 * 16
+	ASSERT PlacePal_Vermiliondock - PlaceAttrMap_Vermiliondock == 16 * 12

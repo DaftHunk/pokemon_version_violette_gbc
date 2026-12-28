@@ -8,6 +8,11 @@ _CeladonMart1Text1::
 	line "droite décrit les"
 	cont "différents rayons"
 	cont "du magasin."
+
+	para "Vous pouvez aussi"
+	line "vous servir du"
+	cont "téléphone"
+	cont "gratuitement!"
 	done
 
 _CeladonMart1Text2::

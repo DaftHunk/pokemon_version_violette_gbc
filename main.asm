@@ -1178,11 +1178,11 @@ INCLUDE "data/maps/headers/Route21.asm"
 INCLUDE "data/maps/objects/Route21.asm"
 Route21Blocks: INCBIN "maps/Route21.blk"
 
-VermilionHouse2Blocks: INCBIN "maps/VermilionFisherHouse.blk"
-Route12HouseBlocks: INCBIN "maps/Route12FisherHouse.blk"
+VermilionFisherHouseBlocks: INCBIN "maps/VermilionFisherHouse.blk"
+Route12FisherHouseBlocks: INCBIN "maps/Route12FisherHouse.blk"
 DayCareMBlocks: INCBIN "maps/Daycare.blk"
 
-FuchsiaHouse3Blocks: INCBIN "maps/FuchsiaFisherHouse.blk"
+FuchsiaFisherHouseBlocks: INCBIN "maps/FuchsiaFisherHouse.blk"
 
 INCLUDE "engine/battle/experience.asm"
 
@@ -1682,7 +1682,7 @@ FuchsiaHouse1Blocks: INCBIN "maps/FuchsiaBillsGrandpasHouse.blk"
 CinnabarPokecenterBlocks:
 FuchsiaPokecenterBlocks: INCBIN "maps/CinnabarPokecenter.blk"
 
-CeruleanHouse2Blocks: INCBIN "maps/CeruleanBadgeHouse.blk"
+CeruleanBadgeHouseBlocks: INCBIN "maps/CeruleanBadgeHouse.blk"
 
 INCLUDE "engine/HoF_room_pc.asm"
 

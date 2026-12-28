@@ -12,7 +12,7 @@ _LavenderTownText_44141::
 	line "croient au fait"
 	cont "que les Spectrum"
 	cont "évoluent avec une"
-	cont "Pierre rare?"
+	cont "Pierre très rare?"
 	done
 
 _LavenderTownText_44146::

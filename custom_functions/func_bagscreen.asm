@@ -1456,7 +1456,7 @@ BagScreenPressSound:
 BagCompartmentNames:
 	dw .nameObjet, .nameUtilitaire, .nameImportant, .nameCT
 .nameObjet
-	db "Objet@"
+	db "Médicament@"
 .nameImportant
 	db "Important@"
 .nameUtilitaire

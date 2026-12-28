@@ -8,7 +8,8 @@ CeruleanBadgeHouseScript:
 CeruleanBadgeHouseTextPointers:
 	dw CeruleanBadgeHouseMainText
 	dw CeruleanBadgeHouseLevelCapText
-	dw CeruleanBadgeHouseText_CurrentCap
+	dw CeruleanBadgeHouseSign_CurrentCap
+	dw CeruleanBadgeHouseText_Magazines
 
 CeruleanBadgeHouseMainText:
 	TX_ASM
@@ -134,7 +135,7 @@ CeruleanBadgeHouseText_LevelCap:
 	TX_FAR _CeruleanBadgeHouseText_LevelCap
 	db "@"
 
-CeruleanBadgeHouseText_CurrentCap:
+CeruleanBadgeHouseSign_CurrentCap:
 	TX_ASM
 
 	callfar GetLevelCap
@@ -158,4 +159,14 @@ CeruleanBadgeHouseText_CurrentObedience:
 
 CeruleanBadgeHouseText_CurrentLevelCap:
 	TX_FAR _DisplayLevelCap
+	db "@"
+
+CeruleanBadgeHouseText_Magazines:
+	TX_ASM
+	ld hl, .magazinesText
+	call PrintText
+	jp TextScriptEnd
+
+.magazinesText
+	TX_FAR _MagazinesText
 	db "@"

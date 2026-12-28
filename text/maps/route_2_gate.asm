@@ -6,7 +6,7 @@ _Route2GateText_5d616::
 ;joenote - add hotkey info
 	para "Appuie sur SELECT"
 	line "dans le noir pour"
-	cont "l'utiliser."	
+	cont "l'utiliser."
 	done
 
 _Route2GateText2::

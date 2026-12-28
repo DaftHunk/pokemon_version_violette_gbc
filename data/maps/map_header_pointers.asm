@@ -165,8 +165,8 @@ MapHeaderPointers::
 	dw SeafoamIslands3_h ;id=161
 	dw SeafoamIslands4_h
 	dw SeafoamIslands5_h
-	dw VermilionHouse2_h
-	dw FuchsiaHouse3_h
+	dw VermilionFisherHouse_h
+	dw FuchsiaFisherHouse_h
 	dw Mansion1_h
 	dw CinnabarGym_h
 	dw CinnabarLab_h
@@ -191,7 +191,7 @@ MapHeaderPointers::
 	dw Route16Gate_h
 	dw Route16GateUpstairs_h
 	dw Route16House_h
-	dw Route12House_h
+	dw Route12FisherHouse_h
 	dw Route18Gate_h ;id=191
 	dw Route18GateUpstairs_h
 	dw SeafoamIslands1_h
@@ -232,7 +232,7 @@ MapHeaderPointers::
 	dw UnknownDungeon3_h
 	dw UnknownDungeon1_h
 	dw NameRater_h
-	dw CeruleanHouse2_h
+	dw CeruleanBadgeHouse_h
 	dw CeruleanPrinter_h
 	dw RockTunnel2_h
 	dw SilphCo9_h

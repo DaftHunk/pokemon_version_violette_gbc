@@ -1,4 +1,4 @@
-_FuchsiaHouse3Text_561bd::
+_FuchsiaFisherHouseText_Greeting::
 	text "Je suis le grand"
 	line "frère du Maître"
 	cont "Pêcheur!"
@@ -10,7 +10,7 @@ _FuchsiaHouse3Text_561bd::
 	line "pêche, petit?"
 	done
 
-_FuchsiaHouse3Text_561c2::
+_FuchsiaFisherHouseText_Agreed::
 	text "Cool! T'as l'air"
 	line "d'un bon gars!"
 
@@ -18,42 +18,43 @@ _FuchsiaHouse3Text_561c2::
 	line "Que la Grand'"
 	cont "Pêche soit avec"
 	cont "toi, p'tit!"
-	;joenote - add hotkey info
-	para "appuie sur SELECT"
-	line "en maintenant A"
-	cont "pour l'utiliser"
-	cont "rapidement.@@"
+	prompt
 
-	para "<PLAYER> reçoit"
-	line "une @"
+_FuchsiaFisherHouseText_ReceivedRod::
+	text "<PLAYER> reçoit"
+	line "la @"
 	text_ram wStringBuffer
 	text "!@"
 	text_end
 
-_FuchsiaHouse3Text_56212::
+;joenote - add hotkey info
+_FuchsiaFisherHouseText_RodHotkey::
+	text "Appuie sur SELECT"
+	line "pour l'utiliser"
+	cont "rapidement!"
+	done
+
+_FuchsiaFisherHouseText_Refused::
 	text "Oh...Pas cool!"
 	line "Pas cool du tout!"
 	done
 
 ;joenote - swap super and good rod locations
-_FuchsiaHouse3Text_56217::
+_FuchsiaFisherHouseText_AfterRod::
 	text "Salut,"
 	line "<PLAYER>!"
 
 	para "Utilise la Mega"
-	line "Canne dans n'impo-"
-	cont "rte quelle eau!"
+	line "Canne dans n'im-"
+	cont "porte quelle eau!"
 	cont "Tu peux attraper"
 	cont "pleins de #mon"
 	cont "différents."
 
+	para "Appuie sur SELECT"
+	line "pour l'utiliser"
+	cont "rapidement."
+
 	para "Essaie de pêcher"
 	line "quand tu le peux!"
-	done
-
-_FuchsiaHouse3Text_5621c::
-	text "Oh non!"
-
-	para "Ton inventaire"
-	line "est plein!"
 	done

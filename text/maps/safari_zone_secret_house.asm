@@ -11,11 +11,6 @@ _SecretHouseText_Greeting::
 
 	para "Félicitations!"
 	line "Tu as gagné!"
-
-;joenote - add hotkey info
-	para "Appuie sur SELECT"
-	line "devant de l'eau"
-	cont "pour l'utiliser."	
 	prompt
 
 _SecretHouseText_PostLeagueGreeting::
@@ -47,6 +42,12 @@ _SecretHouseText_HM03Explanation::
 	para "Un #mon pourra"
 	line "te faire naviguer"
 	cont "sur les flots!"
+
+;joenote - add hotkey info
+	para "Appuie sur A"
+	line "devant de l'eau"
+	cont "pour l'utiliser"
+	cont "rapidement!"
 
 	para "En plus, cette CS"
 	line "peut s'utiliser à"

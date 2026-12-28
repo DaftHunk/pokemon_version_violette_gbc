@@ -99,7 +99,8 @@ _Route19AfterBattleText6::
 	cont "transcendance"
 	cont "lors de sa"
 	cont "rencontre avec"
-	cont "une Pierre rare!"
+	cont "une Pierre"
+	cont "très rare!"
 
 	para "Bon, on attend"
 	line "toujours..."

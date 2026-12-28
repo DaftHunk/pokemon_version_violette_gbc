@@ -5,11 +5,12 @@ Route12Object:
 	warp 10, 15, 0, ROUTE_12_GATE_1F
 	warp 11, 15, 1, ROUTE_12_GATE_1F
 	warp 10, 21, 2, ROUTE_12_GATE_1F
-	warp 11, 77, 0, ROUTE_12_FISHER_HOUSE
+	warp  9, 77, 0, ROUTE_12_FISHER_HOUSE
 
-	db 2 ; signs
-	sign 13, 13, 11 ; Route12Text11
-	sign 11, 63, 12 ; Route12Text12
+	db 3 ; signs
+	sign 13, 13, 11 ; Route12Sign_Route12
+	sign 11, 63, 12 ; Route12Sign_FishArea
+	sign 10, 77, 13 ; Route12Sign_Fisher
 
 	db 10 ; objects
 	object SPRITE_SNORLAX, 10, 62, STAY, DOWN, 1 ; person
@@ -27,4 +28,4 @@ Route12Object:
 	warp_to 10, 15, ROUTE_12_WIDTH ; ROUTE_12_GATE_1F
 	warp_to 11, 15, ROUTE_12_WIDTH ; ROUTE_12_GATE_1F
 	warp_to 10, 21, ROUTE_12_WIDTH ; ROUTE_12_GATE_1F
-	warp_to 11, 77, ROUTE_12_WIDTH ; ROUTE_12_FISHER_HOUSE
+	warp_to  9, 77, ROUTE_12_WIDTH ; ROUTE_12_FISHER_HOUSE

@@ -1,4 +1,4 @@
-_VermilionHouse2Text_560b1::
+_VermilionFisherHouseText_Greeting::
 	text "Je suis le..."
 	line "Maître Pêcheur!"
 
@@ -9,26 +9,26 @@ _VermilionHouse2Text_560b1::
 	line "tête?"
 	done
 
-_VermilionHouse2Text_560b6::
+_VermilionFisherHouseText_Agreed::
 	text "Terrib'! Toi,"
 	line "j't'aime bien!"
 
 	para "Prends ça et..."
 	line "Pêche! Pêche!"
-;joenote - add hotkey info
-	para "Appuie sur A en"
-	line "maintenant SELECT"
-	cont "pour l'utiliser"
-	cont "rapidement.@@"
+	prompt
 
-	para "<PLAYER> reçoit"
+_VermilionFisherHouseText_ReceivedRod::
+	text "<PLAYER> reçoit"
 	line "@"
 	text_ram wStringBuffer
 	text "!@"
 	text_end
 
-_VermilionHouse2Text_560bb::
-	text_start
+_VermilionFisherHouseText_Received::
+;joenote - add hotkey info
+	text "Appuie sur SELECT"
+	line "pour l'utiliser"
+	cont "rapidement."
 
 	para "Pêcher, c'est la"
 	line "vie! Et la vie,"
@@ -40,12 +40,12 @@ _VermilionHouse2Text_560bb::
 	cont "pêche encore!"
 	done
 
-_VermilionHouse2Text_560c0::
+_VermilionFisherHouseText_Refused::
 	text "Oh...ben..."
 	line "C'est dommage..."
 	done
 
-_VermilionHouse2Text_560c5::
+_VermilionFisherHouseText_After::
 	text "B'jour à toi,"
 	line "<PLAYER>!"
 

@@ -1,4 +1,4 @@
-_BikeShopText_1d810::
+_BikeShopText_Greeting::
 	text "Bienvenue au"
 	line "Cycles à Gogo."
 
@@ -7,17 +7,17 @@ _BikeShopText_1d810::
 	cont "belle Bicyclette!"
 	prompt
 
-_BikeShopText_1d815::
+_BikeShopText_Sell::
 	text "C'est un super"
 	line "Vélo, le veux-tu?"
 	done
 
-_BikeShopCantAffordText::
+_BikeShopText_NoMoney::
 	text "Oh! Tu n'as pas"
 	line "assez d'argent!"
 	prompt
 
-_BikeShopText_1d81f::
+_BikeShopText_Coupon::
 	text "Oh! Mais c'est..."
 
 	para "Un Bon pour"
@@ -27,21 +27,18 @@ _BikeShopText_1d81f::
 	line "Bicyclette!"
 	prompt
 
-_BikeShopText_1d824::
+_BikeShopText_Received::
 	text "<PLAYER> échange"
 	line "le Bon contre"
-	cont "une Bicyclette."
-;joenote - add hotkey info
-	para "Maintiens A et"
-	line "appuie sur SELECT"
-	cont "pour l'utiliser.@@"
+	cont "une Bicyclette!"
+	done
 
 _BikeShopComeAgainText::
 	text "Reviens quand tu"
 	line "veux!"
 	done
 
-_BikeShopText_1d82f::
+_BikeShopText_After::
 	text "Comment se porte"
 	line "ta Bicyclette?"
 
@@ -49,9 +46,14 @@ _BikeShopText_1d82f::
 	line "la Piste Cyclable"
 	cont "et dans les"
 	cont "grottes!"
+
+;joenote - add hotkey info
+	para "Appuie sur SELECT"
+	line "pour l'utiliser"
+	cont "rapidement!"
 	done
 
-_BikeShopText_1d843::
+_BikeShopText_VTT::
 	text "Un Vélo de ville,"
 	line "c'est ce qu'il y"
 	cont "a de mieux!"
@@ -61,13 +63,13 @@ _BikeShopText_1d843::
 	cont "un VTT!"
 	done
 
-_BikeShopText_1d85c::
+_BikeShopText_Expensive::
 	text "Ces Vélos sont"
 	line "super mais ils"
 	cont "sont très chers!"
 	done
 
-_BikeShopText_1d861::
+_BikeShopText_CoolBike::
 	text "Waou!"
 	line "Ta Bicyclette est"
 	cont "super cool!"

@@ -1,16 +1,16 @@
-FuchsiaHouse3Script:
+FuchsiaFisherHouseScript:
 	jp EnableAutoTextBoxDrawing
 
-FuchsiaHouse3TextPointers:
-	dw FuchsiaHouse3Text1
+FuchsiaFisherHouseTextPointers:
+	dw FuchsiaFisherHouseText1
 
-FuchsiaHouse3Text1:
+FuchsiaFisherHouseText1:
 	TX_ASM
 	ld a, [wStatusFlags1]
 	bit 5, a
 	jr nz, .after
 
-	ld hl, FuchsiaHouse3Text_561bd
+	ld hl, FuchsiaFisherHouseText_Greeting
 	call PrintText
 
 	call YesNoChoice
@@ -18,49 +18,53 @@ FuchsiaHouse3Text1:
 	and a
 	jr nz, .refused
 
+	ld hl, FuchsiaFisherHouseText_Agreed
+	call PrintText
+
 	;joenote - swap super and good rod locations
 	lb bc, SUPER_ROD, 1
 	call GiveItem
-	jr nc, .full
 
 	ld hl, wStatusFlags1
 	set 5, [hl]
 
-	ld hl, FuchsiaHouse3Text_561c2
-	jr .talk
-
-.full
-	ld hl, FuchsiaHouse3Text_5621c
+	ld hl, FuchsiaFisherHouseText_ReceivedRod
+	call PrintText
+	ld hl, FuchsiaFisherHouseText_RodHotkey
 	jr .talk
 
 .refused
-	ld hl, FuchsiaHouse3Text_56212
+	ld hl, FuchsiaFisherHouseText_Refused
 	jr .talk
 
 .after
-	ld hl, FuchsiaHouse3Text_56217
-
+	ld hl, FuchsiaFisherHouseText_AfterRod
+; fallthrough
 .talk
 	call PrintText
 	jp TextScriptEnd
 
-FuchsiaHouse3Text_561bd:
-	TX_FAR _FuchsiaHouse3Text_561bd
+FuchsiaFisherHouseText_Greeting:
+	TX_FAR _FuchsiaFisherHouseText_Greeting
 	db "@"
 
-FuchsiaHouse3Text_561c2:
-	TX_FAR _FuchsiaHouse3Text_561c2
+FuchsiaFisherHouseText_Agreed:
+	TX_FAR _FuchsiaFisherHouseText_Agreed
+	db "@"
+
+FuchsiaFisherHouseText_ReceivedRod:
+	TX_FAR _FuchsiaFisherHouseText_ReceivedRod
 	TX_SFX_ITEM_1
 	db "@"
 
-FuchsiaHouse3Text_56212:
-	TX_FAR _FuchsiaHouse3Text_56212
+FuchsiaFisherHouseText_RodHotkey:
+	TX_FAR _FuchsiaFisherHouseText_RodHotkey
 	db "@"
 
-FuchsiaHouse3Text_56217:
-	TX_FAR _FuchsiaHouse3Text_56217
+FuchsiaFisherHouseText_Refused:
+	TX_FAR _FuchsiaFisherHouseText_Refused
 	db "@"
 
-FuchsiaHouse3Text_5621c:
-	TX_FAR _FuchsiaHouse3Text_5621c
+FuchsiaFisherHouseText_AfterRod:
+	TX_FAR _FuchsiaFisherHouseText_AfterRod
 	db "@"

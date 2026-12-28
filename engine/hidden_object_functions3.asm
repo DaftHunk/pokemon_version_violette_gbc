@@ -44,6 +44,7 @@ PrintBookshelfText:
 
 NoBookCaseTextMaps:
 	db VERMILION_GYM
+	db CERULEAN_BADGE_HOUSE
 	db $FF
 
 ; format: db tileset id, bookshelf tile id, text id

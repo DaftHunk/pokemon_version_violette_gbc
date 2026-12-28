@@ -3,7 +3,8 @@ _CeladonGameCornerText1::
 
 	para "Echangez vos"
 	line "Jetons contre des"
-	cont "prix à côté."
+	cont "prix dans l'autre"
+	cont "bâtiment."
 	done
 
 _CeladonGameCornerText_48d22::

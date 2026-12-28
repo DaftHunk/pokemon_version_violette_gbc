@@ -8,7 +8,7 @@ _Museum2FText1::
 	cont "d'arène a fait"
 	cont "évoluer son"
 	cont "Kadabra avec une"
-	cont "Pierre rare!"
+	cont "Pierre très rare!"
 	done
 
 _Museum2FText2::

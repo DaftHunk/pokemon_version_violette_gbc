@@ -1,4 +1,4 @@
-FuchsiaHouse3Object:
+FuchsiaFisherHouseObject:
 	db $c ; border block
 
 	db 3 ; warps

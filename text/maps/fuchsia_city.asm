@@ -50,8 +50,8 @@ _FuchsiaCityText_Safari::
 	done
 
 _FuchsiaCityText_Warden::
-	text "Parc Safari"
-	line "Maison du Gardien"
+	text "Maison de Baoba"
+	line "Gardien du Parc"
 	done
 
 _FuchsiaCityText_Zoo::

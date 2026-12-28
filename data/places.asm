@@ -52,3 +52,8 @@ PlaceTable:
 	dw PlaceAttrMap_Saffroncity
 	dw PlacePal_Saffroncity
 	db 1 ; npal
+	db BANK(PlaceGFX_Vermiliondock) ; 9
+	dw PlaceGFX_Vermiliondock
+	dw PlaceAttrMap_Vermiliondock
+	dw PlacePal_Vermiliondock
+	db 1 ; npal

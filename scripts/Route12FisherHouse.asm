@@ -1,55 +1,68 @@
-Route12HouseScript:
+Route12FisherHouseScript:
 	jp EnableAutoTextBoxDrawing
 
-Route12HouseTextPointers:
-	dw Route12HouseText1
+Route12FisherHouseTextPointers:
+	dw Route12FisherHouseText1
 
-Route12HouseText1:
+Route12FisherHouseText1:
 	TX_ASM
 	ld a, [wStatusFlags1]
 	bit 5, a
-	jr nz, .asm_b4cad
-	ld hl, Route12HouseText_564c0
+	jr nz, .after
+
+	ld hl, Route12FisherHouseText_Greeting
 	call PrintText
 	call YesNoChoice
 	ld a, [wCurrentMenuItem]
 	and a
-	jr nz, .asm_a2d76
+	jr nz, .refused
+
+	ld hl, Route12FisherHouseText_Agreed
+	call PrintText
+
 	;joenote - swap super and good rod locations
 	lb bc, SUPER_ROD, 1
 	call GiveItem
-	jr nc, .BagFull
+
 	ld hl, wStatusFlags1
 	set 5, [hl]
-	ld hl, Route12HouseText_564c5
-	jr .asm_df984
-.BagFull
-	callba BagPrintNoRoomText
-	jp TextScriptEnd
-.asm_a2d76
-	ld hl, Route12HouseText_564cf
-	jr .asm_df984
-.asm_b4cad
-	ld hl, Route12HouseText_564d4
-.asm_df984
+
+	ld hl, Route12FisherHouseText_ReceivedRod
+	call PrintText
+	ld hl, Route12FisherHouseText_Received
+	jr .endScript
+
+.refused
+	ld hl, Route12FisherHouseText_Refused
+	jr .endScript
+.after
+	ld hl, Route12FisherHouseText_After
+; fallthrough
+.endScript
 	call PrintText
 	jp TextScriptEnd
 
-Route12HouseText_564c0:
-	TX_FAR _Route12HouseText_564c0
+Route12FisherHouseText_Greeting:
+	TX_FAR _Route12FisherHouseText_Greeting
 	db "@"
 
-Route12HouseText_564c5:
-	TX_FAR _Route12HouseText_564c5
+Route12FisherHouseText_Agreed:
+	TX_FAR _Route12FisherHouseText_Agreed
+	db "@"
+
+Route12FisherHouseText_ReceivedRod:
+	TX_FAR _Route12FisherHouseText_ReceivedRod
 	TX_SFX_ITEM_1
-	TX_FAR _Route12HouseText_564ca
 	db "@"
 
-Route12HouseText_564cf:
-	TX_FAR _Route12HouseText_564cf
+Route12FisherHouseText_Received:
+	TX_FAR _Route12FisherHouseText_Received
 	db "@"
 
-Route12HouseText_564d4:
-	TX_FAR _Route12HouseText_564d4
+Route12FisherHouseText_Refused:
+	TX_FAR _Route12FisherHouseText_Refused
 	db "@"
 
+Route12FisherHouseText_After:
+	TX_FAR _Route12FisherHouseText_After
+	db "@"

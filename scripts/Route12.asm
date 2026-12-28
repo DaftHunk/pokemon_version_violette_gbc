@@ -109,8 +109,9 @@ Route12TextPointers:
 	dw Route12Text8
 	dw PickUpItemText
 	dw PickUpItemText
-	dw Route12Text11
-	dw Route12Text12
+	dw Route12Sign_Route12
+	dw Route12Sign_FishArea
+	dw Route12Sign_Fisher
 	dw Route12Text13
 	dw Route12Text14
 
@@ -185,7 +186,7 @@ Route12Text1:
 	call IsItemInBag
 	ld hl, Route12Text1B
 	jr z, .end
-	ld hl, Route12TextUsePokeflute
+	ld hl, Route12Text_UsePokeflute
 	call PrintText
 	call YesNoChoice
 	ld a, [wCurrentMenuItem]
@@ -338,14 +339,18 @@ Route12AfterBattleText7:
 	TX_FAR _Route12AfterBattleText7
 	db "@"
 
-Route12Text11:
-	TX_FAR _Route12Text11
+Route12Sign_Route12:
+	TX_FAR _Route12Sign_Route12
 	db "@"
 
-Route12Text12:
-	TX_FAR _Route12Text12
+Route12Sign_FishArea:
+	TX_FAR _Route12Sign_FishArea
 	db "@"
 
-Route12TextUsePokeflute:
-	TX_FAR _Route12TextUsePokeflute
+Route12Sign_Fisher:
+	TX_FAR _Route12Sign_Fisher
+	db "@"
+
+Route12Text_UsePokeflute:
+	TX_FAR _Route12Text_UsePokeflute
 	db "@"

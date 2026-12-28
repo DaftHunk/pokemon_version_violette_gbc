@@ -1,4 +1,4 @@
-_Route12HouseText_564c0::
+_Route12FisherHouseText_Greeting::
 	text "Mon frère,"
 	line "j'suis le maître"
 	cont "pêcheur!"
@@ -10,27 +10,26 @@ _Route12HouseText_564c0::
 	line "mon frère?"
 	done
 
-_Route12HouseText_564c5::
+_Route12FisherHouseText_Agreed::
 	text "Trop cool!"
 	line "J't'aime bien!"
 
 	para "Prends cette"
-	line "Canne à pêche,"
+	line "Canne à pêche!"
+	prompt
 
-;joenote - add hotkey info
-	para "appuie sur SELECT"
-	line "en maintenant A"
-	cont "pour l'utiliser"
-	cont "rapidement.@@"
-
-	para "<PLAYER> obtient:"
+_Route12FisherHouseText_ReceivedRod::
+	text "<PLAYER> obtient:"
 	line "@"
 	text_ram wStringBuffer
 	text "!@"
 	text_end
 
-_Route12HouseText_564ca::
-	text_start
+_Route12FisherHouseText_Received::
+;joenote - add hotkey info
+	text "Appuie sur SELECT"
+	line "pour l'utiliser"
+	cont "rapidement."
 
 	para "La pêche c'est"
 	line "comme la vie!"
@@ -41,12 +40,12 @@ _Route12HouseText_564ca::
 	cont "pas, ça va pas!"
 	done
 
-_Route12HouseText_564cf::
+_Route12FisherHouseText_Refused::
 	text "Oh... Je suis"
 	line "très déçu..."
 	done
 
-_Route12HouseText_564d4::
+_Route12FisherHouseText_After::
 	text "Salut,"
 	line "<PLAYER>!"
 
@@ -57,5 +56,5 @@ _Route12HouseText_564d4::
 	cont "#mon."
 
 	para "Pêche, pêche,"
-	line "et pêche encore! "
+	line "et pêche encore!"
 	done

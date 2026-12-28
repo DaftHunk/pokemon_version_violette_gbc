@@ -12,4 +12,5 @@
 	const PLACE_SEAFOAMISLANDS ; Route15GateUpstairsText_Place
 	const PLACE_VIRIDIANFOREST ; ViridianForestExitSign_Place, ViridianForestEntranceSign_Place
 	const PLACE_SAFFRONCITY    ; CeladonMartRoofSign_Place
+	const PLACE_VERMILIONDOCK  ; VermilionCityText_SSAnneStatusHint
 PLACE_COUNT EQU const_value

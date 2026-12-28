@@ -137,16 +137,21 @@ _Route12AfterBattleText7::
 	cont "ils sont nuls!"
 	done
 
-_Route12Text11::
+_Route12Sign_Route12::
 	text "Route 12 "
 	line "Lavanville - Nord"
 	done
 
-_Route12Text12::
+_Route12Sign_FishArea::
 	text "Zone de Pêche"
 	done
 
-_Route12TextUsePokeflute::
+_Route12Text_UsePokeflute::
 	text "Jouer de la"
 	line "#Flute?"
+	done
+
+_Route12Sign_Fisher::
+	text "Maison du"
+	line "Maître Pêcheur"
 	done

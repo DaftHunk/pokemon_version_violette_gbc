@@ -35,9 +35,10 @@ _ReceivingHM01Text::
 	cont "tes #mon!"
 	
 ;joenote - add hotkey info
-	para "Appuyer sur SELECT"
+	para "Appuie sur A"
 	line "devant un buisson"
-	cont "pour l'utiliser."	
+	cont "pour l'utiliser"
+	cont "rapidement!"
 	prompt
 
 _ReceivedHM01Text::

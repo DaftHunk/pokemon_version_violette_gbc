@@ -62,7 +62,7 @@ Route19BeachHouseText_Fisher:
 
 	para "Réussi à faire un"
 	line "score de 3000 et"
-	cont "j'enseignerai la"
+	cont "on enseignera la"
 	cont "voie du Surf à"
 	cont "ton Pikachu, man!"
 	done
@@ -80,9 +80,9 @@ Route19BeachHouseText_Fisher:
 	cont "mon gars!"
 
 	para "Ramène moi ton"
-	line "Pikachu ou ton"
-	cont "Raichu et le"
-	cont "Dave lui montrera"
+	line "Pikachu ou"
+	cont "ton Raichu et"
+	cont "on lui montrera"
 	cont "la voie du Surf!"
 	done
 	db "@"

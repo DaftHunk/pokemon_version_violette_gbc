@@ -6,13 +6,13 @@ _Route4Text1::
 
 _Route4BattleText1::
 	text "Je viens chercher"
-	line "mon #mon"
-	cont "champignon!"
+	line "des #mon"
+	cont "champignons!"
 	done
 
 _Route4EndBattleText1::
 	text "Oh!"
-	line "Mon #mon!"
+	line "Mes #mon!"
 	prompt
 
 _Route4AfterBattleText1::

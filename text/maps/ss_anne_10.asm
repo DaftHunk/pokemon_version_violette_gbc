@@ -125,6 +125,6 @@ _SSAnne10Text7::
 
 	para "J'ai un ami qui"
 	line "a fait évoluer"
-	cont "le sien avec"
-	cont "une Pierre rare!"
+	cont "le sien avec une"
+	cont "Pierre très rare!"
 	done

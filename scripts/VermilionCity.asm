@@ -129,6 +129,7 @@ VermilionCityTextPointers:
 	dw VermilionCityText_Gym
 	dw VermilionCityText_Docks
 	dw VermilionCityText_Town;joenote - moved this to position 14
+	dw VermilionCityText_Fisher
 
 VermilionCityJennyText:
 	TX_ASM
@@ -173,20 +174,41 @@ VermilionCityText_SSAnneStatusHint:
 	TX_ASM
 	CheckEvent EVENT_ELITE_4_BEATEN ;joenote - add text for SS ANNE returning
 	jr nz, .displayReturn
+
 	CheckEvent EVENT_SS_ANNE_LEFT
 	jr nz, .displayGone
+
 	ld hl, VermilionCityText_SSAnneSeen
 	call PrintText
+
+	jr .displayPlace
 	jr .endScript
 .displayReturn	;joenote - add text for SS ANNE returning
 	ld hl, VermilionCityText_SSAnneReturn
 	call PrintText
+
+	jr .displayPlace
 	jr .endScript
 .displayGone
 	ld hl, VermilionCityText_SSAnneGone
 	call PrintText
+; fallthrough
 .endScript
 	jp TextScriptEnd
+
+.displayPlace
+	ld d, PLACE_VERMILIONDOCK
+	callba DisplayPhotoLocation
+	ld hl, .caption
+	call PrintText
+	callba RestoreAfterPhoto
+	jp TextScriptEnd
+
+.caption
+	text "Même d'ici on peut"
+	line "le voir!"
+	prompt
+	db "@"
 
 VermilionCityText_SSAnneSeen:
 	TX_FAR _VermilionCityText_SSAnneSeen
@@ -286,6 +308,13 @@ VermilionCityText_NPCSSAnne:
 	TX_FAR _VermilionCityText_NPCSSAnne
 	db "@"
 
+VermilionCityText_Squirtle:
+	TX_FAR _VermilionCityText_Squirtle
+	TX_ASM
+	ld a, SQUIRTLE
+	call DisplayPokedex
+	jp TextScriptEnd
+
 VermilionCityText_Town:
 	TX_FAR _VermilionCityText_Town
 	db "@"
@@ -306,9 +335,6 @@ VermilionCityText_Docks:
 	TX_FAR _VermilionCityText_Docks
 	db "@"
 
-VermilionCityText_Squirtle:
-	TX_FAR _VermilionCityText_Squirtle
-	TX_ASM
-	ld a, SQUIRTLE
-	call DisplayPokedex
-	jp TextScriptEnd
+VermilionCityText_Fisher:
+	TX_FAR _VermilionCityText_Fisher
+	db "@"

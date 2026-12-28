@@ -19,7 +19,7 @@ _VermilionJennyAfterBattleText1::
 _VermilionCityText_SSAnneSeen::
 	text "As-tu vu"
 	line "l'Océane au port?"
-	done
+	prompt
 
 _VermilionCityText_SSAnneGone::
 	text "L'Océane a"
@@ -36,7 +36,7 @@ _VermilionCityText_SSAnneReturn:: ;joenote - added text
 	para "Il parait qu'il"
 	line "revient des Iles"
 	cont "Sevii!"
-	done
+	prompt
 
 _VermilionCityText_SSAnneWelcome::
 	text "Bienvenue à bord"
@@ -108,6 +108,15 @@ _VermilionCityText_NPCSSAnne::
 	cont "une fois par an."
 	done
 
+_VermilionCityText_Squirtle::
+	text "Carapuce: CARAAA!"
+
+	para "Ah tiens, ce"
+	line "Carapuce porte"
+	cont "des lunettes"
+	cont "de soleil!"
+	prompt
+
 _VermilionCityText_Town::
 	text "Carmin sur mer"
 	line "Le port aux"
@@ -153,12 +162,7 @@ _VermilionCityText_Docks::
 	text "Port Carmin"
 	done
 
-_VermilionCityText_Squirtle::
-	text "Carapuce: CARAAA!"
-
-	para "Ah tiens, ce"
-	line "Carapuce porte"
-	cont "des lunettes"
-	cont "de soleil!"
-	prompt
-	
+_VermilionCityText_Fisher::
+	text "Maison du"
+	line "Maître Pêcheur"
+	done

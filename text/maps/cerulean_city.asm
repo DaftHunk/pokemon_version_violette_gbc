@@ -165,6 +165,15 @@ _CeruleanCityText_1973a::
 	line "dresseurs se font"
 	cont "obéir par leurs"
 	cont "#mon!"
+
+	para "J'ai entendu dire"
+	line "qu'il pouvait"
+	cont "évoluer avec une"
+	cont "Pierre très rare!"
+
+	para "Pas sûr que ça"
+	line "arrange mes"
+	cont "affaires!"
 	done
 
 _CeruleanCityText_1976f::
@@ -236,19 +245,16 @@ _CeruleanCityText13::
 	para "Utilisez SELECT"
 	line "pour organiser"
 	cont "votre inventaire"
-	cont "et maintenez"
-	cont "SELECT et START"
-	cont "pour trier les"
-	cont "objets!"
+	cont "et START pour le"
+	cont "trier automati-"
+	cont "quement!"
 
-	para "Vous pouvez"
-	line "transférer un"
-	cont "objet d'un"
-	cont "compartiment à"
-	cont "l'autre en"
-	cont "appuyant sur"
-	cont "START tout en"
-	cont "maintenant GAUCHE"
+	para "L'organisation"
+	line "avec SELECT"
+	cont "fonctionne aussi"
+	cont "en combat pour"
+	cont "les capacités et"
+	cont "le menu équipe!"
 	done
 
 _CeruleanCityText16::

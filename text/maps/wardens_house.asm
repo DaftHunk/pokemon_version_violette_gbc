@@ -44,16 +44,11 @@ _WardenThankYouText::
 	cont "comprendre."
 
 	para "J'pouvais plus"
-	line "travailler!"	
+	line "travailler!"
 	cont "Quelle horreur!"
 
 	para "Tiens, voilà pour"
 	line "te remercier."
-
-;joenote - add hotkey info
-	para "Appuie sur SELECT"
-	line "face à un rocher"
-	cont "pour l'activer."	
 	prompt
 
 _ReceivedHM04Text::
@@ -71,9 +66,9 @@ _HM04ExplanationText::
 	line "pourront déplacer"
 	cont "des rochers."
 
-	para "Appuie sur SELECT"
+	para "Appuie sur A"
 	line "face à un rocher"
-	cont "pour l'activer."	
+	cont "pour l'activer."
 	prompt
 
 _WardenHouseText_SecretHouse::
@@ -86,7 +81,7 @@ _WardenHouseText_SecretHouse::
 	line "gagne une CS!"
 
 	para "On raconte que"
-	line "cette CS est... "
+	line "cette CS est..."
 	cont "Surf!"
 	done
 

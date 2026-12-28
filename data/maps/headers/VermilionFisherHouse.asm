@@ -1,6 +1,6 @@
-VermilionHouse2_h:
+VermilionFisherHouse_h:
 	db HOUSE ; tileset
 	db VERMILION_FISHER_HOUSE_HEIGHT, VERMILION_FISHER_HOUSE_WIDTH ; dimensions (y, x)
-	dw VermilionHouse2Blocks, VermilionHouse2TextPointers, VermilionHouse2Script ; blocks, texts, scripts
+	dw VermilionFisherHouseBlocks, VermilionFisherHouseTextPointers, VermilionFisherHouseScript ; blocks, texts, scripts
 	db 0 ; connections
-	dw VermilionHouse2Object ; objects
+	dw VermilionFisherHouseObject ; objects

@@ -1,4 +1,4 @@
-﻿carte;const_carte;sprite;id_sprite;png;numero;x_tuiles;y_tuiles;mouvement;direction;text_id;type;item_ou_dresseur;cache_debut;remarque
+carte;const_carte;sprite;id_sprite;png;numero;x_tuiles;y_tuiles;mouvement;direction;text_id;type;item_ou_dresseur;cache_debut;remarque
 BillsGarden;BILLS_GARDEN;SPRITE_HOOH;96;hooh.png;1;6;3;WALK;2;1;pokemon;HOOH/80;prioritaire;
 BillsGarden;BILLS_GARDEN;SPRITE_SACHA;76;sacha.png;2;5;5;WALK;1;2;dresseur;OPP_SACHA|BERSERK_ADN;;
 BillsGarden;BILLS_GARDEN;SPRITE_PIKACHU;108;pikachu.png;;10;5;WALK;2;3;personnage;;;
@@ -18,7 +18,7 @@ CeladonCity;CELADON_CITY;SPRITE_POLYWRATH;90;poliwrath.png;;30;12;STAY;RIGHT;7;p
 CeladonCity;CELADON_CITY;SPRITE_ROCKET;22;rocket.png;;32;29;WALK;2;8;personnage;;;
 CeladonCity;CELADON_CITY;SPRITE_ROCKET;22;rocket.png;2;15;2;WALK;2;9;pnj_libelle;Dealer de jetons;;
 CeladonCity;CELADON_CITY;SPRITE_FAT_BALD_GUY;8;fat_bald_guy.png;;10;20;WALK;1;10;personnage;;;
-CeladonCity;CELADON_CITY;SPRITE_RHYHORN;130;rhyhorn.png;;9;20;STAY;DOWN;11;personnage;;;
+CeladonCity;CELADON_CITY;SPRITE_RHYHORN;139;rhyhorn.png;;9;20;STAY;DOWN;11;personnage;;;
 CeladonCity;CELADON_CITY;;;;3;48;7;;;;cache_objet;HYPER_POTION;oui;
 CeladonCity;CELADON_CITY;;;;4;48;15;;;;cache_objet;PP_UP;oui;
 CeladonCity;CELADON_CITY;;;;5;48;34;;;;cache_objet;MAX_REVIVE;oui;
@@ -127,9 +127,8 @@ CeladonPokecenter;CELADON_POKECENTER;SPRITE_CHANSEY;81;chansey.png;;4;1;STAY;DOW
 CeladonSchool;CELADON_SCHOOL;SPRITE_LITTLE_GIRL;7;little_girl.png;1;4;5;STAY;LEFT;1;pnj_libelle;Oublieuse de capacité;;
 CeladonSchool;CELADON_SCHOOL;SPRITE_OAK_AIDE;30;oak_aide.png;2;2;1;STAY;DOWN;2;pnj_libelle;Rappeleur de capacité;;
 CeladonSchool;CELADON_SCHOOL;SPRITE_YOUNG_BOY;51;young_boy.png;;0;3;STAY;UP;3;personnage;;;
-CeruleanBadgeHouse;CERULEAN_BADGE_HOUSE;SPRITE_FAT_BALD_GUY;8;fat_bald_guy.png;1;5;3;STAY;RIGHT;1;pnj_libelle;Maître des Badges;;
-CeruleanBadgeHouse;CERULEAN_BADGE_HOUSE;SPRITE_CLIPBOARD;126;clipboard.png;;4;0;STAY;NONE;2;personnage;;;
-CeruleanBadgeHouse;CERULEAN_BADGE_HOUSE;SPRITE_CLIPBOARD;126;clipboard.png;;6;0;STAY;NONE;3;personnage;;;
+CeruleanBadgeHouse;CERULEAN_BADGE_HOUSE;SPRITE_FAT_BALD_GUY;8;fat_bald_guy.png;1;6;4;STAY;DOWN;1;pnj_libelle;Maître des Badges;;
+CeruleanBadgeHouse;CERULEAN_BADGE_HOUSE;SPRITE_CLIPBOARD;135;clipboard.png;;5;0;STAY;NONE;2;personnage;;;
 CeruleanBikeShop;CERULEAN_BIKE_SHOP;SPRITE_BIKE_SHOP_GUY;19;bike_shop_guy.png;1;6;2;STAY;NONE;1;objet_offert;BICYCLE;;
 CeruleanBikeShop;CERULEAN_BIKE_SHOP;SPRITE_MOM_GEISHA;26;mom_geisha.png;;5;6;WALK;1;2;personnage;;;
 CeruleanBikeShop;CERULEAN_BIKE_SHOP;SPRITE_BUG_CATCHER;4;bug_catcher.png;;1;3;STAY;UP;3;personnage;;;

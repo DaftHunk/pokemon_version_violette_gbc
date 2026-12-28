@@ -1,54 +1,66 @@
-VermilionHouse2Script:
+VermilionFisherHouseScript:
 	jp EnableAutoTextBoxDrawing
 
-VermilionHouse2TextPointers:
-	dw VermilionHouse2Text1
+VermilionFisherHouseTextPointers:
+	dw VermilionFisherHouseText1
 
-VermilionHouse2Text1:
+VermilionFisherHouseText1:
 	TX_ASM
 	ld a, [wStatusFlags1]
 	bit 4, a
-	jr nz, .asm_03ef5
-	ld hl, VermilionHouse2Text_560b1
+	jr nz, .after
+	ld hl, VermilionFisherHouseText_Greeting
 	call PrintText
 	call YesNoChoice
 	ld a, [wCurrentMenuItem]
 	and a
-	jr nz, .asm_eb1b7
+	jr nz, .refused
+
+	ld hl, VermilionFisherHouseText_Agreed
+	call PrintText
+
 	lb bc, GOOD_ROD, 1
 	call GiveItem
-	jr nc, .BagFull
+
 	ld hl, wStatusFlags1
 	set 4, [hl]
-	ld hl, VermilionHouse2Text_560b6
-	jr .asm_5dd95
-.BagFull
-	callba BagPrintNoRoomText
-	jp TextScriptEnd
-.asm_eb1b7
-	ld hl, VermilionHouse2Text_560c0
-	jr .asm_5dd95
-.asm_03ef5
-	ld hl, VermilionHouse2Text_560c5
-.asm_5dd95
+
+	ld hl, VermilionFisherHouseText_ReceivedRod
+	call PrintText
+	ld hl, VermilionFisherHouseText_Received
+	jr .endScript
+
+.refused
+	ld hl, VermilionFisherHouseText_Refused
+	jr .endScript
+.after
+	ld hl, VermilionFisherHouseText_After
+; fallthrough
+.endScript
 	call PrintText
 	jp TextScriptEnd
 
-VermilionHouse2Text_560b1:
-	TX_FAR _VermilionHouse2Text_560b1
+VermilionFisherHouseText_Greeting:
+	TX_FAR _VermilionFisherHouseText_Greeting
 	db "@"
 
-VermilionHouse2Text_560b6:
-	TX_FAR _VermilionHouse2Text_560b6
+VermilionFisherHouseText_Agreed:
+	TX_FAR _VermilionFisherHouseText_Agreed
+	db "@"
+
+VermilionFisherHouseText_ReceivedRod:
+	TX_FAR _VermilionFisherHouseText_ReceivedRod
 	TX_SFX_ITEM_1
-	TX_FAR _VermilionHouse2Text_560bb
 	db "@"
 
-VermilionHouse2Text_560c0:
-	TX_FAR _VermilionHouse2Text_560c0
+VermilionFisherHouseText_Received:
+	TX_FAR _VermilionFisherHouseText_Received
 	db "@"
 
-VermilionHouse2Text_560c5:
-	TX_FAR _VermilionHouse2Text_560c5
+VermilionFisherHouseText_Refused:
+	TX_FAR _VermilionFisherHouseText_Refused
 	db "@"
 
+VermilionFisherHouseText_After:
+	TX_FAR _VermilionFisherHouseText_After
+	db "@"

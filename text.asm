@@ -551,25 +551,11 @@ _PushStartText::
 	line "V'là le Menu!"
 
 	;joenote - add hotkey info
-	para "Vous pouvez"
-	line "passer d'un sac"
+	para "Dans le sac, vous"
+	line "pouvez passer"
+	cont "d'un compartiment"
 	cont "à l'autre avec"
-	cont "START dans le"
-	cont "menu Objets."
-
-	para "Vous pouvez aussi"
-	line "trier les objets"
-	cont "en maintenant"
-	cont "SELECT et START!"
-
-	para "Vous pouvez"
-	line "transférer un"
-	cont "objet d'un"
-	cont "compartiment à"
-	cont "l'autre en"
-	cont "appuyant sur"
-	cont "START tout en"
-	cont "maintenant GAUCHE"
+	cont "Gauche ou Droite!"
 	done
 
 _SaveOptionText::
