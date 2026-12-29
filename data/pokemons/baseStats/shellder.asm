@@ -25,13 +25,15 @@ db 0
 ; 17 -> 24
 	tmlearn 0
 ; 25 -> 32
-	tmlearn tm30_TELEPORT, tm31_MIMIC, tm32_DOUBLE_TEAM
+	tmlearn tm31_MIMIC, tm32_DOUBLE_TEAM
 ; 33 -> 40
 	tmlearn tm33_REFLECT, tm34_BIDE, tm36_SELFDESTRUCT, tm39_SWIFT
 ; 41 -> 48
 	tmlearn tm44_REST, tm47_EXPLOSION
 ; 49 -> 56
 	tmlearn tm49_TRI_ATTACK, tm50_SUBSTITUTE, hm03_SURF
+; 57 -> 64
+	tmlearn hm07_TELEPORT
 ;   db 0 ; padding
 	db BANK(ShellderPicFront)
 	assert BANK(ShellderPicFront) == BANK(ShellderPicBack)

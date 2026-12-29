@@ -305,7 +305,7 @@ CeruleanCityText2:
 .asm_4ca20
 	ld hl, CeruleanCityText_196f3
 	call PrintText
-	lb bc, TM28_DIG, 1
+	lb bc, HM06_DIG, 1
 	call GiveItem
 	jr c, .Success
 	callba BagPrintNoRoomText

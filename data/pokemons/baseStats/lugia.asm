@@ -19,19 +19,21 @@ db 0
 db 0
 ; learnset
 ; 1 -> 8
-	tmlearn tm06_TOXIC, tm08_BODY_SLAM,
+	tmlearn 0, tm06_TOXIC, tm08_BODY_SLAM
 ; 9 -> 16
 	tmlearn tm09_TAKE_DOWN, tm10_DOUBLE_EDGE, tm11_BUBBLEBEAM, tm12_WATER_GUN, tm13_ICE_BEAM, tm14_BLIZZARD, tm15_HYPER_BEAM
 ; 17 -> 24
 	tmlearn tm24_THUNDERBOLT
 ; 25 -> 32
-	tmlearn tm25_THUNDER, tm26_EARTHQUAKE, tm29_PSYCHIC_M, tm30_TELEPORT, tm31_MIMIC, tm32_DOUBLE_TEAM
+	tmlearn tm25_THUNDER, tm26_EARTHQUAKE, tm28_SHOCK_WAVE, tm29_PSYCHIC_M, tm31_MIMIC, tm32_DOUBLE_TEAM
 ; 33 -> 40
 	tmlearn tm33_REFLECT, tm34_BIDE, tm39_SWIFT
 ; 41 -> 48
 	tmlearn tm41_GIGA_DRAIN, tm42_SHADOW_BALL, tm43_SKY_ATTACK, tm44_REST, tm45_THUNDER_WAVE
 ; 49 -> 56
 	tmlearn tm50_SUBSTITUTE, hm02_FLY, hm03_SURF, hm04_STRENGTH, hm05_FLASH
+; 57 -> 64
+	tmlearn hm07_TELEPORT
 ;   db 0 ; padding
 	db BANK(LugiaPicFront)
 	assert BANK(LugiaPicFront) == BANK(LugiaPicBack)

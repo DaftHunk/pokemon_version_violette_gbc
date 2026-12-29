@@ -1,4 +1,4 @@
-_CeruleanTrashedText_1d6ab::
+_CeruleanHouseTrashedText_RobbedMan::
 	text "Ces Rocket, ils"
 	line "sont si méchants!"
 
@@ -6,7 +6,7 @@ _CeruleanTrashedText_1d6ab::
 	line "ont fait ici!"
 
 	para "Ils m'ont volé"
-	line "une CT pour"
+	line "une CS pour"
 	cont "apprendre à leurs"
 	cont "#mons à"
 	cont "creuser des"
@@ -16,7 +16,7 @@ _CeruleanTrashedText_1d6ab::
 	line "yeux de la tête!"
 	done
 
-_CeruleanTrashedText_1d6b0::
+_CeruleanHouseTrashedText_FoundHM::
 	text "Contre mauvaise"
 	line "fortune bon"
 	cont "coeur!"
@@ -24,10 +24,10 @@ _CeruleanTrashedText_1d6b0::
 	para "Je vais apprendre"
 	line "à mon Taupiqueur"
 	cont "à creuser des"
-	cont "Tunnels sans CT!"
+	cont "Tunnels sans CS!"
 	done
 
-_CeruleanHouseTrashedText2::
+_CeruleanHouseTrashedText_RobbedWoman::
 	text "La Team Rocket"
 	line "doit maintenant"
 	cont "creuser des"
@@ -35,7 +35,7 @@ _CeruleanHouseTrashedText2::
 	cont "ce qui bouge!"
 	done
 
-_CeruleanHouseTrashedText3::
+_CeruleanHouseTrashedText_NewWayOut::
 	text "La Team Rocket a"
 	line "creusé une"
 	cont "nouvelle sortie!"

@@ -252,6 +252,10 @@ ItemDescriptionPointers:
 	text_end
 	TX_FAR _HM05Description
 	text_end
+	TX_FAR _HM06Description
+	text_end
+	TX_FAR _HM07Description
+	text_end
 	TX_FAR _TM01Description
 	text_end
 	TX_FAR _TM02Description

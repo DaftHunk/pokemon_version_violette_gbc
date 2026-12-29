@@ -32,6 +32,8 @@ db RAZOR_LEAF
 	tmlearn tm41_GIGA_DRAIN, tm44_REST
 ; 49 -> 56
 	tmlearn tm50_SUBSTITUTE, hm01_CUT, hm05_FLASH
+; 57 -> 64
+	tmlearn 0
 ;   db 0 ; padding
 	db BANK(VictreebelPicFront)
 	assert BANK(VictreebelPicFront) == BANK(VictreebelPicBack)

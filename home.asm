@@ -2208,7 +2208,7 @@ IsMoveHM::
 	jp IsInArray
 
 HMMoves::
-	db CUT,FLY,SURF,STRENGTH,FLASH
+	db CUT,FLY,SURF,STRENGTH,FLASH,DIG,TELEPORT
 	db $ff ; terminator
 
 GetMoveName::

@@ -26,9 +26,9 @@ TechnicalMachines:
 	db THUNDER
 	db EARTHQUAKE
 	db FISSURE
-	db DIG
+	db SHOCK_WAVE
 	db PSYCHIC_M
-	db TELEPORT
+	db WHIRLWIND
 	db MIMIC
 	db DOUBLE_TEAM
 	db REFLECT
@@ -54,3 +54,5 @@ TechnicalMachines:
 	db SURF
 	db STRENGTH
 	db FLASH
+	db DIG
+	db TELEPORT

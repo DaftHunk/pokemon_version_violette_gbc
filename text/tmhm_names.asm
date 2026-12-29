@@ -1,12 +1,16 @@
 ;joenote - try to give TMs & HMs their moves in their names
 tmhmNames:
+; CS
 	db "CS01 Coupe@"
 	db "CS02 Vol@"
 	db "CS03 Surf@"
 	db "CS04 Force@"
 	db "CS05 Flash@"
+	db "CS06 Tunnel@"
+	db "CS07 Télépor@"
+; CT
 	db "CT01 UltiPng@"
-	db "CT02 CoupeVt@"	
+	db "CT02 CoupeVt@"
 	db "CT03 DanseLm@"
 	db "CT04 LancFla@"
 	db "CT05 Ultimaw@"
@@ -32,9 +36,9 @@ tmhmNames:
 	db "CT25 FatalFo@"
 	db "CT26 Séisme@"
 	db "CT27 Abîme@"
-	db "CT28 Tunnel@"
+	db "CT28 OndChoc@"
 	db "CT29 Psyko@"
-	db "CT30 Télépor@"
+	db "CT30 Cyclone@"
 	db "CT31 Copie@"
 	db "CT32 Reflet@"
 	db "CT33 Protect@"

@@ -390,6 +390,16 @@ _HM05Description::
 	next "Dég: -;Pré: 100"
 	done
 
+_HM06Description::
+	text "Tunnel:Sol"
+	next "Dég: 80;Pré: 100"
+	done
+
+_HM07Description::
+	text "Téléport:Psy"
+	next "Dég: -;Pré: -"
+	done
+
 _TM01Description::
 	text "Ultimapoing:Combat"
 	next "Dég: 80;Pré: 85"
@@ -526,8 +536,8 @@ _TM27Description::
 	done
 
 _TM28Description::
-	text "Tunnel:Sol"
-	next "Dég: 80;Pré: 100"
+	text "OndChoc:Electr"
+	next "Dég: 60;Pré: -"
 	done
 
 _TM29Description::
@@ -536,7 +546,7 @@ _TM29Description::
 	done
 
 _TM30Description::
-	text "Téléport:Psy"
+	text "Cyclone:Vol"
 	next "Dég: -;Pré: -"
 	done
 

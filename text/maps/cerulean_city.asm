@@ -70,7 +70,7 @@ _CeruleanCityText_196d9::
 
 _ReceivedTM28Text::
 	text "<PLAYER> récupère"
-	line "CT28!@"
+	line "CS06!@"
 	text_end
 
 _ReceivedTM28Text2::
@@ -97,7 +97,7 @@ _CeruleanCityText_196ee::
 	prompt
 
 _CeruleanCityText_196f3::
-	text "OK! Voilà la CT"
+	text "OK! Voilà la CS"
 	line "qu'j'ai volée!"
 	prompt
 

@@ -177,5 +177,6 @@ MovedexEntryPointers:
 	dw _ShadowBallDexEntry  ; ad ; dafthunk #128
 	dw _DragonRushDexEntry  ; ae ; dafthunk #128
 	dw _FlashCannonDexEntry ; af ; dafthunk #128
+	dw _ShockWaveDexEntry  ; b0
 	dw _StruggleDexEntry
 	assert_table_length NUM_ATTACKS + 1

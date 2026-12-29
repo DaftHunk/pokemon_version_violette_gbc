@@ -32,6 +32,8 @@ db 0
 	tmlearn tm44_REST
 ; 49 -> 56
 	tmlearn tm50_SUBSTITUTE, hm03_SURF
+; 57 -> 64
+	tmlearn 0
 ;   db 0 ; padding
 	db BANK(GoldeenPicFront)
 	assert BANK(GoldeenPicFront) == BANK(GoldeenPicBack)

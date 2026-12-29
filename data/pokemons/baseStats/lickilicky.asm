@@ -25,13 +25,15 @@ db 0
 ; 17 -> 24
 	tmlearn tm17_SUBMISSION, tm18_COUNTER, tm19_SEISMIC_TOSS, tm22_SOLARBEAM, tm24_THUNDERBOLT
 ; 25 -> 32
-	tmlearn tm25_THUNDER, tm26_EARTHQUAKE, tm27_FISSURE, tm28_DIG, tm29_PSYCHIC_M, tm30_TELEPORT, tm31_MIMIC, tm32_DOUBLE_TEAM
+	tmlearn tm25_THUNDER, tm26_EARTHQUAKE, tm27_FISSURE, tm28_SHOCK_WAVE, tm29_PSYCHIC_M, tm31_MIMIC, tm32_DOUBLE_TEAM
 ; 33 -> 40
 	tmlearn tm33_REFLECT, tm34_BIDE, tm36_SELFDESTRUCT, tm38_FIRE_BLAST, tm40_SKULL_BASH
 ; 41 -> 48
 	tmlearn tm42_SHADOW_BALL, tm44_REST, tm47_EXPLOSION, tm48_ROCK_SLIDE
 ; 49 -> 56
-	tmlearn tm50_SUBSTITUTE, hm01_CUT, hm03_SURF, hm04_STRENGTH
+	tmlearn tm50_SUBSTITUTE, hm01_CUT, hm03_SURF, hm04_STRENGTH, hm06_DIG
+; 57 -> 64
+	tmlearn hm07_TELEPORT
 ;   db 0 ; padding
 	db BANK(LickilickyPicFront)
 	assert BANK(LickilickyPicFront) == BANK(LickilickyPicBack)

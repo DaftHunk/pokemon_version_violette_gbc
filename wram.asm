@@ -2420,7 +2420,7 @@ wMonHMoves:: ; d0d2
 
 wMonHLearnset:: ; d0d6
 ; bit field
-	flag_array 50 + 5
+	flag_array 50 + 7
 
 wMonHPicBank:: ; d0dd	;joenote - repurpose this filler byte to dynamically lookup the bank of font/back pics
 	ds 1

@@ -7,7 +7,7 @@ CeruleanHouseTrashedObject:
 	warp 3, 0, 7, -1
 
 	db 1 ; signs
-	sign 3, 0, 3 ; CeruleanHouseTrashedText3
+	sign 3, 0, 3 ; CeruleanHouseTrashedText_NewWayOut
 
 	db 2 ; objects
 	object SPRITE_FISHER, 2, 1, STAY, DOWN, 1 ; person

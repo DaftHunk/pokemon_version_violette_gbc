@@ -2712,6 +2712,7 @@ MoveSoundTable:
 	db SFX_BATTLE_34,         $00,$40 ; SHADOW_BALL
 	db SFX_BATTLE_23,         $01,$c0 ; DRAGON_RUSH
 	db SFX_BATTLE_28,         $00,$80 ; FLASH_CANNON
+	db SFX_BATTLE_2F,         $00,$80 ; SHOCK_WAVE
 	db SFX_BATTLE_0B,         $00,$80 ; STRUGGLE
 	db SFX_BATTLE_0B,         $00,$80
 

@@ -1,23 +1,26 @@
-_TM46PreReceiveText::
+_HM07PreReceiveText::
 	text "...Chut! Pas un"
 	line "mot!"
 
 	para "Tu veux ça?"
 	prompt
 
-_ReceivedTM46Text::
+_ReceivedHM07Text::
 	text "<PLAYER> obtient:"
 	line "@"
 	text_ram wStringBuffer
 	text "!@"
 	text_end
 
-_TM46ExplanationText::
-	text "CT46: Vibrobscur!"
+_HM07ExplanationText::
+	text "CS07: Téléport!"
 
-	para "Cette attaque"
-	line "peut foutre la"
-	cont "pétoche à sa"
-	cont "cible!"
+	para "Cette capacité"
+	line "permet de revenir"
+	cont "au dernier Centre"
+	cont "#mon visité!"
+
+	para "Dis adieu aux"
+	line "Cordes Sortie!"
 	done
 

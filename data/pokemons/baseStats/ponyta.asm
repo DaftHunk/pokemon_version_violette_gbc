@@ -32,6 +32,8 @@ db 0
 	tmlearn tm44_REST
 ; 49 -> 56
 	tmlearn tm50_SUBSTITUTE, hm04_STRENGTH
+; 57 -> 64
+	tmlearn 0
 ;   db 0 ; padding
 	db BANK(PonytaPicFront)
 	assert BANK(PonytaPicFront) == BANK(PonytaPicBack)

@@ -186,5 +186,6 @@ MoveEnd:
 	move SHADOW_BALL,  SPECIAL_DOWN_SIDE_EFFECT,    80, GHOST,    100, 15 ; dafthunk #128
 	move DRAGON_RUSH,  FLINCH_SIDE_EFFECT1,         80, DRAGON,   100, 15 ; dafthunk #128
 	move FLASH_CANNON, SPECIAL_DOWN_SIDE_EFFECT,    80, STEEL,    100, 15 ; dafthunk #128
+	move SHOCK_WAVE,   SWIFT_EFFECT,                60, ELECTRIC, 100, 20
 	move STRUGGLE,     RECOIL_EFFECT,               50, BIRD,     100, 1  ;joenote - changed from normal to BIRD type (acts as typless)
 MovesEndOfList:

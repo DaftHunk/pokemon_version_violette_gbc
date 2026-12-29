@@ -25,13 +25,15 @@ db 0
 ; 17 -> 24
 	tmlearn tm18_COUNTER, tm22_SOLARBEAM
 ; 25 -> 32
-	tmlearn tm28_DIG, tm31_MIMIC, tm32_DOUBLE_TEAM
+	tmlearn tm31_MIMIC, tm32_DOUBLE_TEAM
 ; 33 -> 40
 	tmlearn tm34_BIDE, tm37_SLUDGE_BOMB, tm38_FIRE_BLAST, tm39_SWIFT, tm40_SKULL_BASH
 ; 41 -> 48
 	tmlearn tm42_SHADOW_BALL, tm44_REST, tm46_DARK_PULSE
 ; 49 -> 56
-	tmlearn tm50_SUBSTITUTE
+	tmlearn tm50_SUBSTITUTE, hm06_DIG
+; 57 -> 64
+	tmlearn 0
 ;   db 0 ; padding
 	db BANK(HoundourPicFront)
 	assert BANK(HoundourPicFront) == BANK(HoundourPicBack)

@@ -6,36 +6,35 @@ SaffronMrPsyHouseTextPointers:
 
 SaffronMrPsyHouseText1:
 	TX_ASM
-	CheckEvent EVENT_GOT_TM46
-	jr nz, .asm_9e72b
-	ld hl, TM46PreReceiveText
+	CheckEvent EVENT_GOT_HM07
+	jr nz, .hmRecieved
+
+	ld hl, HM07PreReceiveText
 	call PrintText
-	lb bc, TM46_DARK_PULSE, 1
+	lb bc, HM07_TELEPORT, 1
 	call GiveItem
-	jr nc, .BagFull
-	ld hl, ReceivedTM46Text
+
+	ld hl, ReceivedHM07Text
 	call PrintText
-	SetEvent EVENT_GOT_TM46
-	jr .asm_fe4e1
-.BagFull
-	callba BagPrintNoRoomText
-	jr .asm_fe4e1
-.asm_9e72b	
-	ld hl, TM46ExplanationText
+	SetEvent EVENT_GOT_HM07
+	jr .endScript
+
+.hmRecieved
+	ld hl, HM07ExplanationText
 	call PrintText
-.asm_fe4e1
+.endScript
 	jp TextScriptEnd
 
-TM46PreReceiveText:
-	TX_FAR _TM46PreReceiveText
+HM07PreReceiveText:
+	TX_FAR _HM07PreReceiveText
 	db "@"
 
-ReceivedTM46Text:
-	TX_FAR _ReceivedTM46Text
+ReceivedHM07Text:
+	TX_FAR _ReceivedHM07Text
 	TX_SFX_ITEM_1
 	db "@"
 
-TM46ExplanationText:
-	TX_FAR _TM46ExplanationText
+HM07ExplanationText:
+	TX_FAR _HM07ExplanationText
 	db "@"
 

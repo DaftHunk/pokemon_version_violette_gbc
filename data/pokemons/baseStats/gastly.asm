@@ -32,6 +32,8 @@ db 0
 	tmlearn tm41_GIGA_DRAIN, tm42_SHADOW_BALL, tm44_REST, tm46_DARK_PULSE, tm47_EXPLOSION
 ; 49 -> 56
 	tmlearn tm50_SUBSTITUTE
+; 57 -> 64
+	tmlearn 0
 ;   db 0 ; padding
 	db BANK(GastlyPicFront)
 	assert BANK(GastlyPicFront) == BANK(GastlyPicBack)

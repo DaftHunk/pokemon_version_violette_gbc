@@ -25,13 +25,15 @@ db WATER_GUN
 ; 17 -> 24
 	tmlearn tm17_SUBMISSION, tm18_COUNTER, tm19_SEISMIC_TOSS
 ; 25 -> 32
-	tmlearn tm26_EARTHQUAKE, tm27_FISSURE, tm28_DIG, tm31_MIMIC, tm32_DOUBLE_TEAM
+	tmlearn tm26_EARTHQUAKE, tm27_FISSURE, tm31_MIMIC, tm32_DOUBLE_TEAM
 ; 33 -> 40
 	tmlearn tm33_REFLECT, tm34_BIDE, tm40_SKULL_BASH
 ; 41 -> 48
 	tmlearn tm44_REST, tm46_DARK_PULSE, tm48_ROCK_SLIDE
 ; 49 -> 56
-	tmlearn tm50_SUBSTITUTE, hm03_SURF, hm04_STRENGTH
+	tmlearn tm50_SUBSTITUTE, hm03_SURF, hm04_STRENGTH, hm06_DIG
+; 57 -> 64
+	tmlearn 0
 ;   db 0 ; padding
 	db BANK(BlastoisePicFront)
 	assert BANK(BlastoisePicFront) == BANK(BlastoisePicBack)

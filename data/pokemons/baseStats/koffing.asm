@@ -25,13 +25,15 @@ db 0
 ; 17 -> 24
 	tmlearn tm24_THUNDERBOLT
 ; 25 -> 32
-	tmlearn tm25_THUNDER, tm31_MIMIC, tm32_DOUBLE_TEAM
+	tmlearn tm25_THUNDER, tm28_SHOCK_WAVE, tm31_MIMIC, tm32_DOUBLE_TEAM
 ; 33 -> 40
 	tmlearn tm34_BIDE, tm36_SELFDESTRUCT, tm37_SLUDGE_BOMB, tm38_FIRE_BLAST
 ; 41 -> 48
 	tmlearn tm42_SHADOW_BALL, tm44_REST, tm46_DARK_PULSE, tm47_EXPLOSION
 ; 49 -> 56
 	tmlearn tm50_SUBSTITUTE, hm05_FLASH
+; 57 -> 64
+	tmlearn 0
 ;   db 0 ; padding
 	db BANK(KoffingPicFront)
 	assert BANK(KoffingPicFront) == BANK(KoffingPicBack)

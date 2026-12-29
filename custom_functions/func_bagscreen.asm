@@ -1115,7 +1115,7 @@ BagScreenGetEntry:
 	and a
 	ret
 .fromTM
-	; owned HMs first, in HM01..HM05 bit order
+	; owned HMs first, in HM01..HM07 bit order
 	ld a, [wBagHMBitmask]
 	ld e, a
 	ld d, 0 ; owned count
@@ -1133,7 +1133,7 @@ BagScreenGetEntry:
 .hmNext
 	inc b
 	ld a, b
-	cp HM01_CUT + 5 ; 5 HMs
+	cp HM01_CUT + 7 ; 7 HMs
 	jr c, .hmLoop
 .hmsDone
 	; past the owned HMs: switch to the TM list
@@ -1242,9 +1242,9 @@ BagScreenCountEntries:
 .tmSkip
 	dec d
 	jr nz, .tmLoop
-	; add the owned HMs (5 slots)
+	; add the owned HMs (7 slots)
 	ld a, [wBagHMBitmask]
-	ld e, 5
+	ld e, 7
 .hmBits
 	srl a
 	jr nc, .hmSkip
@@ -1465,8 +1465,8 @@ BagCompartmentNames:
 	db "CT/CS@"
 
 BagCompartmentCapacities:
-	; CT/CS pocket: owned TMs plus the 5 HM slots
-	db BAG_ITEM_CAPACITY, UTILITY_ITEM_CAPACITY, IMPORTANT_ITEM_COUNT, NUM_TMS + 5
+	; CT/CS pocket: owned TMs plus the 7 HM slots
+	db BAG_ITEM_CAPACITY, UTILITY_ITEM_CAPACITY, IMPORTANT_ITEM_COUNT, NUM_TMS + 7
 
 BagScreenStartLogo:
 	db $CC, $CD, $CE, "@"

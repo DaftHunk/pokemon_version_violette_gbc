@@ -32,6 +32,8 @@ db 0
 	tmlearn tm41_GIGA_DRAIN, tm42_SHADOW_BALL, tm44_REST, tm45_THUNDER_WAVE, tm46_DARK_PULSE, tm47_EXPLOSION
 ; 49 -> 56
 	tmlearn tm50_SUBSTITUTE, hm04_STRENGTH
+; 57 -> 64
+	tmlearn 0
 ;   db 0 ; padding
 	db BANK(GengarPicFront)
 	assert BANK(GengarPicFront) == BANK(GengarPicBack)

@@ -32,6 +32,8 @@ db 0
 	tmlearn tm41_GIGA_DRAIN, tm44_REST
 ; 49 -> 56
 	tmlearn tm50_SUBSTITUTE, hm01_CUT, hm04_STRENGTH, hm05_FLASH
+; 57 -> 64
+	tmlearn 0
 ;   db 0 ; padding
 	db BANK(IvysaurPicFront)
 	assert BANK(IvysaurPicFront) == BANK(IvysaurPicBack)

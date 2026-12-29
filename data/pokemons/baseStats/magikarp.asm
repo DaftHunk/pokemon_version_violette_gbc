@@ -32,6 +32,8 @@ db 0
 	tmlearn 0
 ; 49 -> 56
 	tmlearn 0
+; 57 -> 64
+	tmlearn 0
 ;   db 0 ; padding
 	db BANK(MagikarpPicFront)
 	assert BANK(MagikarpPicFront) == BANK(MagikarpPicBack)

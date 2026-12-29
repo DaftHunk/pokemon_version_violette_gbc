@@ -174,6 +174,7 @@ AttackAnimationPointers:
 	dw ShadowBallAnim   ; dafthunk #128
 	dw DragonRushAnim   ; dafthunk #128
 	dw FlashCannonAnim  ; dafthunk #128
+	dw ShockWaveAnim
 	dw StruggleAnim
 	dw ShowPicAnim
 	dw EnemyFlashAnim
@@ -677,6 +678,13 @@ FireSpinAnim:
 	db $FF
 
 ThunderShockAnim:
+	db $42,$53,$29
+	db $FF
+
+ShockWaveAnim:
+;SonicBoom intro played on the user, then ThunderShock on the target
+	db $46,$2D,$15
+	db $46,$2D,$15
 	db $42,$53,$29
 	db $FF
 

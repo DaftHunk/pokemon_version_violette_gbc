@@ -36,7 +36,7 @@ UTILITY_ITEM_CAPACITY  EQU 20 ; Utilitaire compartment
 PC_ITEM_CAPACITY       EQU 20
 
 ; bag compartments stored as bits / quantity tables
-NUM_TMS EQU 50 ; TM01..TM50, contiguous item ids $C9-$FA
+NUM_TMS EQU 50 ; TM01..TM50, contiguous item ids $CB-$FC
 IMPORTANT_ITEM_COUNT EQU 24 ; key items, see ImportantItemsOrder
 IMPORTANT_BITMASK_BYTES EQU (IMPORTANT_ITEM_COUNT + 7) / 8
 

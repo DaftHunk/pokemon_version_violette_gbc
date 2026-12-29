@@ -25,13 +25,15 @@ db 0
 ; 17 -> 24
 	tmlearn tm21_MEGA_DRAIN, tm22_SOLARBEAM
 ; 25 -> 32
-	tmlearn tm26_EARTHQUAKE, tm29_PSYCHIC_M, tm30_TELEPORT, tm31_MIMIC, tm32_DOUBLE_TEAM
+	tmlearn tm26_EARTHQUAKE, tm29_PSYCHIC_M, tm31_MIMIC, tm32_DOUBLE_TEAM
 ; 33 -> 40
 	tmlearn tm33_REFLECT, tm34_BIDE, tm36_SELFDESTRUCT, tm37_SLUDGE_BOMB
 ; 41 -> 48
 	tmlearn tm41_GIGA_DRAIN, tm44_REST, tm47_EXPLOSION
 ; 49 -> 56
 	tmlearn tm50_SUBSTITUTE, hm04_STRENGTH, hm05_FLASH
+; 57 -> 64
+	tmlearn hm07_TELEPORT
 ;   db 0 ; padding
 	db BANK(ExeggutorPicFront)
 	assert BANK(ExeggutorPicFront) == BANK(ExeggutorPicBack)

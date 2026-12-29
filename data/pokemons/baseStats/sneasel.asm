@@ -25,13 +25,15 @@ db 0
 ; 17 -> 24
 	tmlearn tm18_COUNTER, tm20_X_SCISSOR
 ; 25 -> 32
-	tmlearn tm28_DIG, tm29_PSYCHIC_M, tm31_MIMIC, tm32_DOUBLE_TEAM
+	tmlearn tm29_PSYCHIC_M, tm31_MIMIC, tm32_DOUBLE_TEAM
 ; 33 -> 40
 	tmlearn tm33_REFLECT, tm34_BIDE, tm39_SWIFT, tm40_SKULL_BASH
 ; 41 -> 48
 	tmlearn tm42_SHADOW_BALL, tm44_REST, tm46_DARK_PULSE
 ; 49 -> 56
-	tmlearn tm50_SUBSTITUTE, hm01_CUT, hm03_SURF, hm04_STRENGTH
+	tmlearn tm50_SUBSTITUTE, hm01_CUT, hm03_SURF, hm04_STRENGTH, hm06_DIG
+; 57 -> 64
+	tmlearn 0
 ;   db 0 ; padding
 	db BANK(SneaselPicFront)
 	assert BANK(SneaselPicFront) == BANK(SneaselPicBack)

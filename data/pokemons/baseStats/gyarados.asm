@@ -32,6 +32,8 @@ db HYDRO_PUMP
 	tmlearn tm44_REST, tm45_THUNDER_WAVE, tm46_DARK_PULSE
 ; 49 -> 56
 	tmlearn tm50_SUBSTITUTE, hm03_SURF, hm04_STRENGTH
+; 57 -> 64
+	tmlearn 0
 ;   db 0 ; padding
 	db BANK(GyaradosPicFront)
 	assert BANK(GyaradosPicFront) == BANK(GyaradosPicBack)

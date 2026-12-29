@@ -25,13 +25,15 @@ db FIRE_PUNCH
 ; 17 -> 24
 	tmlearn tm17_SUBMISSION, tm18_COUNTER, tm19_SEISMIC_TOSS
 ; 25 -> 32
-	tmlearn tm29_PSYCHIC_M, tm30_TELEPORT, tm31_MIMIC, tm32_DOUBLE_TEAM
+	tmlearn tm29_PSYCHIC_M, tm31_MIMIC, tm32_DOUBLE_TEAM
 ; 33 -> 40
 	tmlearn tm34_BIDE, tm35_METRONOME, tm38_FIRE_BLAST, tm40_SKULL_BASH
 ; 41 -> 48
 	tmlearn tm44_REST, tm48_ROCK_SLIDE
 ; 49 -> 56
 	tmlearn tm50_SUBSTITUTE, hm04_STRENGTH
+; 57 -> 64
+	tmlearn hm07_TELEPORT
 ;   db 0 ; padding
 	db BANK(MagmarPicFront)
 	assert BANK(MagmarPicFront) == BANK(MagmarPicBack)

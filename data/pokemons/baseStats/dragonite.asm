@@ -25,13 +25,15 @@ db 0
 ; 17 -> 24
 	tmlearn tm23_DRAGON_RAGE, tm24_THUNDERBOLT
 ; 25 -> 32
-	tmlearn tm25_THUNDER, tm26_EARTHQUAKE, tm31_MIMIC, tm32_DOUBLE_TEAM
+	tmlearn tm25_THUNDER, tm26_EARTHQUAKE, tm28_SHOCK_WAVE, tm31_MIMIC, tm32_DOUBLE_TEAM
 ; 33 -> 40
 	tmlearn tm33_REFLECT, tm34_BIDE, tm35_METRONOME, tm38_FIRE_BLAST, tm39_SWIFT, tm40_SKULL_BASH
 ; 41 -> 48
 	tmlearn tm44_REST, tm45_THUNDER_WAVE, tm48_ROCK_SLIDE
 ; 49 -> 56
 	tmlearn tm50_SUBSTITUTE, hm01_CUT, hm02_FLY, hm03_SURF, hm04_STRENGTH
+; 57 -> 64
+	tmlearn 0
 ;   db 0 ; padding
 	db BANK(DragonitePicFront)
 	assert BANK(DragonitePicFront) == BANK(DragonitePicBack)

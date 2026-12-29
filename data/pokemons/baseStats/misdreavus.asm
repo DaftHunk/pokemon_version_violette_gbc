@@ -25,13 +25,15 @@ db 0
 ; 17 -> 24
 	tmlearn tm21_MEGA_DRAIN, tm24_THUNDERBOLT
 ; 25 -> 32
-	tmlearn tm25_THUNDER, tm29_PSYCHIC_M, tm31_MIMIC, tm32_DOUBLE_TEAM
+	tmlearn tm25_THUNDER, tm28_SHOCK_WAVE, tm29_PSYCHIC_M, tm31_MIMIC, tm32_DOUBLE_TEAM
 ; 33 -> 40
 	tmlearn tm34_BIDE, tm36_SELFDESTRUCT, tm37_SLUDGE_BOMB, tm39_SWIFT
 ; 41 -> 48
 	tmlearn tm42_SHADOW_BALL, tm44_REST, tm45_THUNDER_WAVE, tm46_DARK_PULSE, tm47_EXPLOSION
 ; 49 -> 56
 	tmlearn tm50_SUBSTITUTE, hm05_FLASH
+; 57 -> 64
+	tmlearn 0
 ;   db 0 ; padding
 	db BANK(MisdreavusPicFront)
 	assert BANK(MisdreavusPicFront) == BANK(MisdreavusPicBack)

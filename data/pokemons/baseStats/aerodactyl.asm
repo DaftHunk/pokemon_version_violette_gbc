@@ -25,13 +25,15 @@ db 0
 ; 17 -> 24
 	tmlearn tm23_DRAGON_RAGE
 ; 25 -> 32
-	tmlearn tm26_EARTHQUAKE, tm31_MIMIC, tm32_DOUBLE_TEAM
+	tmlearn tm26_EARTHQUAKE, tm30_WHIRLWIND, tm31_MIMIC, tm32_DOUBLE_TEAM
 ; 33 -> 40
 	tmlearn tm33_REFLECT, tm34_BIDE, tm38_FIRE_BLAST, tm39_SWIFT
 ; 41 -> 48
 	tmlearn tm43_SKY_ATTACK, tm44_REST, tm48_ROCK_SLIDE
 ; 49 -> 56
 	tmlearn tm50_SUBSTITUTE, hm02_FLY, hm04_STRENGTH
+; 57 -> 64
+	tmlearn 0
 ;   db 0 ; padding
 	db BANK(AerodactylPicFront)
 	assert BANK(AerodactylPicFront) == BANK(AerodactylPicBack)

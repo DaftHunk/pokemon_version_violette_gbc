@@ -111,6 +111,7 @@ MovedexOrder:
 	db BITE         ; 2c
 	db LIGHT_SCREEN ; 71
 	db AURORA_BEAM  ; 3e
+	db SHOCK_WAVE   ; b0
 	db CONFUSE_RAY  ; 6d
 	db BONEMERANG   ; 9b
 	db STUN_SPORE   ; 4e

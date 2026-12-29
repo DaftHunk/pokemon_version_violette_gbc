@@ -32,6 +32,8 @@ db 0
 	tmlearn tm44_REST, tm48_ROCK_SLIDE
 ; 49 -> 56
 	tmlearn tm50_SUBSTITUTE
+; 57 -> 64
+	tmlearn 0
 ;   db 0 ; padding
 	db BANK(SlugmaPicFront)
 	assert BANK(SlugmaPicFront) == BANK(SlugmaPicBack)

@@ -175,6 +175,7 @@ const_value = 1
 	const SHADOW_BALL  ; ad ; dafthunk #128
 	const DRAGON_RUSH  ; ae ; dafthunk #128
 	const FLASH_CANNON ; af ; dafthunk #128
+	const SHOCK_WAVE   ; b0
 
 NUM_ATTACKS EQU const_value + -1
 

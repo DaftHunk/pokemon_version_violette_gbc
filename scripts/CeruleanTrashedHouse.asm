@@ -4,36 +4,39 @@ CeruleanHouseTrashedScript:
 
 CeruleanHouseTrashedTextPointers:
 	dw CeruleanHouseTrashedText1
-	dw CeruleanHouseTrashedText2
-	dw CeruleanHouseTrashedText3
+	dw CeruleanHouseTrashedText_RobbedWoman
+	dw CeruleanHouseTrashedText_NewWayOut
 
 CeruleanHouseTrashedText1:
 	TX_ASM
-	ld b, $e4
+	ld b, HM06_DIG
 	predef GetQuantityOfItemInBag
 	and b
-	jr z, .asm_f8734
-	ld hl, CeruleanHouseTrashedText_1d6b0
+	jr z, .noHM
+
+	ld hl, CeruleanHouseTrashedText_FoundHM
 	call PrintText
-	jr .asm_8dfe9
-.asm_f8734
-	ld hl, CeruleanHouseTrashedText_1d6ab
+	jr .endScript
+
+.noHM
+	ld hl, CeruleanHouseTrashedText_RobbedMan
 	call PrintText
-.asm_8dfe9
+; fallthrough
+.endScript
 	jp TextScriptEnd
 
-CeruleanHouseTrashedText_1d6ab:
-	TX_FAR _CeruleanTrashedText_1d6ab
+CeruleanHouseTrashedText_RobbedMan:
+	TX_FAR _CeruleanHouseTrashedText_RobbedMan
 	db "@"
 
-CeruleanHouseTrashedText_1d6b0:
-	TX_FAR _CeruleanTrashedText_1d6b0
+CeruleanHouseTrashedText_FoundHM:
+	TX_FAR _CeruleanHouseTrashedText_FoundHM
 	db "@"
 
-CeruleanHouseTrashedText2:
-	TX_FAR _CeruleanHouseTrashedText2
+CeruleanHouseTrashedText_RobbedWoman:
+	TX_FAR _CeruleanHouseTrashedText_RobbedWoman
 	db "@"
 
-CeruleanHouseTrashedText3:
-	TX_FAR _CeruleanHouseTrashedText3
+CeruleanHouseTrashedText_NewWayOut:
+	TX_FAR _CeruleanHouseTrashedText_NewWayOut
 	db "@"

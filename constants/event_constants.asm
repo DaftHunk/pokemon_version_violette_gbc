@@ -944,7 +944,7 @@ const_value = 0
 	const EVENT_3AD                                  ; 3AD, (D7BC, bit 5)
 	const EVENT_3AE                                  ; 3AE, (D7BC, bit 6)
 	const EVENT_3AF                                  ; 3AF, (D7BC, bit 7)
-	const EVENT_GOT_TM46                             ; 3B0, (D7BD, bit 0)
+	const EVENT_GOT_HM07                             ; 3B0, (D7BD, bit 0)
 	const EVENT_3B1                                  ; 3B1, (D7BD, bit 1)
 	const EVENT_3B2                                  ; 3B2, (D7BD, bit 2)
 	const EVENT_3B3                                  ; 3B3, (D7BD, bit 3)

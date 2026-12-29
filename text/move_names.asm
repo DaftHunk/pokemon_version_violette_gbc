@@ -174,4 +174,5 @@ MoveNames::
 	db "Ball'Ombre@"   ; dafthunk #128
 	db "Draco-Charge@" ; dafthunk #128
 	db "Luminocanon@"  ; dafthunk #128
+	db "Onde de Choc@"
 	db "Lutte@"

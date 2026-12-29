@@ -1501,6 +1501,13 @@ _FlashCannonDexEntry::
 	; fall through
 	text_jump _Generic33PercentLowSpDef1Text
 	
+_ShockWaveDexEntry::
+	text "Le lanceur attaque"
+	next "avec une onde de"
+	next "choc électrique.@"
+	; fall through
+	text_jump _GenericNeverMissText
+	
 _StruggleDexEntry::
 	text "Une attaque dése-"
 	next "spérée, utilisée"

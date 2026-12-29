@@ -1496,7 +1496,7 @@ Pokedex_PrintTMHMText:
 	push hl ; save the row cursor: the flag test below needs hl
 	push bc
 	ld a, b
-	sub HM01_CUT ; a = machine index in item constant order (0 = HM01 ... 54 = TM50)
+	sub HM01_CUT ; a = machine index in item constant order (0 = HM01 ... 56 = TM50)
 	cp TM01_MEGA_PUNCH - HM01_CUT ; machine indexes below TM01 are HMs
 	jr c, .hmBit
 	sub TM01_MEGA_PUNCH - HM01_CUT ; TM bits come first in the learnset: bit = machine index - 5
@@ -1545,9 +1545,9 @@ Pokedex_PrintTMHMText:
 	push bc ; re-save them for after the prints
 	push hl ; save the position after the prefix (the predef below clobbers hl)
 	ld a, b
-	sub TM01_MEGA_PUNCH ; machine indexes: TMs are 1-50, HMs are 51-55
+	sub TM01_MEGA_PUNCH ; machine indexes: TMs are 1-50, HMs are 51-57
 	jr nc, .gotMachineIndex
-	add 55
+	add 57
 .gotMachineIndex
 	inc a
 	ld [wPokedexNum], a

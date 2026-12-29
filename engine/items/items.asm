@@ -2625,7 +2625,7 @@ ItemUseTMHM:
 	sub TM01_MEGA_PUNCH
 	push af
 	jr nc, .skipAdding
-	add 55 ; if item is an HM, add 55
+	add 57 ; if item is an HM, add 57
 .skipAdding
 	inc a
 	ld [wPokedexNum], a
