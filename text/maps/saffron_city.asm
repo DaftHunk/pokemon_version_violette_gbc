@@ -154,7 +154,7 @@ _SaffronCityText_SylphSarl::
 
 _SaffronCityText_MrPsyHouse::
 	text "Maison de"
-	line "Mr. Psy"
+	line "M. Psy"
 	done
 
 _SaffronCityText_SylphPromo::

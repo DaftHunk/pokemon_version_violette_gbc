@@ -67,7 +67,7 @@ RandTrainerText1:
 	ld a, [H_SPRITEINDEX]
 	ld [wSpriteIndex], a
 	;callba GetRandTrainer
-	ld a, $D3
+	ld a, OPP_JUGGLER
 	ld [wEngagedTrainerClass], a
 	ld a, 1
 	ld [wEngagedTrainerSet], a

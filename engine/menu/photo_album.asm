@@ -369,7 +369,7 @@ FossilName:
 CuboneName:
 	db "10.Osselait@"
 MrFujiName:
-	db "11.Mr.Fuji@"
+	db "11.M. Fuji@"
 EeveeName:
 	db "12.Evoli@"
 GrowlitheName:
@@ -658,7 +658,7 @@ ASSERT (@ - PhotoAlbumTexts) / 2 == PHOTO_COUNT, "photo album: add a hint text"
 	db "@"
 .MrFujiHint:
 	text "Indice a completer"
-	line "pour Mr. Fuji"
+	line "pour M. Fuji"
 	prompt
 	db "@"
 .EeveeHint:

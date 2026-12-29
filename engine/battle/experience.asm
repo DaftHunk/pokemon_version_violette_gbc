@@ -1047,8 +1047,8 @@ BadgeLevelRestrictions:
 	db 20 ; Starmie
 	db 25 ; Raichu
 	db 35 ; Vileplume
-	db 45 ; Alakazam
-	db 50 ; Weezing
+	db 45 ; Weezing
+	db 50 ; Alakazam
 	db 55 ; Arcanine
 	db 60 ; Rhydon
 	db 65 ; Champion's starter

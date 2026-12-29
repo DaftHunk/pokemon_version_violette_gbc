@@ -17,7 +17,7 @@ _ReceivedTM36Text::
 
 _TM36ExplanationText::
 	text "Voici la CT36:"
-	line "DESTRUCTION!"
+	line "Destruction!"
 
 	para "C'est une attaque"
 	line "très puissante!"
