@@ -4138,6 +4138,14 @@ CheckPlayerStatusConditions:
 	ld a, [wBattleMonSpecies]
 	call PlayEndTrappingMove
 	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	; wDamage is shared and was overwritten by the trapped target's turn,
+	; so restore the stored damage of the last hit for this final strike
+	ld hl, wTrappingDamagePlayer
+	ld a, [hli]
+	ld [wDamage], a
+	ld a, [hl]
+	ld [wDamage + 1], a
+	ld hl, getPlayerAnimationType ; final strike: same path as a continuation turn
 	jr .returnToHL
 
 .RageCheck
@@ -6955,7 +6963,16 @@ CheckEnemyStatusConditions:
 	ld a, [wEnemyMonSpecies]
 	call PlayEndTrappingMove
 	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+	; wDamage is shared and was overwritten by the trapped target's turn,
+	; so restore the stored damage of the last hit for this final strike
+	ld hl, wTrappingDamageEnemy
+	ld a, [hli]
+	ld [wDamage], a
+	ld a, [hl]
+	ld [wDamage + 1], a
+	ld hl, GetEnemyAnimationType ; final strike: same path as a continuation turn
 	jr .enemyReturnToHL
+
 .checkIfUsingRage
 	ld a, [wEnemyBattleStatus2]
 	bit USING_RAGE, a ; is mon using rage?

@@ -861,6 +861,33 @@ DisablePickPrevSelectedMove:
 .done
 	ret
 
+;----------------------------------------------------------------
+; Disable rework companion: DisablePickPrevSelectedMove locks onto the
+; target's last used move. If the target is in the middle of a forced
+; multi-turn move (wrap/thrash/bide/rage), that move IS the last used
+; one, so Entrave disables the very move the target is locked into.
+; The disabled-move check runs before the multi-turn continuation, so
+; the lock must be cancelled here or the target would lose every turn
+; with the lock never expiring.
+; self-contained: derives the target side from H_WHOSETURN.
+; clears: STORING_ENERGY, THRASHING_ABOUT, USING_TRAPPING_MOVE (status1)
+;         USING_RAGE (status2)
+; the trapping spam counter is left alone: a cancelled trap still
+; counts toward the anti-spam clause.
+DisableCancelTargetLocks:
+	ld a, [H_WHOSETURN]
+	and a
+	ld hl, wEnemyBattleStatus1
+	jr z, .clear
+	ld hl, wPlayerBattleStatus1
+.clear
+	ld a, [hl]
+	and $ff ^ ((1 << STORING_ENERGY) | (1 << THRASHING_ABOUT) | (1 << USING_TRAPPING_MOVE))
+	ld [hl], a
+	inc hl ; status2 follows status1 in RAM
+	res USING_RAGE, [hl]
+	ret
+
 ; returns z if the enemy trainer has no unfainted pokemon besides the active one
 CheckCanForceEnemySwitch:
 	ld a, [wEnemyPartyCount]

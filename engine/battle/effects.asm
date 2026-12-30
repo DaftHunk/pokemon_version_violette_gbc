@@ -1371,6 +1371,7 @@ DisableEffect:
 	swap c
 	add c ; map disabled move to high nybble of wEnemyDisabledMove / wPlayerDisabledMove
 	ld [de], a
+	callba DisableCancelTargetLocks ; free any multi-turn lock on the target
 	call PlayCurrentMoveAnimation2
 	ld hl, wPlayerDisabledMoveNumber
 	ld a, [H_WHOSETURN]
