@@ -16,7 +16,7 @@ PewterCityObject:
 	sign 34, 16, 7 ; PewterCityText7
 	sign 24, 17, 8 ; MartSignText
 	sign 14, 25, 9 ; PokeCenterSignText
-	sign 16,  7, 10 ; PewterCityText10
+	sign 16, 10, 10 ; PewterCityText10
 	sign 11, 17, 11 ; PewterCityText11
 	sign 17, 23, 12 ; PewterCityText12
 

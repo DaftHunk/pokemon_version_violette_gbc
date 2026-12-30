@@ -6,10 +6,10 @@ Route11Object:
 	warp 51, 11, 1, ROUTE_11_GATE_1F
 	warp 58, 10, 2, ROUTE_11_GATE_1F
 	warp 58, 11, 3, ROUTE_11_GATE_1F
-	warp  4,  7, 0, DIGLETTS_CAVE_ROUTE_11
+	warp  4,  5, 0, DIGLETTS_CAVE_ROUTE_11
 
 	db 1 ; signs
-	sign  1,  7, 11 ; Route11Text11
+	sign  1,  5, 11 ; Route11Text11
 
 	db 10 ; objects
 	object SPRITE_GAMBLER, 10, 16, STAY, DOWN,  1, OPP_GAMBLER,   1
@@ -28,4 +28,4 @@ Route11Object:
 	warp_to 51, 11, ROUTE_11_WIDTH ; ROUTE_11_GATE_1F
 	warp_to 58, 10, ROUTE_11_WIDTH ; ROUTE_11_GATE_1F
 	warp_to 58, 11, ROUTE_11_WIDTH ; ROUTE_11_GATE_1F
-	warp_to  4,  7, ROUTE_11_WIDTH ; DIGLETTS_CAVE_ROUTE_11
+	warp_to  4,  5, ROUTE_11_WIDTH ; DIGLETTS_CAVE_ROUTE_11

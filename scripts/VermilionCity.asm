@@ -122,6 +122,7 @@ VermilionCityTextPointers:
 	dw VermilionCityText_MachocCry
 	dw VermilionCityText_NPCSSAnne
 	dw VermilionCityText_Squirtle
+	dw PickUpItemText
 	dw VermilionCityText_PoliceAlert
 	dw MartSignText
 	dw PokeCenterSignText
