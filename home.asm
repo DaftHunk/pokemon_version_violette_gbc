@@ -110,6 +110,41 @@ HideSprites::
 INCLUDE "home/copy.asm"
 
 
+;Latch A taps made during the walking animation (home/overworld.asm):
+;the loop only reads the joypad for interaction while standing still, so a
+;mid-step tap would be lost. Fixed section outside "Main" (like the GB
+;Printer trampolines above) because "Main" is full. Latch = wMovementFlags bit 3.
+SECTION "A tap latch", ROM0 [$d5]
+LatchAWhileWalking:
+	ld a, [hJoyLast]
+	cpl
+	ld b, a
+	ld a, [hJoyInput]
+	and b ; newly pressed since the last joypad read
+	rrca ; A bit to carry
+	jr nc, .noLatch
+	ld hl, wMovementFlags
+	set 3, [hl]
+.noLatch
+	ret
+
+;Replay a latched A tap as a press. a = hJoyPressed on entry; returns with
+;A_BUTTON forced if a tap was latched during the step that just ended.
+ReplayLatchedA:
+	ld hl, wMovementFlags
+	bit 3, [hl]
+	ret z
+	res 3, [hl]
+;the hidden object check re-reads hJoyHeld, so fake the button as held;
+;the next Joypad call recomputes it from the real input
+	ld hl, hJoyHeld
+	set 0, [hl]
+	ld a, [hJoyPressed]
+	or A_BUTTON
+	ret
+
+ASSERT @ <= $100
+
 
 SECTION "Entry", ROM0 [$100]
 

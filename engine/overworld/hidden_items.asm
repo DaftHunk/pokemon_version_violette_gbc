@@ -117,6 +117,13 @@ HiddenCoins:
 	ld b, FLAG_SET
 	predef FlagActionPredef
 	call EnableAutoTextBoxDrawing
+;back up and zero the fade control byte: starting the coin jingle while the
+;music is still fading after a map change crashes the sound engine
+;(same fix as the item jingle in HiddenItems above)
+	ld a, [wMusicFade]
+	push af
+	xor a
+	ld [wMusicFade], a
 	ld a, [wPlayerCoins]
 	cp $99
 	jr nz, .roomInCoinCase
@@ -128,7 +135,10 @@ HiddenCoins:
 .roomInCoinCase
 	tx_pre_id FoundHiddenCoinsText
 .done
-	jp PrintPredefTextID
+	call PrintPredefTextID
+	pop af
+	ld [wMusicFade], a
+	ret
 
 INCLUDE "data/items/hidden_coins.asm"
 

@@ -7,6 +7,8 @@ EnterMap::
 ; Load a new map.
 	ld a, $ff
 	ld [wJoyIgnore], a
+	ld hl, wMovementFlags
+	res 3, [hl] ; clear A tap latched during a previous step
 ;	call LoadMapData
 ;	callba ClearVariablesOnEnterMap
 ;GBCNote - flipping these so the enhanced gbc colors load from main menu
@@ -87,6 +89,8 @@ OverworldLoopLessDelay::
 	jr .checkIfStartIsPressed
 .notSimulating
 	ld a, [hJoyPressed]
+;an A tap made while walking counts as a press at the end of the step
+	call ReplayLatchedA
 .checkIfStartIsPressed
 	bit 3, a ; start button
 	jr z, .startButtonNotPressed
@@ -277,6 +281,8 @@ OverworldLoopLessDelay::
 	jr z, .noSpinning
 	callba LoadSpinnerArrowTiles
 .noSpinning
+;latch A taps made during the walking animation
+	call LatchAWhileWalking
 	call UpdateSprites
 
 .moveAhead2		;joenote - rewriting this to implement running functionality
