@@ -82,6 +82,8 @@ PokemonCenterFarewellText:
 
 ; PureRGB port: re-talking to the nurse right after healing only makes her
 ; bow. Walking off her tile re-enables the normal dialogue.
+; A dedicated bit suppresses only the nurse's text box: other NPCs talked to
+; from her tile still display theirs.
 NurseTextLoopBlockerCheckStandard::
 	ld hl, NurseTextLoopBlockerStandardCoords
 	jr NurseTextLoopBlockerCheck
@@ -94,7 +96,9 @@ NurseTextLoopBlockerCheck:
 	jp EnableAutoTextBoxDrawing
 .atNurse
 	CheckEvent EVENT_NURSE_TEXT_LOOP_BLOCKER
-	call nz, DisableAutoTextBoxDrawing
+	ret z
+	ld hl, wAutoTextBoxDrawingControl
+	set BIT_NURSE_BOW_BLOCKER, [hl]
 	ret
 
 NurseTextLoopBlockerStandardCoords:

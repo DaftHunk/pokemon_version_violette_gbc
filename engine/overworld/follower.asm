@@ -1586,6 +1586,13 @@ TrySpawnFollower::
 	res 2, [hl] ; sprites are only (re)loaded with the menus closed (every
 	            ; return to the overworld reloads them), so the start-menu
 	            ; hide no longer applies
+	ld a, [wWalkBikeSurfState]
+	and a
+	jr z, .onFoot
+	; still riding: the sheet copy is skipped (bike/surf guard), so latch
+	; hidden and let the dismount reactivation load the sheet
+	set 0, [hl]
+.onFoot
 	ld a, [wSpriteStateData1 + $f0]
 	and a
 	ret nz ; already spawned (e.g. after displaying text)

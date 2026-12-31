@@ -5,6 +5,15 @@ DisplayTextIDInit:
 	ld a, [wAutoTextBoxDrawingControl]
 	bit BIT_NO_AUTO_TEXT_BOX, a
 	jr nz, .skipDrawingTextBoxBorder
+
+	bit BIT_NURSE_BOW_BLOCKER, a
+	jr z, .noNurseBlocker
+
+	ld a, [hSpriteIndexOrTextID]
+	dec a ; text ID 1 = the nurse
+	jr z, .skipDrawingTextBoxBorder
+
+.noNurseBlocker
 	ld a, [hSpriteIndexOrTextID] ; text ID (or sprite ID)
 	and a
 	jr nz, .notStartMenu

@@ -16,4 +16,4 @@ _Route15UpstairsBinocularsText::
 	line "dans les jumelles"
 	cont "qui pointent vers"
 	cont "le Sud-Ouest."
-	done
+	prompt
