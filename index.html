@@ -755,6 +755,7 @@ itemfinder: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette
   koga: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/sprites/koga.png",
   warden: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/sprites/warden.png",
   biker: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/sprites/biker.png",
+  cue_ball: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/sprites/cue_ball.png",
   fearow: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/pokemon/follower/fearow.png",
   kangaskhan: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/pokemon/follower/kangaskhan.png",
   slowpoke: "https://raw.githubusercontent.com/DaftHunk/pokemon_version_violette_gbc/dev/gfx/pokemon/follower/slowpoke.png",
@@ -1184,7 +1185,7 @@ const INDEXED_FIX = {
   tentacruel: { "90,165,255": 0, "214,16,16": 1 },    // PAL_REDBLUEMON
 };
 const ICONS = {};
-const PNJ_SPRITES = ["bug_catcher", "oak", "girl", "gambler", "lying_old_man", "blue", "guard", "gym_helper", "ball", "pokeball", "oak_aide", "black_hair_boy_2", "foulard_woman", "burglar", "blackbelt", "juggler", "tamer", "soldier", "lass", "rocker", "nurse", "mart_guy", "cable_club_woman", "chansey", "spearow", "boulder", "cup", "nerd", "gentleman", "giovanni", "brunette_girl", "young_boy", "balding_guy", "little_girl", "clipboard", "book_map_dex", "mom", "daisy", "lorelei", "bruno", "agatha", "lance", "brock", "fisher", "gameboy_kid", "hiker", "old_person", "jigglypuff", "nidoranm", "old_amber", "pokedex", "map", "rocket", "jessie", "james", "clefairy", "dome", "omanyte", "fat_bald_guy", "misty", "swimmer", "bike_shop_guy", "mom_geisha", "old_medium_woman", "slowbro", "rhyhorn", "bulbasaur", "oddish", "sandshrew", "charmander", "sacha", "hooh", "pikachu", "medium", "mr_fuji", "mr_masterball", "psyduck", "nidorino", "cubone", "zapdos", "snorlax", "lapras_giver", "kimonowoman", "pidgeot", "koichi", "sabrina", "doduo", "bird", "pidgey", "waiter", "jenny", "sailor", "surge", "machop", "mew", "seel", "cook", "ss_captain", "machoke", "wigglytuff", "paper_sheet", "erika", "polywrath", "meowth", "nidoranf", "white_player", "koga", "warden", "biker", "fearow", "kangaskhan", "slowpoke", "lapras", "blaine", "firefighter", "keeper", "moltres_ow", "articuno_ow", "mewtwo_ow", "paras", "staryu", "growlithe", "fisher_master", "fat_guy", "youngster", "cool_trainer_m", "cool_trainer_f", "jr_trainer_m", "jr_trainer_f", "worker", "bird_keeper", "engineer", "swimmer_f", "squirtle"];
+const PNJ_SPRITES = ["bug_catcher", "oak", "girl", "gambler", "lying_old_man", "blue", "guard", "gym_helper", "ball", "pokeball", "oak_aide", "black_hair_boy_2", "foulard_woman", "burglar", "blackbelt", "juggler", "tamer", "soldier", "lass", "rocker", "nurse", "mart_guy", "cable_club_woman", "chansey", "spearow", "boulder", "cup", "nerd", "gentleman", "giovanni", "brunette_girl", "young_boy", "balding_guy", "little_girl", "clipboard", "book_map_dex", "mom", "daisy", "lorelei", "bruno", "agatha", "lance", "brock", "fisher", "gameboy_kid", "hiker", "old_person", "jigglypuff", "nidoranm", "old_amber", "pokedex", "map", "rocket", "jessie", "james", "clefairy", "dome", "omanyte", "fat_bald_guy", "misty", "swimmer", "bike_shop_guy", "mom_geisha", "old_medium_woman", "slowbro", "rhyhorn", "bulbasaur", "oddish", "sandshrew", "charmander", "sacha", "hooh", "pikachu", "medium", "mr_fuji", "mr_masterball", "psyduck", "nidorino", "cubone", "zapdos", "snorlax", "lapras_giver", "kimonowoman", "pidgeot", "koichi", "sabrina", "doduo", "bird", "pidgey", "waiter", "jenny", "sailor", "surge", "machop", "mew", "seel", "cook", "ss_captain", "machoke", "wigglytuff", "paper_sheet", "erika", "polywrath", "meowth", "nidoranf", "white_player", "koga", "warden", "biker", "cue_ball", "fearow", "kangaskhan", "slowpoke", "lapras", "blaine", "firefighter", "keeper", "moltres_ow", "articuno_ow", "mewtwo_ow", "paras", "staryu", "growlithe", "fisher_master", "fat_guy", "youngster", "cool_trainer_m", "cool_trainer_f", "jr_trainer_m", "jr_trainer_f", "worker", "bird_keeper", "engineer", "swimmer_f", "squirtle"];
 async function buildIcons() {
   for (const k of PNJ_SPRITES)
     ICONS[k] = await recolor(ICONS_B64[k], PNJ_SPRITE_PAL[k] || PNJ, true);
@@ -1232,7 +1233,7 @@ const MARKERS_VIRIDIAN = [
   { cat: "pnj", spr: true, icon: "youngster", x: 30, y: 25, name: "Gamin" },
   { cat: "pnj", spr: true, icon: "girl", x: 17, y: 9, dir: "right", name: "Fillette" },
   { cat: "pnj", spr: true, icon: "lying_old_man", x: 18, y: 9, name: "Vieil homme allongé" },
-  { cat: "pnj", spr: true, icon: "fat_guy", x: 6, y: 23, name: "Bonhomme", give: ["tm_hm", "CT42 BallOmbre"] },
+  { cat: "pnj", spr: true, icon: "fat_guy", x: 6, y: 23, name: "Bonhomme", give: ["tm_hm", "CT42 Ball'Ombre"] },
   { cat: "pnj", spr: true, icon: "gambler", x: 17, y: 5, name: "Joueur", hs: "cache" },
   { cat: "hidden", tipIcon: "potion", x: 14, y: 4, name: "Potion" },
   { cat: "hidden", tipIcon: "potion", x: 36, y: 11, name: "Potion" },
@@ -1373,7 +1374,7 @@ const MARKERS_LOBBY = [
   { cat: "pnj", spr: true, icon: "nurse", x: 7, y: 5, name: "Infirmière" },
   { cat: "pnj", spr: true, icon: "gym_helper", x: 4, y: 9, dir: "right", name: "Guide" },
   { cat: "pnj", spr: true, icon: "cool_trainer_f", x: 5, y: 1, name: "Jeune femme" },
-  { cat: "pnj", spr: true, icon: "mart_guy", x: 0, y: 5, dir: "right", name: "Vendeur", shop: [["full_restore","Guérison",3000],["max_potion","Potion Max",2500],["full_heal","Total Soin",600],["revive","Rappel",1500],["max_elixer","Max Elixir",5500],["tm_hm","CT24 Tonnerre",8000],["tm_hm","CT04 Lance-Flamme",8000],["tm_hm","CT13 Laser Glace",8000],["tm_hm","CT26 Séisme",8000],["tm_hm","CT27 Abime",5000],["tm_hm","CT43 Piqué",5000],["tm_hm","CT47 Explosion",3000],["tm_hm","CT15 Ultralaser",6000]] },
+  { cat: "pnj", spr: true, icon: "mart_guy", x: 0, y: 5, dir: "right", name: "Vendeur", shop: [["full_restore","Guérison",3000],["max_potion","Potion Max",2500],["full_heal","Total Soin",600],["revive","Rappel",1500],["max_elixer","Max Elixir",5500],["tm_hm","CT24 Tonnerre",8000],["tm_hm","CT04 Lance-Flamme",8000],["tm_hm","CT13 Laser Glace",8000],["tm_hm","CT26 Séisme",8000],["tm_hm","CT43 Piqué",5000],["tm_hm","CT47 Explosion",3000],["tm_hm","CT15 Ultralaser",6000]] },
   { cat: "pnj", spr: true, icon: "cable_club_woman", x: 13, y: 6, name: "Hôtesse", cable: true },
   { cat: "pnj", spr: true, icon: "chansey", x: 8, y: 5, name: "Leveinard" },
   { cat: "warp", x: 7, y: 11, name: "Plateau Indigo", dx: 9, dy: 5, badge: "Sortie" },
@@ -1392,7 +1393,7 @@ const MARKERS_VPOKECENTER = [
   { cat: "warp", x: 3, y: 7, name: "Jadielle", dx: 23, dy: 25, badge: "Sortie" }
 ];
 const MARKERS_VMART = [
-  { cat: "pnj", spr: true, icon: "mart_guy", x: 0, y: 5, dir: "right", name: "Vendeur", give: ["oaks_parcel", "Colis Chen"], shop: [["poke_ball","Poké Ball",200],["antidote","Antidote",100],["old_rod","Canne",1000],["parlyz_heal","Anti-Para",200],["burn_heal","Anti-Brûle",250],["tm_hm","CT03 Danse-Lames",2000],["tm_hm","CT12 Pistolet a O",1000]] },
+  { cat: "pnj", spr: true, icon: "mart_guy", x: 0, y: 5, dir: "right", name: "Vendeur", give: ["oaks_parcel", "Colis Chen"], shop: [["poke_ball","Poké Ball",200],["antidote","Antidote",100],["old_rod","Canne",1000],["parlyz_heal","Anti-Para",200],["burn_heal","Anti-Brûle",250],["tm_hm","CT12 Pistolet a O",1000],["tm_hm","CT19 Frappe Atlas",3000],["tm_hm","CT27 Abime",5000]] },
   { cat: "pnj", spr: true, icon: "bug_catcher", x: 5, y: 5, name: "Gamin" },
   { cat: "pnj", spr: true, icon: "cool_trainer_m", x: 3, y: 3, name: "Homme" },
   { cat: "warp", x: 3, y: 7, name: "Jadielle", dx: 29, dy: 19, badge: "Sortie" }
@@ -1602,9 +1603,9 @@ const MARKERS_ARGCENTER = [
   { cat: "warp", x: 3, y: 7, name: "Argenta", dx: 13, dy: 25, badge: "Sortie" }
 ];
 /* Magasin d'Argenta (PewterMart.asm) : inventaire data/items/mart_inventories.asm
-   + item_prices.asm + tm_prices.asm (CT34, CT19). */
+   + item_prices.asm + tm_prices.asm (CT03, CT34). */
 const MARKERS_ARGMART = [
-  { cat: "pnj", spr: true, icon: "mart_guy", x: 0, y: 5, dir: "right", name: "Vendeur", shop: [["poke_ball", "Poké Ball", 200], ["potion", "Potion", 300], ["old_rod", "Canne", 1000], ["escape_rope", "Corde Sortie", 550], ["antidote", "Antidote", 100], ["burn_heal", "Anti-Brûle", 250], ["awakening", "Réveil", 200], ["parlyz_heal", "Anti-Para", 200], ["ether", "Huile", 1200], ["tm_hm", "CT34 Patience", 2000], ["tm_hm", "CT19 Frappe Atlas", 3000]] },
+  { cat: "pnj", spr: true, icon: "mart_guy", x: 0, y: 5, dir: "right", name: "Vendeur", shop: [["poke_ball", "Poké Ball", 200], ["potion", "Potion", 300], ["old_rod", "Canne", 1000], ["escape_rope", "Corde Sortie", 550], ["antidote", "Antidote", 100], ["burn_heal", "Anti-Brûle", 250], ["awakening", "Réveil", 200], ["parlyz_heal", "Anti-Para", 200], ["ether", "Huile", 1200], ["tm_hm", "CT34 Patience", 2000], ["tm_hm", "CT03 Danse-Lames", 2000]] },
   { cat: "pnj", spr: true, icon: "bug_catcher", x: 3, y: 3, name: "Gamin" },
   { cat: "pnj", spr: true, icon: "black_hair_boy_2", x: 5, y: 5, name: "Homme" },
   { cat: "warp", x: 3, y: 7, name: "Argenta", dx: 23, dy: 17, badge: "Sortie" }
@@ -1634,14 +1635,14 @@ const MARKERS_ARGMUS1F = [
   { cat: "warp", x: 7, y: 9, name: "Musée E1 (Argenta)", dx: 7, dy: 9, badge: "E1" }
 ];
 /* Musée d'Argenta 2F (PewterMuseum2F.asm) : la fille donne un Super Bonbon,
-   CT12 Pistolet à O au sol. */
+   CT12 Pistolet a O au sol. */
 const MARKERS_ARGMUS2F = [
   { cat: "pnj", spr: true, icon: "youngster", x: 1, y: 8, name: "Gamin" },
   { cat: "pnj", spr: true, icon: "old_person", x: 9, y: 4, name: "Personne âgée" },
   { cat: "pnj", spr: true, icon: "oak_aide", x: 7, y: 7, name: "Assistant Prof. Chen" },
   { cat: "pnj", spr: true, icon: "brunette_girl", x: 3, y: 2, name: "Fille", give: ["rare_candy", "Super Bonbon"] },
   { cat: "pnj", spr: true, icon: "worker", x: 4, y: 2, dir: "down", name: "Ouvrier" },
-  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 12, y: 9, name: "CT12 Pistolet à O" },
+  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 12, y: 9, name: "CT12 Pistolet a O" },
   { cat: "warp", x: 7, y: 9, name: "Musée (Argenta)", dx: 7, dy: 9, badge: "RDC" }
 ];
 /* Maison du Nidoran♂ (PewterNidoranHouse.asm). */
@@ -1733,13 +1734,13 @@ const MARKERS_ROUTE3 = [
   { cat: "pnj", spr: true, icon: "black_hair_boy_2", x: 57, y: 11, name: "Homme" }
 ];
 /* Route 4 (Route4.asm) : 1 PNJ, 1 dresseuse (protège la Pierre Lune cachée),
-   1 objet au sol (CT03 DanseLm, typo exacte du jeu), 2 objets cachés (Super
+   1 objet au sol (CT03 Danse-Lames), 2 objets cachés (Super
    Ball, Pierre Lune) ; 4 portes vers le Mont Sélénite : Centre Pokémon,
    1F, SS1, Aire de repos. */
 const MARKERS_ROUTE4 = [
   { cat: "pnj", spr: true, icon: "cool_trainer_f", x: 9, y: 8, name: "Jeune femme" },
   { cat: "trainer", spr: true, icon: "lass", x: 70, y: 2, name: "Fillette", team: [["parasect", "Parasect", 30], ["gloom", "Ortide", 30], ["parasect", "Parasect", 30]] },
-  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 53, y: 4, name: "CT03 DanseLm" },
+  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 53, y: 4, name: "CT03 Danse-Lames" },
   { cat: "hidden", tipIcon: "great_ball", x: 61, y: 15, name: "Super Ball" },
   { cat: "hidden", tipIcon: "moon_stone", x: 64, y: 2, name: "Pierre Lune" },
   { cat: "warp", x: 11, y: 5, name: "Centre Pokémon Mont Sélénite", dx: 3, dy: 7, badge: "Pokécentre" },
@@ -1788,7 +1789,7 @@ const MARKERS_MOONB1F = [
 ];
 /* Mont Sélénite SS2 (MountMoonB2F.asm) : l'Intéllo bloque le choix du
    fossile (SPRITE_DOME « Fossile Dôme », SPRITE_OMANYTE « Amonita ») ; 4 Rockets,
-   2 objets au sol (PV Plus, CT01 « UltiPng » — typo exacte du jeu), 2 objets
+   2 objets au sol (PV Plus, CT01 Ultimapoing), 2 objets
    cachés (Pierre Lune, Huile) et 4 échelles vers le SS1. */
 const MARKERS_MOONB2F = [
   { cat: "trainer", spr: true, icon: "nerd", x: 12, y: 8, dir: "right", name: "Intéllo", team: [["grimer", "Tadmorv", 12], ["voltorb", "Voltorbe", 12], ["magnemite", "Magnéti", 12]], give: ["dome", "Fossile au choix : Dôme ou Nautile"] },
@@ -1799,7 +1800,7 @@ const MARKERS_MOONB2F = [
   { cat: "pnj", spr: true, icon: "dome", x: 12, y: 6, name: "Fossile Dôme" },
   { cat: "pnj", spr: true, icon: "omanyte", x: 13, y: 6, name: "Amonita" },
   { cat: "item", spr: true, icon: "ball", tipIcon: "hp_up", ballMini: true, x: 25, y: 21, name: "PV Plus" },
-  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 29, y: 5, name: "CT01 UltiPng" },
+  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 29, y: 5, name: "CT01 Ultimapoing" },
   { cat: "hidden", tipIcon: "moon_stone", x: 17, y: 16, name: "Pierre Lune" },
   { cat: "hidden", tipIcon: "ether", x: 33, y: 9, name: "Huile" },
   { cat: "warp", x: 25, y: 9, name: "Mont Sélénite SS1", dx: 17, dy: 11, badge: "SS1" },
@@ -1835,7 +1836,7 @@ const MARKERS_MOONPC = [
 /* Marqueurs d'Azuria (data/maps/objects/CeruleanCity.asm) : le rival (3e duel,
    caché en jeu jusqu'au script de la carte, affiché comme les autres rivaux ;
    COMBATS_SCRIPTES -> OPP_RIVAL1), le Rocket qui garde la maison cambriolée et
-   donne CT28 Tunnel après sa défaite, 2 gardes du Magasin de vélos, marchand
+   donne CS06 Tunnel après sa défaite, 2 gardes du Magasin de vélos, marchand
    ambulant et son Rhinocorne, Flagadoss ; 2 objets cachés (hidden_objects.asm,
    format y,x : Super Bonbon 15,8, Rappel Max 6,31) et 11 portes dont la porte
    arrière de la maison cambriolée et les deux entrées de la Maison des Badges ;
@@ -1843,7 +1844,7 @@ const MARKERS_MOONPC = [
    (24,17)). */
 const MARKERS_AZURIA = [
   { cat: "trainer", spr: true, icon: "blue", x: 20, y: 2, hs: "cache", name: "Rival", team: [["pidgeotto", "Roucoups", 18], ["abra", "Abra", 15], ["rattata", "Rattata", 15], [["squirtle", "Carapuce", 17], ["bulbasaur", "Bulbizarre", 17], ["charmander", "Salamèche", 17]]] },
-  { cat: "trainer", spr: true, icon: "rocket", x: 30, y: 8, name: "Rocket", team: [["machop", "Machoc", 17], ["drowzee", "Soporifik", 17]], give: ["tm_hm", "CT28 Tunnel"] },
+  { cat: "trainer", spr: true, icon: "rocket", x: 30, y: 8, name: "Rocket", team: [["machop", "Machoc", 17], ["drowzee", "Soporifik", 17]], give: ["tm_hm", "CS06 Tunnel"] },
   { cat: "pnj", spr: true, icon: "cool_trainer_m", x: 31, y: 20, name: "Homme" },
   { cat: "pnj", spr: true, icon: "black_hair_boy_2", x: 15, y: 18, name: "Homme" },
   { cat: "pnj", spr: true, icon: "black_hair_boy_2", x: 9, y: 21, name: "Homme" },
@@ -1895,7 +1896,7 @@ const MARKERS_AZURPC = [
   { cat: "pnj", spr: true, icon: "cable_club_woman", x: 11, y: 2, name: "Hôtesse", cable: true },
   { cat: "warp", x: 3, y: 7, name: "Azuria", dx: 19, dy: 17, badge: "Sortie" }
 ];
-/* Arène d'Azuria (CeruleanGym.asm) : Ondine (Badge Cascade, donne CT11 BulleDo ;
+/* Arène d'Azuria (CeruleanGym.asm) : Ondine (Badge Cascade, donne CT11 Bulles d'O ;
    apprend Hydrocanon à un Tortank après la Ligue, scripts/CeruleanGym.asm),
    Dresseur jr♀ et Nageur (OPP_MISTY/JR_TRAINER_F/SWIMMER 1,
    data/battle/trainer_parties.asm). Revanche d'Ondine après la Ligue
@@ -1904,7 +1905,7 @@ const MARKERS_AZURPC = [
    de vraie eau ($14), les trois cannes y pêchent (CERULEAN_GYM ->
    FishingGroup3, $47 & 3 = 3), aucune rencontre sauvage (NoMons). */
 const MARKERS_AZURGYM = [
-  { cat: "trainer", spr: true, icon: "misty", x: 5, y: 3, dir: "down", name: "Ondine", team: [["psyduck", "Psykokwak", 19], ["goldeen", "Poissirène", 19], ["starmie", "Staross", 20]], give: ["tm_hm", "CT11 BulleDo"],
+  { cat: "trainer", spr: true, icon: "misty", x: 5, y: 3, dir: "down", name: "Ondine", team: [["psyduck", "Psykokwak", 19], ["goldeen", "Poissirène", 19], ["starmie", "Staross", 20]], give: ["tm_hm", "CT11 Bulles d'O"],
     spoil2: true, team2: [["kingler", "Krabboss", 64], ["golduck", "Akwakwak", 65], ["lapras", "Lokhlass", 64], ["blastoise", "Tortank", 64], ["vaporeon", "Aquali", 64], ["starmie", "Staross", 65]] },
   { cat: "trainer", spr: true, icon: "cool_trainer_f", x: 2, y: 4, dir: "right", name: "Lily", team: [["horsea", "Hypotrempe", 18], ["goldeen", "Poissirène", 18]] },
   { cat: "trainer", spr: true, icon: "swimmer_f", x: 1, y: 8, dir: "right", name: "Daisy", team: [["seel", "Otaria", 19], ["marill", "Marill", 19]] },
@@ -1922,9 +1923,9 @@ const MARKERS_BIKESHOP = [
   { cat: "warp", x: 2, y: 7, name: "Azuria", dx: 13, dy: 25, badge: "Sortie" }
 ];
 /* Magasin d'Azuria (CeruleanMart.asm) : inventaire data/items/mart_inventories.asm
-   + item_prices.asm + tm_prices.asm (CT11 BulleDo, CT10 Damoclè). */
+   + item_prices.asm + tm_prices.asm (CT10 Damoclès, CT30 Cyclone, CT11 Bulles d'O). */
 const MARKERS_AZURMART = [
-  { cat: "pnj", spr: true, icon: "mart_guy", x: 0, y: 5, dir: "right", name: "Vendeur", shop: [["poke_ball", "Poké Ball", 200], ["potion", "Potion", 300], ["old_rod", "Canne", 1000], ["escape_rope", "Corde Sortie", 550], ["repel", "Repousse", 350], ["antidote", "Antidote", 100], ["burn_heal", "Anti-Brûle", 250], ["awakening", "Réveil", 200], ["parlyz_heal", "Anti-Para", 200], ["tm_hm", "CT11 BulleDo", 2000], ["tm_hm", "CT10 Damoclè", 4000]] },
+  { cat: "pnj", spr: true, icon: "mart_guy", x: 0, y: 5, dir: "right", name: "Vendeur", shop: [["poke_ball", "Poké Ball", 200], ["potion", "Potion", 300], ["old_rod", "Canne", 1000], ["escape_rope", "Corde Sortie", 550], ["repel", "Repousse", 350], ["antidote", "Antidote", 100], ["burn_heal", "Anti-Brûle", 250], ["awakening", "Réveil", 200], ["parlyz_heal", "Anti-Para", 200], ["tm_hm", "CT10 Damoclès", 4000], ["tm_hm", "CT30 Cyclone", 1000], ["tm_hm", "CT11 Bulles d'O", 2000]] },
   { cat: "pnj", spr: true, icon: "cool_trainer_m", x: 3, y: 4, name: "Homme" },
   { cat: "pnj", spr: true, icon: "lass", x: 6, y: 2, name: "Jeune femme" },
   { cat: "warp", x: 3, y: 7, name: "Azuria", dx: 25, dy: 25, badge: "Sortie" }
@@ -1972,13 +1973,13 @@ const MARKERS_ROUTE24 = [
   { cat: "trainer", spr: true, icon: "youngster", x: 11, y: 23, dir: "left", name: "TopDresseur♂ n°3", team: [["butterfree", "Papilusion", 13], ["beedrill", "Dardargnan", 13]] },
   { cat: "trainer", spr: true, icon: "cool_trainer_f", x: 10, y: 26, dir: "right", name: "TopDresseur♀ n°2", team: [["jigglypuff", "Rondoudou", 15], ["oddish", "Mystherbe", 15]] },
   { cat: "trainer", spr: true, icon: "youngster", x: 11, y: 29, dir: "left", name: "TopDresseur♂ n°4", team: [["diglett", "Taupiqueur", 15], ["psyduck", "Psykokwak", 15]] },
-  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 10, y: 3, name: "CT45 CageEcl" },
+  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 10, y: 3, name: "CT45 Cage-Eclair" },
   { cat: "pnj", spr: true, icon: "cool_trainer_m", x: 6, y: 2, dir: "down", name: "Damien" },
   { cat: "pnj", spr: true, icon: "charmander", x: 7, y: 2, dir: "down", name: "Salamèche de Damien" }
 ];
 /* Route 25 (data/maps/objects/Route25.asm, rework Cap Azuréen 675bc8e9) :
    8 dresseurs du chemin (la Fillette au Mélofée a déménagé au Cap Azuréen),
-   CT19 FrappAt (TM19_SEISMIC_TOSS, (22,2)), 1 objet caché (Elixir,
+   CT19 Frappe Atlas (TM19_SEISMIC_TOSS, (22,2)), 1 objet caché (Elixir,
    data/items/hidden_objects.asm Route25HiddenObjects $02,$0a, format y,x :
    y=2,x=10 ; l'ancienne Huile y=5,x=54 a disparu avec le raccourcissement
    de la carte) ; la Villa Léo n'est plus sur la route : elle est au Cap
@@ -1992,7 +1993,7 @@ const MARKERS_ROUTE25 = [
   { cat: "trainer", spr: true, icon: "hiker", x: 8, y: 4, dir: "right", name: "Montagnard n°1", team: [["machop", "Machoc", 16], ["geodude", "Racaillou", 16]] },
   { cat: "trainer", spr: true, icon: "hiker", x: 23, y: 9, dir: "up", name: "Montagnard n°2", team: [["geodude", "Racaillou", 15], ["zubat", "Nosferapti", 15], ["machop", "Machoc", 15], ["geodude", "Racaillou", 15]] },
   { cat: "trainer", spr: true, icon: "hiker", x: 13, y: 7, dir: "right", name: "Montagnard n°3", team: [["onix", "Onix", 18]] },
-  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 22, y: 2, name: "CT19 FrappAt" },
+  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 22, y: 2, name: "CT19 Frappe Atlas" },
   { cat: "hidden", tipIcon: "elixer", x: 10, y: 2, name: "Elixir" },
 ];
 /* Villa Léo (data/maps/objects/BillsHouse.asm, scripts/BillsHouse.asm) :
@@ -2053,7 +2054,7 @@ const MARKERS_CERULEANCAPE = [
   { cat: "warp", x: 11, y: 3, name: "Villa Léo", dx: 2, dy: 7, badge: "Léo" }
 ];
 
-/* Route 9 (data/maps/objects/Route9.asm) : 9 dresseurs, CT30 Télépor
+/* Route 9 (data/maps/objects/Route9.asm) : 9 dresseurs, CT30 Cyclone
    (TM30_TELEPORT), l'ouvrier de chantier non-dresseur remplace le buisson
    Coupe bloquant du jeu d'origine (commentaire joenote du dépôt) ; « Albert »
    est nommé dans trainer_parties.asm (Dresseur jr♂ n°5 de la classe, équipe
@@ -2073,7 +2074,7 @@ const MARKERS_ROUTE9 = [
   { cat: "pnj", spr: true, icon: "sandshrew", x: 23, y: 4, dir: "down", name: "Sabelette d'Albert" },
   { cat: "trainer", spr: true, icon: "hiker", x: 45, y: 17, dir: "right", name: "Montagnard n°3", team: [["machop", "Machoc", 23], ["onix", "Onix", 23]] },
   { cat: "trainer", spr: true, icon: "bug_catcher", x: 40, y: 10, dir: "right", name: "Scout n°2", team: [["venonat", "Mimitoss", 23], ["pinsir", "Scarabrute", 23]] },
-  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 10, y: 17, name: "CT30 Télépor" },
+  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 10, y: 17, name: "CT30 Cyclone" },
   { cat: "pnj", spr: true, icon: "worker", x: 5, y: 10, name: "Ouvrier" },
   { cat: "hidden", tipIcon: "ether", x: 14, y: 9, name: "Huile" }
 ];
@@ -2213,7 +2214,7 @@ const MARKERS_RTB1F = [
 ];
 /* Centrale 1F (PowerPlant1F.asm) : 7 faux objets — 6 Voltorbe n. 40 et
    1 Electrode n. 43 (catégorie dresseur, icône ball ; PowerPlant1FHS tout
-   Show -> visibles) ; 4 objets au sol (Carbone, CT25 FatalFo, CT33 Protect,
+   Show -> visibles) ; 4 objets au sol (Carbone, CT25 Fatal-Foudre, CT33 Protection,
    Peau Métal) ; 1 objet caché (Max Elixir, hidden_objects.asm y=1 x=38) ;
    2 entrées sud vers la Route 10, escalier nord vers le 2F (23,1).
    Rencontres : PowerPlantMons (partagé 1F/2F). */
@@ -2226,8 +2227,8 @@ const MARKERS_PP1F = [
   { cat: "trainer", spr: true, icon: "ball", tipIcon: "front_voltorb", x: 37, y: 20, name: "Voltorbe", team: [["voltorb", "Voltorbe", 40]] },
   { cat: "trainer", spr: true, icon: "ball", tipIcon: "front_electrode", x: 25, y: 6, name: "Electrode", team: [["electrode", "Electrode", 43]] },
   { cat: "item", spr: true, icon: "ball", tipIcon: "carbos", ballMini: true, x: 7, y: 13, name: "Carbone" },
-  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 26, y: 20, name: "CT25 FatalFo" },
-  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 20, y: 20, name: "CT33 Protect" },
+  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 26, y: 20, name: "CT25 Fatal-Foudre" },
+  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 20, y: 20, name: "CT33 Protection" },
   { cat: "item", spr: true, icon: "ball", tipIcon: "metal_coat", ballMini: true, x: 21, y: 2, name: "Peau Métal" },
   { cat: "hidden", tipIcon: "max_elixer", x: 38, y: 1, name: "Max Elixir" },
   { cat: "warp", x: 4, y: 23, name: "Route 10", dx: 8, dy: 45, badge: "Sortie" },
@@ -2264,7 +2265,7 @@ const MARKERS_LPCCR = [
    homme (offre un Rappel avant le sauvetage de Fuji, une Pépite 5000 P$
    après) ; 2 portes vers Lavanville (15,13). NoHS. */
 const MARKERS_LMART = [
-  { cat: "pnj", spr: true, icon: "mart_guy", x: 0, y: 5, dir: "right", name: "Vendeur", shop: [["great_ball", "Super Ball", 600], ["super_potion", "Super Potion", 700], ["revive", "Rappel", 1500], ["super_repel", "Superepousse", 500], ["antidote", "Antidote", 100], ["burn_heal", "Anti-Brûle", 250], ["ice_heal", "AntiGel", 250], ["parlyz_heal", "Anti-Para", 200], ["max_ether", "Huile Max", 2000], ["tm_hm", "CT44 Repos", 2000], ["tm_hm", "CT42 BallOmb", 5000], ["tm_hm", "CT14 Blizzar", 5000], ["tm_hm", "CT17 Sacrifi", 3000]] },
+  { cat: "pnj", spr: true, icon: "mart_guy", x: 0, y: 5, dir: "right", name: "Vendeur", shop: [["great_ball", "Super Ball", 600], ["super_potion", "Super Potion", 700], ["revive", "Rappel", 1500], ["super_repel", "Superepousse", 500], ["antidote", "Antidote", 100], ["burn_heal", "Anti-Brûle", 250], ["ice_heal", "AntiGel", 250], ["parlyz_heal", "Anti-Para", 200], ["max_ether", "Huile Max", 2000], ["tm_hm", "CT44 Repos", 2000], ["tm_hm", "CT42 Ball'Ombre", 5000], ["tm_hm", "CT14 Blizzard", 5000], ["tm_hm", "CT17 Sacrifice", 3000]] },
   { cat: "pnj", spr: true, icon: "balding_guy", x: 3, y: 4, name: "Homme" },
   { cat: "pnj", spr: true, icon: "cool_trainer_m", x: 7, y: 2, name: "Homme", scripted: true },
   { cat: "warp", x: 3, y: 7, name: "Lavanville", dx: 15, dy: 13, badge: "Sortie" }
@@ -2567,13 +2568,13 @@ const MARKERS_R12GATE1F = [
 ];
 
 /* Porte Route 12, 2F (data/maps/objects/Route12Gate2F.asm) : une
-   jumelle (3,4) offre la CT39 Météore (« Les cendres de mes Pokémon sont dans
+   jumelle (3,4) offre la CT39 Météores (« Les cendres de mes Pokémon sont dans
    la Tour Pokémon ») ; les jumelles interactives (hidden_objects.asm (1,2))
    regardent vers le Nord : elles montrent la Centrale puis la photo d'album
    Electhor (marqueur photo (1,2), cf MARKERS_PHOTOS) ; le panneau (6,2)
    reste une « place » (Lavania) sans marqueur. NoHS, aucune rencontre. */
 const MARKERS_R12GATE2F = [
-  { cat: "pnj", spr: true, icon: "brunette_girl", x: 3, y: 4, name: "Fille", give: ["tm_hm", "CT39 Météore"], scripted: true },
+  { cat: "pnj", spr: true, icon: "brunette_girl", x: 3, y: 4, name: "Fille", give: ["tm_hm", "CT39 Météores"], scripted: true },
   { cat: "warp", x: 7, y: 7, name: "Porte Route 12", dx: 8, dy: 6, badge: "RDC" }
 ];
 
@@ -2695,21 +2696,21 @@ const MARKERS_SGYM = [
    data/items/mart_inventories.asm, item_prices.asm, tm_prices.asm) :
    vendeur derrière le comptoir (0,5) : Super Ball 600, Hyper Potion 1500,
    Max Repousse 700, Corde Sortie 550, Guérison 600, Rappel 1500, Elixir
-   3000, CT31 Copie 2000, CT30 Télépor 3000, CT35 Métrono 4000, CT46
-   Vibrobs 5000, CT50 Clonage 4000, CT29 Psyko 8000 ; un jeune homme (4,2)
+   3000, CT31 Copie 2000, CT35 Métronome 4000, CT46
+   Vibrobs 5000, CT50 Clonage 2000, CT29 Psyko 8000 ; un jeune homme (4,2)
    et une cliente (6,5). NoHS, aucune rencontre. */
 const MARKERS_SMART = [
-  { cat: "pnj", spr: true, icon: "mart_guy", x: 0, y: 5, dir: "right", name: "Vendeur", shop: [["great_ball", "Super Ball", 600], ["hyper_potion", "Hyper Potion", 1500], ["max_repel", "Max Repousse", 700], ["escape_rope", "Corde Sortie", 550], ["full_heal", "Guérison", 600], ["revive", "Rappel", 1500], ["elixer", "Elixir", 3000], ["tm_hm", "CT31 Copie", 2000], ["tm_hm", "CT30 Télépor", 3000], ["tm_hm", "CT35 Métrono", 4000], ["tm_hm", "CT46 Vibrobs", 5000], ["tm_hm", "CT50 Clonage", 4000], ["tm_hm", "CT29 Psyko", 8000]] },
+  { cat: "pnj", spr: true, icon: "mart_guy", x: 0, y: 5, dir: "right", name: "Vendeur", shop: [["great_ball", "Super Ball", 600], ["hyper_potion", "Hyper Potion", 1500], ["max_repel", "Max Repousse", 700], ["escape_rope", "Corde Sortie", 550], ["full_heal", "Guérison", 600], ["revive", "Rappel", 1500], ["elixer", "Elixir", 3000], ["tm_hm", "CT31 Copie", 2000], ["tm_hm", "CT35 Métronome", 4000], ["tm_hm", "CT46 Vibrobscur", 5000], ["tm_hm", "CT50 Clonage", 2000], ["tm_hm", "CT29 Psyko", 8000]] },
   { cat: "pnj", spr: true, icon: "black_hair_boy_2", x: 4, y: 2, name: "Homme" },
   { cat: "pnj", spr: true, icon: "cool_trainer_f", x: 6, y: 5, name: "Jeune femme" },
   { cat: "warp", x: 3, y: 7, name: "Safrania", dx: 25, dy: 11, badge: "Sortie" }
 ];
 
 /* Maison de Mr. Psy (data/maps/objects/SaffronMrPsychicsHouse.asm +
-   scripts/SaffronMrPsychicsHouse.asm) : M. Psy (5,3) donne la CT46
-   Vibrobs (Vibrobscur). NoHS, aucune rencontre. */
+   scripts/SaffronMrPsychicsHouse.asm) : M. Psy (5,3) donne la CS07
+   Téléport. NoHS, aucune rencontre. */
 const MARKERS_MPSY = [
-  { cat: "pnj", spr: true, icon: "fisher_master", x: 5, y: 3, dir: "left", name: "M. Psy", give: ["tm_hm", "CT46 Vibrobs"], scripted: true },
+  { cat: "pnj", spr: true, icon: "fisher_master", x: 5, y: 3, dir: "left", name: "M. Psy", give: ["tm_hm", "CS07 Téléport"], scripted: true },
   { cat: "warp", x: 2, y: 7, name: "Safrania", dx: 29, dy: 29, badge: "Sortie" }
 ];
 
@@ -2783,14 +2784,14 @@ const MARKERS_PENSION = [
 
 /* Sylphe SARL, 2F (data/maps/objects/SaffronSilphCo2F.asm +
    data/battle/trainer_parties.asm) : une femme kimono (10,1) donne la
-   CT36 Destruc ; Rocket n°19 (Ossatueur/Nosferalto 39) et n°20
+   CT36 Destruction ; Rocket n°19 (Ossatueur/Nosferalto 39) et n°20
    (Nosferalto/Rattatac/Nosferalto/Scarabrute 35) ; Scientifiques n°1
    (Grotadmorv/Smogogo/Porygon/Smogogo 37) et n°2 (Magnéton/Electrode/
    Magnéton 38) ; escaliers vers le 1F (24,0) et le 3F (26,0), ascenseur
    (20,0), téléporteurs vers 3F (3,3), 8F (13,3)/(27,15) et 6F (9,15).
    NoHS, aucune rencontre. */
 const MARKERS_SYLPH2F = [
-  { cat: "pnj", spr: true, icon: "kimonowoman", x: 10, y: 1, dir: "up", name: "Femme", give: ["tm_hm", "CT36 Destruc"], scripted: true },
+  { cat: "pnj", spr: true, icon: "kimonowoman", x: 10, y: 1, dir: "up", name: "Femme", give: ["tm_hm", "CT36 Destruction"], scripted: true },
   { cat: "trainer", spr: true, icon: "rocket", x: 16, y: 11, dir: "up", name: "Rocket n°19", team: [["marowak", "Ossatueur", 39], ["golbat", "Nosferalto", 39]] },
   { cat: "trainer", spr: true, icon: "rocket", x: 24, y: 7, dir: "up", name: "Rocket n°20", team: [["golbat", "Nosferalto", 35], ["raticate", "Rattatac", 35], ["golbat", "Nosferalto", 35], ["pinsir", "Scarabrute", 35]] },
   { cat: "trainer", spr: true, icon: "oak_aide", x: 5, y: 12, dir: "down", name: "Scientifique n°1", team: [["muk", "Grotadmorv", 37], ["weezing", "Smogogo", 37], ["porygon", "Porygon", 37], ["weezing", "Smogogo", 37]] },
@@ -2853,7 +2854,7 @@ const MARKERS_SYLPH4F = [
 /* Sylphe SARL, 5F (data/maps/objects/SaffronSilphCo5F.asm) : Lokhlass
    posé (13,9) ; Rocket n°24 (Tauros 40) et n°25 (Hypnomade 41) ;
    Scientifique n°5 (Magnéton/Porygon/Smogogo/Magnéti 36) ; Jongleur
-   (Kadabra/M.Mime 37) ; CT09 Bélier (2,13), Protéine (4,6) et Carte
+   (Kadabra/M.Mime 37) ; CT09 Belier (2,13), Protéine (4,6) et Carte
    (14,15) ; Elixir caché (12,3, hidden_objects.asm) ; escaliers vers 4F
    (26,0) et 6F (24,0), ascenseur (20,0), warps (11,5)/(3,15) -> 3F,
    (27,3) -> 7F, (9,15) -> 9F. NoHS, aucune rencontre. */
@@ -2863,7 +2864,7 @@ const MARKERS_SYLPH5F = [
   { cat: "trainer", spr: true, icon: "oak_aide", x: 8, y: 3, dir: "right", name: "Scientifique n°5", team: [["magneton", "Magnéton", 36], ["porygon", "Porygon", 36], ["weezing", "Smogogo", 36], ["magnemite", "Magnéti", 36]] },
   { cat: "trainer", spr: true, icon: "juggler", x: 18, y: 10, dir: "up", name: "Jongleur", team: [["kadabra", "Kadabra", 37], ["mr_mime", "M.Mime", 37]] },
   { cat: "trainer", spr: true, icon: "rocket", x: 28, y: 4, dir: "up", name: "Rocket n°25", team: [["hypno", "Hypnomade", 41]] },
-  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 2, y: 13, name: "CT09 Bélier" },
+  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 2, y: 13, name: "CT09 Belier" },
   { cat: "item", spr: true, icon: "ball", tipIcon: "protein", ballMini: true, x: 4, y: 6, name: "Protéine" },
   { cat: "item", spr: true, icon: "ball", tipIcon: "card_key", ballMini: true, x: 14, y: 15, name: "Carte" },
   { cat: "hidden", tipIcon: "elixer", x: 12, y: 3, name: "Elixir" },
@@ -2909,7 +2910,7 @@ const MARKERS_SYLPH6F = [
    Roucarnage 43 puis Caninos/Léviator/Nidorino 44-43, Alakazam 44 et
    starter adverse 46 ; équipes éclatées par starter du joueur,
    comme la Ligue) annonce le duel du 11F ; Calcium (1,9),
-   CT04 LancFla (24,11) ; escaliers vers 6F (22,0) et 8F (16,0),
+   CT04 Lance-Flamme (24,11) ; escaliers vers 6F (22,0) et 8F (16,0),
    ascenseur (18,0), warps (5,3) -> 3F, (5,7) -> 11F, (21,15) -> 5F.
    NoHS, aucune rencontre. */
 const MARKERS_SYLPH7F = [
@@ -2931,7 +2932,7 @@ const MARKERS_SYLPH7F = [
     ["Starter Carapuce", [["pidgeot", "Roucarnage", 43], ["gyarados", "Léviator", 44], ["growlithe", "Caninos", 43], ["alakazam", "Alakazam", 44], ["venusaur", "Florizarre", 46]]]
   ] },
   { cat: "item", spr: true, icon: "ball", tipIcon: "calcium", ballMini: true, x: 1, y: 9, name: "Calcium" },
-  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 24, y: 11, name: "CT04 LancFla" },
+  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 24, y: 11, name: "CT04 Lance-Flamme" },
   { cat: "warp", x: 16, y: 0, name: "Sylphe SARL E7", dx: 14, dy: 0, badge: "E7" },
   { cat: "warp", x: 22, y: 0, name: "Sylphe SARL E5", dx: 16, dy: 0, badge: "E5" },
   { cat: "warp", x: 18, y: 0, name: "Ascenseur Sylphe", dx: 1, dy: 3, badge: "ASC" },
@@ -3176,7 +3177,7 @@ const MARKERS_VMFAN = [
    Anti-Para, Repousse et 4 CT (prix tm_prices.asm, nibbles en milliers).
    NoHS ; aucune rencontre. */
 const MARKERS_VMMART = [
-  { cat: "pnj", spr: true, icon: "mart_guy", x: 0, y: 5, dir: "right", name: "Vendeur", shop: [["poke_ball", "Poké Ball", 200], ["super_potion", "Super Potion", 700], ["ice_heal", "AntiGel", 250], ["awakening", "Réveil", 200], ["parlyz_heal", "Anti-Para", 200], ["repel", "Repousse", 350], ["tm_hm", "CT25 Fatal-Foudre", 5000], ["tm_hm", "CT45 Cage-Éclair", 2000], ["tm_hm", "CT02 Coupe-Vent", 2000], ["tm_hm", "CT28 Tunnel", 2000]] },
+  { cat: "pnj", spr: true, icon: "mart_guy", x: 0, y: 5, dir: "right", name: "Vendeur", shop: [["poke_ball", "Poké Ball", 200], ["super_potion", "Super Potion", 700], ["ice_heal", "AntiGel", 250], ["awakening", "Réveil", 200], ["parlyz_heal", "Anti-Para", 200], ["repel", "Repousse", 350], ["tm_hm", "CT02 Coupe-vent", 2000], ["tm_hm", "CT21 Méga-Sangsue", 3000], ["tm_hm", "CT25 Fatal-Foudre", 5000], ["tm_hm", "CT45 Cage-Eclair", 2000], ["tm_hm", "CT28 Onde de Choc", 3000]] },
   { cat: "pnj", spr: true, icon: "cool_trainer_m", x: 5, y: 6, name: "Homme" },
   { cat: "pnj", spr: true, icon: "cool_trainer_f", x: 3, y: 3, name: "Jeune femme" },
   { cat: "warp", x: 3, y: 7, name: "Carmin sur Mer", dx: 23, dy: 13, badge: "Sortie" }
@@ -4629,7 +4630,7 @@ const MARKERS_SSA1F = [
 ];
 /* Cabines du 1er pont (SSAnne1FRooms.asm) : 4 dresseurs (GentlemanData 1-2,
    YoungsterData 7, LassData 10) ; Grodoudou apprivoisé (3,11, « Grodoudou:
-   Gro! ») ; CT08 Plaquag au sol (12,15, orthographe exacte du hack). */
+   Gro! ») ; CT08 Plaquage au sol (12,15, orthographe exacte du hack). */
 const MARKERS_SSA1FR = [
   { cat: "trainer", spr: true, icon: "gentleman", x: 2, y: 3, dir: "left", name: "Gentleman", team: [["growlithe", "Caninos", 18], ["growlithe", "Caninos", 18]] },
   { cat: "trainer", spr: true, icon: "gentleman", x: 11, y: 4, dir: "up", name: "Gentleman", team: [["nidoranm", "Nidoran♂", 19], ["nidoranf", "Nidoran♀", 19]] },
@@ -4640,7 +4641,7 @@ const MARKERS_SSA1FR = [
   { cat: "pnj", spr: true, icon: "little_girl", x: 2, y: 11, dir: "down", name: "Gamine" },
   { cat: "pnj", spr: true, icon: "wigglytuff", x: 3, y: 11, dir: "down", name: "Grodoudou" },
   { cat: "pnj", spr: true, icon: "girl", x: 10, y: 13, dir: "right", name: "Fillette" },
-  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 12, y: 15, name: "CT08 Plaquag" },
+  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 12, y: 15, name: "CT08 Plaquage" },
   { cat: "pnj", spr: true, icon: "gentleman", x: 21, y: 13, name: "Gentleman" },
   { cat: "warp", x: 0, y: 0, name: "L'Océane (1er pont)", dx: 31, dy: 8, badge: "RDC" },
   { cat: "warp", x: 10, y: 0, name: "L'Océane (1er pont)", dx: 23, dy: 8, badge: "RDC" },
@@ -4801,7 +4802,7 @@ const MARKERS_CCITY = [
   { cat: "pnj", spr: true, icon: "old_person", x: 11, y: 28, name: "Personne âgée" },
   { cat: "pnj", spr: true, icon: "girl", x: 16, y: 18, name: "Fillette" },
   { cat: "pnj", spr: true, icon: "old_person", x: 25, y: 22, name: "Personne âgée" },
-  { cat: "pnj", spr: true, icon: "old_person", x: 22, y: 16, dir: "down", name: "Personne âgée", scripted: true, give: ["tm_hm", "CT37 BombBeu"] },
+  { cat: "pnj", spr: true, icon: "old_person", x: 22, y: 16, dir: "down", name: "Personne âgée", scripted: true, give: ["tm_hm", "CT37 Bomb-Beurk"] },
   { cat: "pnj", spr: true, icon: "fat_guy", x: 32, y: 12, dir: "left", name: "Bonhomme" },
   { cat: "pnj", spr: true, icon: "polywrath", x: 30, y: 12, dir: "right", name: "Tartard", scripted: true },
   { cat: "pnj", spr: true, icon: "rocket", x: 32, y: 29, name: "Rocket" },
@@ -4834,14 +4835,14 @@ const MARKERS_CPC = [
   { cat: "pnj", spr: true, icon: "cable_club_woman", x: 11, y: 2, dir: "down", name: "Hôtesse", cable: true },
   { cat: "warp", x: 3, y: 7, name: "Céladopole", dx: 41, dy: 9, badge: "Sortie" }
 ];
-/* Arène de Céladopole (Erika) : 7 dresseurs + la Championne ; elle donne la CT21.
+/* Arène de Céladopole (Erika) : 7 dresseurs + la Championne ; elle donne la CT41.
    Les statues de l'arène ne sont pas des marqueurs (règle du mobilier).
    Revanche d'Erika après la Ligue (ErikaData n. 64-65 ; 2e duel
-   spoil, même PNJ, la CT21 reste visible). */
+   spoil, même PNJ, la CT41 reste visible). */
 const MARKERS_CGYM = [
   { cat: "trainer", spr: true, icon: "erika", x: 4, y: 3, dir: "down", name: "Erika", scripted: true,
     team: [["tangela", "Saquedeneu", 33], ["victreebel", "Empiflor", 34], ["venusaur", "Florizarre", 33], ["exeggutor", "Noadkoko", 34], ["vileplume", "Rafflesia", 35]],
-    give: ["tm_hm", "CT21 MégaSan"],
+    give: ["tm_hm", "CT41 Giga-Sangsue"],
     spoil2: true, team2: [["tangela", "Saquedeneu", 64], ["venusaur", "Florizarre", 64], ["parasect", "Parasect", 64], ["exeggutor", "Noadkoko", 64], ["victreebel", "Empiflor", 65], ["vileplume", "Rafflesia", 65]] },
   { cat: "trainer", spr: true, icon: "lass", x: 2, y: 11, dir: "right", name: "Fillette", team: [["gloom", "Ortide", 28], ["weepinbell", "Boustiflor", 28]] },
   { cat: "trainer", spr: true, icon: "foulard_woman", x: 7, y: 10, dir: "left", name: "Canon", team: [["tangela", "Saquedeneu", 29], ["weepinbell", "Boustiflor", 29], ["exeggcute", "Noeunoeuf", 29]] },
@@ -4893,7 +4894,7 @@ const MARKERS_CPRIZE = [
   { cat: "pnj", x: 4, y: 2, name: "Prix", scripted: true,
     shop: [["front_larvitar", "Embrylex n. 24", 3500, "Jetons"], ["front_dratini", "Minidraco n. 24", 5200, "Jetons"], ["front_porygon", "Porygon n. 22", 6500, "Jetons"]] },
   { cat: "pnj", x: 6, y: 2, name: "Prix", scripted: true,
-    shop: [["tm_hm", "CT04 LancFla", 5000, "Jetons"], ["tm_hm", "CT13 LaserGl", 5000, "Jetons"], ["tm_hm", "CT24 Tonnerr", 5000, "Jetons"]] },
+    shop: [["tm_hm", "CT04 Lance-Flamme", 5000, "Jetons"], ["tm_hm", "CT13 Laser Glace", 5000, "Jetons"], ["tm_hm", "CT24 Tonnerre", 5000, "Jetons"]] },
   { cat: "warp", x: 4, y: 7, name: "Céladopole", dx: 33, dy: 19, badge: "Sortie" }
 ];
 /* Restaurant « Au Caninos mal léché » : le serveur donne la Boîte Jeton, un client
@@ -4952,7 +4953,7 @@ const MARKERS_CMART1F = [
 ];
 const MARKERS_CMART2F = [
   { cat: "pnj", spr: true, icon: "mart_guy", x: 5, y: 3, dir: "down", name: "Vendeur", scripted: true, shop: [["great_ball", "Super Ball", 600], ["super_potion", "Super Potion", 700], ["escape_rope", "Corde Sortie", 550], ["revive", "Rappel", 1500], ["super_repel", "Superepousse", 500], ["antidote", "Antidote", 100], ["burn_heal", "Anti-Brûlure", 250], ["ice_heal", "Anti-Gel", 250], ["awakening", "Réveil", 200], ["parlyz_heal", "Anti-Para", 200]] },
-  { cat: "pnj", spr: true, icon: "mart_guy", x: 6, y: 3, dir: "down", name: "Vendeur", scripted: true, shop: [["tm_hm", "CT21 MégaSan", 5000], ["tm_hm", "CT22 LancSol", 5000], ["tm_hm", "CT32 Reflet", 1000], ["tm_hm", "CT49 Triplat", 4000], ["tm_hm", "CT16 Jackpot", 6000], ["tm_hm", "CT07 EmpalKo", 2000], ["tm_hm", "CT01 UltiPng", 3000], ["tm_hm", "CT08 Plaquag", 4000], ["tm_hm", "CT05 Ultimaw", 3000], ["tm_hm", "CT09 Bélier", 3000]] },
+  { cat: "pnj", spr: true, icon: "mart_guy", x: 6, y: 3, dir: "down", name: "Vendeur", scripted: true, shop: [["tm_hm", "CT41 Giga-Sangsue", 4000], ["tm_hm", "CT22 Lance-Soleil", 5000], ["tm_hm", "CT32 Reflet", 1000], ["tm_hm", "CT49 Triplattaque", 4000], ["tm_hm", "CT16 Jackpot", 5000], ["tm_hm", "CT07 Empal'Korne", 2000], ["tm_hm", "CT01 Ultimapoing", 3000], ["tm_hm", "CT08 Plaquage", 4000], ["tm_hm", "CT05 Ultimawashi", 3000], ["tm_hm", "CT09 Belier", 3000]] },
   { cat: "pnj", spr: true, icon: "fat_bald_guy", x: 19, y: 5, name: "Homme" },
   { cat: "pnj", spr: true, icon: "girl", x: 14, y: 4, name: "Fillette" },
   { cat: "warp", x: 12, y: 1, name: "Centre commercial", dx: 12, dy: 1, badge: "RDC" },
@@ -5073,7 +5074,7 @@ const MARKERS_RHOB2F = [
   { cat: "trainer", spr: true, icon: "rocket", x: 20, y: 12, dir: "down", name: "Rocket n°13", team: [["golbat", "Nosferalto", 24], ["koffing", "Smogo", 24], ["grimer", "Tadmorv", 24], ["raticate", "Rattatac", 24]] },
   { cat: "item", spr: true, icon: "ball", tipIcon: "moon_stone", ballMini: true, x: 1, y: 11, name: "Pierre Lune" },
   { cat: "item", spr: true, icon: "ball", tipIcon: "nugget", ballMini: true, x: 16, y: 8, name: "Pépite" },
-  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 6, y: 12, name: "CT07 EmpalKo" },
+  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 6, y: 12, name: "CT07 Empal'Korne" },
   { cat: "item", spr: true, icon: "ball", tipIcon: "super_potion", ballMini: true, x: 3, y: 21, name: "Super Potion" },
   { cat: "warp", x: 27, y: 8, name: "Planque Rocket SS1", dx: 23, dy: 2, badge: "SS1" },
   { cat: "warp", x: 21, y: 8, name: "Planque Rocket SS3", dx: 25, dy: 6, badge: "SS3" },
@@ -5083,7 +5084,7 @@ const MARKERS_RHOB2F = [
 const MARKERS_RHOB3F = [
   { cat: "trainer", spr: true, icon: "rocket", x: 10, y: 22, dir: "right", name: "Rocket n°14", team: [["ekans", "Abo", 26], ["raticate", "Rattatac", 26], ["drowzee", "Soporifik", 26]] },
   { cat: "trainer", spr: true, icon: "rocket", x: 26, y: 12, dir: "up", name: "Rocket n°15", team: [["machoke", "Machopeur", 27], ["arbok", "Arbok", 27]] },
-  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 26, y: 17, name: "CT10 Damoclè" },
+  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 26, y: 17, name: "CT10 Damoclès" },
   { cat: "item", spr: true, icon: "ball", tipIcon: "rare_candy", ballMini: true, x: 20, y: 14, name: "Super Bonbon" },
   { cat: "hidden", tipIcon: "nugget", x: 27, y: 17, name: "Pépite" },
   { cat: "warp", x: 25, y: 6, name: "Planque Rocket SS2", dx: 21, dy: 8, badge: "SS2" },
@@ -5095,7 +5096,7 @@ const MARKERS_RHOB4F = [
   { cat: "trainer", spr: true, icon: "james", x: 25, y: 12, dir: "down", name: "James", scripted: true, team: [["koffing", "Smogo", 28], ["meowth", "Miaouss", 29], ["arbok", "Arbok", 28]] },
   { cat: "trainer", spr: true, icon: "rocket", x: 11, y: 2, dir: "down", name: "Rocket n°16", team: [["koffing", "Smogo", 26], ["golbat", "Nosferalto", 26]] },
   { cat: "item", spr: true, icon: "ball", tipIcon: "hp_up", ballMini: true, x: 10, y: 12, name: "PV Plus" },
-  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 9, y: 4, name: "CT17 Sacrifi" },
+  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 9, y: 4, name: "CT17 Sacrifice" },
   { cat: "item", spr: true, icon: "ball", tipIcon: "iron", ballMini: true, x: 12, y: 20, name: "Fer" },
   { cat: "item", spr: true, icon: "ball", tipIcon: "silph_scope", ballMini: true, x: 25, y: 2, name: "Scope Sylphe" },
   { cat: "item", spr: true, icon: "ball", tipIcon: "lift_key", ballMini: true, x: 10, y: 2, name: "Clé Asc." },
@@ -5162,10 +5163,10 @@ MAPS[173].markers = MARKERS_RHOELEV;
    sortie ouest vers la Clairière. Hidden : Pierre Ame. */
 const MARKERS_R16 = [
   { cat: "trainer", spr: true, icon: "biker", x: 17, y: 14, dir: "left", name: "Motard n°8", team: [["grimer", "Tadmorv", 29], ["beedrill", "Dardargnan", 29]] },
-  { cat: "trainer", spr: true, icon: "biker", x: 14, y: 15, dir: "right", name: "Loubard n°1", team: [["machop", "Machoc", 28], ["wigglytuff", "Grodoudou", 28], ["machop", "Machoc", 28]] },
-  { cat: "trainer", spr: true, icon: "biker", x: 11, y: 14, dir: "up", name: "Loubard n°2", team: [["mankey", "Férosinge", 29], ["machop", "Machoc", 29]] },
+  { cat: "trainer", spr: true, icon: "cue_ball", x: 14, y: 15, dir: "right", name: "Loubard n°1", team: [["machop", "Machoc", 28], ["wigglytuff", "Grodoudou", 28], ["machop", "Machoc", 28]] },
+  { cat: "trainer", spr: true, icon: "cue_ball", x: 11, y: 14, dir: "up", name: "Loubard n°2", team: [["mankey", "Férosinge", 29], ["machop", "Machoc", 29]] },
   { cat: "trainer", spr: true, icon: "biker", x: 9, y: 13, dir: "left", name: "Motard n°9", team: [["weezing", "Smogogo", 30]] },
-  { cat: "trainer", spr: true, icon: "biker", x: 6, y: 12, dir: "right", name: "Loubard n°3", team: [["machoke", "Machopeur", 31]] },
+  { cat: "trainer", spr: true, icon: "cue_ball", x: 6, y: 12, dir: "right", name: "Loubard n°3", team: [["machoke", "Machopeur", 31]] },
   { cat: "trainer", spr: true, icon: "biker", x: 3, y: 14, dir: "right", name: "Motard n°10", team: [["grimer", "Tadmorv", 28], ["charmeleon", "Reptincel", 28], ["rhyhorn", "Rhinocorne", 28], ["grimer", "Tadmorv", 28]] },
   { cat: "trainer", spr: true, icon: "snorlax", x: 26, y: 12, dir: "down", name: "Ronflex", scripted: true, team: [["snorlax", "Ronflex", 30]] },
   { cat: "hidden", tipIcon: "soul_stone", x: 24, y: 15, name: "Pierre Ame" },
@@ -5184,14 +5185,14 @@ const MARKERS_R16W = [
 /* Piste Cyclable (Route 17) : 10 Motards/Loubards jusqu'à mi-piste ;
    4 objets cachés (joenote : deux Max Elixir). Aucun warp. */
 const MARKERS_R17 = [
-  { cat: "trainer", spr: true, icon: "biker", x: 12, y: 19, dir: "left", name: "Loubard n°4", team: [["primeape", "Colossinge", 31], ["wigglytuff", "Grodoudou", 31]] },
-  { cat: "trainer", spr: true, icon: "biker", x: 11, y: 16, dir: "right", name: "Loubard n°5", team: [["machoke", "Machopeur", 32], ["clefable", "Mélodelfe", 32]] },
+  { cat: "trainer", spr: true, icon: "cue_ball", x: 12, y: 19, dir: "left", name: "Loubard n°4", team: [["primeape", "Colossinge", 31], ["wigglytuff", "Grodoudou", 31]] },
+  { cat: "trainer", spr: true, icon: "cue_ball", x: 11, y: 16, dir: "right", name: "Loubard n°5", team: [["machoke", "Machopeur", 32], ["clefable", "Mélodelfe", 32]] },
   { cat: "trainer", spr: true, icon: "biker", x: 4, y: 18, dir: "up", name: "Motard n°11", team: [["weezing", "Smogogo", 33], ["koffing", "Smogo", 33], ["weezing", "Smogogo", 33]] },
   { cat: "trainer", spr: true, icon: "biker", x: 7, y: 32, dir: "left", name: "Motard n°12", team: [["muk", "Grotadmorv", 35]] },
   { cat: "trainer", spr: true, icon: "biker", x: 14, y: 34, dir: "right", name: "Motard n°13", team: [["electrode", "Electrode", 32], ["magneton", "Magnéton", 32]] },
-  { cat: "trainer", spr: true, icon: "biker", x: 17, y: 58, dir: "left", name: "Loubard n°6", team: [["machoke", "Machopeur", 34]] },
-  { cat: "trainer", spr: true, icon: "biker", x: 2, y: 68, dir: "right", name: "Loubard n°7", team: [["mankey", "Férosinge", 30], ["primeape", "Colossinge", 30], ["clefable", "Mélodelfe", 30], ["machoke", "Machopeur", 30]] },
-  { cat: "trainer", spr: true, icon: "biker", x: 14, y: 87, dir: "right", name: "Loubard n°8", team: [["primeape", "Colossinge", 32], ["machoke", "Machopeur", 32]] },
+  { cat: "trainer", spr: true, icon: "cue_ball", x: 17, y: 58, dir: "left", name: "Loubard n°6", team: [["machoke", "Machopeur", 34]] },
+  { cat: "trainer", spr: true, icon: "cue_ball", x: 2, y: 68, dir: "right", name: "Loubard n°7", team: [["mankey", "Férosinge", 30], ["primeape", "Colossinge", 30], ["clefable", "Mélodelfe", 30], ["machoke", "Machopeur", 30]] },
+  { cat: "trainer", spr: true, icon: "cue_ball", x: 14, y: 87, dir: "right", name: "Loubard n°8", team: [["primeape", "Colossinge", 32], ["machoke", "Machopeur", 32]] },
   { cat: "trainer", spr: true, icon: "biker", x: 5, y: 98, dir: "left", name: "Motard n°14", team: [["weezing", "Smogogo", 32], ["muk", "Grotadmorv", 32]] },
   { cat: "trainer", spr: true, icon: "biker", x: 10, y: 120, dir: "down", name: "Motard n°15", team: [["sandslash", "Sablaireau", 30], ["krabby", "Krabby", 30], ["koffing", "Smogo", 30], ["kingler", "Krabboss", 30]] },
   { cat: "hidden", tipIcon: "rare_candy", x: 15, y: 14, name: "Super Bonbon" },
@@ -5301,7 +5302,7 @@ const MARKERS_FPC = [
 /* Magasin de Parmanie (mart_inventories.asm, prix item_prices/tm_prices). */
 const MARKERS_FMART = [
   { cat: "pnj", spr: true, icon: "mart_guy", x: 0, y: 5, dir: "right", name: "Vendeur", scripted: true,
-    shop: [["ultra_ball", "Hyper Ball", 1200], ["great_ball", "Super Ball", 600], ["super_potion", "Super Potion", 700], ["hyper_potion", "Hyper Potion", 1500], ["revive", "Rappel", 1500], ["full_heal", "Total Soin", 600], ["super_repel", "Superepousse", 500], ["tm_hm", "CT06 Toxik", 4000], ["tm_hm", "CT37 BombBeu", 4000], ["tm_hm", "CT33 Protect", 1000], ["tm_hm", "CT18 Riposte", 2000], ["tm_hm", "CT39 Météore", 2000], ["tm_hm", "CT20 Coup Croix", 6000]] },
+    shop: [["ultra_ball", "Hyper Ball", 1200], ["great_ball", "Super Ball", 600], ["super_potion", "Super Potion", 700], ["hyper_potion", "Hyper Potion", 1500], ["revive", "Rappel", 1500], ["full_heal", "Total Soin", 600], ["super_repel", "Superepousse", 500], ["tm_hm", "CT06 Toxik", 4000], ["tm_hm", "CT37 Bomb-Beurk", 4000], ["tm_hm", "CT33 Protection", 1000], ["tm_hm", "CT18 Riposte", 2000], ["tm_hm", "CT39 Météores", 2000], ["tm_hm", "CT20 Plaie Croix", 6000]] },
   { cat: "pnj", spr: true, icon: "fat_bald_guy", x: 4, y: 2, name: "Homme" },
   { cat: "pnj", spr: true, icon: "cool_trainer_f", x: 6, y: 5, name: "Jeune femme" },
   { cat: "warp", x: 3, y: 7, name: "Parmanie", dx: 5, dy: 13, badge: "Sortie" }
@@ -5374,7 +5375,7 @@ const MARKERS_SZEAST = [
   { cat: "item", spr: true, icon: "ball", tipIcon: "full_restore", ballMini: true, x: 21, y: 10, name: "Guérison" },
   { cat: "item", spr: true, icon: "ball", tipIcon: "max_potion", ballMini: true, x: 3, y: 7, name: "Potion Max" },
   { cat: "item", spr: true, icon: "ball", tipIcon: "carbos", ballMini: true, x: 20, y: 13, name: "Carbone" },
-  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 15, y: 12, name: "CT41 GigaSan" },
+  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 15, y: 12, name: "CT41 Giga-Sangsue" },
   { cat: "warp", x: 0, y: 4, name: "Parc Safari (Nord)", dx: 39, dy: 30, badge: "Nord" },
   { cat: "warp", x: 0, y: 22, name: "Parc Safari (Centre)", dx: 29, dy: 10, badge: "Pokécentre" },
   { cat: "warp", x: 25, y: 9, name: "Aire de repos (Est)", dx: 2, dy: 7, badge: "Aire" }
@@ -5394,7 +5395,7 @@ const MARKERS_SZWEST = [
 ];
 const MARKERS_SZNORTH = [
   { cat: "item", spr: true, icon: "ball", tipIcon: "protein", ballMini: true, x: 25, y: 1, name: "Protéine" },
-  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 19, y: 7, name: "CT40 CoudKrâ" },
+  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 19, y: 7, name: "CT40 Coud'Krâne" },
   { cat: "hidden", tipIcon: "nugget", x: 19, y: 13, name: "Pépite" },
   { cat: "warp", x: 2, y: 35, name: "Parc Safari (Ouest)", dx: 20, dy: 0, badge: "Ouest" },
   { cat: "warp", x: 8, y: 35, name: "Parc Safari (Ouest)", dx: 26, dy: 0, badge: "Ouest" },
@@ -5584,7 +5585,7 @@ const MARKERS_CNPC = [
 /* Magasin (Cramois'Île) : inventaire complet du magasinier ; une kimono déplore
    l'absence d'Attaque +, un Aide du Prof. Chen vante les réserves d'objets. */
 const MARKERS_CNMART = [
-  { cat: "pnj", spr: true, icon: "mart_guy", x: 0, y: 5, dir: "right", name: "Vendeur", shop: [["ultra_ball", "Hyper Ball", 1200], ["hyper_potion", "Hyper Potion", 1500], ["max_repel", "Max Repousse", 700], ["escape_rope", "Corde Sortie", 550], ["full_heal", "Total Soin", 600], ["revive", "Rappel", 1500], ["max_elixer", "Max Elixir", 5500], ["tm_hm", "CT38 Déflagration", 5000], ["tm_hm", "CT23 Draco-Rage", 5000], ["tm_hm", "CT40 Coud'Krâ", 4000], ["tm_hm", "CT36 Destruction", 2000], ["tm_hm", "CT48 Éboulement", 4000], ["tm_hm", "CT41 Giga-Sangsue", 5000]] },
+  { cat: "pnj", spr: true, icon: "mart_guy", x: 0, y: 5, dir: "right", name: "Vendeur", shop: [["ultra_ball", "Hyper Ball", 1200], ["hyper_potion", "Hyper Potion", 1500], ["max_repel", "Max Repousse", 700], ["escape_rope", "Corde Sortie", 550], ["full_heal", "Total Soin", 600], ["revive", "Rappel", 1500], ["max_elixer", "Max Elixir", 5500], ["tm_hm", "CT38 Déflagration", 5000], ["tm_hm", "CT23 Draco-Rage", 5000], ["tm_hm", "CT40 Coud'Krâne", 4000], ["tm_hm", "CT36 Destruction", 2000], ["tm_hm", "CT48 Eboulement", 4000]] },
   { cat: "pnj", spr: true, icon: "kimonowoman", x: 6, y: 2, name: "Femme" },
   { cat: "pnj", spr: true, icon: "oak_aide", x: 3, y: 4, name: "Assistant Prof. Chen" },
   { cat: "warp", x: 3, y: 7, name: "Cramois'Ile", dx: 15, dy: 11, badge: "Sortie" }
@@ -5816,17 +5817,17 @@ const MARKERS_R14 = [
   { cat: "trainer", spr: true, icon: "bird_keeper", x: 15, y: 6, dir: "down", name: "Ornithologue n°5", team: [["dodrio", "Dodrio", 31], ["fearow", "Rapasdepic", 31]] },
   { cat: "trainer", spr: true, icon: "bird_keeper", x: 12, y: 11, dir: "down", name: "Ornithologue n°6", team: [["pidgey", "Roucool", 33], ["doduo", "Doduo", 33], ["pidgeotto", "Roucoups", 33]] },
   { cat: "trainer", spr: true, icon: "bird_keeper", x: 14, y: 15, dir: "up", name: "Ornithologue n°7", team: [["farfetchd", "Canarticho", 31], ["spearow", "Piafabec", 31], ["pidgey", "Roucool", 31], ["fearow", "Rapasdepic", 31]] },
-  { cat: "trainer", spr: true, icon: "bird_keeper", x: 15, y: 31, dir: "left", name: "Ornithologue n°8", team: [["fearow", "Rapasdepic", 34], ["pidgeotto", "Roucoups", 34]] },
+  { cat: "trainer", spr: true, icon: "bird_keeper", x: 16, y: 31, dir: "left", name: "Ornithologue n°8", team: [["fearow", "Rapasdepic", 34], ["pidgeotto", "Roucoups", 34]] },
   { cat: "trainer", spr: true, icon: "bird_keeper", x: 6, y: 49, dir: "up", name: "Ornithologue n°9", team: [["pidgeotto", "Roucoups", 32], ["doduo", "Doduo", 32], ["fearow", "Rapasdepic", 32]] },
   { cat: "trainer", spr: true, icon: "biker", x: 5, y: 39, dir: "down", name: "Motard n°2", team: [["beedrill", "Dardargnan", 31], ["weezing", "Smogogo", 31], ["beedrill", "Dardargnan", 31]] },
   { cat: "trainer", spr: true, icon: "biker", x: 4, y: 30, dir: "right", name: "Motard n°3", team: [["hitmonchan", "Tygnon", 32], ["grimer", "Tadmorv", 32], ["koffing", "Smogo", 32]] },
-  { cat: "trainer", spr: true, icon: "biker", x: 15, y: 30, dir: "left", name: "Motard n°4", team: [["hitmonlee", "Kicklee", 32], ["muk", "Grotadmorv", 32]] },
+  { cat: "trainer", spr: true, icon: "biker", x: 16, y: 30, dir: "left", name: "Motard n°4", team: [["hitmonlee", "Kicklee", 32], ["muk", "Grotadmorv", 32]] },
   { cat: "trainer", spr: true, icon: "biker", x: 4, y: 31, dir: "right", name: "Motard n°5", team: [["sandslash", "Sablaireau", 30], ["machoke", "Machopeur", 30]] }
 ];
 /* Route 15 (data/maps/objects/Route15.asm) : 10 dresseurs (Dresseuses jr♀
    n°16-19 - les n°16/17 pointent dans trainer_parties.asm vers les mêmes
    entrées que la Route 13, équipes dupliquées en jeu ; Ornithologues n°10-11,
-   Canons n°6-7, Motards n°6-7), boule CT20 Coup Croix, 2 portes du Poste de
+   Canons n°6-7, Motards n°6-7), boule CT20 Plaie Croix, 2 portes du Poste de
    garde (une marque par porte) ; 1 panneau ignoré. Rencontres : Route15Mons (taux $0F = 15) ; aucun
    point d'eau (que les rapides $3B, non pêchables). */
 const MARKERS_R15 = [
@@ -5840,7 +5841,7 @@ const MARKERS_R15 = [
   { cat: "trainer", spr: true, icon: "foulard_woman", x: 41, y: 10, dir: "right", name: "Canon n°7", team: [["ivysaur", "Herbizarre", 35], ["tangela", "Saquedeneu", 35]] },
   { cat: "trainer", spr: true, icon: "biker", x: 48, y: 10, dir: "down", name: "Motard n°6", team: [["sandslash", "Sablaireau", 34], ["koffing", "Smogo", 34], ["sandslash", "Sablaireau", 34], ["grimer", "Tadmorv", 34]] },
   { cat: "trainer", spr: true, icon: "biker", x: 46, y: 10, dir: "down", name: "Motard n°7", team: [["koffing", "Smogo", 34], ["grimer", "Tadmorv", 34], ["weezing", "Smogogo", 36]] },
-  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 18, y: 5, name: "CT20 Coup Croix" },
+  { cat: "item", spr: true, icon: "ball", tipIcon: "tm_hm", ballMini: true, x: 18, y: 5, name: "CT20 Plaie Croix" },
   { cat: "warp", x: 7, y: 8, name: "Porte Route 15", dx: 0, dy: 4, badge: "Porte" },
   { cat: "warp", x: 14, y: 8, name: "Porte Route 15", dx: 7, dy: 4, badge: "Porte" }
 ];
@@ -6412,6 +6413,7 @@ const KEY_ITEMS = [
   ["Carte", "PalletBluesHouse", 2, 3, "map"],
   ["Colis Chen", "ViridianMart", 0, 5, "oaks_parcel"],
   ["1er Fossile", "MtMoonB2F", 12, 8, "dome"],
+  ["CS06 Tunnel", "CeruleanCity", 30, 8, "tm_hm"],
   ["Passe Bateau", "BillsHouse", 6, 5, "s_s_ticket"],
   ["CS01 Coupe", "SSAnneCaptainsRoom", 4, 2, "tm_hm"],
   ["Bon Commande", "VermilionFanClub", 3, 1, "bike_voucher"],
@@ -6423,6 +6425,7 @@ const KEY_ITEMS = [
   ["Boîte Jeton", "CeladonDiner", 0, 1, "coin_case"],
   ["Clé Asc.", "RocketHideoutB4F", 10, 2, "lift_key"],
   ["Scope Sylphe", "RocketHideoutB4F", 25, 2, "silph_scope"],
+  ["CS07 Téléport", "SaffronMrPsychicsHouse", 5, 3, "tm_hm"],
   ["CS02 Vol", "Route16FlyHouse", 2, 3, "tm_hm"],
   ["Poké Flûte", "LavenderFujisHouse", 3, 1, "poke_flute"],
   ["Dent d'Or", "SafariZoneWest", 19, 7, "gold_teeth"],
