@@ -9,8 +9,8 @@ SafariZoneRestHouse2Object:
 
 	db 4 ; objects
 	object SPRITE_OAK_AIDE,         4, 4, WALK, 0,     1 ; person
-	object SPRITE_COOL_TRAINER_M, 0, 2, STAY, RIGHT, 2 ; person
-	object SPRITE_KIMONO_WOMAN,            6, 2, STAY, DOWN,  3 ; person
+	object SPRITE_COOL_TRAINER_M,  0,  4, STAY, RIGHT, 2 ; person
+	object SPRITE_KIMONO_WOMAN,     4, 2, STAY, DOWN,  3 ; person
 	object SPRITE_BUG_CATCHER,      3, 2, STAY, DOWN,  4
 
 	; warp-to

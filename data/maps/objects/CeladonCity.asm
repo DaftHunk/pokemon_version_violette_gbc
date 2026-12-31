@@ -13,7 +13,7 @@ CeladonCityObject:
 	warp 33, 19, 0, CELADON_GAME_CORNER_PRIZE_ROOM
 	warp 29, 27, 0, CELADON_DINER
 	warp 33, 27, 0, CELADON_CHIEF_HOUSE
-	warp 41, 27, 0, CELADON_HOTEL
+	warp 42, 27, 0, CELADON_HOTEL
 	warp 23, 29, 0, CELADON_SCHOOL
 	warp 29, 19, 1, CELADON_GAME_CORNER
 
@@ -30,7 +30,7 @@ CeladonCityObject:
 	sign 24, 29, 21 ; CeladonCityText_School
 	sign 34, 19, 22 ; CeladonCityText_CasinoPrizes
 	sign 30, 27, 23 ; CeladonCityText_Dinner
-	sign 42, 27, 24 ; CeladonCityText_Hotel
+	sign 41, 27, 24 ; CeladonCityText_Hotel
 
 	db 11 ; objects
 ;joenote - add some items to encourage exploration of the dead areas
@@ -59,6 +59,6 @@ CeladonCityObject:
 	warp_to 33, 19, CELADON_CITY_WIDTH ; CELADON_GAME_CORNER_PRIZE_ROOM
 	warp_to 29, 27, CELADON_CITY_WIDTH ; CELADON_DINER
 	warp_to 33, 27, CELADON_CITY_WIDTH ; CELADON_CHIEF_HOUSE
-	warp_to 41, 27, CELADON_CITY_WIDTH ; CELADON_HOTEL
+	warp_to 42, 27, CELADON_CITY_WIDTH ; CELADON_HOTEL
 	warp_to 23, 29, CELADON_CITY_WIDTH ; CELADON_SCHOOL
 	warp_to 29, 19, CELADON_CITY_WIDTH ; CELADON_GAME_CORNER
