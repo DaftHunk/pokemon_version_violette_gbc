@@ -222,8 +222,8 @@ OakSpeech:
 	ld a, [wGraphicOptions]
 	bit BIT_GRAPHIC_FEMALE, a	;check if girl
 	jr nz, .sprite_next
-	ld de, RedSprite
-	lb bc, BANK(RedSprite), $0C
+	ld de, RedMSprite
+	lb bc, BANK(RedMSprite), $0C
 .sprite_next
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	ld hl, vSprites

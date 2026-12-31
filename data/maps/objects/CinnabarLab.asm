@@ -15,7 +15,7 @@ CinnabarLabObject:
 	sign 17,  4, 5 ; CinnabarLabText5
 
 	db 1 ; objects
-	object SPRITE_FISHER,  1,  4, STAY, NONE, 1 ; person
+	object SPRITE_FISHER_MASTER,  1,  4, STAY, NONE, 1 ; person
 
 	; warp-to
 	warp_to 2, 7, CINNABAR_LAB_WIDTH

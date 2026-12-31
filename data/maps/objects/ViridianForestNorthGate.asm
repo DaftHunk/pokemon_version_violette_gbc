@@ -11,7 +11,7 @@ ViridianForestExitObject:
 	sign 2,  0, 3 ; ViridianForestExitSign_Place
 
 	db 2 ; objects
-	object SPRITE_BLACK_HAIR_BOY_2,  3,  2, STAY, NONE, 1 ; person
+	object SPRITE_BLACK_HAIR_BOY,  3,  2, STAY, NONE, 1 ; person
 	object SPRITE_OLD_PERSON,  6,  5, STAY, NONE, 2 ; person
 
 	; warp-to

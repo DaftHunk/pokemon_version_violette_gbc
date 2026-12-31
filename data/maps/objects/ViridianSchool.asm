@@ -8,8 +8,8 @@ ViridianSchoolObject:
 	db 0 ; signs
 
 	db 3 ; objects
-	object SPRITE_BRUNETTE_GIRL, 0, 3, STAY, UP, 1 ; person
-	object SPRITE_LASS, 4, 1, STAY, DOWN, 2 ; person
+	object SPRITE_LASS, 0, 3, STAY, UP, 1 ; person
+	object SPRITE_BRUNETTE_GIRL, 4, 1, STAY, DOWN, 2 ; person
 	object SPRITE_YOUNG_BOY, 4, 5, STAY, UP, 3	;joenote - added extra student for more text
 
 	; warp-to

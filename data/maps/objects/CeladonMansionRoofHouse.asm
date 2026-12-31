@@ -9,7 +9,7 @@ CeladonMansionRoofHouseObject:
 	sign 6,  0, 3 ; CeladonMansionRoofHouseSign_Photo
 
 	db 2 ; objects
-	object SPRITE_HIKER, 2, 2, STAY, DOWN, 1 ; person
+	object SPRITE_WORKER, 2, 2, STAY, DOWN, 1 ; person
 	object SPRITE_POKEBALL,  4,  3, STAY, NONE, 2 ; person
 
 	; warp-to

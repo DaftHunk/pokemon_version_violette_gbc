@@ -485,10 +485,7 @@ FICHIER_POKEDOLLAR = "pokedollar.png"      # icône des Pokédollars (annexe)
 # XxxFollowerSheet dans la table, passent par gfx/pokemon/follower/ ;
 # MapSprite -> map_ow.png).
 EXCEPTIONS_PNG = {
-    "BlackHairBoy1Sprite": "black_hair_boy_1.png",
-    "BlackHairBoy2Sprite": "black_hair_boy_2.png",
     "FireFighterSprite": "firefighter.png",
-    "Fisher2Sprite": "fisher2.png",
     "KimonoWomanSprite": "kimonowoman.png",
 }
 
@@ -880,7 +877,7 @@ def trouver_depot() -> Path:
     )
 
 def snake(nom: str) -> str:
-    """BlackHairBoy1Sprite -> black_hair_boy_1 (dérivation du fichier PNG)."""
+    """CoolTrainerMSprite -> cool_trainer_m (dérivation du fichier PNG)."""
     base = nom[:-6] if nom.endswith("Sprite") else nom
     base = re.sub(r"([A-Za-z])(\d)", r"\1_\2", base)   # Boy1 -> Boy_1
     base = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", base)

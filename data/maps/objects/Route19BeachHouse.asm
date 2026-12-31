@@ -13,7 +13,7 @@ Route19BeachHouseObject:
 	sign  7,  1, 6 ; Route19BeachHouseSign_Shelves
 
 	db 2 ; objects
-	object SPRITE_FISHER,  8, 4, STAY, RIGHT, 1 ; Route19BeachHouseText_Surfer
+	object SPRITE_FISHER_MASTER,  8, 4, STAY, RIGHT, 1 ; Route19BeachHouseText_Surfer
 	object SPRITE_PIKACHU, 2, 4, WALK, RIGHT, 2 ; Route19BeachHouseText_Dave
 
 	; warp-to

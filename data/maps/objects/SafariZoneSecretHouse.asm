@@ -8,7 +8,7 @@ SafariZoneSecretHouseObject:
 	db 0 ; signs
 
 	db 2 ; objects
-	object SPRITE_FISHER,  3,  3, STAY, DOWN, 1 ; person
+	object SPRITE_FISHER_MASTER,  3,  3, STAY, DOWN, 1 ; person
 	object SPRITE_MR_MASTERBALL,  4,  3, STAY, DOWN, 2 ; person
 
 	; warp-to

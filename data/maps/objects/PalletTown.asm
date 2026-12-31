@@ -15,7 +15,7 @@ PalletTownObject:
 	db 3 ; objects
 	object SPRITE_OAK, 8, 5, STAY, UP, 1 ; person
 	object SPRITE_GIRL, 3, 8, WALK, 0, 2 ; person
-	object SPRITE_FISHER2, 11, 14, WALK, 0, 3 ; person
+	object SPRITE_FAT_GUY, 11, 14, WALK, 0, 3 ; person
 
 	; warp-to
 	warp_to 5, 5, PALLET_TOWN_WIDTH ; PALLET_REDS_HOUSE_1F

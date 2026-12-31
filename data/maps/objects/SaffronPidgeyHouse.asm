@@ -10,7 +10,7 @@ SaffronPidgeyHouseObject:
 	db 4 ; objects
 	object SPRITE_PAPER_SHEET, 3, 3, STAY, NONE, 1 ; person	;joenote - the girl and her letter have flipped text. fixing this.
 	object SPRITE_PIDGEY, 0, 4, WALK, 1, 2 ; person
-	object SPRITE_BUG_CATCHER, 4, 1, STAY, DOWN, 3 ; person
+	object SPRITE_YOUNGSTER, 4, 1, STAY, DOWN, 3 ; person
 	object SPRITE_BRUNETTE_GIRL, 2, 3, STAY, RIGHT, 4 ; person
 
 	; warp-to

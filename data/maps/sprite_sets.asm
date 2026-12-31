@@ -13,13 +13,13 @@ MapSpriteSets:
 	db $03 ; FORGOTTEN_TOWN
 	db $01 ; ROUTE_1
 	db $f1 ; ROUTE_2
-	db $02 ; ROUTE_3
+	db $09 ; ROUTE_3
 	db $02 ; ROUTE_4
 	db $f9 ; ROUTE_5
 	db $fa ; ROUTE_6
 	db $fb ; ROUTE_7
 	db $fc ; ROUTE_8
-	db $02 ; ROUTE_9
+	db $06 ; ROUTE_9
 	db $02 ; ROUTE_10
 	db $f2 ; ROUTE_10_SOUTH
 	db $f3 ; ROUTE_11
@@ -33,16 +33,16 @@ MapSpriteSets:
 	db $09 ; ROUTE_17
 	db $f7 ; ROUTE_18
 	db $0e ; ROUTE_19
-	db $f8 ; ROUTE_20
-	db $01 ; ROUTE_21
+	db $0e ; ROUTE_20
+	db $0e ; ROUTE_21
 	db $01 ; ROUTE_22
 	db $06 ; ROUTE_23
-	db $02 ; ROUTE_24
+	db $0f ; ROUTE_24
 	db $0b ; BILLS_GARDEN
 	db $0b ; MT_MOON_SQUARE
 	db $02 ; HIDDEN_VILLAGE
-	db $02 ; CERULEAN_CAPE
-	db $02 ; ROUTE_25
+	db $0f ; CERULEAN_CAPE
+	db $0f ; ROUTE_25
 
 ; Format:
 ; 00: determines whether the map is split East/West or North/South
@@ -59,12 +59,12 @@ SplitMapSpriteSets:
 	db $01,$08,$0A,$08 ; $f5
 	db $01,$18,$09,$05 ; $f6
 	db $01,$22,$09,$0a ; $f7
-	db $01,$36,$01,$0a ; $f8
+	db $01,$36,$01,$0a ; $f8 ; unused
 	db $02,$21,$02,$07 ; $f9
 	db $02,$02,$07,$04 ; $fa
 	db $01,$11,$05,$07 ; $fb
 	db $01,$03,$07,$03 ; $fc
-	db $02,$03,$0b,$02 ; $fd
+	db $02,$03,$0b,$0f ; $fd ; unused
 
 SpriteSets:
 ; 11 entry max, static takes the 2 last
@@ -72,25 +72,25 @@ SpriteSets:
 ; $01 SPRITESET_PALLET_VIRIDIAN
 	db SPRITE_FOLLOWER
 	db SPRITE_BLUE
-	db SPRITE_BUG_CATCHER
-	db SPRITE_FISHER2
+	db SPRITE_YOUNGSTER
+	db SPRITE_FAT_GUY
 	db SPRITE_GAMBLER
 	db SPRITE_GIRL
 	db SPRITE_OAK
 	db SPRITE_SWIMMER
-	db SPRITE_BLACK_HAIR_BOY_1 ; Route 20 bird keeper (west half uses this set)
+	db SPRITE_COOL_TRAINER_M ; Free ?
 	db SPRITE_BALL
 	db SPRITE_LYING_OLD_MAN
 
 ; $02 SPRITESET_PEWTER
 	db SPRITE_FOLLOWER
+	db SPRITE_COOL_TRAINER_F
+	db SPRITE_COOL_TRAINER_M
+	db SPRITE_BLACK_HAIR_BOY
+	db SPRITE_YOUNGSTER
 	db SPRITE_LASS
-	db SPRITE_BLACK_HAIR_BOY_1
-	db SPRITE_BLACK_HAIR_BOY_2
-	db SPRITE_BUG_CATCHER
-	db SPRITE_HIKER
-	db SPRITE_SANDSHREW
-	db SPRITE_CHARMANDER
+	db SPRITE_JR_TRAINER_F
+	db SPRITE_JR_TRAINER_F ; Free
 	db SPRITE_BULBASAUR
 	db SPRITE_BALL
 	db SPRITE_BALL ; Free
@@ -98,26 +98,26 @@ SpriteSets:
 ; $03 SPRITESET_LAVENDER
 	db SPRITE_FOLLOWER
 	db SPRITE_LITTLE_GIRL
-	db SPRITE_BLACK_HAIR_BOY_1
-	db SPRITE_BLACK_HAIR_BOY_2
+	db SPRITE_COOL_TRAINER_M
+	db SPRITE_BLACK_HAIR_BOY
 	db SPRITE_GAMBLER
 	db SPRITE_LASS
 	db SPRITE_HIKER
-	db SPRITE_CHARMANDER ; For the $fd split
-	db SPRITE_BLACK_HAIR_BOY_2 ; Free
+	db SPRITE_JR_TRAINER_F
+	db SPRITE_JR_TRAINER_F ; Free
 	db SPRITE_BALL
 	db SPRITE_BALL ; Free
 
 ; $04 SPRITESET_ROUTE_6_ROUTE_11
 	db SPRITE_FOLLOWER
-	db SPRITE_BLACK_HAIR_BOY_1
-	db SPRITE_LASS
-	db SPRITE_BUG_CATCHER
+	db SPRITE_JR_TRAINER_M
+	db SPRITE_JR_TRAINER_F
+	db SPRITE_YOUNGSTER
 	db SPRITE_GAMBLER
-	db SPRITE_BLACK_HAIR_BOY_2
-	db SPRITE_LASS ; Free
-	db SPRITE_BUG_CATCHER ; Free
-	db SPRITE_BLACK_HAIR_BOY_1 ; Free
+	db SPRITE_BLACK_HAIR_BOY
+	db SPRITE_ENGINEER
+	db SPRITE_BUG_CATCHER
+	db SPRITE_JR_TRAINER_M ; Free
 	db SPRITE_BALL
 	db SPRITE_BALL ; Free
 
@@ -125,7 +125,7 @@ SpriteSets:
 	db SPRITE_FOLLOWER
 	db SPRITE_LITTLE_GIRL
 	db SPRITE_GIRL
-	db SPRITE_FISHER2
+	db SPRITE_FAT_GUY
 	db SPRITE_FAT_BALD_GUY
 	db SPRITE_OLD_PERSON
 	db SPRITE_POLYWRATH
@@ -138,12 +138,12 @@ SpriteSets:
 	db SPRITE_FOLLOWER
 	db SPRITE_GYM_HELPER
 	db SPRITE_GUARD
-	db SPRITE_GYM_HELPER ; Free
-	db SPRITE_GUARD ; Free
-	db SPRITE_GYM_HELPER ; Free
-	db SPRITE_GUARD ; Free
-	db SPRITE_GYM_HELPER ; Free
-	db SPRITE_GUARD ; Free
+	db SPRITE_JR_TRAINER_F
+	db SPRITE_JR_TRAINER_M
+	db SPRITE_HIKER
+	db SPRITE_SANDSHREW
+	db SPRITE_BUG_CATCHER
+	db SPRITE_WORKER
 	db SPRITE_BALL
 	db SPRITE_BALL ; Free
 
@@ -163,39 +163,39 @@ SpriteSets:
 ; $08 SPRITESET_SILENCE_BRIDGE
 	db SPRITE_FOLLOWER
 	db SPRITE_BIKER
-	db SPRITE_BLACK_HAIR_BOY_1
-	db SPRITE_BLACK_HAIR_BOY_2
-	db SPRITE_LASS
-	db SPRITE_FISHER2
+	db SPRITE_COOL_TRAINER_M
+	db SPRITE_BLACK_HAIR_BOY
+	db SPRITE_COOL_TRAINER_F
+	db SPRITE_FISHER
 	db SPRITE_FOULARD_WOMAN
 	db SPRITE_GAMBLER
-	db SPRITE_BLACK_HAIR_BOY_1 ; Free
+	db SPRITE_BIRD_KEEPER
 	db SPRITE_BALL
 	db SPRITE_SNORLAX
 
 ; $09 SPRITESET_CYCLING_ROAD
 	db SPRITE_FOLLOWER
 	db SPRITE_BIKER
-	db SPRITE_BLACK_HAIR_BOY_1
+	db SPRITE_CUE_BALL
+	db SPRITE_LASS
+	db SPRITE_BLACK_HAIR_BOY
+	db SPRITE_YOUNGSTER
+	db SPRITE_BUG_CATCHER
 	db SPRITE_BIKER ; Free
-	db SPRITE_BLACK_HAIR_BOY_1 ; Free
 	db SPRITE_BIKER ; Free
-	db SPRITE_BLACK_HAIR_BOY_1 ; Free
-	db SPRITE_BIKER ; Free
-	db SPRITE_BLACK_HAIR_BOY_1 ; Free
 	db SPRITE_SNORLAX
 	db SPRITE_BALL
 
 ; $0a SPRITESET_FUCHSIA
 	db SPRITE_FOLLOWER
-	db SPRITE_BUG_CATCHER
+	db SPRITE_YOUNGSTER
 	db SPRITE_CHANSEY
-	db SPRITE_FISHER2
-	db SPRITE_GAMBLER
+	db SPRITE_FAT_GUY
+	db SPRITE_WORKER
 	db SPRITE_KANGASKHAN
 	db SPRITE_SLOWPOKE
 	db SPRITE_LAPRAS
-	db SPRITE_BLACK_HAIR_BOY_1 ; Route 18 bird keepers use this set via the $f7 east split
+	db SPRITE_BIRD_KEEPER
 	db SPRITE_BALL
 	db SPRITE_OMANYTE
 
@@ -205,21 +205,21 @@ SpriteSets:
 	db SPRITE_HOOH
 	db SPRITE_PIKACHU
 	db SPRITE_CLEFAIRY
-	db SPRITE_BUG_CATCHER
+	db SPRITE_YOUNGSTER
 	db SPRITE_HIKER
 	db SPRITE_CLEFAIRY ; Free
-	db SPRITE_BUG_CATCHER ; Free
+	db SPRITE_YOUNGSTER ; Free
 	db SPRITE_BALL
 	db SPRITE_BALL ; Free
 
 ; $0c SPRITESET_CERULEAN
 	db SPRITE_FOLLOWER
-	db SPRITE_BLACK_HAIR_BOY_1
-	db SPRITE_BLACK_HAIR_BOY_2
+	db SPRITE_COOL_TRAINER_M
+	db SPRITE_BLACK_HAIR_BOY
 	db SPRITE_BLUE
 	db SPRITE_GUARD
-	db SPRITE_HIKER
-	db SPRITE_LASS
+	db SPRITE_WORKER
+	db SPRITE_COOL_TRAINER_F
 	db SPRITE_ROCKET
 	db SPRITE_SLOWBRO
 	db SPRITE_RHYHORN
@@ -232,23 +232,36 @@ SpriteSets:
 	db SPRITE_MACHOP
 	db SPRITE_SAILOR
 	db SPRITE_SQUIRTLE
-	db SPRITE_GAMBLER ; Free
+	db SPRITE_WORKER
 	db SPRITE_JENNY ; Free
 	db SPRITE_MACHOP ; Free
 	db SPRITE_BALL
 	db SPRITE_BALL ; Free
 
 ; $0e SPRITESET_SEA_ROUTES_EAST
-; Route 18 east, Route 19, Route 20 east.
+; Routes 19, 20 and 21
 	db SPRITE_FOLLOWER
-	db SPRITE_BLACK_HAIR_BOY_1
-	db SPRITE_FISHER2
+	db SPRITE_COOL_TRAINER_M
 	db SPRITE_SWIMMER
-	db SPRITE_BLACK_HAIR_BOY_1 ; Free
-	db SPRITE_SWIMMER ; Free
-	db SPRITE_FISHER2 ; Free
-	db SPRITE_SWIMMER ; Free
-	db SPRITE_BLACK_HAIR_BOY_1 ; Free
+	db SPRITE_FAT_GUY
+	db SPRITE_SWIMMER_F
+	db SPRITE_BIRD_KEEPER
+	db SPRITE_CUE_BALL
+	db SPRITE_FISHER
+	db SPRITE_COOL_TRAINER_M ; Free
+	db SPRITE_BALL
+	db SPRITE_BALL ; Free
+
+; $0f SPRITESET_ROUTE_24_25
+	db SPRITE_FOLLOWER
+	db SPRITE_COOL_TRAINER_M
+	db SPRITE_COOL_TRAINER_F
+	db SPRITE_YOUNGSTER
+	db SPRITE_CHARMANDER
+	db SPRITE_LASS
+	db SPRITE_HIKER
+	db SPRITE_JR_TRAINER_M
+	db SPRITE_JR_TRAINER_F ; Free
 	db SPRITE_BALL
 	db SPRITE_BALL ; Free
 
@@ -258,10 +271,10 @@ SpriteSheetPointerTable:
 
 ; Walking Sprite
 
-	; SPRITE_RED
-	dw RedSprite
+	; SPRITE_RED_M
+	dw RedMSprite
 	db $c0 ; byte count
-	db BANK(RedSprite)
+	db BANK(RedMSprite)
 
 	; SPRITE_BLUE
 	dw BlueSprite
@@ -273,20 +286,20 @@ SpriteSheetPointerTable:
 	db $c0 ; byte count
 	db BANK(OakSprite)
 
-	; SPRITE_BUG_CATCHER
-	dw BugCatcherSprite
+	; SPRITE_YOUNGSTER
+	dw YoungsterSprite
 	db $c0 ; byte count
-	db BANK(BugCatcherSprite)
+	db BANK(YoungsterSprite)
 
-	; SPRITE_LASS
-	dw LassSprite
+	; SPRITE_COOL_TRAINER_F
+	dw CoolTrainerFSprite
 	db $c0 ; byte count
-	db BANK(LassSprite)
+	db BANK(CoolTrainerFSprite)
 
-	; SPRITE_BLACK_HAIR_BOY_1
-	dw BlackHairBoy1Sprite
+	; SPRITE_COOL_TRAINER_M
+	dw CoolTrainerMSprite
 	db $c0 ; byte count
-	db BANK(BlackHairBoy1Sprite)
+	db BANK(CoolTrainerMSprite)
 
 	; SPRITE_LITTLE_GIRL
 	dw LittleGirlSprite
@@ -303,10 +316,10 @@ SpriteSheetPointerTable:
 	db $c0 ; byte count
 	db BANK(GamblerSprite)
 
-	; SPRITE_BLACK_HAIR_BOY_2
-	dw BlackHairBoy2Sprite
+	; SPRITE_BLACK_HAIR_BOY
+	dw BlackHairBoySprite
 	db $c0 ; byte count
-	db BANK(BlackHairBoy2Sprite)
+	db BANK(BlackHairBoySprite)
 
 	; SPRITE_GIRL
 	dw GirlSprite
@@ -414,9 +427,9 @@ SpriteSheetPointerTable:
 	db BANK(RockerSprite)
 
 	; SPRITE_SWIMMER
-	dw SwimmerSprite
+	dw SwimmerMSprite
 	db $c0 ; byte count
-	db BANK(SwimmerSprite)
+	db BANK(SwimmerMSprite)
 
 	; SPRITE_WHITE_PLAYER
 	dw WhitePlayerSprite
@@ -438,10 +451,10 @@ SpriteSheetPointerTable:
 	db $c0 ; byte count
 	db BANK(MartGuySprite)
 
-	; SPRITE_FISHER
-	dw FisherSprite
+	; SPRITE_FISHER_MASTER
+	dw FisherMasterSprite
 	db $c0 ; byte count
-	db BANK(FisherSprite)
+	db BANK(FisherMasterSprite)
 
 	; SPRITE_OLD_MEDIUM_WOMAN
 	dw OldMediumWomanSprite
@@ -478,10 +491,10 @@ SpriteSheetPointerTable:
 	db $c0 ; byte count
 	db BANK(SsCaptainSprite)
 
-	; SPRITE_FISHER2
-	dw Fisher2Sprite
+	; SPRITE_FAT_GUY
+	dw FatGuySprite
 	db $c0 ; byte count
-	db BANK(Fisher2Sprite)
+	db BANK(FatGuySprite)
 
 	; SPRITE_BLACKBELT
 	dw BlackbeltSprite
@@ -539,9 +552,9 @@ SpriteSheetPointerTable:
 	db BANK(LoreleiSprite)
 
 	; SPRITE_SURFING
-	dw SurfingSprite
+	dw SurfingMSprite
 	db $c0 ; byte count
-	db BANK(SurfingSprite)
+	db BANK(SurfingMSprite)
 
 	; SPRITE_JENNY
 	dw JennySprite
@@ -637,6 +650,56 @@ SpriteSheetPointerTable:
 	dw SachaSprite
 	db $c0 ; byte count
 	db BANK(SachaSprite)
+
+	; SPRITE_SWIMMER_F
+	dw SwimmerFSprite
+	db $c0 ; byte count
+	db BANK(SwimmerFSprite)
+
+	; SPRITE_BIRD_KEEPER
+	dw BirdKeeperSprite
+	db $c0 ; byte count
+	db BANK(BirdKeeperSprite)
+
+	; SPRITE_ENGINEER
+	dw EngineerSprite
+	db $c0 ; byte count
+	db BANK(EngineerSprite)
+
+	; SPRITE_CUE_BALL
+	dw CueBallSprite
+	db $c0 ; byte count
+	db BANK(CueBallSprite)
+
+	; SPRITE_FISHER
+	dw FisherSprite
+	db $c0 ; byte count
+	db BANK(FisherSprite)
+
+	; SPRITE_BUG_CATCHER
+	dw BugCatcherSprite
+	db $c0 ; byte count
+	db BANK(BugCatcherSprite)
+
+	; SPRITE_LASS
+	dw LassSprite
+	db $c0 ; byte count
+	db BANK(LassSprite)
+
+	; SPRITE_WORKER
+	dw WorkerSprite
+	db $c0 ; byte count
+	db BANK(WorkerSprite)
+
+	; SPRITE_JR_TRAINER_F
+	dw JrTrainerFSprite
+	db $c0 ; byte count
+	db BANK(JrTrainerFSprite)
+
+	; SPRITE_JR_TRAINER_M
+	dw JrTrainerMSprite
+	db $c0 ; byte count
+	db BANK(JrTrainerMSprite)
 
 ; Pokemons Sprites
 

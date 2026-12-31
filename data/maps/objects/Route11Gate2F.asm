@@ -8,7 +8,7 @@ Route11GateUpstairsObject:
 	sign 1, 2, 3 ; Route11GateUpstairsText
 
 	db 2 ; objects
-	object SPRITE_BUG_CATCHER, 4, 2, WALK, 2, 1 ; person
+	object SPRITE_YOUNGSTER, 4, 2, WALK, 2, 1 ; person
 	object SPRITE_OAK_AIDE, 2, 6, STAY, NONE, 2 ; person
 
 	; warp-to

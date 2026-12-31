@@ -8,7 +8,7 @@ SaffronMrPsyHouseObject:
 	db 0 ; signs
 
 	db 1 ; objects
-	object SPRITE_FISHER, 5, 3, STAY, LEFT, 1 ; person
+	object SPRITE_FISHER_MASTER, 5, 3, STAY, LEFT, 1 ; person
 
 	; warp-to
 	warp_to 2, 7, SAFFRON_MR_PSYCHICS_HOUSE_WIDTH

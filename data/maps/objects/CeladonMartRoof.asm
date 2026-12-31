@@ -13,7 +13,7 @@ CeladonMartRoofObject:
 	sign 17, 5, 7 ; CeladonMartRoofSign_Place
 
 	db 2 ; objects
-	object SPRITE_BLACK_HAIR_BOY_2, 10, 4, STAY, LEFT, 1 ; person
+	object SPRITE_BLACK_HAIR_BOY, 10, 4, STAY, LEFT, 1 ; person
 	object SPRITE_LITTLE_GIRL, 5, 5, WALK, 0, 2 ; person
 
 	; warp-to

@@ -9,10 +9,10 @@ VictoryRoad1Object:
 	db 0 ; signs
 
 	db 11 ; objects
-	object SPRITE_BLACK_HAIR_BOY_1, 12, 16, STAY, UP,    1, OPP_PSYCHIC_TR, 5
+	object SPRITE_COOL_TRAINER_M,   12, 16, STAY, UP,    1, OPP_PSYCHIC_TR, 5
 	object SPRITE_GAMBLER,           1,  4, STAY, RIGHT, 2, OPP_GAMBLER, 7
-	object SPRITE_BUG_CATCHER,       6,  9, STAY, DOWN,  3, OPP_BUG_CATCHER, 14
-	object SPRITE_FOULARD_WOMAN,     8,  4, STAY, DOWN,  4, OPP_BEAUTY, 15
+	object SPRITE_BUG_CATCHER,       6,  9, STAY, DOWN,  3, OPP_BUG_CATCHER, 13
+	object SPRITE_FOULARD_WOMAN,     8,  4, STAY, DOWN,  4, OPP_BEAUTY, 18
 	object SPRITE_BURGLAR,          14,  4, STAY, DOWN,  5, OPP_BURGLAR, 7
 	object SPRITE_NERD,             16,  1, STAY, DOWN,  6, OPP_SUPER_NERD, 10
 	object SPRITE_BALL,             11,  0, STAY, NONE,  7, TM43_SKY_ATTACK

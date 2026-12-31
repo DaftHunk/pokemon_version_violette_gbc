@@ -116,12 +116,12 @@ SECTION "NPC Sprites 1", ROMX, BANK[NPC_SPRITES_1]
 
 OakAideSprite:         INCBIN "gfx/sprites/oak_aide.2bpp"
 RockerSprite:          INCBIN "gfx/sprites/rocker.2bpp"
-SwimmerSprite:         INCBIN "gfx/sprites/swimmer.2bpp"
+SwimmerMSprite:        INCBIN "gfx/sprites/swimmer_m.2bpp"
 WhitePlayerSprite:     INCBIN "gfx/sprites/white_player.2bpp"
 GymHelperSprite:       INCBIN "gfx/sprites/gym_helper.2bpp"
 OldPersonSprite:       INCBIN "gfx/sprites/old_person.2bpp"
 MartGuySprite:         INCBIN "gfx/sprites/mart_guy.2bpp"
-FisherSprite:          INCBIN "gfx/sprites/fisher.2bpp"
+FisherMasterSprite:    INCBIN "gfx/sprites/fisher_master.2bpp"
 OldMediumWomanSprite:  INCBIN "gfx/sprites/old_medium_woman.2bpp"
 NurseSprite:           INCBIN "gfx/sprites/nurse.2bpp"
 CableClubWomanSprite:  INCBIN "gfx/sprites/cable_club_woman.2bpp"
@@ -129,7 +129,7 @@ MrMasterballSprite:    INCBIN "gfx/sprites/mr_masterball.2bpp"
 LaprasGiverSprite:     INCBIN "gfx/sprites/lapras_giver.2bpp"
 WardenSprite:          INCBIN "gfx/sprites/warden.2bpp"
 SsCaptainSprite:       INCBIN "gfx/sprites/ss_captain.2bpp"
-Fisher2Sprite:         INCBIN "gfx/sprites/fisher2.2bpp"
+FatGuySprite:          INCBIN "gfx/sprites/fat_guy.2bpp"
 BlackbeltSprite:       INCBIN "gfx/sprites/blackbelt.2bpp"
 GuardSprite:           INCBIN "gfx/sprites/guard.2bpp"
 BallSprite:            INCBIN "gfx/sprites/static_objects/ball.2bpp"
@@ -194,17 +194,17 @@ INCLUDE "engine/random.asm"
 
 SECTION "NPC Sprites 2", ROMX, BANK[NPC_SPRITES_2]
 
-RedCyclingSprite:     INCBIN "gfx/sprites/cycling.2bpp"
-RedSprite:            INCBIN "gfx/sprites/red.2bpp"
+CyclingMSprite:       INCBIN "gfx/sprites/cycling_m.2bpp"
+RedMSprite:           INCBIN "gfx/sprites/red_m.2bpp"
 BlueSprite:           INCBIN "gfx/sprites/blue.2bpp"
 OakSprite:            INCBIN "gfx/sprites/oak.2bpp"
-BugCatcherSprite:     INCBIN "gfx/sprites/bug_catcher.2bpp"
-LassSprite:           INCBIN "gfx/sprites/lass.2bpp"
-BlackHairBoy1Sprite:  INCBIN "gfx/sprites/black_hair_boy_1.2bpp"
+YoungsterSprite:      INCBIN "gfx/sprites/youngster.2bpp"
+CoolTrainerFSprite:   INCBIN "gfx/sprites/cool_trainer_f.2bpp"
+CoolTrainerMSprite:   INCBIN "gfx/sprites/cool_trainer_m.2bpp"
 LittleGirlSprite:     INCBIN "gfx/sprites/little_girl.2bpp"
 FatBaldGuySprite:     INCBIN "gfx/sprites/fat_bald_guy.2bpp"
 GamblerSprite:        INCBIN "gfx/sprites/gambler.2bpp"
-BlackHairBoy2Sprite:  INCBIN "gfx/sprites/black_hair_boy_2.2bpp"
+BlackHairBoySprite:   INCBIN "gfx/sprites/black_hair_boy.2bpp"
 GirlSprite:           INCBIN "gfx/sprites/girl.2bpp"
 HikerSprite:          INCBIN "gfx/sprites/hiker.2bpp"
 FoulardWomanSprite:   INCBIN "gfx/sprites/foulard_woman.2bpp"
@@ -229,7 +229,7 @@ GameboyKidSprite:     INCBIN "gfx/sprites/gameboy_kid.2bpp"
 AgathaSprite:         INCBIN "gfx/sprites/agatha.2bpp"
 BrunoSprite:          INCBIN "gfx/sprites/bruno.2bpp"
 LoreleiSprite:        INCBIN "gfx/sprites/lorelei.2bpp"
-SurfingSprite:        INCBIN "gfx/sprites/surfing.2bpp"
+SurfingMSprite:       INCBIN "gfx/sprites/surfing_m.2bpp"
 DomeSprite:           INCBIN "gfx/sprites/static_objects/dome.2bpp"
 PokedexSprite:        INCBIN "gfx/sprites/static_objects/pokedex.2bpp"
 PokeballSprite:       INCBIN "gfx/sprites/static_objects/pokeball.2bpp"
@@ -1831,11 +1831,11 @@ SECTION "Engine Spillover", ROMX
 ;joenote - adding female trainer sprites
 FPlayerCharacterTitleGraphics:   INCBIN "gfx/mainmenu/player_title_f.2bpp"
 FPlayerCharacterTitleGraphicsEnd:
-RedPicFBack::          INCBIN "gfx/trainerback/redb_f.pic"
+RedPicFBack::          INCBIN "gfx/trainerback/red_back_f.pic"
 RedPicFFront::         INCBIN "gfx/trainer/red_f.pic"
-RedFSprite:            INCBIN "gfx/sprites/redf.2bpp"
-RedFCyclingSprite:     INCBIN "gfx/sprites/cyclingf.2bpp"
-SurfingFSprite:        INCBIN "gfx/sprites/surfingf.2bpp"
+RedFSprite:            INCBIN "gfx/sprites/red_f.2bpp"
+CyclingFSprite:        INCBIN "gfx/sprites/cycling_f.2bpp"
+SurfingFSprite:        INCBIN "gfx/sprites/surfing_f.2bpp"
 
 RedFishingTilesFront: INCBIN "gfx/tiles/red_fishing_tile_front.2bpp"
 RedFishingTilesBack:  INCBIN "gfx/tiles/red_fishing_tile_back.2bpp"
@@ -2163,6 +2163,7 @@ HoohSprite:           INCBIN "gfx/sprites/hooh.2bpp"
 LaprasSprite:         INCBIN "gfx/sprites/lapras.2bpp"
 
 
+; Credit French Orange
 SECTION "NPC Sprites 4", ROMX
 
 SoldierSprite:        INCBIN "gfx/sprites/soldier.2bpp"
@@ -2179,8 +2180,24 @@ NerdSprite:           INCBIN "gfx/sprites/nerd.2bpp"
 JugglerSprite:        INCBIN "gfx/sprites/juggler.2bpp"
 TamerSprite:          INCBIN "gfx/sprites/tamer.2bpp"
 SachaSprite:          INCBIN "gfx/sprites/sacha.2bpp"
+SwimmerFSprite:       INCBIN "gfx/sprites/swimmer_f.2bpp"
+BirdKeeperSprite:     INCBIN "gfx/sprites/bird_keeper.2bpp"
+EngineerSprite:       INCBIN "gfx/sprites/engineer.2bpp"
 
 
+; Credit French Orange
+SECTION "NPC Sprites 5", ROMX
+
+FisherSprite:         INCBIN "gfx/sprites/fisher.2bpp"
+CueBallSprite:        INCBIN "gfx/sprites/cue_ball.2bpp"
+BugCatcherSprite:     INCBIN "gfx/sprites/bug_catcher.2bpp"
+LassSprite:           INCBIN "gfx/sprites/lass.2bpp"
+WorkerSprite:         INCBIN "gfx/sprites/worker.2bpp"
+JrTrainerFSprite:     INCBIN "gfx/sprites/jr_trainer_f.2bpp"
+JrTrainerMSprite:     INCBIN "gfx/sprites/jr_trainer_m.2bpp"
+
+
+; Credit PureRGB
 SECTION "Type Icons", ROMX
 
 NormalTypeIcon::     INCBIN "gfx/tiles/type_icons/normal.2bpp"
@@ -2283,8 +2300,8 @@ INCLUDE "engine/overworld/map_sprites.asm"
 SECTION "Moves", ROMX
 
 INCLUDE "engine/evos_moves.asm"
-RedPicBack::           INCBIN "gfx/trainerback/redb.pic"
-OldManPic::            INCBIN "gfx/trainerback/oldman.pic"
+RedPicBack::      INCBIN "gfx/trainerback/red_back_m.pic"
+OldManPic::       INCBIN "gfx/trainerback/oldman.pic"
 
 INCLUDE "text/tmhm_names.asm"	;joenote - adding name list for tm and hm items
 tmhmNamesEnd:

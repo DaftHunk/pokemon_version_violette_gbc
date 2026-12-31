@@ -191,16 +191,16 @@ const_value = 1
 
 ; Walking Srites
 
-	const SPRITE_RED                ; $01
+	const SPRITE_RED_M              ; $01
 	const SPRITE_BLUE               ; $02
 	const SPRITE_OAK                ; $03
-	const SPRITE_BUG_CATCHER        ; $04
-	const SPRITE_LASS               ; $05
-	const SPRITE_BLACK_HAIR_BOY_1   ; $06
+	const SPRITE_YOUNGSTER          ; $04
+	const SPRITE_COOL_TRAINER_F     ; $05
+	const SPRITE_COOL_TRAINER_M     ; $06
 	const SPRITE_LITTLE_GIRL        ; $07
 	const SPRITE_FAT_BALD_GUY       ; $08
 	const SPRITE_GAMBLER            ; $09
-	const SPRITE_BLACK_HAIR_BOY_2   ; $0A
+	const SPRITE_BLACK_HAIR_BOY     ; $0A
 	const SPRITE_GIRL               ; $0B
 	const SPRITE_HIKER              ; $0C
 	const SPRITE_FOULARD_WOMAN      ; $0D
@@ -227,7 +227,7 @@ const_value = 1
 	const SPRITE_GYM_HELPER         ; $22
 	const SPRITE_OLD_PERSON         ; $23
 	const SPRITE_MART_GUY           ; $24
-	const SPRITE_FISHER             ; $25
+	const SPRITE_FISHER_MASTER      ; $25
 	const SPRITE_OLD_MEDIUM_WOMAN   ; $26
 	const SPRITE_NURSE              ; $27
 	const SPRITE_CABLE_CLUB_WOMAN   ; $28
@@ -235,7 +235,7 @@ const_value = 1
 	const SPRITE_LAPRAS_GIVER       ; $2A
 	const SPRITE_WARDEN             ; $2B
 	const SPRITE_SS_CAPTAIN         ; $2C
-	const SPRITE_FISHER2            ; $2D
+	const SPRITE_FAT_GUY            ; $2D
 	const SPRITE_BLACKBELT          ; $2E
 	const SPRITE_GUARD              ; $2F
 	const SPRITE_COP_GUARD          ; $30
@@ -267,6 +267,16 @@ const_value = 1
 	const SPRITE_JUGGLER            ; $4A
 	const SPRITE_TAMER              ; $4B
 	const SPRITE_SACHA              ; $4C
+	const SPRITE_SWIMMER_F
+	const SPRITE_BIRD_KEEPER
+	const SPRITE_ENGINEER
+	const SPRITE_CUE_BALL
+	const SPRITE_FISHER
+	const SPRITE_BUG_CATCHER
+	const SPRITE_LASS
+	const SPRITE_WORKER
+	const SPRITE_JR_TRAINER_F
+	const SPRITE_JR_TRAINER_M
 
 ; Pokemons Sprites
 

@@ -8,7 +8,7 @@ VermilionFisherHouseObject:
 	db 0 ; signs
 
 	db 1 ; objects
-	object SPRITE_FISHER, 2, 4, STAY, RIGHT, 1 ; person
+	object SPRITE_FISHER_MASTER, 2, 4, STAY, RIGHT, 1 ; person
 
 	; warp-to
 	warp_to 2, 7, VERMILION_FISHER_HOUSE_WIDTH

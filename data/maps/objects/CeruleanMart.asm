@@ -9,7 +9,7 @@ CeruleanMartObject:
 
 	db 3 ; objects
 	object SPRITE_MART_GUY, 0, 5, STAY, RIGHT, 1 ; person
-	object SPRITE_BLACK_HAIR_BOY_1, 3, 4, WALK, 1, 2 ; person
+	object SPRITE_COOL_TRAINER_M, 3, 4, WALK, 1, 2 ; person
 	object SPRITE_LASS, 6, 2, WALK, 2, 3 ; person
 
 	; warp-to

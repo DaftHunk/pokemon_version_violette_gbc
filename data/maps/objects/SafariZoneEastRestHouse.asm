@@ -11,7 +11,7 @@ SafariZoneRestHouse3Object:
 	object SPRITE_OAK_AIDE,         1, 3, WALK, 1,    1 ; person
 	object SPRITE_ROCKER,           4, 2, STAY, NONE, 2 ; person
 	object SPRITE_LAPRAS_GIVER,     5, 2, STAY, NONE, 3 ; person
-	object SPRITE_BLACK_HAIR_BOY_1, 2, 3, WALK, 2,    4
+	object SPRITE_COOL_TRAINER_M, 2, 3, WALK, 2,    4
 
 
 	; warp-to

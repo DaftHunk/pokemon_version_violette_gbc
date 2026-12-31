@@ -13,7 +13,7 @@ PewterPokecenterObject:
 	object SPRITE_JIGGLYPUFF,        1,  3, STAY, DOWN, 3 ; person
 	object SPRITE_CABLE_CLUB_WOMAN, 11,  2, STAY, DOWN, 4 ; person
 	object SPRITE_CHANSEY,           4,  1, STAY, DOWN, 5 ; Chansey
-	object SPRITE_BLACK_HAIR_BOY_2,  4,  3, STAY, UP,   6 ; PewterPokecenterText3
+	object SPRITE_BLACK_HAIR_BOY,  4,  3, STAY, UP,   6 ; PewterPokecenterText3
 
 	; warp-to
 	warp_to 3, 7, PEWTER_POKECENTER_WIDTH

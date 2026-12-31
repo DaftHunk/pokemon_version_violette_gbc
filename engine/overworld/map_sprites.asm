@@ -340,7 +340,7 @@ InitOutsideMapSprites:
 	inc d
 .noCarry2
 	ld hl, wSpriteStateData2 + $0d
-	ld a, SPRITE_RED
+	ld a, SPRITE_RED_M
 	ld [hl], a
 	ld bc, wSpriteSet
 ; Load the sprite set into RAM.

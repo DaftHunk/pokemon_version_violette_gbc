@@ -11,7 +11,7 @@ IndigoPlateauLobbyObject:
 	db 6 ; objects
 	object SPRITE_NURSE, 7, 5, STAY, DOWN, 1 ; person
 	object SPRITE_GYM_HELPER, 4, 9, STAY, RIGHT, 2 ; person
-	object SPRITE_LASS, 5, 1, STAY, DOWN, 3 ; person
+	object SPRITE_COOL_TRAINER_F, 5, 1, STAY, DOWN, 3 ; person
 	object SPRITE_MART_GUY, 0, 5, STAY, RIGHT, 4 ; person
 	object SPRITE_CABLE_CLUB_WOMAN, 13, 6, STAY, DOWN, 5 ; person
 	object SPRITE_CHANSEY, 8, 5, STAY, DOWN, 6 ; Chansey

@@ -9,7 +9,7 @@ LavenderFujisHouseObject:
 	sign 6,  0, 7 ; LavenderFujisHouseSign_Photo
 
 	db 6 ; objects
-	object SPRITE_BLACK_HAIR_BOY_2, 3, 5, STAY, NONE, 1 ; person
+	object SPRITE_BLACK_HAIR_BOY, 3, 5, STAY, NONE, 1 ; person
 	object SPRITE_LITTLE_GIRL, 6, 3, STAY, DOWN, 2 ; person
 	object SPRITE_PSYDUCK, 6, 4, STAY, UP, 3 ; person
 	object SPRITE_NIDORINO, 1, 3, WALK, 0, 4 ; person

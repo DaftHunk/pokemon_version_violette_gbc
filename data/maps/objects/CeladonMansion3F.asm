@@ -16,7 +16,7 @@ CeladonMansion3FObject:
 	db 4 ; objects
 	object SPRITE_BIKE_SHOP_GUY, 0, 4, STAY, UP, 1 ; person
 	object SPRITE_MART_GUY, 3, 4, STAY, UP, 2 ; person
-	object SPRITE_BLACK_HAIR_BOY_2, 0, 7, STAY, UP, 3 ; person
+	object SPRITE_BLACK_HAIR_BOY, 0, 7, STAY, UP, 3 ; person
 	object SPRITE_LAPRAS_GIVER, 2, 3, STAY, NONE, 4 ; person
 
 	; warp-to

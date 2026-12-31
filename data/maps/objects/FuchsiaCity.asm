@@ -30,16 +30,16 @@ FuchsiaCityObject:
 	sign 32, 31, 25 ; FuchsiaCityText_Fisher
 
 	db 10 ; objects
-	object SPRITE_BUG_CATCHER, 10, 12, WALK, 2, 1 ; person
-	object SPRITE_GAMBLER, 28, 17, WALK, 2, 2 ; person
-	object SPRITE_FISHER2, 30, 14, STAY, DOWN, 3 ; Nico
-	object SPRITE_BUG_CATCHER, 24, 8, STAY, UP, 4 ; person
-	object SPRITE_CHANSEY, 31, 5, WALK, 0, 5 ; person
-	object SPRITE_BALL, 25, 6, STAY, NONE, 6 ; person
-	object SPRITE_KANGASKHAN, 12, 6, WALK, 2, 7 ; person
-	object SPRITE_SLOWPOKE, 30, 12, WALK, 2, 8 ; person
-	object SPRITE_LAPRAS, 8, 17, WALK, 0, 9 ; person
-	object SPRITE_OMANYTE, 6, 5, STAY, NONE, 10 ; person
+	object SPRITE_YOUNGSTER,  10, 12, WALK, 2, 1 ; person
+	object SPRITE_WORKER,     28, 17, WALK, 2, 2 ; person
+	object SPRITE_FAT_GUY,    30, 14, STAY, DOWN, 3 ; Nico
+	object SPRITE_YOUNGSTER,  24,  8, STAY, UP, 4 ; person
+	object SPRITE_CHANSEY,    31,  5, WALK, 0, 5 ; person
+	object SPRITE_BALL,       25,  6, STAY, NONE, 6 ; person
+	object SPRITE_KANGASKHAN, 12,  6, WALK, 2, 7 ; person
+	object SPRITE_SLOWPOKE,   30, 12, WALK, 2, 8 ; person
+	object SPRITE_LAPRAS,      8, 17, WALK, 0, 9 ; person
+	object SPRITE_OMANYTE,     6,  5, STAY, NONE, 10 ; person
 
 	; warp-to
 	warp_to 5, 13, FUCHSIA_CITY_WIDTH ; FUCHSIA_MART

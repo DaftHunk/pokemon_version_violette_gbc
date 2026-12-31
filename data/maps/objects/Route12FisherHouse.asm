@@ -8,7 +8,7 @@ Route12FisherHouseObject:
 	db 0 ; signs
 
 	db 1 ; objects
-	object SPRITE_FISHER,  6,  4, STAY, DOWN, 1 ; person
+	object SPRITE_FISHER_MASTER,  6,  4, STAY, DOWN, 1 ; person
 
 	; warp-to
 	warp_to 2, 7, ROUTE_12_FISHER_HOUSE_WIDTH

@@ -425,8 +425,8 @@ FishingAnim:
 	ld a, [wGraphicOptions]
 	bit BIT_GRAPHIC_FEMALE, a	;check if girl
 	jr nz, .donefemale
-	ld de, RedSprite
-	lb bc, BANK(RedSprite), $c
+	ld de, RedMSprite
+	lb bc, BANK(RedMSprite), $c
 .donefemale
 	pop af
 	ld hl, vNPCSprites

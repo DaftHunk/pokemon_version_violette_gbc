@@ -449,34 +449,34 @@ PartyMoveTest:
 
 
 ;Overworld female trainer sprite functions
-LoadRedSpriteToDE:
+LoadRedMSpriteToDE:
 	ld a, [wGraphicOptions]
 	ld de, RedFSprite
 	bit BIT_GRAPHIC_FEMALE, a	;check if girl
 	jr nz, .next
-	ld de, RedSprite
+	ld de, RedMSprite
 .next
 	res BIT_GRAPHIC_FEMALE_BANK, a
 	ld [wGraphicOptions], a
 	ret
 	
-LoadSurfingSpriteToDE:
+LoadSurfingMSpriteToDE:
 	ld a, [wGraphicOptions]
 	ld de, SurfingFSprite
 	bit BIT_GRAPHIC_FEMALE, a	;check if girl
 	jr nz, .next
-	ld de, SurfingSprite
+	ld de, SurfingMSprite
 .next
 	res BIT_GRAPHIC_FEMALE_BANK, a
 	ld [wGraphicOptions], a
 	ret
 
-LoadRedCyclingSpriteToDE:
+LoadCyclingMSpriteToDE:
 	ld a, [wGraphicOptions]
-	ld de, RedFCyclingSprite
+	ld de, CyclingFSprite
 	bit BIT_GRAPHIC_FEMALE, a	;check if girl
 	jr nz, .donefemale
-	ld de, RedCyclingSprite
+	ld de, CyclingMSprite
 .donefemale
 	res BIT_GRAPHIC_FEMALE_BANK, a
 	ld [wGraphicOptions], a

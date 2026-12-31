@@ -17,13 +17,13 @@ Route16Object:
 	sign  5, 19, 9 ; Route16Text9
 
 	db 7 ; objects
-	object SPRITE_BIKER, 17, 14, STAY, LEFT, 1, OPP_BIKER, 8
-	object SPRITE_BIKER, 14, 15, STAY, RIGHT, 2, OPP_CUE_BALL, 1
-	object SPRITE_BIKER, 11, 14, STAY, UP, 3, OPP_CUE_BALL, 2
-	object SPRITE_BIKER,  9, 13, STAY, LEFT, 4, OPP_BIKER, 9
-	object SPRITE_BIKER,  6, 12, STAY, RIGHT, 5, OPP_CUE_BALL, 3
-	object SPRITE_BIKER,  3, 14, STAY, RIGHT, 6, OPP_BIKER, 10
-	object SPRITE_SNORLAX, 26, 12, STAY, DOWN, 7 ; person
+	object SPRITE_BIKER,    17, 14, STAY, LEFT,  1, OPP_BIKER,     8
+	object SPRITE_CUE_BALL, 14, 15, STAY, RIGHT, 2, OPP_CUE_BALL,  1
+	object SPRITE_CUE_BALL, 11, 14, STAY, UP,    3, OPP_CUE_BALL,  2
+	object SPRITE_BIKER,     9, 13, STAY, LEFT,  4, OPP_BIKER,     9
+	object SPRITE_CUE_BALL,  6, 12, STAY, RIGHT, 5, OPP_CUE_BALL,  3
+	object SPRITE_BIKER,     3, 14, STAY, RIGHT, 6, OPP_BIKER,    10
+	object SPRITE_SNORLAX,  26, 12, STAY, DOWN,  7 ; person
 
 	; warp-to
 	warp_to 17, 12, ROUTE_16_WIDTH ; ROUTE_16_GATE_1F

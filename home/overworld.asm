@@ -2080,17 +2080,17 @@ RunMapScript::
 
 ;joenote - modified to properly load female trainer sprites
 LoadWalkingPlayerSpriteGraphics::
-	callba LoadRedSpriteToDE
+	callba LoadRedMSpriteToDE
 ;	ld hl, vNPCSprites
 	jr LoadPlayerSpriteGraphicsCommon
 
 LoadSurfingPlayerSpriteGraphics::
-	callba LoadSurfingSpriteToDE
+	callba LoadSurfingMSpriteToDE
 ;	ld hl, vNPCSprites
 	jr LoadPlayerSpriteGraphicsCommon
 
 LoadBikePlayerSpriteGraphics::
-	callba LoadRedCyclingSpriteToDE
+	callba LoadCyclingMSpriteToDE
 ;	ld hl, vNPCSprites
 
 LoadPlayerSpriteGraphicsCommon::
@@ -2118,7 +2118,7 @@ LoadPlayerSpriteGraphicsCommon::
 	and %00000101
 	xor %00000001
 	jr z, .donefemale
-	lb bc, BANK(RedSprite), $0c
+	lb bc, BANK(RedMSprite), $0c
 .donefemale
 	ret
 
@@ -2600,7 +2600,7 @@ ResetUsingStrengthOutOfBattleBit:
 	ret
 
 ForceBikeOrSurf::
-	ld b, BANK(RedSprite)
+	ld b, BANK(RedMSprite)
 	ld hl, LoadPlayerSpriteGraphics
 	call Bankswitch
 	jp PlayDefaultMusic ; update map/player state?
