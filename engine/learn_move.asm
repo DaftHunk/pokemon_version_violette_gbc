@@ -314,25 +314,10 @@ TryingToLearn:
 	dec a ; cursor items 1-4 are current moves 0-3
 	ld c, a
 	ld b, 0
-	push hl ; the move list base, kept for the .hm path
 	add hl, bc
 	ld a, [hl] ; id of the move that will be forgotten
-	push af
-	push bc
-	call IsMoveHM
-	pop bc
-	pop de
-	ld a, d
-	jr c, .hm
-	pop hl
-	add hl, bc
 	and a
 	ret
-.hm
-	ld hl, HMCantDeleteText
-	call PrintText
-	pop hl
-	jp .loop
 .cancel
 	; tile restoration is deferred to the exit paths
 	scf
