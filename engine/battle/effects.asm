@@ -24,72 +24,7 @@ _JumpMoveEffect:
 INCLUDE "data/battle/effects_pointers.asm"
 
 SleepEffect:
-	ld de, wEnemyMonStatus
-	ld bc, wEnemyBattleStatus2
-	ld a, [H_WHOSETURN]
-	and a
-	jr z, .sleepEffect
-	ld de, wBattleMonStatus
-	ld bc, wPlayerBattleStatus2	
-.sleepEffect
-	;joenote - should not be able to sleep an opponent with substitute up
-	call CheckTargetSubstitute
-	jr nz, .didntAffect
-;joenote: moved later to avoid recharge+sleep glitch. the opponent should not have a status effect
-;	ld a, [bc]
-;	bit NEEDS_TO_RECHARGE, a ; does the target need to recharge? (hyper beam)
-;	res NEEDS_TO_RECHARGE, a ; target no longer needs to recharge
-;	ld [bc], a
-;	jr nz, .setSleepCounter ; if the target had to recharge, all hit tests will be skipped
-	                        ; including the event where the target already has another status
-	ld a, [de]
-	;ld b, a	;joenote - no need to overwrite b
-	and $7
-	jr z, .notAlreadySleeping ; can't affect a mon that is already asleep
-	ld hl, AlreadyAsleepText
-	jp PrintText
-.notAlreadySleeping
-	ld a, [de];ld a, b
-	and a
-	jr nz, .didntAffect ; can't affect a mon that is already statused
-	push de
-	push bc	;joenote - need to preserve bc register
-	call MoveHitTest ; apply accuracy tests
-	pop bc
-	pop de
-	ld a, [wMoveMissed]
-	and a
-	jr nz, .didntAffect
-	;joenote - check for sleep clause
-	call HandleSlpFrzClause
-	jr nz, .didntAffect
-;;;;;joenote: recharge hyper beam if fallen asleep
-	ld a, [bc]
-	res NEEDS_TO_RECHARGE, a ; target no longer needs to recharge
-	ld [bc], a
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-.setSleepCounter
-; set target's sleep counter to a random number between 1 and 7
-	call BattleRandom
-	and $7
-	;joenote - sleep for at least +1 count since attacks can now happen on wakeup
-	;also made this more efficient
-	cp $2
-	jr c, .setSleepCounter
-	ld [de], a
-	call PlayCurrentMoveAnimation2
-	ld hl, FellAsleepText
-	jp PrintText
-.didntAffect
-	jp PrintDidntAffectText
-
-FellAsleepText:
-	TX_FAR _FellAsleepText
-	db "@"
-
-AlreadyAsleepText:
-	TX_FAR _AlreadyAsleepText
-	db "@"
+	jpab SleepEffect_
 
 PoisonEffect:
 	ld hl, wEnemyMonStatus
@@ -121,6 +56,9 @@ PoisonEffect:
 	ld b, $34 ; ~20% chance of poisoning
 	jr z, .sideEffectTest
 	cp POISON_SIDE_EFFECT2
+	ld b, $4d ; ~30% chance of poisoning
+	jr z, .sideEffectTest
+	cp POISON_SIDE_EFFECT3
 	ld b, $67 ; ~40% chance of poisoning
 	jr z, .sideEffectTest
 	push hl
@@ -372,6 +310,28 @@ FireDefrostedText:
 	TX_FAR _FireDefrostedText
 	db "@"
 
+; ATTACK_UP1 raises Attack and Special (Meditate, Sharpen, Growth)
+AttackAndSpecialUpEffect:
+	call StatModifierUpEffect ; raise Attack
+	ld hl, wPlayerMoveEffect
+	ld a, [H_WHOSETURN]
+	and a
+	jr z, .gotMoveEffect
+	ld hl, wEnemyMoveEffect
+.gotMoveEffect
+	ld [hl], SPECIAL_UP1_EFFECT
+	; skip the second raise if Special is already at +6
+	ld hl, wPlayerMonSpecialMod
+	ld a, [H_WHOSETURN]
+	and a
+	jr z, .gotSpecialMod
+	ld hl, wEnemyMonSpecialMod
+.gotSpecialMod
+	ld a, [hl]
+	cp $d
+	ret nc
+	jp StatModifierUpEffect ; raise Special and return
+
 StatModifierUpEffect:
 	ld hl, wPlayerMonStatMods
 	ld de, wPlayerMoveEffect
@@ -406,7 +366,7 @@ StatModifierUpEffect:
 	inc b ; increment corresponding stat mod
 	ld a, $d
 	cp b ; can't raise stat past +6 ($d or 13)
-	jp c, PrintNothingHappenedText
+	jp c, PrintStatMaxedText
 	ld a, [de]
 	cp ATTACK_UP1_EFFECT + $8 ; is it a +2 effect?
 	jr c, .ok
@@ -600,8 +560,8 @@ RestoreOriginalStatModifier:
 	pop hl
 	dec [hl]
 
-PrintNothingHappenedText:
-	ld hl, NothingHappenedText
+PrintStatMaxedText:
+	ld hl, StatMaxedText
 	jp PrintText
 
 MonsStatsRoseText:
@@ -650,8 +610,13 @@ StatModifierDownEffect:
 	ld a, [de]
 	cp ATTACK_DOWN_SIDE_EFFECT
 	jr c, .nonSideEffect
+	ld b, $33 ; ~20% chance for def/spc.def side effects
+	bit 0, a ; odd effect ids lower def/spc.def, even ids lower attack/speed
+	jr nz, .gotSideEffectChance
+	ld b, $55 ; ~33% chance for attack/speed side effects
+.gotSideEffectChance
 	call BattleRandom
-	cp $55 ; 85/256 chance for side effects
+	cp b
 	jp nc, CantLowerAnymore
 	ld a, [de]
 	cp SPECIAL_DOWN_SIDE_EFFECT
@@ -1070,7 +1035,10 @@ FlinchSideEffect:
 	cp FLINCH_SIDE_EFFECT1
 	ld b, $1a ; ~10% chance of flinch
 	jr z, .gotEffectChance
+	cp FLINCH_SIDE_EFFECT3
 	ld b, $4d ; ~30% chance of flinch
+	jr z, .gotEffectChance
+	ld b, $33 ; ~20% chance of flinch
 .gotEffectChance
 	call BattleRandom
 	cp b
@@ -1078,6 +1046,21 @@ FlinchSideEffect:
 	set FLINCHED, [hl] ; set mon's status to flinching
 	call ClearHyperBeam
 	ret
+
+; 10% chance to raise the user's Attack (Metal Claw)
+AttackUpSideEffect:
+	ld b, $1a ; ~10% chance
+	call BattleRandom
+	cp b
+	ret nc
+	ld hl, wPlayerMoveEffect
+	ld a, [H_WHOSETURN]
+	and a
+	jr z, .gotMoveEffect
+	ld hl, wEnemyMoveEffect
+.gotMoveEffect
+	ld [hl], ATTACK_UP1_EFFECT ; reuse the 100% stat-up handler (byte is reloaded on next move selection)
+	jp StatModifierUpEffect
 
 OneHitKOEffect:
 	jpab OneHitKOEffect_
@@ -1418,6 +1401,10 @@ ReflectLightScreenEffect:
 
 NothingHappenedText:
 	TX_FAR _NothingHappenedText
+	db "@"
+
+StatMaxedText:
+	TX_FAR _StatMaxedText
 	db "@"
 
 PrintNoEffectText:

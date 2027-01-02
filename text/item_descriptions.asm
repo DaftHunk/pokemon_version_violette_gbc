@@ -372,7 +372,7 @@ _HM01Description::
 
 _HM02Description::
 	text "Vol:Vol"
-	next "Dég: 90; Pré: 100"
+	next "Dég: 90; Pré: 95"
 	done
 
 _HM03Description::
@@ -427,7 +427,7 @@ _TM05Description::
 
 _TM06Description::
 	text "Toxik:Poison"
-	next "Dég: -;Pré: 85"
+	next "Dég: -;Pré: 90"
 	done
 
 _TM07Description::
@@ -512,7 +512,7 @@ _TM22Description::
 
 _TM23Description::
 	text "Draco-Rage:Dragon"
-	next "Dég: -;Pré: 100"
+	next "Dég: 40;Pré: 100"
 	done
 
 _TM24Description::
@@ -597,7 +597,7 @@ _TM39Description::
 
 _TM40Description::
 	text "Coud'Krâne:Normal"
-	next "Dég: 100;Pré: 100"
+	next "Dég: 130;Pré: 100"
 	done
 
 _TM41Description::

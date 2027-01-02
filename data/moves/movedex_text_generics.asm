@@ -1,8 +1,3 @@
-_GenericNoEffectText::
-    bage "Aucun effet"
-    next "supplémentaire"
-    dex
-
 _GenericStopIfUserSwitchText::
 	bage "Cet effet s'annule"
 	next "si le lanceur est"
@@ -10,8 +5,9 @@ _GenericStopIfUserSwitchText::
 	dex
 
 _GenericHighCritChancesText::
-	bage "Taux de Critiques"
-	next "élevé"
+	bage "Taux de Coup"
+	next "Critiques élevé"
+	next "(base à 50%)"
 	dex
 
 _Generic2HitsText::
@@ -21,11 +17,9 @@ _Generic2HitsText::
 _Generic2To5HitsText::
 	bage "Touche 2 à 5 fois"
 	next "à la suite."
-	next "2 coups → 37.5%"
 
-	bage "3 coups → 37.5%"
-	next "4 coups → 12.5%"
-	next "5 coups → 12.5%"
+	bage "2-3 tours → 37.5%"
+	next "4-5 tours → 12.5%"
 	dex
 
 _GenericOHKOText::
@@ -63,15 +57,15 @@ _GenericThrashEffectText::
 
 _GenericTrappingMoveText::
 	bage "Piège pendant 2 à"
-	next "3 tours l'ennemi."
-	next "2 tours → 37.5%"
-
-	bage "3 tours → 37.5%"
+	next "5 tours l'ennemi."
+	
+	bage "2-3 tours → 37.5%"
+	next "4-5 tours → 12.5%"
 	dex
 
 _GenericAbsorbMoveText::
 	bage "Restaure 50% des"
-	next "dégâts infligés"
+	next "dégâts infligés,"
 	next "à l'utilisateur"
 	dex
 
@@ -116,6 +110,12 @@ _GenericParalizeText::
 
 _Generic20PercentPoisonText::
 	bage "20% de chance"
+	next "d'empoisonner"
+	next "l'ennemi"
+	dex
+
+_Generic30PercentPoisonText::
+	bage "30% de chance"
 	next "d'empoisonner"
 	next "l'ennemi"
 	dex
@@ -184,6 +184,12 @@ _GenericLowAtk1Text::
 	next "(-33%)"
 	dex
 
+_Generic10PercentAddAtkText::
+	bage "10% de chance"
+	next "d'augmenter l'Atq"
+	next "du lanceur"
+	dex
+
 _Generic33PercentLowAtk1Text::
 	bage "33% de chance de"
 	next "diminuer l'Attaque"
@@ -198,7 +204,7 @@ _GenericAddDef2Text::
 
 _GenericAddDef1Text::
 	bage "Augmente la"
-	next "Défense du "
+	next "Défense du"
 	next "lanceur (+50%)"
 	dex
 
@@ -214,8 +220,8 @@ _GenericLowDef2Text::
 	next "(-50%)"
 	dex
 
-_Generic33PercentLowDef1Text::
-	bage "33% de chance de"
+_Generic20PercentLowDef1Text::
+	bage "20% de chance de"
 	next "diminuer Défense"
 	next "ennemie (-33%)"
 	dex
@@ -244,14 +250,14 @@ _GenericAddSpDef2Text::
 	next "Spéciale (+100%)"
 	dex
 
-_GenericAddSpe1Text::
-	bage "Augmente l'Atq et"
-	next "la Déf Spéciale"
-	next "du lanceur (+50%)"
+_GenericAddAtkSpe1Text::
+	bage "Augmente l'Atq"
+	next "et l'Atq.Sp du"
+	next "lanceur (+50%)"
 	dex
 
-_Generic33PercentLowSpDef1Text::
-	bage "33% de chance de"
+_Generic20PercentLowSpDef1Text::
+	bage "20% de chance de"
 	next "diminuer la Déf"
 	next "Spéciale (-33%)"
 	dex
@@ -281,15 +287,19 @@ _GenericAddAtkPre1Text::
 	dex
 
 _GenericAddCrit4Text::
-	bage "Augmente les"
-	next "chances de coup"
-	next "Critique par 4"
+	bage "Triple les chances"
+	next "de Coup Critique"
+	next "(base à 12,5%)"
 	dex
 
 _GenericExplodeText::
 	bage "L'utilisateur"
 	next "s'autodétruit,"
 	next "même s'il rate"
+
+	bage "Ne prend en com-"
+	next "pte que la moitié"
+	next "de la Déf adverse"
 	dex
 
 _GenericNeverMissText::
@@ -310,4 +320,17 @@ _GenericImproveCatchRate::
 	bage "les chances de"
 	next "capturer l'ennemi"
 	next "augmenteront"
+	dex
+
+_GenericRandomLevelDamageText::
+	bage "Inflige des dégâts"
+	next "aléatoires de"
+	next "1 à 1,5 fois le"
+
+	bage "niveau du lanceur"
+	dex
+
+_GenericNoTypeDamageText::
+	bage "Ne prend pas en"
+	next "compte les types"
 	dex

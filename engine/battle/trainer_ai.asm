@@ -771,14 +771,12 @@ StatusAilmentMoveEffectsExtended:
 	db DISABLE_EFFECT
 	;fall through
 StatusAilmentMoveEffects:
-	db $01 ; unused sleep effect
 	db SLEEP_EFFECT
 	db POISON_EFFECT
 	db PARALYZE_EFFECT
 	db $FF
 
 SubstituteImmuneEffects:	;joenote - added this table to track for substitute immunities
-	db $01 ; unused sleep effect
 	db SLEEP_EFFECT
 	db POISON_EFFECT
 	db PARALYZE_EFFECT

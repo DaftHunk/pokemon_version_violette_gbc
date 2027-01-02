@@ -400,12 +400,13 @@ EnemyDisableHandler:
 ;return nz for sleep clause triggered
 ;return c for  freeze clause triggered
 ;link battles kinda supported
-_HandleSlpFrzClause:		
+;the current move effect decides which clause text to print
+_HandleSlpFrzClause:
 ;link battles now sync clause flag
 ;	ld a, [wLinkState]
 ;	cp LINK_STATE_BATTLING
 ;	jp z, .returnclear ;do not enforce for link battles
-	
+
 	ld a, [wIsInBattle]
 	cp 2
 	jp nz, .returnclear ;continue for trainer battles only
@@ -459,12 +460,38 @@ _HandleSlpFrzClause:
 	dec a	
 	
 	push af	;save flags and the OR'ed status bits
-	pop af
+	pop bc	;b = OR'ed sleep bits, c = flags byte
+	ld a, [wPlayerMoveEffect]
+	cp SLEEP_EFFECT
+	jr z, .sleepText
+;not a sleep move: freeze text
+	ld a, c
+	and $01	;isolate the freeze flag
+	jr z, .exit	;nobody frozen
+	ld hl, FrzClauseText
+	jr .printText
+.sleepText
+	ld a, b
+	and a
+	jr z, .exit	;nobody asleep
+	ld hl, SlpClauseText
+.printText
+	ld a, [H_WHOSETURN]
+	and a
+	jr nz, .exit	;enemy move: block silently
+	push bc	;save result flags across PrintText
+	call PrintText
+	pop af	;restore result flags
+	ret
+.exit
+	push bc
+	pop af	;restore result flags
 	ret
 
 .returnclear
 	xor a
 	ret
+
 ;Used by _HandleSlpFrzClause to check if a party mon has zero HP
 ;set the carry bit if true
 .CheckPartyZeroHP
@@ -485,7 +512,15 @@ _HandleSlpFrzClause:
 .ZeroHP
 	pop af
 	ret
-	
+
+;clause texts (TX_FAR wrappers)
+SlpClauseText:
+	TX_FAR _SlpClauseText
+	db "@"
+FrzClauseText:
+	TX_FAR _FrzClauseText
+	db "@"
+
 SetAttackAnimPal:
 	call GetPredefRegisters
 
@@ -941,6 +976,8 @@ TrainerRoarForceEnemySwitch:
 	and a
 	jr nz, .noPPRefund
 	callba UndoEnemySelectionPPDecrement
+	ld hl, wBattleAISettingFlags
+	set 1, [hl] ; already-acted bit: skip the enemy move this turn instead of poisoning the move slot
 .noPPRefund
 	ld a, [H_WHOSETURN]
 	push af
@@ -951,8 +988,6 @@ TrainerRoarForceEnemySwitch:
 	res USING_TRAPPING_MOVE, [hl] ; the roared-out mon could be mid-wrap
 	xor a
 	ld [wEnemyNumAttacksLeft], a
-	ld a, $ff
-	ld [wEnemySelectedMove], a ; cancel the pending enemy move
 	ret
 .roarFailed
 	ld c, 50

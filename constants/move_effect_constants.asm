@@ -5,7 +5,7 @@
 const_value = 0
 
 	const NO_ADDITIONAL_EFFECT       ; $00
-	const UNUSED_EFFECT_01           ; $01
+	const ATTACK_UP_SIDE_EFFECT1     ; $01 10% chance to raise the user's Attack (Metal Claw)
 	const POISON_SIDE_EFFECT1        ; $02
 	const DRAIN_HP_EFFECT            ; $03
 	const BURN_SIDE_EFFECT1          ; $04
@@ -39,7 +39,7 @@ const_value = 0
 	const SLEEP_EFFECT               ; $20
 	const POISON_SIDE_EFFECT2        ; $21
 	const BURN_SIDE_EFFECT2          ; $22
-	const UNUSED_EFFECT_23           ; $23
+	const FLINCH_SIDE_EFFECT3        ; $23
 	const PARALYZE_SIDE_EFFECT2      ; $24
 	const FLINCH_SIDE_EFFECT2        ; $25
 	const OHKO_EFFECT                ; $26 moves like Horn Drill
@@ -76,10 +76,10 @@ const_value = 0
 	const DEFENSE_DOWN_SIDE_EFFECT   ; $45
 	const SPEED_DOWN_SIDE_EFFECT     ; $46
 	const SPECIAL_DOWN_SIDE_EFFECT   ; $47
-	const UNUSED_EFFECT_48           ; $48
+	const POISON_SIDE_EFFECT3        ; $48
 	const UNUSED_EFFECT_49           ; $49
-	const UNUSED_EFFECT_4A           ; $4A
-	const UNUSED_EFFECT_4B           ; $4B
+	const SPECIAL_DEF_UP1_EFFECT     ; $4A X Sp.Def item
+	const SPECIAL_DEF_UP2_EFFECT     ; $4B X Sp.Def item (hard mode)
 	const CONFUSION_SIDE_EFFECT      ; $4C
 	const TWINEEDLE_EFFECT           ; $4D
 	const UNUSED_EFFECT_4E           ; $4E
@@ -92,8 +92,6 @@ const_value = 0
 	const SPLASH_EFFECT              ; $55
 	const DISABLE_EFFECT             ; $56
 	const TRI_ATTACK_EFFECT          ; $57
-	const SPECIAL_DEF_UP1_EFFECT     ; $58 X Sp.Def item
-	const SPECIAL_DEF_UP2_EFFECT     ; $59 X Sp.Def item (hard mode)
 
 ; fixed damage constants
 SONICBOOM_DAMAGE   EQU 20

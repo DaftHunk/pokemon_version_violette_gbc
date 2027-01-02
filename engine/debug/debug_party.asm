@@ -203,8 +203,9 @@ IF DEF(_DEBUG)
 	call DebugSetPokedexEntries
 	ld [hl], %00111111
 	ld hl, wMovedexSeen
-	ld b, wMovedexSeenEnd - wMovedexSeen
+	ld b, wMovedexSeenEnd - wMovedexSeen - 1
 	call DebugSetPokedexEntries
+	ld [hl], %00000001 ; last byte: only bit 0 is valid (move 177)
 	ret
 
 .unlockTutoBlocks

@@ -2266,6 +2266,16 @@ _AlreadyAsleepText::
 	line "est déjà endormi!"
 	prompt
 
+_SlpClauseText::
+	text "Un #mon ennemi"
+	line "dort déjà!"
+	prompt
+
+_FrzClauseText::
+	text "Un #mon ennemi"
+	line "est déjà gelé!"
+	prompt
+
 _PoisonedText::
 	text "<TARGET>"
 	line "est empoisonné!"
@@ -2392,7 +2402,13 @@ _MoveWasDisabledText::
 	prompt
 
 _NothingHappenedText::
-	text "Rien ne se passe!"
+	text "Statistique déjà"
+	line "au minimum!"
+	prompt
+
+_StatMaxedText::
+	text "Statistique déjà"
+	line "au maximum!"
 	prompt
 
 _NoEffectText::

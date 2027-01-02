@@ -41,6 +41,10 @@ TriAttackEffect_:
 	call CheckTriAttackTypes ; check if the target is immune due to types
 	jr nc, .paralyze ; can't freeze ice pokemon
 
+	ld a, FREEZE_SIDE_EFFECT
+	call HandleSlpFrzClause
+	ret c	;freeze clause
+
 	set FRZ, [hl]
 	callab ClearHyperBeam
 	call GetStatusAnimation
@@ -52,9 +56,9 @@ TriAttackEffect_:
 	cp 78 ; 26/256 chance of result being 52-77 (10.1%)
 	ret nc ; if paralyze didnt proc
 
-	ld a, GROUND
+	ld a, ELECTRIC
 	call CheckTriAttackTypes ; check if the target is immune due to types
-	ret nc ; can't paralyze ground pokemon
+	ret nc ; can't paralyze electric pokemon
 
 	set PAR, [hl]
 	callab QuarterSpeedDueToParalysis

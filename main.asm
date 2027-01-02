@@ -591,6 +591,7 @@ INCLUDE "engine/battle/moveEffects/heal_effect.asm"
 INCLUDE "engine/battle/moveEffects/transform_effect.asm"
 INCLUDE "engine/battle/moveEffects/reflect_light_screen_effect.asm"
 INCLUDE "engine/battle/moveEffects/trapping_effect.asm"
+INCLUDE "engine/battle/moveEffects/sleep_effect.asm"
 INCLUDE "engine/intro.asm"
 
 

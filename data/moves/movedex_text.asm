@@ -8,8 +8,8 @@ PrintMovedexText::
 _PoundDexEntry::
 	text "Ecrase l'ennemi"
 	next "avec les pattes"
-	next "avant, la queue.@"
-	text_jump _GenericNoEffectText
+	next "avant, la queue"
+	dex
 
 _KarateChopDexEntry::
 	text "L'ennemi est tran-"
@@ -32,10 +32,8 @@ _CometPunchDexEntry::
 
 _MegaPunchDexEntry::
 	text "L'ennemi reçoit"
-	next "un coup de poing"
-	next "d'une puissance"
-
-	bage "incroyable"
+	next "un surpuissant"
+	next "coup de poing"
 	dex
 
 _PayDayDexEntry::
@@ -71,20 +69,19 @@ _ThunderPunchDexEntry::
 	next "électrique vient"
 	next "frapper l'ennemi.@"
 	; fall through
-	text_jump  _Generic10PercentParalysisText
+	text_jump _Generic10PercentParalysisText
 
 _ScratchDexEntry::
 	text "Lacère l'ennemi"
 	next "avec des griffes"
-	next "acérées.@"
-	text_jump _GenericNoEffectText
+	next "acérées"
+	dex
 
 _VicegripDexEntry::
 	text "L'ennemi est attr-"
 	next "rapé et compressé"
-	next "par les côtés.@"
-	; fall through
-	text_jump _Generic30PercentParalysisText
+	next "par les côtés"
+	dex
 
 _GuillotineDexEntry::
 	text "Des pinces lacè-"
@@ -102,7 +99,7 @@ _RazorWindDexEntry::
 	next "s'abattent sur la"
 	next "cible au 2ème.@"
 	; fall through
- 	text_jump _GenericHighCritChancesText
+	text_jump _GenericHighCritChancesText
 
 _SwordsDanceDexEntry::
 	text "Danse frénétique"
@@ -145,8 +142,9 @@ _WhirlwindDexEntry::
 	text "Dans la nature,"
 	next "met fin au combat."
 
-	bage "Ne fait rien en"
-	next "duel de dresseurs.@"
+	bage "En duel, force"
+	next "l'ennemi à chan-"
+	next "ger de #mon.@"
 	; fall through
 	text_jump _GenericImproveCatchRate
 
@@ -174,16 +172,14 @@ _BindDexEntry::
 _SlamDexEntry::
 	text "Fouette l'ennemi"
 	next "avec la queue, une"
-	next "liane, etc.@"
-	; fall through
-	text_jump _GenericNoEffectText
+	next "liane, etc"
+	dex
 
 _VineWhipDexEntry::
 	text "Fouette l'ennemi"
 	next "avec de fines"
-	next "lianes.@"
-	; fall through
-	text_jump _GenericNoEffectText
+	next "lianes"
+	dex
 
 _StompDexEntry::
 	text "Ecrase l'ennemi"
@@ -247,9 +243,8 @@ _HeadbuttDexEntry::
 _HornAttackDexEntry::
 	text "Frappe l'ennemi"
 	next "d'un coup de corne"
-	next "pointue.@"
-	; fall through
-	text_jump _GenericNoEffectText
+	next "pointue"
+	dex
 
 _FuryAttackDexEntry::
 	text "Frappe l'ennemi"
@@ -272,9 +267,7 @@ _HornDrillDexEntry::
 _TackleDexEntry::
 	text "Le lanceur charge"
 	next "l'ennemi et le"
-	next "percute de"
-
-	bage "de tout son corps"
+	next "percute"
 	dex
 
 _BodySlamDexEntry::
@@ -315,8 +308,8 @@ _ThrashDexEntry::
 	text_jump _GenericThrashEffectText
 
 _DoubleEdgeDexEntry::
-	text "Une dangereuse ch-"
-	next "arge qui blesse"
+	text "Une dangereuse"
+	next "charge qui blesse"
 	next "aussi le lanceur.@"
 	; fall through
 	text_jump _Generic25PercentRecoilText
@@ -336,7 +329,7 @@ _PoisonStingDexEntry::
 	next "qui transperce"
 	next "l'ennemi.@"
 	; fall through
-	text_jump _Generic40PercentPoisonText
+	text_jump _Generic20PercentPoisonText
 
 _TwineedleDexEntry::
 	text "Un double coup de"
@@ -352,7 +345,7 @@ _TwineedleDexEntry::
 
 _PinMissileDexEntry::
 	text "Envoie une rafale"
-	next "de dards.@"
+	next "de pics de glace.@"
 	; fall through
 	text_jump _Generic2To5HitsText
 
@@ -384,8 +377,9 @@ _RoarDexEntry::
 	text "Dans la nature,"
 	next "met fin au combat."
 
-	bage "Ne fait rien en"
-	next "duel de dresseurs.@"
+	bage "En duel, force"
+	next "l'ennemi à chan-"
+	next "ger de #mon.@"
 	; fall through
 	text_jump _GenericImproveCatchRate
 
@@ -409,7 +403,8 @@ _SonicboomDexEntry::
 	next "destructrice."
 
 	bage "Inflige toujours"
-	next "20 PV de dégâts"
+	next "exactement 20 PV"
+	next "de dégâts"
 	dex
 
 _DisableDexEntry::
@@ -419,7 +414,7 @@ _DisableDexEntry::
 
 	bage "attaque."
 	
-	bage "Dure 2 à 8 tours"
+	bage "Dure 2 à 7 tours"
 	dex
 
 _AcidDexEntry::
@@ -427,7 +422,7 @@ _AcidDexEntry::
 	next "avec un jet"
 	next "d'acide corrosif.@"
 	; fall through
-	text_jump _Generic33PercentLowDef1Text
+	text_jump _Generic20PercentLowSpDef1Text
 
 _EmberDexEntry::
 	text "L'ennemi est atta-"
@@ -455,16 +450,14 @@ _MistDexEntry::
 _WaterGunDexEntry::
 	text "De l'eau est pro-"
 	next "jetée sur l'ennemi"
-	next "en arc de cercle.@"
-	; fall through
-	text_jump _GenericNoEffectText
+	next "en arc de cercle"
+	dex
 
 _HydroPumpDexEntry::
 	text "Un surpuissant jet"
 	next "d'eau est dirigé"
-	next "sur l'ennemi.@"
-	; fall through
-	text_jump _GenericNoEffectText
+	next "sur l'ennemi"
+	dex
 
 _SurfDexEntry::
 	text "Une énorme vague"
@@ -528,17 +521,15 @@ _HyperBeamDexEntry::
 
 _PeckDexEntry::
 	text "Frappe l'ennemi"
-	next "d'un bec pointu ou"
-	next "ou d'une corne.@"
-	; fall through
-	text_jump _GenericNoEffectText
+	next "d'un bec pointu"
+	next "ou d'une corne"
+	dex
 
 _DrillPeckDexEntry::
 	text "Une attaque utili-"
 	next "sant le bec comme"
-	next "une perceuse.@"
-	; fall through
-	text_jump _GenericNoEffectText
+	next "une perceuse"
+	dex
 
 _SubmissionDexEntry::
 	text "Le lanceur agrippe"
@@ -570,11 +561,9 @@ _SeismicTossDexEntry::
 
 	bage "Les dégâts corres-"
 	next "pondent au niveau"
-	next "du lanceur."
-	
-	bage "Ne prends pas en"
-	next "compte les types"
-	dex
+	next "du lanceur.@"
+	; fall through
+	text_call _GenericNoTypeDamageText
 
 _StrengthDexEntry::
 	text "Le lanceur cogne"
@@ -606,7 +595,7 @@ _LeechSeedDexEntry::
 	next "Elle lui draine"
 
 	bage "lentement sa vie"
-	next "et les rends au"
+	next "et les rend au"
 	next "lanceur."
 
 	bage "Ne fonctionne pas"
@@ -618,7 +607,7 @@ _GrowthDexEntry::
 	text "Le corps du lanc-"
 	next "eur se développe.@"
 	; fall through
-	text_jump _GenericAddSpe1Text
+	text_jump _GenericAddAtkSpe1Text
 
 _RazorLeafDexEntry::
 	text "Des feuilles aigu-"
@@ -669,7 +658,7 @@ _PetalDanceDexEntry::
 
 	bage "Il ne fait plus"
 	next "qu'un avec cette"
-	next "dance florale."
+	next "danse florale."
 
 	bage "Attaque signature"
 	next "de Mystherbe, Ort-"
@@ -689,7 +678,8 @@ _DragonRageDexEntry::
 	next "destructrice."
 	
 	bage "Inflige toujours"
-	next "40 PV de dégats"
+	next "exactement 40 PV"
+	next "de dégâts"
 	dex
 
 _FireSpinDexEntry::
@@ -730,9 +720,8 @@ _ThunderDexEntry::
 _RockThrowDexEntry::
 	text "Le lanceur soulève"
 	next "une pierre et la"
-	next "lance sur la cible@"
-	; fall through
-	text_jump _GenericNoEffectText
+	next "projette"
+	dex
 
 _EarthquakeDexEntry::
 	text "Le lanceur provo-"
@@ -786,7 +775,7 @@ _PsychicDexEntry::
 	next "ce télékinétique"
 	next "frappe l'ennemi.@"
 	; fall through
-	text_jump _Generic33PercentLowSpDef1Text
+	text_jump _Generic20PercentLowSpDef1Text
 
 _HypnosisDexEntry::
 	text "Le lanceur hypno-"
@@ -799,7 +788,7 @@ _MeditateDexEntry::
 	next "pour éveiller son"
 	next "pouvoir latent.@"
 	; fall through
-	text_jump _GenericAddAtk1Text
+	text_jump _GenericAddAtkSpe1Text
 
 _AgilityDexEntry::
 	text "Le lanceur se re-"
@@ -939,7 +928,7 @@ _LightScreenDexEntry::
 
 	bage "causés par les ca-"
 	next "pacités spéciales"
-	next "pendant 5 tours.@"
+	next "tant qu'il combat.@"
 	; fall through
 	text_jump _GenericStopIfUserSwitchText
 
@@ -959,7 +948,7 @@ _ReflectDexEntry::
 
 	bage "causés par les ca-"
 	next "pacités physiques"
-	next "pendant 5 tours.@"
+	next "tant qu'il combat.@"
 	; fall through
 	text_jump _GenericStopIfUserSwitchText
 
@@ -1020,7 +1009,7 @@ _LickDexEntry::
 	next "langue qui inflige"
 	next "des dégâts.@"
 	; fall through
-	text_jump _Generic10PercentParalysisText
+	text_jump _Generic30PercentParalysisText
 
 _SmogDexEntry::
 	text "Le lanceur attaque"
@@ -1036,7 +1025,7 @@ _SludgeDexEntry::
 	next "ques sont projetés"
 	next "sur l'ennemi.@"
 	; fall through
-	text_jump _Generic40PercentPoisonText
+	text_jump _Generic30PercentPoisonText
 
 _BoneClubDexEntry::
 	text "Le lanceur frappe"
@@ -1063,9 +1052,8 @@ _WaterfallDexEntry::
 	
 	bage "Attaque signature"
 	next "de Poissirène et"
-	next "Poissoroy.@"
-	; fall through
-	text_jump _Generic30PercentFlinchText
+	next "Poissoroy"
+	dex
 
 _ClampDexEntry::
 	text "Le lanceur piège"
@@ -1087,14 +1075,12 @@ _SwiftDexEntry::
 
 _SkullBashDexEntry::
 	text "Le lanceur baisse"
-	next "la tête pour augm-"
-	next "enter sa Défense"
+	next "la tête au 1er"
+	next "tour et percute"
 
-	bage "au 1er tour et"
-	next "percuter l'ennemi"
-	next "au 2nd.@"
-	; fall through
-	text_jump _GenericAddDef1Text
+	bage "l'ennemi au"
+	next "2nd tour"
+	dex
 
 _SpikeCannonDexEntry::
 	text "Envoie une rafale"
@@ -1103,7 +1089,7 @@ _SpikeCannonDexEntry::
 	text_jump _Generic2To5HitsText
 
 _ConstrictDexEntry::
-	text "Attaquent l'ennemi"
+	text "Attaque l'ennemi"
 	next "avec des liannes"
 	next "ou tentacules.@"
 	; fall through
@@ -1145,7 +1131,7 @@ _SoftboiledDexEntry::
 _HiJumpKickDexEntry::
 	text "Le lanceur s'élan-"
 	next "ce pour effectuer"
-	next "un coup de genou "
+	next "un coup de genou"
 
 	bage "sauté."
 
@@ -1169,18 +1155,18 @@ _GlareDexEntry::
 	text_jump _GenericImproveCatchRate
 
 _DreamEaterDexEntry::
-	text "Le lanceur mange"
-	next "le rêve de l'enne-"
-	next "mi endormi.@"
+	text "Le lanceur dévore"
+	next "le rêve de l'"
+	next "ennemi endormi.@"
 	; fall through
 	text_jump _GenericAbsorbMoveText
 
 _PoisonGasDexEntry::
 	text "Un nuage de gaz"
-	next "toxique est pro-"
-	next "jeté.@"
+	next "toxique est"
+	next "projeté.@"
 	; fall through
-	text_jump _Generic20PercentPoisonText
+	text_jump _GenericPoisonText
 
 _BarrageDexEntry::
 	text "Projette de 2 à 5"
@@ -1213,11 +1199,10 @@ _LovelyKissDexEntry::
 	text_jump _GenericSleepText
 
 _SkyAttackDexEntry::
-	text "Une attaque sur-"
-	next "puissante en 2"
-	next "tours.@"
-	; fall through
-	text_jump _Generic30PercentFlinchText
+	text "Une attaque"
+	next "surpuissante en"
+	next "2 tours"
+	dex
 
 _TransformDexEntry::
 	text "Le lanceur devient"
@@ -1236,13 +1221,12 @@ _BubbleDexEntry::
 
 _DizzyPunchDexEntry::
 	text "Un enchaînement de"
-	next "coups de poing ca-"
-	next "encés."
+	next "coups de poing"
+	next "cadencés."
 
 	bage "Attaque signature"
-	next "de Kangourex.@"
-	; fall through
-	text_jump _Generic30PercentConfusionText
+	next "de Kangourex"
+	dex
 
 _SporeDexEntry::
 	text "Le lanceur répand"
@@ -1259,14 +1243,14 @@ _SporeDexEntry::
 
 _FlashDexEntry::
 	text "Le lanceur produit"
-	next "Une explosion lu-"
-	next "mineuse.@"
+	next "une explosion"
+	next "lumineuse.@"
 	; fall through
 	text_call _GenericLowPre1Text
 	; fall through
-	bage "Hors combat, per-"
-	next "met d'éclairer les"
-	next "grottes"
+	bage "Hors combat,"
+	next "permet d'éclairer"
+	next "les grottes"
 	dex
 
 _PsywaveDexEntry::
@@ -1274,21 +1258,22 @@ _PsywaveDexEntry::
 	next "d'énergie chaude"
 	next "frappe l'ennemi.@"
 	; fall through
-	text_jump _GenericLevelDamageText
+	text_call _GenericNoTypeDamageText
+	text_end
+	text_jump _GenericRandomLevelDamageText
 
 _SplashDexEntry::
 	text "Le lanceur barbote"
 	next "inutilement."
 
 	bage "Attaque signature"
-	next "de Magicarpe.@"
-	; fall through
-	text_jump _GenericNoEffectText
+	next "de Magicarpe"
+	dex
 
 _AcidArmorDexEntry::
 	text "Le lanceur modifie"
-	next "sa structure molé-"
-	next "culaire.@"
+	next "sa structure"
+	next "moléculaire.@"
 	; fall through
 	text_jump _GenericAddDef2Text
 	
@@ -1304,8 +1289,8 @@ _CrabhammerDexEntry::
 
 _ExplosionDexEntry::
 	text "Le lanceur explose"
-	next "et inflige de sér-"
-	next "ieux dégâts.@"
+	next "et inflige de"
+	next "sérieux dégâts.@"
 	; fall through
 	text_jump _GenericExplodeText
 
@@ -1328,12 +1313,12 @@ _BonemerangDexEntry::
 	text_jump _Generic2HitsText
 
 _RestDexEntry::
-	text "Le lanceur s'end-"
-	next "ore pendant 2"
-	next "tours et soigne"
+	text "Le lanceur"
+	next "s'endort pendant"
+	next "2 tours et soigne"
 
 	bage "tous ses PV et"
-	next "altération de"
+	next "altérations de"
 	next "statut"
 	dex
 
@@ -1366,7 +1351,7 @@ _SharpenDexEntry::
 	bage "Attaque signature"
 	next "de Porygon.@"
 	; fall through
-	text_jump _GenericAddAtkPre1Text
+	text_jump _GenericAddAtkSpe1Text
 
 _ConversionDexEntry::
 	text "Le lanceur prend"
@@ -1422,44 +1407,44 @@ _SludgeBombDexEntry::
 	next "iques sont proje-"
 	next "tés sur l'ennemi.@"
 	; fall through
-	text_jump _Generic20PercentPoisonText
+	text_jump _Generic30PercentPoisonText
 
 _PursuitDexEntry::
 	text "Une attaque qui"
 	next "inflige de sérieux"
 	next "dégâts à la cible.@"
 	; fall through
-	text_jump _Generic33PercentLowDef1Text
+	text_jump _Generic20PercentLowDef1Text
 
 _CrunchDexEntry::
 	text "Le lanceur mord"
 	next "l'ennemi de ses"
 	next "crocs pointus.@"
 	; fall through
-	text_jump _Generic33PercentLowDef1Text
+	text_jump _Generic20PercentLowDef1Text
 
 _MetalClawDexEntry::
 	text "Attaque avec des"
-	next "griffes d'acier."
-	next "tés sur l'ennemi.@"
+	next "griffes d'acier"
+	next "tranchantes.@"
 	; fall through
-	text_jump _GenericNoEffectText
+	text_jump _Generic10PercentAddAtkText
 
 _IronTailDexEntry::
 	text "Attaque l'ennemi"
 	next "avec une queue"
 	next "de fer.@"
 	; fall through
-	text_jump _Generic33PercentLowDef1Text
+	text_jump _Generic20PercentLowDef1Text
 
 _XScissorDexEntry::
 	text "Le lanceur tailla-"
-	next "de l'ennemi en ut-"
-	next "ilisant ses faux"
+	next "de l'ennemi en"
+	next "utilisant ses"
 	
-	bage "ou ses griffes co-"
-	next "mme une paire de"
-	next "ciseaux"
+	bage "faux ou ses gri-"
+	next "ffes comme une"
+	next "paire de ciseaux"
 	dex
 
 _GigaDrainDexEntry::
@@ -1479,11 +1464,11 @@ _DarkPulseDexEntry::
 	text_jump _Generic10PercentFlinchText
 
 _ShadowBallDexEntry::
-	text "Projette une gran-"
-	next "de ombre sur"
+	text "Projette une"
+	next "grande ombre sur"
 	next "l'ennemi.@"
 	; fall through
-	text_jump _Generic33PercentLowSpDef1Text
+	text_jump _Generic20PercentLowSpDef1Text
 
 _DragonRushDexEntry::
 	text "Le lanceur attaque"
@@ -1499,7 +1484,7 @@ _FlashCannonDexEntry::
 	
 	bage "fait exploser.@"
 	; fall through
-	text_jump _Generic33PercentLowSpDef1Text
+	text_jump _Generic20PercentLowSpDef1Text
 	
 _ShockWaveDexEntry::
 	text "Le lanceur attaque"
@@ -1514,8 +1499,8 @@ _StruggleDexEntry::
 	next "quand le lanceur"
 
 	bage "n'a plus de PP. Il"
-	next "subit la moité des"
-	next "dégâts infligés"
+	next "subit la moitié"
+	next "des dégâts"
 	dex
 
 INCLUDE "data/moves/movedex_text_generics.asm"
