@@ -126,28 +126,17 @@ _Random_BiasDV::
 	ld d, a
 	ld e, b
 	
-	;if gym leader or champion music playing, make it so values cannot be below 8
-;	ld a, [wChannelSoundIDs]
-	cp MUSIC_GYM_LEADER_BATTLE
-	jr z, .isboss
-	cp MUSIC_FINAL_BATTLE
-	jr z, .isboss
-	
-	;check for lorelei, bruno, agatha, giovanni, and rival2
-	;in the vanilla game, these boss trainers are fought with regular trainer battle music
+;minimum DV floor for boss trainers, based on a whitelist of wCurOpponent values
+;edit BossDVTrainerTable below to change which battles get the floor
 	ld a, [wCurOpponent]
-	cp RIVAL2
-	jr z, .isboss
-	cp GIOVANNI
-	jr z, .isboss
-	cp LORELEI
-	jr z, .isboss
-	cp BRUNO
-	jr z, .isboss
-	cp AGATHA
-	jr z, .isboss
-
-	ret
+	ld b, a
+	ld hl, BossDVTrainerTable
+.tableLoop
+	ld a, [hli]
+	and a ; 0 terminates the table
+	ret z
+	cp b
+	jr nz, .tableLoop
 .isboss
 	ld a, d
 	or $98
@@ -156,7 +145,34 @@ _Random_BiasDV::
 	or $88
 	ld e, a
 	ret
-	
+
+;holds wCurOpponent values, any constant works (e.g. MISSINGNO for the Route20 battle)
+BossDVTrainerTable:
+;gym leaders
+	db OPP_BROCK
+	db OPP_MISTY
+	db OPP_LT_SURGE
+	db OPP_ERIKA
+	db OPP_KOGA
+	db OPP_BLAINE
+	db OPP_SABRINA
+	db OPP_GIOVANNI
+;elite four + champion
+	db OPP_LORELEI
+	db OPP_BRUNO
+	db OPP_AGATHA
+	db OPP_LANCE
+	db OPP_RIVAL3
+;other bosses, previously detected via battle music
+	db OPP_RIVAL2
+	db OPP_PROF_OAK
+	db OPP_MFUJI
+	db OPP_SACHA
+	db OPP_KOICHI
+	db OPP_CHIEF
+	db MISSINGNO
+	db 0 ; terminator
+
 _Random_DV::	;generates four 0 to 15 DVs in DE, and rerolls 1 time for each DV below the value placed in L
 	ld l, 0
 	

@@ -43,6 +43,20 @@ ReloadMapAfterPrinter::
 
 ASSERT @ <= $40
 
+IF DEF(_DEBUG)
+; battle turn-end hook: shows enemy stats between turns (debug)
+SECTION "Battle turn-end trampoline", ROM0 [$2d]
+TurnEndTrampoline:
+	CheckEvent EVENT_DEBUG_STATS
+	jr z, .skipStats
+	callab DebugShowEnemyStats
+.skipStats
+	call CheckNumAttacksLeft
+	ret
+
+	ASSERT @ <= $40
+ENDC
+
 ; Hardware interrupts
 SECTION "vblank", ROM0 [$40]
 	jp VBlank
@@ -2721,7 +2735,7 @@ EndTrainerBattle::
 	ld b, FLAG_SET
 	call TrainerFlagAction   ; flag trainer as fought
 	ld a, [wEnemyMonOrTrainerClass]
-	cp OPP_ID_OFFSET
+	cp OPP_ID_OFFSET + 1
 	jr nc, .skipRemoveSprite    ; test if trainer was fought (in that case skip removing the corresponding sprite)
 	ld hl, wMissableObjectList
 	ld de, $2
@@ -2755,7 +2769,7 @@ InitBattleEnemyParameters::
 	ld a, [wEngagedTrainerClass]
 	ld [wCurOpponent], a
 	ld [wEnemyMonOrTrainerClass], a
-	cp OPP_ID_OFFSET
+	cp OPP_ID_OFFSET + 1
 	ld a, [wEngagedTrainerSet]
 	jr c, .noTrainer
 	ld [wTrainerNo], a

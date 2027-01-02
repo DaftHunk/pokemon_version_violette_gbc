@@ -13,7 +13,7 @@ PlayBattleMusic::
 	jr .playSong
 .notGymLeaderBattle
 	ld a, [wCurOpponent]
-	cp 200
+	cp OPP_ID_OFFSET + 1 ; trainers start above the species range
 	jr c, .wildBattle
 	cp OPP_RIVAL3
 	jr z, .finalBattle

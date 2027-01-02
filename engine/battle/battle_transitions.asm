@@ -87,7 +87,7 @@ BattleTransitions:
 
 GetBattleTransitionID_WildOrTrainer:
 	ld a, [wCurOpponent]
-	cp OPP_ID_OFFSET
+	cp OPP_ID_OFFSET + 1
 	jr nc, .trainer
 	res 0, c
 	ret

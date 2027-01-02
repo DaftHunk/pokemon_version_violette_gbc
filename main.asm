@@ -560,6 +560,7 @@ INCLUDE "engine/battle/moveEffects/bide_effect.asm"
 INCLUDE "engine/battle/moveEffects/thrash_petal_dance_effect.asm"
 INCLUDE "engine/battle/moveEffects/two_to_five_attacks_effect.asm"
 INCLUDE "engine/battle/moveEffects/charge_effect.asm"
+INCLUDE "engine/battle/gym_leader_boost.asm"
 
 ;bank C stuff
 INCLUDE "engine/battle/display_effectiveness.asm"
@@ -580,6 +581,8 @@ INCLUDE "engine/overworld/pewter_guys.asm"
 INCLUDE "engine/multiply_divide.asm"
 INCLUDE "engine/game_corner_slots.asm"
 
+;debug enemy stats display (debug ROM only)
+INCLUDE "engine/debug/debug_stats.asm"
 
 SECTION "bankE",ROMX,BANK[$E]
 

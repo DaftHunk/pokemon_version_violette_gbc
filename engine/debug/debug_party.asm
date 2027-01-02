@@ -55,9 +55,16 @@ IF DEF(_DEBUG)
 	ld [wTownVisitedFlag], a
 	ld [wTownVisitedFlag + 1], a
 
+	; Debug opponent's stats during battle
+	SetEvent EVENT_DEBUG_STATS
+
 	call .unlockBadges
 
 	call SetDebugNewGameParty
+
+;	ld a, [wGraphicOptions]
+;	res BIT_GRAPHIC_FOLLOWER, a ; follower mon displayed (default on)
+;	ld [wGraphicOptions], a
 
 ;	call .makeTeamShiny
 
@@ -148,10 +155,10 @@ IF DEF(_DEBUG)
 	call .unlockPokedex
 	call .unlockTutoBlocks
 	call .unlockPostGameEvents
-	call .unlockGymEvents
-	call .unlockGymRematchEvents
-	call .unlockSpecial4
-	call .unlockRematchGym
+;	call .unlockGymEvents
+;	call .unlockGymRematchEvents
+;	call .unlockSpecial4
+;	call .unlockRematchGym
 	
 	; Force Shiny apparition
 ;	ld [wFontLoaded], a
@@ -248,9 +255,9 @@ IF DEF(_DEBUG)
 	SetEvent EVENT_BEAT_BROCK
 	SetEvent EVENT_BEAT_MISTY
 	SetEvent EVENT_BEAT_LT_SURGE
-	SetEvent EVENT_BEAT_SABRINA
 	SetEvent EVENT_BEAT_ERIKA
 	SetEvent EVENT_BEAT_KOGA
+	SetEvent EVENT_BEAT_SABRINA
 	SetEvent EVENT_BEAT_BLAINE
 	SetEvent EVENT_BEAT_VIRIDIAN_GYM_GIOVANNI
 	ret
@@ -259,9 +266,9 @@ IF DEF(_DEBUG)
 	SetEvent EVENT_BEAT_BROCK_REMATCH
 	SetEvent EVENT_BEAT_MISTY_REMATCH
 	SetEvent EVENT_BEAT_LT_SURGE_REMATCH
-	SetEvent EVENT_BEAT_SABRINA_REMATCH
 	SetEvent EVENT_BEAT_ERIKA_REMATCH
 	SetEvent EVENT_BEAT_KOGA_REMATCH
+	SetEvent EVENT_BEAT_SABRINA_REMATCH
 	SetEvent EVENT_BEAT_BLAINE_REMATCH
 	SetEvent EVENT_BEAT_GIOVANNI_REMATCH
 	ret

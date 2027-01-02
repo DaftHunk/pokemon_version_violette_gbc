@@ -842,6 +842,8 @@ LevelUpPokemon:
 	ld [wCalculateWhoseStats], a
 	callab CalculateModifiedStats
 	callab ApplyBurnAndParalysisPenaltiesToPlayer
+	xor a ; level-up applies all badge boosts
+	ld [wTempCombatStats], a
 	callab ApplyBadgeStatBoosts
 	callab DrawPlayerHUDAndHPBar
 	callab PrintEmptyString

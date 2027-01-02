@@ -520,7 +520,11 @@ MainInBattleLoop:
 	call HandlePoisonBurnLeechSeed
 	jp z, HandlePlayerMonFainted
 	call DrawHUDsAndHPBars
+	IF DEF(_DEBUG)
+	call TurnEndTrampoline
+	ELSE
 	call CheckNumAttacksLeft
+	ENDC
 	jp MainInBattleLoop
 .playerMovesFirst	;joenote - reorganizing this so enemy AI item use and switching has priority over player moves
 ;#1 - handle enemy switching or using an item
@@ -561,7 +565,11 @@ MainInBattleLoop:
 	call HandlePoisonBurnLeechSeed
 	jp z, HandleEnemyMonFainted
 	call DrawHUDsAndHPBars
+	IF DEF(_DEBUG)
+	call TurnEndTrampoline
+	ELSE
 	call CheckNumAttacksLeft
+	ENDC
 	jp MainInBattleLoop
 
 	
@@ -1852,6 +1860,8 @@ LoadBattleMonFromParty:
 	call ApplyBurnAndParalysisPenaltiesToPlayer
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;joenote - apply badge stat boosts
+	xor a ; send-out applies all badge boosts
+	ld [wTempCombatStats], a
 	call ApplyBadgeStatBoosts
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	ld a, $7 ; default stat modifier
@@ -7303,14 +7313,13 @@ LoadEnemyMonData:
 	jr nz, .statModLoop
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;joenote - if this is a trainer battle, set the pkmn as being sent out and apply any burn/par stat changes
-	push af
 	ld a, [wIsInBattle]
 	cp $2 ; is it a trainer battle?
 	jr nz, .end_set_sendout
 	callba SetAISentOut	;joenote - custom function
 	call ApplyBurnAndParalysisPenaltiesToEnemy
+	callba ApplyGymLeaderStatBoost ; gym leaders get the boost of their own badge
 .end_set_sendout
-	pop af
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	ret
 
@@ -7630,21 +7639,28 @@ ApplyBadgeStatBoosts:
 	ret
 ; simplified selective logic, just mask badges if needed
 .maskObtainedBadges
-	ld a, [wTempCombatStats] ; load mask
-	or a ; just to set flags if needed
-	jr z, .use_all ; if mask is zero, skip masking
-
-	ld a, [wObtainedBadges] ; load obtained badges
-	ld hl, wTempCombatStats ; load mask address into HL
-	ld c, [hl] ; now load mask into C via HL
-	and c ; mask A with C
-	ld b, a ; store result in B
-	ret
-
-.use_all
+	ld hl, StatBadgeBits
+	ld a, [wTempCombatStats] ; load the raised/lowered stat backup
+	ld c, a
+	ld b, $0
+	add hl, bc
+	ld a, [hl]
+	ld c, a
 	ld a, [wObtainedBadges]
+	and c ; mask badges with the stat's badge bit ($ff = all)
 	ld b, a
 	ret
+
+; badge bit matching the stat backup (0 = none -> all badges)
+StatBadgeBits:
+	db $ff ; none (apply all badges)
+	db $80 ; attack (Earth)
+	db $08 ; defense (Prisme)
+	db $10 ; speed (Soul)
+	db $40 ; special (Volcan)
+	db $01 ; accuracy (no badge boost)
+	db $01 ; evasion (no badge boost)
+	db $20 ; special defense (Marais)
 
 LoadHudAndHpBarAndStatusTilePatterns:
 	call LoadHpBarAndStatusTilePatterns
@@ -7821,8 +7837,9 @@ InitBattleCommon:
 	res BIT_TEXT_NO_DELAY, [hl]
 	callab InitBattleVariables
 	ld a, [wEnemyMonSpecies2]
-	sub OPP_ID_OFFSET
+	sub OPP_ID_OFFSET + 1
 	jp c, InitWildBattle
+	inc a ; back to the 1-based class number
 	ld [wTrainerClass], a
 	call GetTrainerInformation
 	callab ReadTrainer
