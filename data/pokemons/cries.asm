@@ -49,7 +49,7 @@ CryData:
 	db $21, $20, $60; Psyduck
 	db $0D, $88, $20; Drowzee
 	db $12, $E0, $40; Golem
-	db $1b, $ed, $c0; Umbreon
+	db $1A, $15, $BF; Umbreon
 	db $04, $FF, $30; Magmar
 	db $0F, $0b, $ff; Kingdra
 	db $06, $8F, $FF; Electabuzz
@@ -94,7 +94,7 @@ CryData:
 	db $19, $99, $10; Horsea
 	db $19, $3C, $01; Seadra
 	db $1E, $B0, $FF; MewtwoArmor
-	db $09, $EE, $08; Gorochu
+	db $09, $FF, $3F; Gorochu
 	db $00, $20, $40; Sandshrew
 	db $00, $FF, $FF; Sandslash
 	db $1F, $FC, $15; Omanyte
@@ -114,38 +114,38 @@ CryData:
 	db $15, $EE, $01; Weedle
 	db $13, $FF, $01; Kakuna
 	db $13, $60, $80; Beedrill
-	db $16, $80, $20; Slugma
+	db $12, $14, $C0; Slugma
 	db $0B, $99, $20; Dodrio
 	db $0A, $AF, $40; Primeape
 	db $0B, $2A, $10; Dugtrio
 	db $1A, $29, $80; Venomoth
 	db $0C, $23, $FF; Dewgong
-	db $1C, $CC, $01; Magcargo
-	db $02, $00, $80; Slowking
+	db $04, $04, $AF; Magcargo
+	db $1D, $03, $9C; Slowking
 	db $16, $80, $20; Caterpie
 	db $1C, $CC, $01; Metapod
 	db $16, $77, $40; Butterfree
 	db $1F, $08, $C0; Machamp
-	db $0C, $00, $80; Lickilicky
+	db $03, $1B, $80; Lickilicky
 	db $21, $FF, $40; Golduck
 	db $0D, $EE, $40; Hypno
 	db $1D, $FA, $80; Golbat
 	db $1E, $99, $FF; Mewtwo
 	db $05, $55, $01; Snorlax
 	db $17, $80, $00; Magikarp
-	db $12, $00, $80; Tangrowth
-	db $0F, $EE, $01; Marill
+	db $12, $FE, $7A; Tangrowth
+	db $1F, $B7, $20; Marill
 	db $07, $EF, $FF; Muk
-	db $09, $EE, $08; Azumarill
+	db $1B, $B0, $80; Azumarill
 	db $20, $EE, $E0; Kingler
 	db $18, $6F, $E0; Cloyster
-	db $14, $00, $80; Plux
+	db $13, $0D, $7A; Plux
 	db $06, $A8, $90; Electrode
 	db $19, $AA, $20; Clefable
 	db $12, $FF, $FF; Weezing
 	db $19, $99, $FF; Persian
 	db $08, $4F, $60; Marowak
-	db $0C, $88, $C0; Anchorage
+	db $07, $0C, $FF; Anchorage
 	db $1C, $30, $40; Haunter
 	db $1C, $C0, $01; Abra
 	db $1C, $98, $FF; Alakazam
@@ -155,13 +155,13 @@ CryData:
 	db $0F, $80, $01; Bulbasaur
 	db $0F, $00, $C0; Venusaur
 	db $1A, $EE, $FF; Tentacruel
-	db $1b, $ed, $c0; Espeon
+	db $1B, $EC, $DF; Espeon
 	db $16, $79, $D0; Goldeen
 	db $16, $10, $FF; Seaking
-	db $09, $80, $40; Lugia
-	db $00, $20, $40; Wolfman
-	db $00, $FF, $FF; Warwolf
-	db $0A, $AF, $40; Annihilape
+	db $09, $1E, $AA; Lugia
+	db $01, $50, $EF; Wolfman
+	db $0F, $DA, $A0; Warwolf
+	db $1B, $2D, $A0; Annihilape
 	db $25, $00, $80; Ponyta
 	db $25, $20, $C0; Rapidash
 	db $22, $00, $80; Rattata
